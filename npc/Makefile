@@ -28,6 +28,6 @@ sim:
 
 	@echo	
 	@echo "--RUN----------------------"
-	obj_dir/Vtop
+	obj_dir/Vexample
 
 include ../Makefile
