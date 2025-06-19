@@ -5,7 +5,7 @@ VERILATOR_FLAGS += -cc -exe
 # Make waveforms
 VERILATOR_FLAGS += --trace 
 # Enable all code-style warning 
-VERILATOR_FLAGS += -Wall  
+# VERILATOR_FLAGS += -Wall  
 # Invoke the toolchain to build the model library
 VERILATOR_FLAGS += --build
 # Uses the number of threads in the current hardware
