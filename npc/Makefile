@@ -14,6 +14,7 @@ VERILATOR_FLAGS += -j 0
 # Input files for Verilator
 VERILATOR_INPUT = csrc/main.cpp vsrc/example.v
 
+default: sim
 
 all:
 	@echo "Write this Makefile by your self."
