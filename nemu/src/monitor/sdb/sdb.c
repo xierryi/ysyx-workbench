@@ -150,14 +150,14 @@ static int cmd_info(char* args) {
       /* info of watch point*/
       break;
     default:
-      printf("Unknown argument. '%s'\n", arg);
+      printf("Unknown argument '%s'\n", arg);
       printf("info r      display the state of regs\n");
       printf("info w      display the info of watch point\n");
       break;
     }
     return 0;
   }
-  printf("Unknown argument. '%s'\n", arg);
+  printf("Unknown argument '%s'\n", arg);
   printf("info r      display the state of regs\n");
   printf("info w      display the info of watch point\n");
   return 0;
