@@ -25,7 +25,7 @@ const char *regs[] = {
 
 void isa_reg_display() {
   //int i = 0;
-  printf("%ld",sizeof(regs));
+  printf("%ld",sizeof(regs)/sizeof(char *));
   // for (i = 0; i < sizeof(regs); i++)
   // {
   //   printf("%s    %8x   %d",regs[i], gpr(i), gpr(i));
