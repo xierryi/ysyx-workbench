@@ -139,6 +139,7 @@ static int cmd_info(char* args) {
   /* extract the first argument*/
   char *arg = strtok(NULL, " ");
 
+  if(arg != NULL)
   if(strlen(arg) == 1) {
     switch (arg[0])
     {
@@ -152,11 +153,10 @@ static int cmd_info(char* args) {
       printf("Unknown argument. '%s'\n", arg);
       break;
     }
+    return 0;
   }
-  else {
-    printf("\tinfo r      display the state of regs\n");
-    printf("\tinfo w      display the info of watch point\n");
-  }
+  printf("\tinfo r      display the state of regs\n");
+  printf("\tinfo w      display the info of watch point\n");
   return 0;
 }
 
