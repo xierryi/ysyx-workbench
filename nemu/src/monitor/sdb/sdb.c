@@ -95,7 +95,7 @@ static int cmd_help(char *args) {
   return 0;
 }
 
-static int cmd_si(char* ags) {
+static int cmd_si(char* args) {
   /* extract the first argument*/
   char *arg = strtok(NULL, " ");
   char ch;
