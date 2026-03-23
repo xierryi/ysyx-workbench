@@ -145,6 +145,7 @@ static int cmd_info(char* args) {
     {
     case 'r':
       /* state of register */
+      isa_reg_display();
       break;
     case 'w':
       /* info of watch point*/
