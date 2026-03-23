@@ -120,7 +120,7 @@ static int cmd_si(char* args) {
         }
         else
         {
-          printf("Unidentified argument");
+          printf("Unidentified argument.\n");
           break;
         }
       }
