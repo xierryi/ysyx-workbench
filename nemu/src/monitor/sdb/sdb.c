@@ -105,8 +105,8 @@ static int cmd_si(char* args) {
   int num_step = 0;
 
   if(arg == NULL)
-    /* no argument given*/
-    printf("Number of steps is needed.\n");
+    /* no argument given, default value*/
+    cpu_exec(1);
   else {
     len_arg = strlen(arg);
     if(len_arg > 10) {
