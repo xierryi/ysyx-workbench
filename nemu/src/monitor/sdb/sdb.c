@@ -109,7 +109,7 @@ static int cmd_si(char* args) {
     cpu_exec(1);
   else {
     len_arg = strlen(arg);
-    if(len_arg > 10) {
+    if(len_arg > 8) {
       printf("Exceed maximum digit.\n");
     }
     else {
@@ -125,7 +125,6 @@ static int cmd_si(char* args) {
         }
       }
       if(i == len_arg) {
-        assert(num_step == atoi(arg));
         cpu_exec(num_step);
       }
     }
