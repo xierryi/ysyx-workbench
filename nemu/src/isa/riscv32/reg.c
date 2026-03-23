@@ -24,7 +24,8 @@ const char *regs[] = {
 };
 
 void isa_reg_display() {
-  printf("%s",regs[0]);
+  printf("%s\n",regs[0]);
+  printf("%x\n",gpr(0));
 }
 
 word_t isa_reg_str2val(const char *s, bool *success) {
