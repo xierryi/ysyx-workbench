@@ -27,7 +27,7 @@ void isa_reg_display() {
   int i = 0;
   for (i = 0; i < sizeof(regs)/sizeof(char *); i++)
   {
-    printf("%s\t\t%8x\t\t%d\n",regs[i], gpr(i), gpr(i));
+    printf("%s\t0x%-8x\t%-d\n",regs[i], gpr(i), gpr(i));
   }
 }
 
