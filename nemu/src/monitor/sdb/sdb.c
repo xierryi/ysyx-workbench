@@ -95,7 +95,7 @@ static int cmd_help(char *args) {
   return 0;
 }
 
-static int cmd_si(char* args) {
+static int cmd_si(char* ags) {
   /* extract the first argument*/
   char *arg = strtok(NULL, " ");
   char ch;
@@ -125,6 +125,7 @@ static int cmd_si(char* args) {
         }
       }
       if(i == len_arg) {
+        assert(num_step == atoi(arg));
         cpu_exec(num_step);
       }
     }
