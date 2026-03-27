@@ -228,7 +228,8 @@ static int cmd_x(char* args) {
     }
   }
   printf("Argument required.\n" );
-  printf("x N EXPR        Examine N 4-byte words in hexadecimal starting from address EXPR\n");
+  printf("x N EXPR        Examine N 4-byte words in hex starting at EXPR\n");
+  printf("Example: x 1 0x80000000\n");
   return 0;
 
 }
