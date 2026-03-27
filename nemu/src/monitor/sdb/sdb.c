@@ -18,6 +18,7 @@
 #include <readline/readline.h>
 #include <readline/history.h>
 #include "sdb.h"
+#include <memory/vaddr.h>
 
 static int is_batch_mode = false;
 
@@ -175,6 +176,7 @@ static int cmd_x(char* args) {
   int len_arg;
   int i;
   char ch;
+  word_t inst;
 
   if(arg1 != NULL) {
     len_arg = strlen(arg1); 
@@ -198,6 +200,9 @@ static int cmd_x(char* args) {
         printf("arg2 = %s\n", arg2);
         if(arg2 != NULL) {
           len_arg = strlen(arg2);
+          int exp = atoi(arg2);
+          inst = vaddr_ifetch(exp, 4);
+          printf("0x%x: 0x%x", exp, inst);
         }
         return 0;
       }
