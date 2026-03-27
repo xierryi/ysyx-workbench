@@ -201,7 +201,7 @@ static int cmd_x(char* args) {
         if(arg2 != NULL) {
           len_arg = strlen(arg2);
           int exp = atoi(arg2);
-          inst = vaddr_ifetch(exp, 4);
+          //inst = vaddr_ifetch(exp, 4);
           printf("0x%x: 0x%x", exp, inst);
         }
         return 0;
