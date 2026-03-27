@@ -219,14 +219,11 @@ static int cmd_x(char* args) {
                 inst = paddr_read(exp_index, 4);
                 printf("0x%08x: 0x%02x 0x%02x 0x%02x 0x%02x\n", \
                 exp_index, (inst>>24) & 0xFF, (inst>>16) & 0xFF, (inst>>8) & 0xFF, inst & 0xFF);
+                return 0;
               }
-
             }
-            
-
           }
         }
-        return 0;
       }
     }
   }
