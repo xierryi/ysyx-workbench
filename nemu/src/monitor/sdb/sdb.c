@@ -203,9 +203,13 @@ static int cmd_x(char* args) {
           word_t exp;
 
           exp = (word_t)strtol(arg2, NULL, 16);
-          inst = vaddr_ifetch(exp, 4);
-          printf("0x%08x: 0x%02x 0x%02x 0x%02x 0x%02x\n", \
-          exp, (inst>>24) & 0xFF, (inst>>16) & 0xFF, (inst>>8) & 0xFF, inst & 0xFF);
+          word_t exp_index;
+          for(i = 0; i < num_words; i ++) {
+            exp_index = exp + 4 * i;
+            inst = vaddr_ifetch(exp_index, 4);
+            printf("0x%08x: 0x%02x 0x%02x 0x%02x 0x%02x\n", \
+            exp_index, (inst>>24) & 0xFF, (inst>>16) & 0xFF, (inst>>8) & 0xFF, inst & 0xFF);
+          }
         }
         return 0;
       }
