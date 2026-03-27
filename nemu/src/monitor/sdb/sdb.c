@@ -227,9 +227,9 @@ static int cmd_x(char* args) {
       }
     }
   }
-  printf("Argument required.\n" );
-  printf("x N EXPR        Examine N 4-byte words in hex starting at EXPR\n");
-  printf("Example: x 1 0x80000000\n");
+  printf("Argument required or unidentified.\n" );
+  printf("x N EXPR        (Example: x 1 0x80000000)\n");
+  printf("Examine N 4-byte words in hex starting at EXPR\n");
   return 0;
 
 }
