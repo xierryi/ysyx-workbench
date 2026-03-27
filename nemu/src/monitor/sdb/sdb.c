@@ -18,7 +18,7 @@
 #include <readline/readline.h>
 #include <readline/history.h>
 #include "sdb.h"
-#include <memory/vaddr.h>
+#include <memory/paddr.h>
 
 static int is_batch_mode = false;
 
@@ -202,17 +202,16 @@ static int cmd_x(char* args) {
           if(arg2[0] == '0' && arg2[1] == 'x') {
             char exp_string[10];
             strcpy(exp_string, arg2 + 2);
-            printf("%s\n", exp_string);
+
 
             char *endptr;
             word_t exp;
-
             exp = (word_t)strtol(exp_string, &endptr, 16);
             if(*endptr == '\0') {
               word_t exp_index;
               for(i = 0; i < num_words; i ++) {
                 exp_index = exp + 4 * i;
-                inst = vaddr_ifetch(exp_index, 4);
+                inst = paddr_read(exp_index, 4);
                 printf("0x%08x: 0x%02x 0x%02x 0x%02x 0x%02x\n", \
                 exp_index, (inst>>24) & 0xFF, (inst>>16) & 0xFF, (inst>>8) & 0xFF, inst & 0xFF);
               }
