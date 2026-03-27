@@ -58,6 +58,8 @@ static int cmd_si(char* args);
 
 static int cmd_info(char* args);
 
+static int cmd_x(char* args);
+
 static struct {
   const char *name;
   const char *description;
@@ -68,6 +70,7 @@ static struct {
   { "q", "Exit NEMU", cmd_q },
   { "si", "Step into instruction, steps = N", cmd_si},
   { "info", "Display the state of reg or watch point info", cmd_info},
+  { "x", "Examine N 4-byte words in hexadecimal starting from address EXPR", cmd_x},
 
   /* TODO: Add more commands */
 
@@ -112,7 +115,7 @@ static int cmd_si(char* args) {
     cpu_exec(1);
   else {
     len_arg = strlen(arg);
-    if(len_arg > 8) {
+    if(len_arg > 10) {
       printf("Exceed maximum digit.\n");
     }
     else {
@@ -162,6 +165,43 @@ static int cmd_info(char* args) {
   printf("info r      display the state of regs\n");
   printf("info w      display the info of watch point\n");
   return 0;
+}
+
+static int cmd_x(char* args) {
+  char *arg1 = strtok(NULL, " ");
+  char *arg2 = strtok(NULL, " ");
+
+  int num_words = 0;
+  int len_arg;
+  int i;
+  char ch;
+
+  if(arg1 != NULL) {
+    len_arg = strlen(arg1); 
+    if(len_arg > 10) {
+      printf("Exceed maximum digit.\n");
+    }
+    else {
+      for (i = 0; i < len_arg; i++)
+      {
+        ch = arg1[i];
+        if(ch >= '0' && ch <= '9') {
+          num_words = (ch - '0') + num_words * 10;
+        }
+        else
+        {
+          printf("Unidentified argument.\n");
+          break;
+        }
+      }
+      if(i == len_arg) {
+        printf("arg2 = %s\n", arg2);
+        return 0;
+      }
+    }
+  }
+  return 0;
+
 }
 
 void sdb_set_batch_mode() {
