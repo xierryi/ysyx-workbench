@@ -200,7 +200,7 @@ static int cmd_x(char* args) {
       }
     }
   }
-  printf("Unknown argument " );
+  printf("Unknown argument.\n" );
   return 0;
 
 }
