@@ -199,10 +199,12 @@ static int cmd_x(char* args) {
       if(i == len_arg) {
         printf("arg2 = %s\n", arg2);
         if(arg2 != NULL) {
-          len_arg = strlen(arg2);
-          int exp = atoi(arg2);
+          //char *endptr;
+          word_t exp;
+
+          exp = (word_t)strtol(arg2, NULL, 16);
           //inst = vaddr_ifetch(exp, 4);
-          printf("0x%x: 0x%x", exp, inst);
+          printf("0x%x: 0x%x\n", exp, inst);
         }
         return 0;
       }
