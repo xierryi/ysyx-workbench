@@ -154,18 +154,14 @@ static int cmd_info(char* args) {
       /* info of watch point*/
       break;
     default:
-      printf("Unknown argument '%s'\n", arg);
+      printf("Argument required\n");
       printf("info r      display the state of regs\n");
       printf("info w      display the info of watch point\n");
       break;
     }
     return 0;
   }
-  else;
-  else {
-    printf("Argument required (r or w)\n");
-  }
-  printf("Unknown argument '%s'\n", arg);
+  printf("Argument required\n");
   printf("info r      display the state of regs\n");
   printf("info w      display the info of watch point\n");
   return 0;
