@@ -203,7 +203,7 @@ static int cmd_x(char* args) {
           word_t exp;
 
           exp = (word_t)strtol(arg2, NULL, 16);
-          //inst = vaddr_ifetch(exp, 4);
+          inst = vaddr_ifetch(exp, 4);
           printf("0x%08x: 0x%x\n", exp, inst);
         }
         return 0;
