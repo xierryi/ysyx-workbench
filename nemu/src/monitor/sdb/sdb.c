@@ -202,7 +202,7 @@ static int cmd_x(char* args) {
       if(i == len_arg) {
         /* filter second argument*/
         //printf("arg2 = %s\n", arg2);
-        if(arg2 != NULL && strlen(arg2) <= 8 + 2) {
+        if(arg2 != NULL && strlen(arg2) == 8 + 2) {
           if(arg2[0] == '0' && arg2[1] == 'x') {
             /* prefix check*/
             char exp_string[10];
