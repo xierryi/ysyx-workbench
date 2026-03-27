@@ -161,6 +161,10 @@ static int cmd_info(char* args) {
     }
     return 0;
   }
+  else;
+  else {
+    printf("Argument required (r or w)\n");
+  }
   printf("Unknown argument '%s'\n", arg);
   printf("info r      display the state of regs\n");
   printf("info w      display the info of watch point\n");
