@@ -196,6 +196,9 @@ static int cmd_x(char* args) {
       }
       if(i == len_arg) {
         printf("arg2 = %s\n", arg2);
+        if(arg2 != NULL) {
+          len_arg = strlen(arg2);
+        }
         return 0;
       }
     }
