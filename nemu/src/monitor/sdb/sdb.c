@@ -199,7 +199,7 @@ static int cmd_x(char* args) {
       if(i == len_arg) {
         printf("arg2 = %s\n", arg2);
         if(arg2 != NULL && strlen(arg2) == 10) {
-          printf("1");
+          printf("1111111111111111111111");
           if(arg2[0] == '0' && arg2[1] == 'x') {
             char exp_string[8];
             strcpy(exp_string, arg2 + 2);
