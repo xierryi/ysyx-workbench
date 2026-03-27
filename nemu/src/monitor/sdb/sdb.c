@@ -214,6 +214,7 @@ static int cmd_x(char* args) {
             exp = (word_t)strtol(exp_string, &endptr, 16);
             if(*endptr == '\0') {
               word_t exp_index;
+              printf("%d\n", num_words);
               for(i = 0; i < num_words; i ++) {
                 exp_index = exp + 4 * i;
                 inst = paddr_read(exp_index, 4);
@@ -229,7 +230,6 @@ static int cmd_x(char* args) {
   }
   printf("Argument required or unidentified.\n" );
   printf("x N EXPR        (Example: x 1 0x80000000)\n");
-  printf("Examine N 4-byte words in hex starting at EXPR\n");
   return 0;
 
 }
