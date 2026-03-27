@@ -169,6 +169,7 @@ static int cmd_info(char* args) {
 }
 
 static int cmd_x(char* args) {
+  /* extract two arguments*/
   char *arg1 = strtok(NULL, " ");
   char *arg2 = strtok(NULL, " ");
 
@@ -179,6 +180,7 @@ static int cmd_x(char* args) {
   word_t inst;
 
   if(arg1 != NULL) {
+    /* filter first argument*/
     len_arg = strlen(arg1); 
     if(len_arg > 10) {
       printf("Exceed maximum digit.\n");
@@ -188,6 +190,7 @@ static int cmd_x(char* args) {
       {
         ch = arg1[i];
         if(ch >= '0' && ch <= '9') {
+          /* get first argument*/
           num_words = (ch - '0') + num_words * 10;
         }
         else
@@ -197,9 +200,11 @@ static int cmd_x(char* args) {
         }
       }
       if(i == len_arg) {
-        printf("arg2 = %s\n", arg2);
+        /* filter second argument*/
+        //printf("arg2 = %s\n", arg2);
         if(arg2 != NULL && strlen(arg2) == 8 + 2) {
           if(arg2[0] == '0' && arg2[1] == 'x') {
+            /* prefix check*/
             char exp_string[10];
             strcpy(exp_string, arg2 + 2);
 
