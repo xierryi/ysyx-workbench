@@ -198,11 +198,11 @@ static int cmd_x(char* args) {
       }
       if(i == len_arg) {
         printf("arg2 = %s\n", arg2);
-        if(arg2 != NULL ) {
-          printf("len_arg2: %ld\n", strlen(arg2));
+        if(arg2 != NULL && strlen(arg2) == 8 + 2) {
           if(arg2[0] == '0' && arg2[1] == 'x') {
             char exp_string[10];
             strcpy(exp_string, arg2 + 2);
+            printf("%s\n", exp_string);
 
             char *endptr;
             word_t exp;
