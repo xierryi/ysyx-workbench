@@ -198,17 +198,27 @@ static int cmd_x(char* args) {
       }
       if(i == len_arg) {
         printf("arg2 = %s\n", arg2);
-        if(arg2 != NULL) {
-          //char *endptr;
-          word_t exp;
+        if(arg2 != NULL && strlen(arg2) == 10) {
+          if(arg2[0] == '0' && arg2[1] == 'x') {
+            char exp_string[8];
+            strcpy(exp_string, arg2 + 2);
 
-          exp = (word_t)strtol(arg2, NULL, 16);
-          word_t exp_index;
-          for(i = 0; i < num_words; i ++) {
-            exp_index = exp + 4 * i;
-            inst = vaddr_ifetch(exp_index, 4);
-            printf("0x%08x: 0x%02x 0x%02x 0x%02x 0x%02x\n", \
-            exp_index, (inst>>24) & 0xFF, (inst>>16) & 0xFF, (inst>>8) & 0xFF, inst & 0xFF);
+            char *endptr;
+            word_t exp;
+
+            exp = (word_t)strtol(exp_string, &endptr, 16);
+            if(*endptr == '\0') {
+              word_t exp_index;
+              for(i = 0; i < num_words; i ++) {
+                exp_index = exp + 4 * i;
+                inst = vaddr_ifetch(exp_index, 4);
+                printf("0x%08x: 0x%02x 0x%02x 0x%02x 0x%02x\n", \
+                exp_index, (inst>>24) & 0xFF, (inst>>16) & 0xFF, (inst>>8) & 0xFF, inst & 0xFF);
+              }
+
+            }
+            
+
           }
         }
         return 0;
