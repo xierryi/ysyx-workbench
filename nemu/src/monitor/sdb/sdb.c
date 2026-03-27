@@ -201,7 +201,7 @@ static int cmd_x(char* args) {
         if(arg2 != NULL ) {
           printf("len_arg2: %ld\n", strlen(arg2));
           if(arg2[0] == '0' && arg2[1] == 'x') {
-            char exp_string[8];
+            char exp_string[10];
             strcpy(exp_string, arg2 + 2);
 
             char *endptr;
