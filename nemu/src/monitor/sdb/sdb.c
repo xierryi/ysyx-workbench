@@ -204,7 +204,8 @@ static int cmd_x(char* args) {
 
           exp = (word_t)strtol(arg2, NULL, 16);
           inst = vaddr_ifetch(exp, 4);
-          printf("0x%08x: 0x%02x 0x%02x 0x%02x 0x%02x\n", exp, (inst>>24), (inst>>16), (inst>>8), inst);
+          printf("0x%08x: 0x%02x 0x%02x 0x%02x 0x%02x\n", \
+          exp, (inst>>24) & 0xFF, (inst>>16) & 0xFF, (inst>>8) & 0xFF, inst & 0xFF);
         }
         return 0;
       }
