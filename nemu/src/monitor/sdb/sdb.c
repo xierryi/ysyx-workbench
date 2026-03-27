@@ -201,6 +201,7 @@ static int cmd_x(char* args) {
     }
   }
   printf("Unknown argument.\n" );
+  printf("x N EXPR        Examine N 4-byte words in hexadecimal starting from address EXPR\n");
   return 0;
 
 }
