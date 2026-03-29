@@ -238,7 +238,13 @@ static int cmd_x(char* args) {
 
 static int cmd_test(char* args) {
   printf("Test for evaluating expression.\n");
-  return 0;
+  bool success;
+
+  char *arg = strtok(NULL, " ");
+  if(arg != NULL) {
+    expr(arg, &success);
+  }
+  return success;
 }
 
 void sdb_set_batch_mode() {
