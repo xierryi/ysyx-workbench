@@ -42,8 +42,8 @@ static struct rule {
   {"-", '-'},           // minus
   {"\\*", '*'},         // times
   {"\\/", '/'},         // divide
-  {"\\{", '{'},         // left bracket
-  {"\\}", '}'},         // right bracket
+  {"\\(", '('},         // left parens 
+  {"\\)", ')'},         // right parens 
   {"[0-9]+", TK_INTDEC},// decimal integer 
 };
 
