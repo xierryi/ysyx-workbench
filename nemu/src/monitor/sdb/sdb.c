@@ -240,7 +240,7 @@ static int cmd_test(char* args) {
   printf("Test for evaluating expression.\n");
   bool success;
 
-  char *arg = strtok(NULL, " ");
+  char *arg = strtok(NULL, "#");
   if(arg != NULL) {
     expr(arg, &success);
   }
