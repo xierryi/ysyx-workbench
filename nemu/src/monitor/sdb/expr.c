@@ -44,7 +44,7 @@ static struct rule {
   {"\\/", '/'},         // divide
   {"\\{", '{'},         // left bracket
   {"\\}", '}'},         // right bracket
-  {"[a-z]+", TK_INTDEC},// decimal integer 
+  {"[0-9]+", TK_INTDEC},// decimal integer 
 };
 
 #define NR_REGEX ARRLEN(rules)
