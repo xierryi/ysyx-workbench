@@ -42,7 +42,9 @@ static struct rule {
   {"-", '-'},           // minus
   {"\\*", '*'},         // times
   {"\\/", '/'},         // divide
-  {"\\{", '{'},           // left_bracket
+  {"\\{", '{'},         // left bracket
+  {"\\}", '}'},         // right bracket
+  {"[a-z]+", TK_INTDEC},// decimal integer 
 };
 
 #define NR_REGEX ARRLEN(rules)
