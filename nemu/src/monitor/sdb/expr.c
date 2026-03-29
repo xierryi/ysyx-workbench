@@ -41,6 +41,7 @@ static struct rule {
   {"==", TK_EQ},        // equal
   {"-", '-'},           // minus
   {"\\*", '*'},         // times
+  {"\\/", '/'},         // divide
 };
 
 #define NR_REGEX ARRLEN(rules)
