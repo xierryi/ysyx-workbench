@@ -40,6 +40,7 @@ static struct rule {
   {"\\+", '+'},         // plus
   {"==", TK_EQ},        // equal
   {"-", '-'},           // minus
+  {"\\*", '*'},         // times
 };
 
 #define NR_REGEX ARRLEN(rules)
