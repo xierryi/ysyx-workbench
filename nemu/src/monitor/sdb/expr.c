@@ -36,7 +36,6 @@ static struct rule {
    * Pay attention to the precedence level of different rules.
    */
 
-  {" +", TK_NOTYPE},    // spaces
   {"\\+", '+'},         // plus
   {"==", TK_EQ},        // equal
   {"-", '-'},           // minus
@@ -45,6 +44,7 @@ static struct rule {
   {"\\(", '('},         // left parens 
   {"\\)", ')'},         // right parens 
   {"[0-9]+", TK_INTDEC},// decimal integer 
+  {" +", TK_NOTYPE},    // spaces
 };
 
 #define NR_REGEX ARRLEN(rules)
