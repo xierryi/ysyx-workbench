@@ -42,7 +42,7 @@ static struct rule {
   {"-", '-'},           // minus
   {"\\*", '*'},         // times
   {"\\/", '/'},         // divide
-  {"{", '{'},           // left_bracket
+  {"\{", '{'},           // left_bracket
 };
 
 #define NR_REGEX ARRLEN(rules)
