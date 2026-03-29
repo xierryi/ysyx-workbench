@@ -21,7 +21,7 @@
 #include <regex.h>
 
 enum {
-  TK_NOTYPE = 256, TK_EQ,
+  TK_NOTYPE = 256, TK_EQ, TK_INTDEC
 
   /* TODO: Add more token types */
 
@@ -39,6 +39,12 @@ static struct rule {
   {" +", TK_NOTYPE},    // spaces
   {"\\+", '+'},         // plus
   {"==", TK_EQ},        // equal
+  {"-", '-'},           // minus
+  {"\\*", '*'},         // times
+  {"\\/", '/'},         // divide
+  {"{", '{'},           // left_bracket
+  {"}", '}'},           // right_bracket
+  {"[0-9]+", TK_INTDEC},// decimal integer
 };
 
 #define NR_REGEX ARRLEN(rules)
