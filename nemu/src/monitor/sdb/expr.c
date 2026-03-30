@@ -147,7 +147,6 @@ static bool check_parentheses(Token *p, Token *q) {
     {
       if (pos_parens->type == '(') state_parens ++;
       else if (pos_parens->type == ')') state_parens --;
-      else assert(0);
 
       if (pos_parens < q && state_parens < 1) return false;
     }
