@@ -186,6 +186,8 @@ static uint32_t eval(Token *p, Token *q) {
     int op_type = 0;
     uint32_t val1, val2;
 
+    bool isbreak = false;
+
     for (int i = 0; i < sizeof(op_low_preced); i++)
     {
       /* From left to right*/
@@ -201,6 +203,12 @@ static uint32_t eval(Token *p, Token *q) {
           printf("in if\n");
           op_type = op->type;
           main_op = op;
+
+          isbreak = true;
+          break;
+        }
+        if(isbreak == true) {
+          isbreak = false;
           break;
         }
       }
