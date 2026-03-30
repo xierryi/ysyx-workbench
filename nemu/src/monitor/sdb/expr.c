@@ -191,6 +191,7 @@ static uint32_t eval(Token *p, Token *q) {
       /* From left to right*/
       for(Token *op = q; op >= p; op --) {
         /* order: +,-,*,/ */
+        printf("op_type = %c\n", op->type);
         if(op->type == op_low_preced[i])
         {
           op_type = op->type;
