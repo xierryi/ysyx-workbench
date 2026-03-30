@@ -198,6 +198,7 @@ static uint32_t eval(Token *p, Token *q) {
         }
         if(op->type == op_low_preced[i])
         {
+          printf("in if\n");
           op_type = op->type;
           main_op = op;
           break;
