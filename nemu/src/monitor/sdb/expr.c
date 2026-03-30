@@ -20,7 +20,7 @@
  */
 #include <regex.h>
 
-const int op_low_preced[] = {'+', '-', '*', '/'};
+const int op_low_preced[] = {'+', '-', '*', '/', ')', '('};
 
 enum {
   TK_NOTYPE = 256, TK_EQ, TK_INTDEC
@@ -188,7 +188,7 @@ static uint32_t eval(Token *p, Token *q) {
     {
       /* From left to right*/
       for(Token *op = q; op >= p; op --) {
-        /* order: +,-,*,/ */
+        /* order: +,-,*,/,),( */
         if(op->type == 258)
           printf("p->type = %d, q->type = %d, op_str = %s\n", p->type,q->type, op->str);
         else {
