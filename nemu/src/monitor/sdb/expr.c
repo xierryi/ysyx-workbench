@@ -198,7 +198,6 @@ static uint32_t eval(Token *p, Token *q) {
           main_op = op;
           break;
         }
-        else Assert(0, "Can't find main operator");
       }
     }
 
