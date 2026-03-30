@@ -114,6 +114,7 @@ static bool make_token(char *e) {
             if(substr_len > sizeof(tokens[nr_token].str)) Assert(0, "substr_len exceed dest len");
             strncpy(tokens[nr_token].str, substr_start, substr_len);
 
+            nr_token ++;
             break;
 
           default: Assert(0, "ERROR");//TODO();
