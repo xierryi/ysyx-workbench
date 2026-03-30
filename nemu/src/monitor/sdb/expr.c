@@ -244,6 +244,7 @@ word_t expr(char *e, bool *success) {
   //printf("tokens->type = %d, tokens->str = %s\n", tokens->type, tokens->str);
   /* left bound pointer, and right bound pointer minus '\0'*/
   result = eval(tokens, tokens + nr_token - 1);
+  nr_token = 0;
   printf("result: %d\n", result);
 
   return 0;
