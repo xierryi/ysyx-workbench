@@ -111,7 +111,12 @@ static bool make_token(char *e) {
           case TK_EQ: tokens[nr_token].type = TK_EQ; nr_token ++; break;
           case TK_INTDEC: 
             tokens[nr_token].type = TK_INTDEC;
-            strcpy(tokens[nr_token].str, substr_start);
+            strncpy(tokens[nr_token].str, substr_start, sizeof(tokens[nr_token].str) - 1);
+            tokens[nr_token].str[sizeof(tokens[nr_token].str) - 1] = '\0';
+
+            if (strlen(substr_start) >= sizeof(tokens[nr_token].str)) {
+              panic("Warning! dest space is not enough");
+            }
             printf("%d: %s\n", nr_token, tokens[nr_token].str);
             nr_token ++;
             break;
