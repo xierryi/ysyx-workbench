@@ -20,6 +20,8 @@
  */
 #include <regex.h>
 
+const int op_low_preced[] = {'+', '-', '*', '/'};
+
 enum {
   TK_NOTYPE = 256, TK_EQ, TK_INTDEC
 
@@ -115,13 +117,11 @@ static bool make_token(char *e) {
             tokens[nr_token].str[sizeof(tokens[nr_token].str) - 1] = '\0';
 
             if (strlen(substr_start) >= sizeof(tokens[nr_token].str)) {
-              panic("Warning! dest space is not enough");
+              panic("Warning: Source string truncated, insufficient target space");
             }
-            printf("%d: %s\n", nr_token, tokens[nr_token].str);
-            nr_token ++;
             break;
 
-          default: break;//TODO();
+          default: Assert(0, "ERROR");//TODO();
         }
 
         break;
@@ -137,6 +137,86 @@ static bool make_token(char *e) {
   return true;
 }
 
+static bool check_parentheses(Token *p, Token *q) {
+  /* state of parentheses matching
+   * left parens: +1 
+   * right parens: -1
+  */
+  int state_parens = 0;
+  /* whether surrounded by a matched pair of parentheses */
+  if (p->type == '(' && q->type == ')') {
+    /* eliminate error matching*/
+    for (Token *pos_parens = p; pos_parens <= q; pos_parens ++)
+    {
+      if (pos_parens->type == '(') state_parens ++;
+      else if (pos_parens->type == ')') state_parens --;
+      else assert(0);
+
+      if (pos_parens < q && state_parens < 1) return false;
+    }
+    if (state_parens == 0) return true;
+  }
+  return false;
+}
+
+static uint32_t eval(Token *p, Token *q) {
+  if(p > q) {
+    Assert(0, "Bad expression");
+    return 0;
+    /* Bad expression*/
+  }
+  else if(p == q) {
+    /* Single token. 
+     * For now this token should be a number.
+     * Return the value of number.
+    */
+    return atoi(p->str);
+  }
+  else if(check_parentheses(p, q) == true) {
+    /* The expression is surrounded by a matched pair of parentheses.
+     * If that is a case, just throw away the parentheses.
+     */
+    
+    return eval(p + 1, q - 1);
+  }
+  else {
+    /* Find the main operator, which is the lowest precedence level */
+
+    Token *main_op = NULL;
+    int op_type = 0;
+    uint32_t val1, val2;
+
+    for (int i = 0; i < sizeof(op_low_preced); i++)
+    {
+      /* From left to right*/
+      for(Token *op = q; op >= p; op --) {
+        /* order: +,-,*,/ */
+        if(op->type == op_low_preced[i])
+        {
+          op_type = op->type;
+          main_op = op;
+          break;
+        }
+        else Assert(0, "Can't find main operator");
+      }
+    }
+
+    /* evaluate sub-expression*/
+    val1 = eval(p, main_op - 1);
+    val2 = eval(main_op + 1, q);
+    
+    switch (op_type)
+    {
+      case '+': return val1 + val2; break;
+      case '-': return (val1 - val2 >= 0) ? val1 - val2 : 0; break;
+      case '*': return val1 * val2; break;
+      case '/': return val1 / val2; break;
+      
+      default: Assert(0, "Error operator type");
+    }
+  }
+}
+
 
 word_t expr(char *e, bool *success) {
   if (!make_token(e)) {
@@ -145,7 +225,7 @@ word_t expr(char *e, bool *success) {
   }
 
   /* TODO: Insert codes to evaluate the expression. */
-  TODO();
+  eval(tokens, tokens + nr_token);
 
   return 0;
 }
