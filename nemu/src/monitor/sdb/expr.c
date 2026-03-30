@@ -225,7 +225,9 @@ word_t expr(char *e, bool *success) {
   }
 
   /* TODO: Insert codes to evaluate the expression. */
-  eval(tokens, tokens + nr_token);
+  uint32_t result;
+  result = eval(tokens, tokens + nr_token);
+  printf("result: %d\n", result);
 
   return 0;
 }
