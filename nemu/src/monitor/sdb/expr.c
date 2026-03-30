@@ -20,7 +20,7 @@
  */
 #include <regex.h>
 
-const int op_low_preced[] = {'+', '-', '*', '/', ')', '('};
+const int op_low_preced[] = {'+', '-', '*', '/'};
 
 enum {
   TK_NOTYPE = 256, TK_EQ, TK_INTDEC
@@ -177,6 +177,11 @@ static uint32_t eval(Token *p, Token *q) {
   }
   else {
     /* Find the main operator, which is the lowest precedence level */
+    /* state of parentheses matching
+    * left parens: +1 
+    * right parens: -1
+    */
+    int state_parens = 0;
 
     Token *main_op = NULL;
     int op_type = 0;
@@ -188,13 +193,15 @@ static uint32_t eval(Token *p, Token *q) {
     {
       /* From left to right*/
       for(Token *op = q; op >= p; op --) {
-        /* order: +,-,*,/,),( */
+        /* order: +,-,*,/ */
         if(op->type == 258)
           printf("p->type = %d, q->type = %d, op_str = %s\n", p->type,q->type, op->str);
         else {
           printf("p->type = %d, q->type = %d, op_type = %d\n", p->type,q->type, op->type);
         }
-        if(op->type == op_low_preced[i])
+        if(op->type == ')') state_parens --;
+        else if(op->type == '(') state_parens ++;
+        else if(op->type == op_low_preced[i] && state_parens == 0)
         {
           printf("in if\n");
           op_type = op->type;
