@@ -240,7 +240,7 @@ word_t expr(char *e, bool *success) {
     printf("%d: tokens->type = %d, tokens->str = %s\n", i, tokens[i].type, tokens[i].str);
   }
   
-  printf("tokens->type = %d, tokens->str = %s\n", tokens->type, tokens->str);
+  //printf("tokens->type = %d, tokens->str = %s\n", tokens->type, tokens->str);
   result = eval(tokens, tokens + nr_token);
   printf("result: %d\n", result);
 
