@@ -101,12 +101,20 @@ static bool make_token(char *e) {
          */
 
         switch (rules[i].token_type) {
+          case TK_NOTYPE: break;
           case '+': tokens[nr_token].type = '+'; nr_token ++; break;
           case '-': tokens[nr_token].type = '-'; nr_token ++; break;
           case '*': tokens[nr_token].type = '*'; nr_token ++; break;
           case '/': tokens[nr_token].type = '/'; nr_token ++; break;
-          case '{': tokens[nr_token].type = '{'; nr_token ++; break;
-          case '}': tokens[nr_token].type = '}'; nr_token ++; break;
+          case '(': tokens[nr_token].type = '('; nr_token ++; break;
+          case ')': tokens[nr_token].type = ')'; nr_token ++; break;
+          case TK_EQ: tokens[nr_token].type = TK_EQ; nr_token ++; break;
+          case TK_INTDEC: 
+            tokens[nr_token].type = TK_INTDEC;
+            strcpy(tokens[nr_token].str, substr_start);
+            printf("%d: %s\n", nr_token, tokens[nr_token].str);
+            nr_token ++;
+            break;
 
           default: break;//TODO();
         }
