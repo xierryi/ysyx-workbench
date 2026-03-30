@@ -207,10 +207,10 @@ static uint32_t eval(Token *p, Token *q) {
           isbreak = true;
           break;
         }
-        if(isbreak == true) {
-          isbreak = false;
-          break;
-        }
+      }
+      if(isbreak == true) {
+        isbreak = false;
+        break;
       }
     }
 
