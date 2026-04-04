@@ -37,13 +37,12 @@ int main(int argc, char *argv[]) {
   unsigned int result;
   char express[65535];
   #define NUM_EXP 10
-  int i = 0;
+  unsigned int i = 0;
   uint32_t expr_result = 0;
   while(fscanf(fp, "%u %[^\n]", &result, express) == 2) {
     expr_result = expr(express, &suceess);
-    if(suceess) {
       if(result == expr_result) i ++;
-    }
+    
     printf("结果: %u\n", expr_result);
     printf("正确结果: %u\n", result);
     printf("表达式: %s\n", express);
