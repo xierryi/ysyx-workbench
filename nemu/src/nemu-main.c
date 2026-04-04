@@ -36,10 +36,9 @@ int main(int argc, char *argv[]) {
   unsigned int result;
   char express[65535];
   if(fscanf(fp, "%u %[^\n]", &result, express) == 2) {
-        printf("结果: %u\n", result);
-        printf("表达式: %s\n", express);
-        printf("---\n");
-
+    printf("结果: %u\n", result);
+    printf("表达式: %s\n", express);
+    printf("---\n");
   }
 
   //expr();
