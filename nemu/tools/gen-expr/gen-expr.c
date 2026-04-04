@@ -26,7 +26,7 @@ int sign_divi_by_zero = 0;
 
 // this should be enough
 static char buf[LEN_BUF] = {};
-static char code_buf[65536 + 128] = {}; // a little larger than `buf`
+static char code_buf[LEN_BUF + 128] = {}; // a little larger than `buf`
 static char *code_format =
 "#include <stdio.h>\n"
 "int main() { "
