@@ -244,10 +244,10 @@ word_t expr(char *e, bool *success) {
 
   /* TODO: Insert codes to evaluate the expression. */
   uint32_t result;
-  for (int i = 0; i < nr_token; i++)
-  {
-    printf("%d: tokens->type = %d, tokens->str = %s\n", i, tokens[i].type, tokens[i].str);
-  }
+  // for (int i = 0; i < nr_token; i++)
+  // {
+  //   printf("%d: tokens->type = %d, tokens->str = %s\n", i, tokens[i].type, tokens[i].str);
+  // }
   
   //printf("tokens->type = %d, tokens->str = %s\n", tokens->type, tokens->str);
   /* left bound pointer, and right bound pointer minus '\0'*/
