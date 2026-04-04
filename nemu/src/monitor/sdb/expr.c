@@ -20,6 +20,8 @@
  */
 #include <regex.h>
 
+#define LEN_TOKES 65535
+
 const int op_low_preced[] = {'+', '-', '*', '/'};
 
 enum {
@@ -75,7 +77,7 @@ typedef struct token {
   char str[32];
 } Token;
 
-static Token tokens[32] __attribute__((used)) = {};
+static Token tokens[LEN_TOKES] __attribute__((used)) = {};
 static int nr_token __attribute__((used))  = 0;
 
 static bool make_token(char *e) {
@@ -250,8 +252,11 @@ word_t expr(char *e, bool *success) {
   //printf("tokens->type = %d, tokens->str = %s\n", tokens->type, tokens->str);
   /* left bound pointer, and right bound pointer minus '\0'*/
   result = eval(tokens, tokens + nr_token - 1);
+
+  /* clear buffer */
   memset(tokens, 0, sizeof(tokens));
   nr_token = 0;
+
   printf("result: %d\n", result);
 
   return 0;

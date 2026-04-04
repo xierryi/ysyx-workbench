@@ -28,6 +28,22 @@ int main(int argc, char *argv[]) {
   init_monitor(argc, argv);
 #endif
 
+  /* Test expr*/
+  //bool suceess;
+  FILE *fp = fopen("tools/gen-expr/input", "r");
+  assert(fp != NULL);
+
+  unsigned int result;
+  char express[65535];
+  if(fscanf(fp, "%u %[^\n]", &result, express) == 2) {
+        printf("结果: %u\n", result);
+        printf("表达式: %s\n", express);
+        printf("---\n");
+
+  }
+
+  //expr();
+
   /* Start engine. */
   engine_start();
 
