@@ -20,7 +20,7 @@
  */
 #include <regex.h>
 
-#define LEN_TOKES 1200
+#define LEN_TOKES 65535
 
 const int op_low_preced[] = {'+', '-', '*', '/'};
 

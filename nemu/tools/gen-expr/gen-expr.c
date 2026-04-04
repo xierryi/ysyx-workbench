@@ -100,7 +100,7 @@ static void gen_rand_expr() {
  * @return The evaluated result
  */
 static unsigned int evaluate_expression(const char *expr) {
-    char temp_code[1128];
+    char temp_code[5128];
     sprintf(temp_code, code_format, expr);
     
     FILE *fp = fopen("/tmp/.code_sub.c", "w");
@@ -182,7 +182,7 @@ static int fix_division_by_zero(int expr_start, int expr_len) {
                 }
                 
                 // Extract and evaluate the (possibly fixed) divisor expression
-                char divisor_expr[1000] = {0};
+                char divisor_expr[5000] = {0};
                 strncpy(divisor_expr, buf + expr_start + divisor_start, len);
                 divisor_expr[len] = '\0';
                 
