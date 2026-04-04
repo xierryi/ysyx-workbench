@@ -20,7 +20,7 @@
 #include <assert.h>
 #include <string.h>
 
-#define LEN_BUF 1200
+#define LEN_BUF 65535
 
 int sign_divi_by_zero = 0;
 
