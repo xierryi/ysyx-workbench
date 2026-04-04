@@ -20,7 +20,7 @@
 #include <assert.h>
 #include <string.h>
 
-#define LEN_BUF 10000
+#define LEN_BUF 1200
 
 int sign_divi_by_zero = 0;
 
@@ -38,13 +38,13 @@ static char *code_format =
 static void gen_num() {
   char str[20];
   sprintf(str, "%d", rand() % 100);
-  if((strlen(buf) + strlen(str)) < LEN_BUF - 1000)
+  if((strlen(buf) + strlen(str)) < LEN_BUF - 200)
   strcat(buf, str);
 }
 
 static void gen(char ch) {
   char str[] = {ch, '\0'};
-  if((strlen(buf) + strlen(str)) < LEN_BUF - 1000)
+  if((strlen(buf) + strlen(str)) < LEN_BUF - 200)
   strcat(buf, str);
 }
 
@@ -52,7 +52,7 @@ static void gen_rand_op() {
   const char operator[] = {'+', '-', '*', '/'};
   char rand_op = operator[rand() % 4];
   char str[] = {rand_op, '\0'};
-  if((strlen(buf) + strlen(str)) < LEN_BUF - 1000) {
+  if((strlen(buf) + strlen(str)) < LEN_BUF - 200) {
     strcat(buf, str);
   }
 }
@@ -100,7 +100,7 @@ static void gen_rand_expr() {
  * @return The evaluated result
  */
 static unsigned int evaluate_expression(const char *expr) {
-    char temp_code[10128];
+    char temp_code[1128];
     sprintf(temp_code, code_format, expr);
     
     FILE *fp = fopen("/tmp/.code_sub.c", "w");
@@ -182,7 +182,7 @@ static int fix_division_by_zero(int expr_start, int expr_len) {
                 }
                 
                 // Extract and evaluate the (possibly fixed) divisor expression
-                char divisor_expr[10000] = {0};
+                char divisor_expr[1000] = {0};
                 strncpy(divisor_expr, buf + expr_start + divisor_start, len);
                 divisor_expr[len] = '\0';
                 
