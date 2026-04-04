@@ -44,7 +44,8 @@ int main(int argc, char *argv[]) {
     if(suceess) {
       if(result == expr_result) i ++;
     }
-    printf("结果: %u\n", result);
+    printf("结果: %u\n", expr_result);
+    printf("正确结果: %u\n", result);
     printf("表达式: %s\n", express);
     printf("---\n");
   }
