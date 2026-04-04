@@ -259,5 +259,5 @@ word_t expr(char *e, bool *success) {
 
   printf("result: %d\n", result);
 
-  return 0;
+  return result;
 }
