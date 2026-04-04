@@ -196,11 +196,11 @@ static uint32_t eval(Token *p, Token *q) {
       /* From left to right*/
       for(Token *op = q; op >= p; op --) {
         /* order: +,-,*,/ */
-        if(op->type == 258)
-          printf("p->type = %d, q->type = %d, op_str = %s\n", p->type,q->type, op->str);
-        else {
-          printf("p->type = %d, q->type = %d, op_type = %d\n", p->type,q->type, op->type);
-        }
+        // if(op->type == 258)
+        //   printf("p->type = %d, q->type = %d, op_str = %s\n", p->type,q->type, op->str);
+        // else {
+        //   printf("p->type = %d, q->type = %d, op_type = %d\n", p->type,q->type, op->type);
+        // }
         if(op->type == ')') state_parens --;
         else if(op->type == '(') state_parens ++;
         else if(op->type == op_low_preced[i] && state_parens == 0)
