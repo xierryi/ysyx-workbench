@@ -205,7 +205,7 @@ static uint32_t eval(Token *p, Token *q) {
         else if(op->type == '(') state_parens ++;
         else if(op->type == op_low_preced[i] && state_parens == 0)
         {
-          printf("in if\n");
+          //printf("in if\n");
           op_type = op->type;
           main_op = op;
 
