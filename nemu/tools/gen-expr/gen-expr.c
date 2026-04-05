@@ -37,7 +37,7 @@ static char *code_format =
 
 static void gen_num() {
   char str[20];
-  sprintf(str, "%u", rand() % 100);
+  sprintf(str, "%uU", rand() % 100);
   if((strlen(buf) + strlen(str)) < LEN_BUF - 200)
   strcat(buf, str);
 }
@@ -183,6 +183,16 @@ static void gen_rand_expr() {
     }
 }
 
+static void remove_U(char *str) {
+    char *read = str;
+    char *write = str;
+    while(*read) {
+        if(*read != 'U') {
+            *write ++ = *read; 
+        }
+        read ++;
+    }
+}
 /**
  * Main function to generate and test expressions
  * All division by zero is prevented during generation
@@ -230,6 +240,8 @@ int main(int argc, char *argv[]) {
         if (items_read != 1) {
             printf("Failed to read result for expression: %s\n", buf);
         } else {
+            remove_U(buf);
+
             printf("%u %s\n", result, buf);
         }
         
