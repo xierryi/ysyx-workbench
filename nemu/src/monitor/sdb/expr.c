@@ -196,11 +196,11 @@ static unsigned int eval(Token *p, Token *q) {
       /* From left to right*/
       for(Token *op = q; op >= p; op --) {
         /* order: +,-,*,/ */
-        if(op->type == 258)
-          printf("p->type = %d, q->type = %d, op_str = %s\n", p->type,q->type, op->str);
-        else {
-          printf("p->type = %d, q->type = %d, op_type = %d\n", p->type,q->type, op->type);
-        }
+        // if(op->type == 258)
+        //   printf("p->type = %d, q->type = %d, op_str = %s\n", p->type,q->type, op->str);
+        // else {
+        //   printf("p->type = %d, q->type = %d, op_type = %d\n", p->type,q->type, op->type);
+        // }
         if(op->type == ')') state_parens --;
         else if(op->type == '(') state_parens ++;
         else if(state_parens == 0) {
@@ -218,7 +218,7 @@ static unsigned int eval(Token *p, Token *q) {
         break;
       }
     }
-    printf("main_op: %c\n", main_op->type);
+    //printf("main_op: %c\n", main_op->type);
 
     /* evaluate sub-expression*/
     val1 = eval(p, main_op - 1);
@@ -246,7 +246,6 @@ word_t expr(char *e, bool *success) {
   /* TODO: Insert codes to evaluate the expression. */
   unsigned int result;
   
-  printf("tokens->type = %d, tokens->str = %s\n", tokens->type, tokens->str);
   /* left bound pointer, and right bound pointer minus '\0'*/
   result = eval(tokens, tokens + nr_token - 1);
 
