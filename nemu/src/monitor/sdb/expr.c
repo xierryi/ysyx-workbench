@@ -219,10 +219,10 @@ static unsigned int eval(Token *p, Token *q) {
     
     switch (op_type)
     {
-      case '+': return val1 + val2; break;
+      case '+': return (val1 + val2); break;
       case '-': return (val1 - val2 >= 0) ? val1 - val2 : 0; break;
-      case '*': return val1 * val2; break;
-      case '/': return val1 / val2; break;
+      case '*': return (val1 * val2); break;
+      case '/': return (val1 / val2); break;
       
       default: Assert(0, "Error operator type");
     }
