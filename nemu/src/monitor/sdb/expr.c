@@ -239,7 +239,7 @@ word_t expr(char *e, bool *success) {
   /* TODO: Insert codes to evaluate the expression. */
   unsigned int result;
   
-  //printf("tokens->type = %d, tokens->str = %s\n", tokens->type, tokens->str);
+  printf("tokens->type = %d, tokens->str = %s\n", tokens->type, tokens->str);
   /* left bound pointer, and right bound pointer minus '\0'*/
   result = eval(tokens, tokens + nr_token - 1);
 
