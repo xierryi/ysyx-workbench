@@ -192,6 +192,7 @@ static void remove_U(char *str) {
         }
         read ++;
     }
+    *write = '\0';
 }
 /**
  * Main function to generate and test expressions
