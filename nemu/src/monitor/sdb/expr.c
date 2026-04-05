@@ -191,7 +191,7 @@ static unsigned int eval(Token *p, Token *q) {
 
     bool isbreak = false;
 
-    for (int i = 0; i < sizeof(op_low_preced); i++)
+    for (int i = 0; i < sizeof(op_low_preced); i = i + 2)
     {
       /* From left to right*/
       for(Token *op = q; op >= p; op --) {
@@ -203,13 +203,14 @@ static unsigned int eval(Token *p, Token *q) {
         }
         if(op->type == ')') state_parens --;
         else if(op->type == '(') state_parens ++;
-        else if(op->type == op_low_preced[i] && state_parens == 0)
-        {
-          op_type = op->type;
-          main_op = op;
+        else if(state_parens == 0) {
+          if(op->type == op_low_preced[i] || op->type == op_low_preced[i+1]) {
+            op_type = op->type;
+            main_op = op;
 
-          isbreak = true;
-          break;
+            isbreak = true;
+            break;
+          }
         }
       }
       if(isbreak == true) {
