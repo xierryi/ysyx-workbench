@@ -138,16 +138,6 @@ static void gen_nonzero_expr() {
 }
 
 /**
- * Generate a parenthesized non-zero expression
- * Ensures the entire parenthesized expression evaluates to non-zero
- */
-static void gen_paren_nonzero_expr() {
-    gen('(');
-    gen_nonzero_expr();
-    gen(')');
-}
-
-/**
  * Generate a random expression with division-by-zero prevention
  * When generating a division operator, it ensures the divisor is non-zero
  */
@@ -162,11 +152,9 @@ static void gen_rand_expr() {
             int len = strlen(buf);
             if (len > 0 && buf[len-1] == '/') {
                 // Division operator - generate non-zero divisor
-                if (1) {
-                    gen_paren_nonzero_expr();
-                } else {
-                    gen_nonzero_expr();
-                }
+                gen('(');
+                gen_nonzero_expr();
+                gen(')');
             } else {
                 // Not division - generate normal expression
                 gen_rand_expr();
