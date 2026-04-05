@@ -203,7 +203,7 @@ int main(int argc, char *argv[]) {
         // Generate expression with built-in division-by-zero prevention
         gen_rand_expr();
         /* TEST */
-        // memset(buf, 0, sizeof(buf));
+        //memset(buf, 0, sizeof(buf));
         // strcpy(buf, "( 33)*(4) * 97     /(17)/31");
         // Compile and run the generated expression
         sprintf(code_buf, code_format, buf);
