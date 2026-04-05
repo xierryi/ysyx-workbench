@@ -73,11 +73,11 @@ static void gen_rand_space() {
 
 static void gen_rand_expr() {
   //buf[0] = '\0';
-  switch(rand() % 3) {
+  switch(rand() % 4) {
     case 0: 
-      gen_rand_space();
-      gen_num(); 
-      gen_rand_space();
+      gen_rand_expr(); 
+      gen_rand_op(); 
+      gen_rand_expr(); 
       break;
     case 1: 
       gen_rand_space();
@@ -87,9 +87,9 @@ static void gen_rand_expr() {
       gen_rand_space();
       break;
     default: 
-      gen_rand_expr(); 
-      gen_rand_op(); 
-      gen_rand_expr(); 
+      gen_rand_space();
+      gen_num(); 
+      gen_rand_space();
       break;
   }
 }
