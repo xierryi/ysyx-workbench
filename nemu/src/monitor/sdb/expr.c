@@ -247,7 +247,7 @@ word_t expr(char *e, bool *success) {
   memset(tokens, 0, sizeof(tokens));
   nr_token = 0;
 
-  printf("result: %u\n", result);
+  //printf("result: %u\n", result);
 
   return result;
 }

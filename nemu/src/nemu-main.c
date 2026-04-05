@@ -41,7 +41,10 @@ int main(int argc, char *argv[]) {
   uint32_t expr_result = 0;
   while(fscanf(fp, "%u %[^\n]", &result, express) == 2) {
     expr_result = expr(express, &suceess);
-      if(result == expr_result) {printf("√\n");i ++;}
+      if(result == expr_result) {
+        //printf("√\n");
+        i ++;
+      }
       else {
         printf("×××××××××××××××××××××\n");
     
