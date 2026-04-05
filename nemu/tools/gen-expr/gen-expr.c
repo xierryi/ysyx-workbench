@@ -37,7 +37,7 @@ static char *code_format =
 
 static void gen_num() {
   char str[20];
-  sprintf(str, "%d", rand() % 100);
+  sprintf(str, "%u", rand() % 100);
   if((strlen(buf) + strlen(str)) < LEN_BUF - 200)
   strcat(buf, str);
 }
