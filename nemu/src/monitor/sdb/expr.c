@@ -136,7 +136,7 @@ static bool make_token(char *e) {
   return true;
 }
 
-static bool check_parentheses(Token *p, Token *q) {
+static bool check_parentheses(Token *p, Token *q, bool* success) {
   /* state of parentheses matching
    * left parens: +1 
    * right parens: -1
@@ -154,6 +154,7 @@ static bool check_parentheses(Token *p, Token *q) {
     }
     if (state_parens == 0) return true;
   }
+  *success = false;
   return false;
 }
 
@@ -173,7 +174,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
       */
       return atoi(p->str);
     }
-    else if(check_parentheses(p, q) == true) {
+    else if(check_parentheses(p, q, success) == true) {
       /* The expression is surrounded by a matched pair of parentheses.
       * If that is a case, just throw away the parentheses.
       */
