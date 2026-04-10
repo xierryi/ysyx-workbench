@@ -238,6 +238,7 @@ static int cmd_x(char* args) {
 
 static int cmd_p(char* args) {
   bool success;
+  static int idx = 0;
   unsigned int result;
 
   char *arg = strtok(NULL, "\0");
@@ -245,9 +246,9 @@ static int cmd_p(char* args) {
     result = expr(arg, &success);
 
     if(success == true)
-    printf("result: %d, success: %d\n", result, success);
+    printf("$%d = %d\n", idx, result);
     else {
-      printf("The expression format is incorrect!\n");
+      printf("A syntax error in expression!\n");
     }
   }
   return 0;
