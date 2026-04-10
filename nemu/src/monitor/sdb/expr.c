@@ -207,6 +207,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
 
       for (int i = 0; i < sizeof(op_low_preced); i ++)
       {
+        printf("sizeof(op):%ld", sizeof(op_low_preced));
         /* From left to right*/
         for(Token *op = q; op >= p; op --) {
           /* order: +,-,*,/ */
@@ -239,7 +240,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
           break;
         }
       }
-      //printf("main_op: %c\n", main_op->type);
+      printf("main_op: %c\n", main_op->type);
 
       /* evaluate sub-expression*/
       val1 = eval(p, main_op - 1, success);
