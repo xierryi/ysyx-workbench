@@ -142,6 +142,7 @@ static bool check_parentheses(Token *p, Token *q, bool* success) {
    * right parens: -1
   */
   int state_parens = 0;
+  bool is_fake_surrounded = false;
   
   /* eliminate error matching*/
   for (Token *pos_parens = p; pos_parens <= q; pos_parens ++)
@@ -150,14 +151,15 @@ static bool check_parentheses(Token *p, Token *q, bool* success) {
     else if (pos_parens->type == ')') state_parens --;
 
     /* exclude format like: () + ()*/
-    if (pos_parens < q && state_parens < 1) return false;
+    if (pos_parens < q && state_parens < 1) is_fake_surrounded = true;
   }
-
+  if(state_parens != 0) {
+    *success = false;
+  }
   /* whether surrounded by a matched pair of parentheses */
   if (p->type == '(' && q->type == ')')
-  if (state_parens == 0 ) return true;
-  
-  if(state_parens != 0) {printf("00\n");*success = false;}
+  if (state_parens == 0 && is_fake_surrounded == false) return true;
+
   return false;
 }
 
