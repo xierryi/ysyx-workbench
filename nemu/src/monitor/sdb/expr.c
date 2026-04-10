@@ -22,10 +22,7 @@
 
 #define LEN_TOKES 65535
 
-const int op_low_preced[][4] = {
-  {'+', '-'},
-  {'*', '/'},
-};
+const int op_low_preced[] = {'+', '-', '*', '/'};
 
 enum {
   TK_NOTYPE = 256, TK_EQ, TK_INTDEC
@@ -205,7 +202,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
 
       bool isbreak = false;
 
-      for (int i = 0; i < sizeof(op_low_preced); i ++)
+      for (int i = 0; i < sizeof(op_low_preced); i = i + 2)
       {
         /* From left to right*/
         for(Token *op = q; op >= p; op --) {
@@ -218,17 +215,11 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
           if(op->type == ')') state_parens --;
           else if(op->type == '(') state_parens ++;
           else if(state_parens == 0) {
-            for (int j = 0; j < sizeof(op_low_preced[i]); j++)
-            {
-              if(op->type == op_low_preced[i][j]){
-                op_type = op->type;
-                main_op = op;
+            if(op->type == op_low_preced[i] || op->type == op_low_preced[i+1]) {
+              op_type = op->type;
+              main_op = op;
 
-                isbreak = true;
-                break;
-              }
-            }
-            if(isbreak == true) {
+              isbreak = true;
               break;
             }
           }
