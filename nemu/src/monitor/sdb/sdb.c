@@ -63,8 +63,6 @@ static int cmd_x(char* args);
 
 static int cmd_p(char* args);
 
-static int cmd_test(char* args);
-
 static struct {
   const char *name;
   const char *description;
@@ -77,7 +75,6 @@ static struct {
   { "info", "Display the state of reg or watch point info", cmd_info},
   { "x", "Examine N 4-byte words in hexadecimal starting from address EXPR", cmd_x},
   { "p", "Evaluate the value of the expression", cmd_p},
-  { "test", "test for evaluate expression", cmd_test},
 
   /* TODO: Add more commands */
 
@@ -240,13 +237,6 @@ static int cmd_x(char* args) {
 }
 
 static int cmd_p(char* args) {
-  //char *arg = strtok(NULL, "\0");
-  TODO();
-  return 0;
-}
-
-static int cmd_test(char* args) {
-  printf("Test for evaluating expression.\n");
   bool success;
   unsigned int result;
 
