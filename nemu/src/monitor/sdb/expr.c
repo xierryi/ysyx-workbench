@@ -207,7 +207,6 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
 
       for (int i = 0; i < sizeof(op_low_preced)/ sizeof(op_low_preced[0]); i ++)
       {
-        printf("sizeof(op):%ld", sizeof(op_low_preced)/ sizeof(op_low_preced[0]));
         /* From left to right*/
         for(Token *op = q; op >= p; op --) {
           /* order: +,-,*,/ */
@@ -221,6 +220,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
           else if(state_parens == 0) {
             for (int j = 0; j < 2; j++)
             {
+              printf("%c\n", op_low_preced[i][j]);
               if(op->type == op_low_preced[i][j]){
                 op_type = op->type;
                 main_op = op;
