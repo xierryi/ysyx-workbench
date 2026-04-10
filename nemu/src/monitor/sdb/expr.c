@@ -154,7 +154,7 @@ static bool check_parentheses(Token *p, Token *q, bool* success) {
     }
     if (state_parens == 0) return true;
   }
-  *success = true;
+  *success = false;
   return false;
 }
 
