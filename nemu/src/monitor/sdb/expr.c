@@ -218,7 +218,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
           if(op->type == ')') state_parens --;
           else if(op->type == '(') state_parens ++;
           else if(state_parens == 0) {
-            for (int j = 0; j < sizeof(op_low_preced[i]); j++)
+            for (int j = 0; j < 2; j++)
             {
               if(op->type == op_low_preced[i][j]){
                 op_type = op->type;
@@ -239,7 +239,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
           break;
         }
       }
-      printf("main_op: %c\n", main_op->type);
+      //printf("main_op: %c\n", main_op->type);
 
       /* evaluate sub-expression*/
       val1 = eval(p, main_op - 1, success);
