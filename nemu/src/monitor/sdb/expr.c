@@ -234,7 +234,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
         case '*': return (val1 * val2); break;
         case '/': 
           if(val2 == 0) {
-            printf("zero can't used as a divisor!\n");
+            printf("Zero can't used as a divisor!\n");
             *success = false;
             return 0;
           }
