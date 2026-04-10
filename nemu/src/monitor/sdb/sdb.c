@@ -219,6 +219,7 @@ static int cmd_x(char* args) {
           }
           else {
             printf("A syntax error in expression!\n");
+            return 0;
           }
         }
         word_t exp_index;
