@@ -223,6 +223,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
               printf("op:%c\n", op->type);
               printf("%c\n", op_low_preced[i][j]);
               if(op->type == op_low_preced[i][j]){
+                printf("1\n");
                 op_type = op->type;
                 main_op = op;
 
