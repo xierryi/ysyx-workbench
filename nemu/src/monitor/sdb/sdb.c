@@ -248,10 +248,10 @@ static int cmd_test(char* args) {
     if(success == true)
     printf("result: %d, success: %d\n", result, success);
     else {
-      printf("Something wrong in expression!\n");
+      printf("The expression format is incorrect!\n");
     }
   }
-  return success;
+  return 0;
 }
 
 void sdb_set_batch_mode() {
