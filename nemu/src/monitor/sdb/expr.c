@@ -157,9 +157,10 @@ static bool check_parentheses(Token *p, Token *q) {
   return false;
 }
 
-static unsigned int eval(Token *p, Token *q) {
+static unsigned int eval(Token *p, Token *q, bool *success) {
   if(p > q) {
-    Assert(0, "Bad expression");
+    //Assert(0, "Bad expression");
+    *success = false;
     return 0;
     /* Bad expression*/
   }
@@ -175,7 +176,7 @@ static unsigned int eval(Token *p, Token *q) {
      * If that is a case, just throw away the parentheses.
      */
     
-    return eval(p + 1, q - 1);
+    return eval(p + 1, q - 1, success);
   }
   else {
     /* Find the main operator, which is the lowest precedence level */
@@ -221,8 +222,8 @@ static unsigned int eval(Token *p, Token *q) {
     //printf("main_op: %c\n", main_op->type);
 
     /* evaluate sub-expression*/
-    val1 = eval(p, main_op - 1);
-    val2 = eval(main_op + 1, q);
+    val1 = eval(p, main_op - 1, success);
+    val2 = eval(main_op + 1, q, success);
     
     switch (op_type)
     {
@@ -231,7 +232,7 @@ static unsigned int eval(Token *p, Token *q) {
       case '*': return (val1 * val2); break;
       case '/': return (val1 / val2); break;
       
-      default: Assert(0, "Error operator type");
+      default: *success = false; return 0;break;
     }
   }
 }
@@ -247,7 +248,8 @@ word_t expr(char *e, bool *success) {
   unsigned int result;
   
   /* left bound pointer, and right bound pointer minus '\0'*/
-  result = eval(tokens, tokens + nr_token - 1);
+  *success = true;
+  result = eval(tokens, tokens + nr_token - 1, success);
 
   /* clear buffer */
   memset(tokens, 0, sizeof(tokens));

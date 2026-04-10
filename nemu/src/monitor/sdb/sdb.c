@@ -245,7 +245,7 @@ static int cmd_test(char* args) {
   if(arg != NULL) {
     result = expr(arg, &success);
 
-    printf("result: %d, success: %d", result, success);
+    printf("result: %d, success: %d\n", result, success);
   }
   return success;
 }
