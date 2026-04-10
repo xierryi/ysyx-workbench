@@ -223,6 +223,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
               if(op->type == op_low_preced[i][j]){
                 op_type = op->type;
                 main_op = op;
+      printf("main_op: %c\n", main_op->type);
 
                 isbreak = true;
                 break;
@@ -239,7 +240,6 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
           break;
         }
       }
-      //printf("main_op: %c\n", main_op->type);
 
       /* evaluate sub-expression*/
       val1 = eval(p, main_op - 1, success);
