@@ -153,8 +153,10 @@ static bool check_parentheses(Token *p, Token *q, bool* success) {
     /* exclude format like: () + ()*/
     if (pos_parens < q && state_parens < 1) is_fake_surrounded = true;
   }
+  /* parentheses match fails */
   if(state_parens != 0) {
     *success = false;
+    printf("Parentheses do not match!\n");
   }
   /* whether surrounded by a matched pair of parentheses */
   if (p->type == '(' && q->type == ')')
