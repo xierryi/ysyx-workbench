@@ -220,6 +220,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
           else if(state_parens == 0) {
             for (int j = 0; j < 2; j++)
             {
+              printf("op:%c\n", op->type);
               printf("%c\n", op_low_preced[i][j]);
               if(op->type == op_low_preced[i][j]){
                 op_type = op->type;
