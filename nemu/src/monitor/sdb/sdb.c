@@ -238,15 +238,17 @@ static int cmd_x(char* args) {
 
 static int cmd_p(char* args) {
   bool success;
-  static int idx = 0;
+  static int idx = 1;
   unsigned int result;
 
   char *arg = strtok(NULL, "\0");
   if(arg != NULL) {
     result = expr(arg, &success);
 
-    if(success == true)
-    printf("$%d = %d\n", idx, result);
+    if(success == true) {
+      printf("$%d = %d\n", idx, result);
+      idx ++;
+    }
     else {
       printf("A syntax error in expression!\n");
     }
