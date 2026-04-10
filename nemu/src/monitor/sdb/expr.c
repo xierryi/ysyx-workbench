@@ -233,7 +233,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
         case '-': return (val1 - val2 >= 0) ? val1 - val2 : 0; break;
         case '*': return (val1 * val2); break;
         case '/': 
-          if(val1 % val2 == 0) {
+          if(val2 == 0) {
             printf("zero can't be division!\n");
             *success = false;
             return 0;
