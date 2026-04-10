@@ -142,19 +142,21 @@ static bool check_parentheses(Token *p, Token *q, bool* success) {
    * right parens: -1
   */
   int state_parens = 0;
-  /* whether surrounded by a matched pair of parentheses */
-  if (p->type == '(' && q->type == ')') {
-    /* eliminate error matching*/
-    for (Token *pos_parens = p; pos_parens <= q; pos_parens ++)
-    {
-      if (pos_parens->type == '(') state_parens ++;
-      else if (pos_parens->type == ')') state_parens --;
+  
+  /* eliminate error matching*/
+  for (Token *pos_parens = p; pos_parens <= q; pos_parens ++)
+  {
+    if (pos_parens->type == '(') state_parens ++;
+    else if (pos_parens->type == ')') state_parens --;
 
-      /* exclude format like: () + ()*/
-      if (pos_parens < q && state_parens < 1) return false;
-    }
-    if (state_parens == 0) return true;
+    /* exclude format like: () + ()*/
+    if (pos_parens < q && state_parens < 1) return false;
   }
+
+  /* whether surrounded by a matched pair of parentheses */
+  if (p->type == '(' && q->type == ')')
+  if (state_parens == 0 ) return true;
+  
   if(state_parens != 0) {printf("00\n");*success = false;}
   return false;
 }
