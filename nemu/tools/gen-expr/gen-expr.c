@@ -209,7 +209,7 @@ int main(int argc, char *argv[]) {
         gen_rand_expr();
         /* TEST */
         memset(buf, 0, sizeof(buf));
-        strcpy(buf, "( 33)*(4) * 97     /(17)/31");
+        strcpy(buf, "( 33)*(4) * 97     -(17)/31");
         // Compile and run the generated expression
         sprintf(code_buf, code_format, buf);
         
