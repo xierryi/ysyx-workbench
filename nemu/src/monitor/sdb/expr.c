@@ -155,7 +155,7 @@ static bool check_parentheses(Token *p, Token *q, bool* success) {
     }
     if (state_parens == 0) return true;
   }
-  if(state_parens != 0) *success = false;
+  if(state_parens != 0) {printf("00\n");*success = false;}
   return false;
 }
 
