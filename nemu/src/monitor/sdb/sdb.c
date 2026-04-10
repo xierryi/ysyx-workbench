@@ -239,10 +239,13 @@ static int cmd_x(char* args) {
 static int cmd_test(char* args) {
   printf("Test for evaluating expression.\n");
   bool success;
+  unsigned int result;
 
   char *arg = strtok(NULL, "#");
   if(arg != NULL) {
-    expr(arg, &success);
+    result = expr(arg, &success);
+
+    printf("result: %d, success: %d", result, success);
   }
   return success;
 }
