@@ -218,10 +218,9 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
           if(op->type == ')') state_parens --;
           else if(op->type == '(') state_parens ++;
           else if(state_parens == 0) {
-            for (int j = 0; j < 2; j++)
+            for (int j = 0; j < sizeof(op_low_preced[i]) /sizeof(op_low_preced[i][0]); j++)
             {
-              printf("op:%c\n", op->type);
-              printf("%c\n", op_low_preced[i][j]);
+              printf("hi:%ld\n",sizeof(op_low_preced[i]) /sizeof(op_low_preced[i][0]));
               if(op->type == op_low_preced[i][j]){
                 op_type = op->type;
                 main_op = op;
