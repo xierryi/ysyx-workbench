@@ -150,10 +150,12 @@ static bool check_parentheses(Token *p, Token *q, bool* success) {
       if (pos_parens->type == '(') state_parens ++;
       else if (pos_parens->type == ')') state_parens --;
 
+      /* exclude format like: () + ()*/
       if (pos_parens < q && state_parens < 1) return false;
     }
     if (state_parens == 0) return true;
   }
+  if(state_parens != 0) *success = false;
   return false;
 }
 
