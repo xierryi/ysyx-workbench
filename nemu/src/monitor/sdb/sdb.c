@@ -245,7 +245,11 @@ static int cmd_test(char* args) {
   if(arg != NULL) {
     result = expr(arg, &success);
 
+    if(success == true)
     printf("result: %d, success: %d\n", result, success);
+    else {
+      printf("Something wrong in expression!\n");
+    }
   }
   return success;
 }
