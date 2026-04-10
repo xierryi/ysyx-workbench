@@ -229,6 +229,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
               }
             }
             if(isbreak == true) {
+              isbreak = false;
               break;
             }
           }
@@ -247,7 +248,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
       switch (op_type)
       {
         case '+': return (val1 + val2); break;
-        case '-': return (val1 - val2) ; break;
+        case '-': return (val1 - val2 >= 0) ? val1 - val2 : 0; break;
         case '*': return (val1 * val2); break;
         case '/': 
           if(val2 == 0) {
