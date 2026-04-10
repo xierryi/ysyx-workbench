@@ -205,9 +205,9 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
 
       bool isbreak = false;
 
-      for (int i = 0; i < sizeof(op_low_preced); i ++)
+      for (int i = 0; i < sizeof(op_low_preced)/ sizeof(op_low_preced[0]); i ++)
       {
-        printf("sizeof(op):%ld", sizeof(op_low_preced[i]));
+        printf("sizeof(op):%ld", sizeof(op_low_preced)/ sizeof(op_low_preced[0]));
         /* From left to right*/
         for(Token *op = q; op >= p; op --) {
           /* order: +,-,*,/ */
