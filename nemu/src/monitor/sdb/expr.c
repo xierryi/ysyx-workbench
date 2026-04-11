@@ -141,6 +141,7 @@ static bool make_token(char *e) {
             unsigned int reg_val = 0;
             char *reg_name = NULL;
             substr_start ++; //ignore $
+            printf("1");
             strncpy(reg_name, substr_start, 3);
 
             reg_val = isa_reg_str2val(reg_name, &success);
