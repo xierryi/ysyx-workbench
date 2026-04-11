@@ -39,12 +39,12 @@ void expr_test() {
       }
       else {
         printf("×××××××××××××××××××××\n");
-      }  
+    
     printf("结果: %u\n", expr_result);
     printf("正确结果: %u\n", result);
     printf("表达式: %s\n", express);
     printf("---\n");}
-  // }
+  }
   printf("rate: %d/%d\n", i, NUM_EXP);
 
   //expr();
@@ -59,7 +59,7 @@ int main(int argc, char *argv[]) {
 #endif
 
   /* Test expr*/
-  expr_test();
+  //expr_test();
 
   /* Start engine. */
   engine_start();
