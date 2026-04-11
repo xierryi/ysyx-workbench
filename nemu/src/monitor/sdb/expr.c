@@ -267,6 +267,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
             return val1/val2;
           }
           break;
+        case TK_EQ: return (val1 && val2); break;
         
         default: *success = false; return 0 ;break;
       }
