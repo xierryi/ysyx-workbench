@@ -53,7 +53,9 @@ static struct rule {
   {"\\(", '('},         // left parens 
   {"\\)", ')'},         // right parens 
   {"==", TK_EQ},        // equal
-  {"!=", TK_NEQ},        // equal
+  {"!=", TK_NEQ},       // not equal
+  {"&&", TK_LGAND},     // logical and
+  {"!=", TK_LGOR},      // logical or
   {"[0-9]+", TK_INTDEC},// decimal integer 
 };
 
