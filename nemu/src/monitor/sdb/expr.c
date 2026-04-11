@@ -47,12 +47,12 @@ static struct rule {
 
   {" +", TK_NOTYPE},    // spaces
   {"\\+", '+'},         // plus
-  {"==", TK_EQ},        // equal
   {"-", '-'},           // minus
   {"\\*", '*'},         // times
   {"\\/", '/'},         // divide
   {"\\(", '('},         // left parens 
   {"\\)", ')'},         // right parens 
+  {"==", TK_EQ},        // equal
   {"[0-9]+", TK_INTDEC},// decimal integer 
 };
 
