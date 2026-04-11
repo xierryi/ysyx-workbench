@@ -121,6 +121,8 @@ static bool make_token(char *e) {
           case ')': tokens[nr_token].type = ')'; nr_token ++; break;
           case TK_EQ: tokens[nr_token].type = TK_EQ; nr_token ++; break;
           case TK_NEQ: tokens[nr_token].type = TK_NEQ; nr_token ++; break;
+          case TK_LGAND: tokens[nr_token].type = TK_LGAND; nr_token ++; break;
+          case TK_LGOR: tokens[nr_token].type = TK_LGOR; nr_token ++; break;
           case TK_INTDEC: 
             tokens[nr_token].type = TK_INTDEC;
             if(substr_len > sizeof(tokens[nr_token].str)) Assert(0, "substr_len exceed dest len");
