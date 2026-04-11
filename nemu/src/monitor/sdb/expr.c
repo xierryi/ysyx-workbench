@@ -23,16 +23,14 @@
 #define LEN_TOKES 65535
 
 enum {
-  TK_NOTYPE = 256, TK_EQ, TK_NEQ, TK_LGAND, TK_LGOR, TK_INTDEC, 
+  TK_NOTYPE = 256, TK_EQ, TK_INTDEC
 
   /* TODO: Add more token types */
 
 };
 
 const int op_low_preced[][4] = {
-  {TK_LGOR},
-  {TK_LGAND}, 
-  {TK_EQ, TK_NEQ},
+  {TK_EQ, },
   {'+', '-'},
   {'*', '/'},
 };
@@ -49,14 +47,11 @@ static struct rule {
   {" +", TK_NOTYPE},    // spaces
   {"\\+", '+'},         // plus
   {"==", TK_EQ},        // equal
-  {"!=", TK_NEQ},       // not equal
   {"-", '-'},           // minus
   {"\\*", '*'},         // times
   {"\\/", '/'},         // divide
   {"\\(", '('},         // left parens 
   {"\\)", ')'},         // right parens 
-  {"&&", TK_LGAND},     // logical and
-  {"||", TK_LGOR},      // logical or
   {"[0-9]+", TK_INTDEC},// decimal integer 
 };
 
@@ -121,9 +116,6 @@ static bool make_token(char *e) {
           case '(': tokens[nr_token].type = '('; nr_token ++; break;
           case ')': tokens[nr_token].type = ')'; nr_token ++; break;
           case TK_EQ: tokens[nr_token].type = TK_EQ; nr_token ++; break;
-          case TK_NEQ: tokens[nr_token].type = TK_NEQ; nr_token ++; break;
-          case TK_LGAND: tokens[nr_token].type = TK_LGAND; nr_token ++; break;
-          case TK_LGOR: tokens[nr_token].type = TK_LGOR; nr_token ++; break;
           case TK_INTDEC: 
             tokens[nr_token].type = TK_INTDEC;
             if(substr_len > sizeof(tokens[nr_token].str)) Assert(0, "substr_len exceed dest len");
@@ -268,10 +260,6 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
             return val1/val2;
           }
           break;
-        case TK_EQ: return (val1 == val2); break;
-        case TK_NEQ: return (val1 != val2); break;
-        case TK_LGAND: return (val1 && val2); break;
-        case TK_LGOR: return (val1 || val2); break;
         
         default: *success = false; return 0 ;break;
       }
