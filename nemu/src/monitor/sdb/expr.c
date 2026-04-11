@@ -137,11 +137,11 @@ static bool make_token(char *e) {
             nr_token ++;
             break;
           case TK_REGVAL:
-            printf("1\n");
             bool success; 
+
+            printf("1\n");
             unsigned int reg_val = 0;
 
-            printf("1");
             char *reg_name = NULL;
             substr_start ++; //ignore $
             strncpy(reg_name, substr_start, 3);
