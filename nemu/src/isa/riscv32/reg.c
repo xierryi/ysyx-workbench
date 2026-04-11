@@ -15,7 +15,14 @@
 
 #include <isa.h>
 #include "local-include/reg.h"
-
+#define TYPE_NAME(x) _Generic((x), \
+    int: "int", \
+    float: "float", \
+    double: "double", \
+    char: "char", \
+    char*: "string", \
+    default: "other" \
+)
 const char *regs[] = {
   "$0", "ra", "sp", "gp", "tp", "t0", "t1", "t2",
   "s0", "s1", "a0", "a1", "a2", "a3", "a4", "a5",
@@ -27,6 +34,7 @@ void isa_reg_display() {
   int i = 0;
   for (i = 0; i < sizeof(regs)/sizeof(char *); i++)
   {
+    printf("%s\n",TYPE_NAME(gpr(i)));
     printf("%s\t\t0x%-8x\t%-d\n",regs[i], gpr(i), gpr(i));
   }
 }
