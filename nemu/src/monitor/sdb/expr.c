@@ -23,7 +23,7 @@
 #define LEN_TOKES 65535
 
 enum {
-  TK_NOTYPE = 256, TK_EQ, TK_NEQ, TK_LGAND, TK_LGOR, TK_INTDEC, TK_INTHEX,
+  TK_NOTYPE = 256, TK_EQ, TK_NEQ, TK_LGAND, TK_LGOR, TK_INTDEC, TK_INTHEX, TK_REGVAL,
 
   /* TODO: Add more token types */
 
@@ -59,6 +59,7 @@ static struct rule {
   {"\\|\\|", TK_LGOR},  // logical or
   {"0x[0-9a-fA-F]+", TK_INTHEX}, // hex integer, before decimal in order to figure 0 firstly
   {"[0-9]+", TK_INTDEC},// decimal integer 
+  {"\\$.{2,3}", TK_REGVAL}, //reg value
 };
 
 #define NR_REGEX ARRLEN(rules)
@@ -135,6 +136,28 @@ static bool make_token(char *e) {
             strncpy(tokens[nr_token].str, substr_start, substr_len);
             nr_token ++;
             break;
+          case TK_REGVAL:
+            bool success; 
+            unsigned int reg_val = 0;
+            char *reg_name = NULL;
+            substr_start ++; //ignore $
+            strncpy(reg_name, substr_start, 3);
+
+            reg_val = isa_reg_str2val(reg_name, &success);
+            if(success == true) {
+              tokens[nr_token].type = TK_REGVAL;
+              if(substr_len > sizeof(tokens[nr_token].str)) Assert(0, "substr_len exceed dest len");
+
+              char str[16];
+              sprintf(str, "%d", reg_val);
+              strncpy(tokens[nr_token].str, str, strlen(str));
+              nr_token ++;
+            }
+            else {
+              
+            }
+            break;
+            
 
           default: Assert(0, "ERROR");//TODO();
         }
