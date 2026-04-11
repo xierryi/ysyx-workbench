@@ -23,14 +23,15 @@
 #define LEN_TOKES 65535
 
 enum {
-  TK_NOTYPE = 256, TK_EQ, TK_INTDEC
+  TK_NOTYPE = 256, TK_EQ, TK_NEQ, TK_LGAND, TK_LGOR, TK_INTDEC, 
 
   /* TODO: Add more token types */
 
 };
 
 const int op_low_preced[][4] = {
-  {TK_EQ, },
+  {TK_LGAND}, 
+  {TK_EQ, TK_NEQ},
   {'+', '-'},
   {'*', '/'},
 };
@@ -116,6 +117,7 @@ static bool make_token(char *e) {
           case '(': tokens[nr_token].type = '('; nr_token ++; break;
           case ')': tokens[nr_token].type = ')'; nr_token ++; break;
           case TK_EQ: tokens[nr_token].type = TK_EQ; nr_token ++; break;
+          case TK_NEQ: tokens[nr_token].type = TK_NEQ; nr_token ++; break;
           case TK_INTDEC: 
             tokens[nr_token].type = TK_INTDEC;
             if(substr_len > sizeof(tokens[nr_token].str)) Assert(0, "substr_len exceed dest len");
