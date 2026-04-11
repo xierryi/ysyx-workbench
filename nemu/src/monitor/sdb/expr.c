@@ -142,7 +142,6 @@ static bool make_token(char *e) {
         break;
       }
     }
-    printf("nr_token:%d\n", nr_token);
 
     if (i == NR_REGEX) {
       printf("no match at position %d\n%s\n%*.s^\n", position, e, position, "");
@@ -289,6 +288,10 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
 word_t expr(char *e, bool *success) {
   if (!make_token(e)) {
     *success = false;
+    /* clear buffer */
+    memset(tokens, 0, sizeof(tokens));
+    nr_token = 0;
+
     return 0;
   }
 
