@@ -57,8 +57,8 @@ static struct rule {
   {"!=", TK_NEQ},       // not equal
   {"&&", TK_LGAND},     // logical and
   {"\\|\\|", TK_LGOR},  // logical or
+  {"0x[0-9]+", TK_INTHEX}, // hex integer, before decimal in order to figure 0 firstly
   {"[0-9]+", TK_INTDEC},// decimal integer 
-  {"0x[0-9]+", TK_INTHEX}, // hex integer
 };
 
 #define NR_REGEX ARRLEN(rules)
