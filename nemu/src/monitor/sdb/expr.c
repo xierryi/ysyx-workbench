@@ -125,12 +125,12 @@ static bool make_token(char *e) {
           case TK_NEQ: tokens[nr_token].type = TK_NEQ; nr_token ++; break;
           case TK_LGAND: tokens[nr_token].type = TK_LGAND; nr_token ++; break;
           case TK_LGOR: tokens[nr_token].type = TK_LGOR; nr_token ++; break;
-          case TK_INTDEC: tokens[nr_token].type = TK_INTDEC;
+          case TK_INTHEX: tokens[nr_token].type = TK_INTHEX;
             if(substr_len > sizeof(tokens[nr_token].str)) Assert(0, "substr_len exceed dest len");
             strncpy(tokens[nr_token].str, substr_start, substr_len);
             nr_token ++;
             break;
-          case TK_INTHEX: tokens[nr_token].type = TK_INTHEX;
+          case TK_INTDEC: tokens[nr_token].type = TK_INTDEC;
             if(substr_len > sizeof(tokens[nr_token].str)) Assert(0, "substr_len exceed dest len");
             strncpy(tokens[nr_token].str, substr_start, substr_len);
             nr_token ++;
