@@ -142,9 +142,9 @@ static bool make_token(char *e) {
             unsigned int reg_val = 0;
 
             char reg_name[3];
+
             substr_start ++; //ignore $
             strncpy(reg_name, substr_start, 3);
-            printf("2\n");
 
             reg_val = isa_reg_str2val(reg_name, &success);
             printf("%d\n",reg_val);
