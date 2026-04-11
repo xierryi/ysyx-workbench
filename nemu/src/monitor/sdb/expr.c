@@ -132,10 +132,10 @@ static bool make_token(char *e) {
             printf("1\n");
             break;
           case TK_INTDEC: tokens[nr_token].type = TK_INTDEC;
+            printf("2\n");
             if(substr_len > sizeof(tokens[nr_token].str)) Assert(0, "substr_len exceed dest len");
             strncpy(tokens[nr_token].str, substr_start, substr_len);
             nr_token ++;
-            printf("2\n");
             break;
 
           default: Assert(0, "ERROR");//TODO();
