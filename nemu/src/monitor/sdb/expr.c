@@ -23,7 +23,7 @@
 #define LEN_TOKES 65535
 
 enum {
-  TK_NOTYPE = 256, TK_EQ, TK_NEQ, TK_LGAND, TK_LGOR, TK_INTDEC, 
+  TK_NOTYPE = 256, TK_EQ, TK_NEQ, TK_LGAND, TK_LGOR, TK_INTDEC, TK_INTHEX,
 
   /* TODO: Add more token types */
 
@@ -58,6 +58,7 @@ static struct rule {
   {"&&", TK_LGAND},     // logical and
   {"\\|\\|", TK_LGOR},  // logical or
   {"[0-9]+", TK_INTDEC},// decimal integer 
+  {"0x[0-9]+", TK_INTHEX}, // hex integer
 };
 
 #define NR_REGEX ARRLEN(rules)
@@ -124,11 +125,14 @@ static bool make_token(char *e) {
           case TK_NEQ: tokens[nr_token].type = TK_NEQ; nr_token ++; break;
           case TK_LGAND: tokens[nr_token].type = TK_LGAND; nr_token ++; break;
           case TK_LGOR: tokens[nr_token].type = TK_LGOR; nr_token ++; break;
-          case TK_INTDEC: 
-            tokens[nr_token].type = TK_INTDEC;
+          case TK_INTDEC: tokens[nr_token].type = TK_INTDEC;
             if(substr_len > sizeof(tokens[nr_token].str)) Assert(0, "substr_len exceed dest len");
             strncpy(tokens[nr_token].str, substr_start, substr_len);
-
+            nr_token ++;
+            break;
+          case TK_INTHEX: tokens[nr_token].type = TK_INTHEX;
+            if(substr_len > sizeof(tokens[nr_token].str)) Assert(0, "substr_len exceed dest len");
+            strncpy(tokens[nr_token].str, substr_start, substr_len);
             nr_token ++;
             break;
 
