@@ -137,6 +137,7 @@ static bool make_token(char *e) {
             nr_token ++;
             break;
           case TK_REGVAL:
+            printf("1\n");
             bool success; 
             unsigned int reg_val = 0;
 
