@@ -129,11 +129,13 @@ static bool make_token(char *e) {
             if(substr_len > sizeof(tokens[nr_token].str)) Assert(0, "substr_len exceed dest len");
             strncpy(tokens[nr_token].str, substr_start, substr_len);
             nr_token ++;
+            printf("1");
             break;
           case TK_INTDEC: tokens[nr_token].type = TK_INTDEC;
             if(substr_len > sizeof(tokens[nr_token].str)) Assert(0, "substr_len exceed dest len");
             strncpy(tokens[nr_token].str, substr_start, substr_len);
             nr_token ++;
+            printf("2");
             break;
 
           default: Assert(0, "ERROR");//TODO();
@@ -142,7 +144,7 @@ static bool make_token(char *e) {
         break;
       }
     }
-    printf("nr_token:%d\n", nr_token);
+    //printf("nr_token:%d\n", nr_token);
 
     if (i == NR_REGEX) {
       printf("no match at position %d\n%s\n%*.s^\n", position, e, position, "");
