@@ -139,9 +139,10 @@ static bool make_token(char *e) {
           case TK_REGVAL:
             bool success; 
             unsigned int reg_val = 0;
+
+            printf("1");
             char *reg_name = NULL;
             substr_start ++; //ignore $
-            printf("1");
             strncpy(reg_name, substr_start, 3);
 
             reg_val = isa_reg_str2val(reg_name, &success);
