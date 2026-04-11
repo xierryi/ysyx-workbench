@@ -148,7 +148,7 @@ static bool make_token(char *e) {
 
             reg_val = isa_reg_str2val(reg_name, &success);
             if (success == false && substr_len == 3 + 1) {
-              reg_name[3] = '\0'; 
+              reg_name[2] = '\0'; 
               reg_val = isa_reg_str2val(reg_name, &success);
             }
             if (success == true) {
