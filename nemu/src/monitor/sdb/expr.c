@@ -139,8 +139,8 @@ static bool make_token(char *e) {
           case TK_REGVAL:
             bool success; 
 
-            printf("1\n");
             unsigned int reg_val = 0;
+            printf("1\n");
 
             char *reg_name = NULL;
             substr_start ++; //ignore $
