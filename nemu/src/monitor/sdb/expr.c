@@ -57,7 +57,7 @@ static struct rule {
   {"!=", TK_NEQ},       // not equal
   {"&&", TK_LGAND},     // logical and
   {"\\|\\|", TK_LGOR},  // logical or
-  {"0x[0-9]+", TK_INTHEX}, // hex integer, before decimal in order to figure 0 firstly
+  {"0x[0-9a-fA-F]+", TK_INTHEX}, // hex integer, before decimal in order to figure 0 firstly
   {"[0-9]+", TK_INTDEC},// decimal integer 
 };
 
@@ -224,11 +224,11 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
         /* From left to right*/
         for(Token *op = q; op >= p; op --) {
           /* order: +,-,*,/ */
-          if(op->type == TK_INTDEC || op->type == TK_INTHEX)
-            printf("p->type = %d, q->type = %d, op_str = %s\n", p->type,q->type, op->str);
-          else {
-            printf("p->type = %d, q->type = %d, op_type = %d\n", p->type,q->type, op->type);
-          }
+          // if(op->type == TK_INTDEC || op->type == TK_INTHEX)
+          //   printf("p->type = %d, q->type = %d, op_str = %s\n", p->type,q->type, op->str);
+          // else {
+          //   printf("p->type = %d, q->type = %d, op_type = %d\n", p->type,q->type, op->type);
+          // }
           if(op->type == ')') state_parens --;
           else if(op->type == '(') state_parens ++;
           else if(state_parens == 0) {
