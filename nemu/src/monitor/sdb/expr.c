@@ -195,7 +195,8 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
       * For now this token should be a number.
       * Return the value of number.
       */
-      return atoi(p->str);
+      char *endptr;
+      return (unsigned int)strtol(p->str, &endptr, 0);
     }
     else if(check_parentheses(p, q, success) == true) {
       /* The expression is surrounded by a matched pair of parentheses.
