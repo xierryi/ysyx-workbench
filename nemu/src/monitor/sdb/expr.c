@@ -103,8 +103,8 @@ static bool make_token(char *e) {
         char *substr_start = e + position;
         int substr_len = pmatch.rm_eo;
 
-        Log("match rules[%d] = \"%s\" at position %d with len %d: %.*s",
-            i, rules[i].regex, position, substr_len, substr_len, substr_start);
+        // Log("match rules[%d] = \"%s\" at position %d with len %d: %.*s",
+        //     i, rules[i].regex, position, substr_len, substr_len, substr_start);
 
         position += substr_len;
 
@@ -224,11 +224,11 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
         /* From left to right*/
         for(Token *op = q; op >= p; op --) {
           /* order: +,-,*,/ */
-          if(op->type == TK_INTDEC || op->type == TK_INTHEX)
-            printf("p->type = %d, q->type = %d, op_str = %s\n", p->type,q->type, op->str);
-          else {
-            printf("p->type = %d, q->type = %d, op_type = %d\n", p->type,q->type, op->type);
-          }
+          // if(op->type == TK_INTDEC || op->type == TK_INTHEX)
+          //   printf("p->type = %d, q->type = %d, op_str = %s\n", p->type,q->type, op->str);
+          // else {
+          //   printf("p->type = %d, q->type = %d, op_type = %d\n", p->type,q->type, op->type);
+          // }
           if(op->type == ')') state_parens --;
           else if(op->type == '(') state_parens ++;
           else if(state_parens == 0) {
