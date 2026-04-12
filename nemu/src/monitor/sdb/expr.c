@@ -258,8 +258,8 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
       * Return the value of number.
       */
       char *endptr;
-      return (unsigned int)strtol(p->str, &endptr, 0);
       printf("%s\n", p->str);
+      return (unsigned int)strtol(p->str, &endptr, 0);
     }
     else if(check_parentheses(p, q, success) == true) {
       /* The expression is surrounded by a matched pair of parentheses.
