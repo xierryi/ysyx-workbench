@@ -37,6 +37,7 @@ const int op_low_preced[][4] = {
   {TK_EQ, TK_NEQ},
   {'+', '-'},
   {'*', '/'},
+  {TK_DEREF},
 };
 
 /* For reg name regex */
@@ -321,6 +322,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
       //printf("main_op: %c\n", main_op->type);
 
       /* evaluate sub-expression*/
+      if(op_type != TK_DEREF)
       val1 = eval(p, main_op - 1, success);
       val2 = eval(main_op + 1, q, success);
       
