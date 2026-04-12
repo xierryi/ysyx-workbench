@@ -75,7 +75,6 @@ static void reg_name_config() {
   strcpy(reg_name_regex, regex_buf);  // 注意需要释放内存
 }
 
-
 static struct rule {
   const char *regex;
   int token_type;
