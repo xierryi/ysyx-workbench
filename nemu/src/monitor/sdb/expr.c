@@ -151,7 +151,6 @@ static bool make_token(char *e) {
               reg_name[2] = '\0'; 
               printf("%s\n", reg_name);
               reg_val = isa_reg_str2val(reg_name, &success);
-              printf("%d",success);
             }
             if (success == true) {
               tokens[nr_token].type = TK_REGVAL;
@@ -174,6 +173,7 @@ static bool make_token(char *e) {
         break;
       }
     }
+    printf("%d\n", nr_token);
 
     if (i == NR_REGEX) {
       printf("no match at position %d\n%s\n%*.s^\n", position, e, position, "");
