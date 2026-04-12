@@ -259,6 +259,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
       */
       char *endptr;
       return (unsigned int)strtol(p->str, &endptr, 0);
+      printf("%s\n", p->str);
     }
     else if(check_parentheses(p, q, success) == true) {
       /* The expression is surrounded by a matched pair of parentheses.
@@ -314,7 +315,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
           break;
         }
       }
-      printf("main_op: %c\n", main_op->type);
+      //printf("main_op: %c\n", main_op->type);
 
       /* evaluate sub-expression*/
       val1 = eval(p, main_op - 1, success);
