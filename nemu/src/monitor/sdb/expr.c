@@ -37,6 +37,35 @@ const int op_low_preced[][4] = {
   {'*', '/'},
 };
 
+/* For reg name regex */
+char reg_name_regex[256];
+
+static void reg_name_config() {
+  char regex_buf[256] = "\\$(";
+  char temp[32];
+  bool first = true;
+  
+  // 从 isa.h 或外部获取 regs 数组
+  // 这里假设可以通过外部全局变量访问
+  extern const char *regs[];
+  extern int size;
+  
+  for (int i = 0; i < size; i++) {
+    if (!first) {
+      strcat(regex_buf, "|");
+    }
+    first = false;
+    
+    // 跳过 $ 符号（regs 中存的是 "ra", "sp" 等，不带 $）
+    sprintf(temp, "%s", regs[i]);
+    strcat(regex_buf, temp);
+  }
+  
+  strcat(regex_buf, ")");
+  
+  strcpy(reg_name_regex, regex_buf);  // 注意需要释放内存
+}
+
 static struct rule {
   const char *regex;
   int token_type;
@@ -59,7 +88,7 @@ static struct rule {
   {"\\|\\|", TK_LGOR},  // logical or
   {"0x[0-9a-fA-F]+", TK_INTHEX}, // hex integer, before decimal in order to figure 0 firstly
   {"[0-9]+", TK_INTDEC},// decimal integer 
-  {"\\$.{2,3}", TK_REGVAL}, //reg value
+  {reg_name_regex, TK_REGVAL}, //reg value
 };
 
 #define NR_REGEX ARRLEN(rules)
@@ -73,6 +102,8 @@ void init_regex() {
   int i;
   char error_msg[128];
   int ret;
+
+  reg_name_config();
 
   for (i = 0; i < NR_REGEX; i ++) {
     ret = regcomp(&re[i], rules[i].regex, REG_EXTENDED);
@@ -138,7 +169,6 @@ static bool make_token(char *e) {
             break;
           case TK_REGVAL:
             bool success; 
-
             unsigned int reg_val = 0;
 
             char reg_name[3];
@@ -173,7 +203,6 @@ static bool make_token(char *e) {
         break;
       }
     }
-    printf("nr+token=%d\n", nr_token);
 
     if (i == NR_REGEX) {
       printf("no match at position %d\n%s\n%*.s^\n", position, e, position, "");
