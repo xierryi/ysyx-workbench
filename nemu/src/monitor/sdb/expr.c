@@ -80,7 +80,7 @@ static struct rule {
   /* TODO: Add more rules.
    * Pay attention to the precedence level of different rules.
    */
-  {reg_name_regex, TK_REGVAL}, //reg value
+
   {" +", TK_NOTYPE},    // spaces
   {"\\+", '+'},         // plus
   {"-", '-'},           // minus
@@ -94,6 +94,7 @@ static struct rule {
   {"\\|\\|", TK_LGOR},  // logical or
   {"0x[0-9a-fA-F]+", TK_INTHEX}, // hex integer, before decimal in order to figure 0 firstly
   {"[0-9]+", TK_INTDEC},// decimal integer 
+  {reg_name_regex, TK_REGVAL}, //reg value
 };
 
 #define NR_REGEX ARRLEN(rules)
@@ -176,10 +177,10 @@ static bool make_token(char *e) {
             bool success; 
             unsigned int reg_val = 0;
 
-            char reg_name[3];
+            char reg_name[8];
 
             substr_start ++; //ignore $
-            strncpy(reg_name, substr_start, 3);
+            strncpy(reg_name, substr_start, substr_len);
 
             reg_val = isa_reg_str2val(reg_name, &success);
             if (success == true) {
