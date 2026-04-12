@@ -23,7 +23,7 @@
 #define LEN_TOKES 65535
 
 enum {
-  TK_NOTYPE = 256, TK_EQ, TK_NEQ, TK_LGAND, TK_LGOR, TK_INTDEC, TK_INTHEX, TK_REGVAL,
+  TK_NOTYPE = 256, TK_EQ, TK_NEQ, TK_LGAND, TK_LGOR, TK_INTDEC, TK_INTHEX, TK_REGVAL, TK_DEREF,
 
   /* TODO: Add more token types */
 
@@ -84,7 +84,7 @@ static struct rule {
   {" +", TK_NOTYPE},    // spaces
   {"\\+", '+'},         // plus
   {"-", '-'},           // minus
-  {"\\*", '*'},         // times
+  {"\\*", '*'},         // times or deref
   {"\\/", '/'},         // divide
   {"\\(", '('},         // left parens 
   {"\\)", ')'},         // right parens 
@@ -361,6 +361,18 @@ word_t expr(char *e, bool *success) {
 
   /* TODO: Insert codes to evaluate the expression. */
   unsigned int result;
+
+  /* DEREF figure*/
+  for (int i = 0; i < nr_token; i++)
+  {
+    if(tokens[i].type == '*' && (i == 0 || \
+      tokens[i - 1].type == '+' || tokens[i - 1].type == '-' || \
+      tokens[i - 1].type == '*' || tokens[i - 1].type == '/' || \
+      tokens[i - 1].type == TK_EQ || tokens[i - 1].type == '-'  )) { 
+      tokens[i].type = TK_DEREF;
+    }
+  }
+  
   
   /* left bound pointer, and right bound pointer minus '\0'*/
   *success = true;
