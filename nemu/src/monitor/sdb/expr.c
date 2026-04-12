@@ -173,7 +173,7 @@ static bool make_token(char *e) {
         break;
       }
     }
-    printf("%d\n", nr_token);
+    printf("nr+token=%d\n", nr_token);
 
     if (i == NR_REGEX) {
       printf("no match at position %d\n%s\n%*.s^\n", position, e, position, "");
