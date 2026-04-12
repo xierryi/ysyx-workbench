@@ -210,6 +210,7 @@ static bool make_token(char *e) {
       return false;
     }
   }
+  printf("nr_token: %d\n", nr_token);
 
   return true;
 }
@@ -258,7 +259,6 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
       * Return the value of number.
       */
       char *endptr;
-      printf("%s\n", p->str);
       return (unsigned int)strtol(p->str, &endptr, 0);
     }
     else if(check_parentheses(p, q, success) == true) {
