@@ -181,9 +181,10 @@ static bool make_token(char *e) {
 
             substr_start ++; //ignore $
             strncpy(reg_name, substr_start, substr_len - 1); // ignore $
+            reg_name[substr_len - 1] = '\0';
 
             reg_val = isa_reg_str2val(reg_name, &success);
-            memset(reg_name, 0, strlen(reg_name));
+            // memset(reg_name, 0, strlen(reg_name));
             if (success == true) {
               tokens[nr_token].type = TK_REGVAL;
               if(substr_len > sizeof(tokens[nr_token].str)) Assert(0, "substr_len exceed dest len");
