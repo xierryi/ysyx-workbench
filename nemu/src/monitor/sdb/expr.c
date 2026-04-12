@@ -181,6 +181,7 @@ static bool make_token(char *e) {
 
             substr_start ++; //ignore $
             strncpy(reg_name, substr_start, substr_len - 1); // ignore $
+            memset(reg_name, 0, strlen(reg_name));
 
             reg_val = isa_reg_str2val(reg_name, &success);
             if (success == true) {
