@@ -109,7 +109,7 @@ void init_regex() {
   char error_msg[128];
   int ret;
 
-  reg_name_config();
+  reg_name_config(); // To generate the rule of matching reg name 
 
   for (i = 0; i < NR_REGEX; i ++) {
     ret = regcomp(&re[i], rules[i].regex, REG_EXTENDED);
