@@ -56,6 +56,7 @@ static void reg_name_config() {
     }
     first = false;
     
+    /* Be aware of $0 */
     const char *p = regs[i];
     if(*p == '$') {
       sprintf(temp, "\\%s", regs[i]);
