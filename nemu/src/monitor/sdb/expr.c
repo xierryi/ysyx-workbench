@@ -19,6 +19,8 @@
  * Type 'man regex' for more information about POSIX regex functions.
  */
 #include <regex.h>
+#include <memory/paddr.h>
+
 
 #define LEN_TOKES 65535
 
@@ -341,6 +343,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
         case TK_NEQ: return (val1 != val2); break;
         case TK_LGAND: return (val1 && val2); break;
         case TK_LGOR: return (val1 || val2); break;
+        case TK_DEREF: return (paddr_read(val2, 1)); break;
         
         default: *success = false; return 0 ;break;
       }
@@ -365,10 +368,11 @@ word_t expr(char *e, bool *success) {
   /* DEREF figure*/
   for (int i = 0; i < nr_token; i++)
   {
-    if(tokens[i].type == '*' && (i == 0 || \
+    if(tokens[i].type == '*' && (i == 0 || tokens[i - 1].type == '(' || \
       tokens[i - 1].type == '+' || tokens[i - 1].type == '-' || \
       tokens[i - 1].type == '*' || tokens[i - 1].type == '/' || \
-      tokens[i - 1].type == TK_EQ || tokens[i - 1].type == '-'  )) { 
+      tokens[i - 1].type == TK_LGAND || tokens[i - 1].type == TK_LGOR || \
+      tokens[i - 1].type == TK_EQ || tokens[i - 1].type == TK_NEQ  )) { 
       tokens[i].type = TK_DEREF;
     }
   }
