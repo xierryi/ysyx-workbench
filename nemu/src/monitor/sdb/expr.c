@@ -42,7 +42,7 @@ char reg_name_regex[256];
 
 static void reg_name_config() {
   char regex_buf[256] = "\\$(";
-  char temp[32];
+  char temp[8];
   bool first = true;
   
   // 从 isa.h 或外部获取 regs 数组
@@ -56,8 +56,13 @@ static void reg_name_config() {
     }
     first = false;
     
-    // 跳过 $ 符号（regs 中存的是 "ra", "sp" 等，不带 $）
+    const char *p = regs[i];
+    if(*p == '$') {
+      sprintf(temp, "\\%s", regs[i]);
+    }
+    else
     sprintf(temp, "%s", regs[i]);
+   
     strcat(regex_buf, temp);
   }
   
