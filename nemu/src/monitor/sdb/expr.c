@@ -151,6 +151,7 @@ static bool make_token(char *e) {
               reg_name[2] = '\0'; 
               printf("%s\n", reg_name);
               reg_val = isa_reg_str2val(reg_name, &success);
+              printf("%d",success);
             }
             if (success == true) {
               tokens[nr_token].type = TK_REGVAL;
