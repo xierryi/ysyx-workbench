@@ -80,7 +80,7 @@ static struct rule {
   /* TODO: Add more rules.
    * Pay attention to the precedence level of different rules.
    */
-
+  {reg_name_regex, TK_REGVAL}, //reg value
   {" +", TK_NOTYPE},    // spaces
   {"\\+", '+'},         // plus
   {"-", '-'},           // minus
@@ -94,7 +94,6 @@ static struct rule {
   {"\\|\\|", TK_LGOR},  // logical or
   {"0x[0-9a-fA-F]+", TK_INTHEX}, // hex integer, before decimal in order to figure 0 firstly
   {"[0-9]+", TK_INTDEC},// decimal integer 
-  {reg_name_regex, TK_REGVAL}, //reg value
 };
 
 #define NR_REGEX ARRLEN(rules)
