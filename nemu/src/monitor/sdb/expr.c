@@ -177,11 +177,6 @@ static bool make_token(char *e) {
             strncpy(reg_name, substr_start, 3);
 
             reg_val = isa_reg_str2val(reg_name, &success);
-            if (success == false && substr_len == 3 + 1) {
-              reg_name[2] = '\0'; 
-              printf("%s\n", reg_name);
-              reg_val = isa_reg_str2val(reg_name, &success);
-            }
             if (success == true) {
               tokens[nr_token].type = TK_REGVAL;
               if(substr_len > sizeof(tokens[nr_token].str)) Assert(0, "substr_len exceed dest len");
