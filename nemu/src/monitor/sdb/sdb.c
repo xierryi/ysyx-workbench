@@ -26,7 +26,7 @@ void init_regex();
 void init_wp_pool();
 
 typedef struct watchpoint WP;
-int new_wp(char *str);
+void new_wp(char *str);
 void delete_wp(int N); 
 
 /* We use the `readline' library to provide more flexibility to read from stdin. */
@@ -272,14 +272,11 @@ static int cmd_p(char* args) {
 
 static int cmd_w(char* args) {
   // unsigned int result;
-  int idx = 0;
-  
 
   char *arg = strtok(NULL, "\0");
   if(arg != NULL) {
     // result = expr(arg, &success);
-    idx = new_wp(arg);
-    printf("Hardware watchpoint %d: %s\n", idx, arg);
+    new_wp(arg);
   }
   return 0;
 }

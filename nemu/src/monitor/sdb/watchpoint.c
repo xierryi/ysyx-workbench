@@ -43,14 +43,16 @@ void init_wp_pool() {
 }
 
 /* TODO: Implement the functionality of watchpoint */
-int new_wp(char *str) {
+void new_wp(char *str) {
   bool success;
   unsigned int buf;
   WP* wp_new = free_;
   if(wp_new == NULL) assert(0);
   else {
     /* save data in wp_new*/
-    if(strlen(str) > 32) return false;
+    if(strlen(str) > EXP_LENGTH) {
+      printf("Exceed maximum length of expr!\n");
+    }
     strcpy(wp_new->exp, str);
 
     buf = expr(str, &success);
@@ -65,7 +67,7 @@ int new_wp(char *str) {
     /* add into head*/
     wp_new->next = head;
     head = wp_new;
-    return wp_new->NO;
+    printf("Hardware watchpoint %d: %s\n", wp_new->NO, wp_new->exp);
   }
 }
 
