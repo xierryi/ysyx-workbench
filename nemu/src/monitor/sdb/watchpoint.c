@@ -64,9 +64,17 @@ void new_wp(char *str) {
     /* delete the top one in free_ */
     free_ = free_->next;
 
-    /* add into head*/
-    wp_new->next = head;
-    head = wp_new;
+    /* add into the end of head */
+    if(head == NULL) {
+      head = wp_new;
+    }
+    else {
+      WP* wp_head_end = head;
+      for (; wp_head_end->next != NULL; wp_head_end = wp_head_end->next);
+      wp_head_end->next = wp_new;
+    }
+    
+    wp_new->next = NULL;
     printf("Hardware watchpoint %d: %s\n", wp_new->NO, wp_new->exp);
   }
 }
