@@ -99,12 +99,14 @@ bool diff_wp_val() {
     /* estimate whether the val of expr changes*/
     if(result == wp_buf->old_val) continue;
     else {
-      printf("\nHardware watchpoint %d: %s\n\nOld value = %d\nNew value = %d\n",\
-      wp_buf->NO, wp_buf->exp, wp_buf->old_val, result);
+      // printf("\nHardware watchpoint %d: %s\n\nOld value = %d\nNew value = %d\n",
+      // wp_buf->NO, wp_buf->exp, wp_buf->old_val, result);
 
       wp_buf->old_val = result;
       isdiff = true;
     }
+      printf("\nHardware watchpoint %d: %s\n\nOld value = %d\nNew value = %d\n",\
+      wp_buf->NO, wp_buf->exp, wp_buf->old_val, result);
     wp_buf = wp_buf->next;
   }
   return isdiff;
