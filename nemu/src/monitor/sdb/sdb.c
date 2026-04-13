@@ -28,6 +28,7 @@ void init_wp_pool();
 typedef struct watchpoint WP;
 void new_wp(char *str);
 void delete_wp(int N); 
+void wp_all_display();
 
 /* We use the `readline' library to provide more flexibility to read from stdin. */
 static char* rl_gets() {
@@ -166,6 +167,7 @@ static int cmd_info(char* args) {
       break;
     case 'w':
       /* info of watch point*/
+      
       break;
     default:
       printf("Argument required\n");

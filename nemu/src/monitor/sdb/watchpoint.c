@@ -130,7 +130,7 @@ void delete_wp(int N) {
   }
 }
 
-void list_all_wp() {
+void wp_all_display() {
   if(head == NULL) printf("No watchpoints.\n");
   else {
     printf("Num\tWhat\n");
