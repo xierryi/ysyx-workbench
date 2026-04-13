@@ -167,7 +167,7 @@ static int cmd_info(char* args) {
       break;
     case 'w':
       /* info of watch point*/
-      
+      wp_all_display();
       break;
     default:
       printf("Argument required\n");
