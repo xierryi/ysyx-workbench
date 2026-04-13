@@ -134,9 +134,8 @@ void wp_all_display() {
   if(head == NULL) printf("No watchpoints.\n");
   else {
     printf("Num\tWhat\n");
-    for (WP* wp_buf = head; wp_buf != NULL; wp_buf->next = wp_buf) {
+    for (WP* wp_buf = head; wp_buf != NULL; wp_buf = wp_buf->next) {
       printf("%d\t%s\n", wp_buf->NO, wp_buf->exp);  
     }
-    
   }
 }
