@@ -87,6 +87,7 @@ bool diff_wp_val() {
   isdiff = false;
   
   if(wp_buf == NULL) return false;
+  printf("111111111\n");
 
   while(wp_buf->next != NULL) {
     buf = expr(wp_buf->exp, &success);
