@@ -97,7 +97,7 @@ bool diff_wp_val() {
     }
     result = buf;
     /* estimate whether the val of expr changes*/
-    if(result == wp_buf->old_val) continue;
+    if(result == wp_buf->old_val);
     else {
       // printf("\nHardware watchpoint %d: %s\n\nOld value = %d\nNew value = %d\n",
       // wp_buf->NO, wp_buf->exp, wp_buf->old_val, result);
