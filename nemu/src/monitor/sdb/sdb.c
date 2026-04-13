@@ -303,6 +303,7 @@ static int cmd_d(char* args) {
         }
       }
       if(i == len_arg) {
+        printf("1\n");
         delete_wp(N);
       }
     }

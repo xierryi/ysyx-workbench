@@ -102,6 +102,7 @@ bool diff_wp_val() {
 }
 
 static void free_wp(WP *wp) {
+  printf("3\n");
   /* add into free_*/
   wp->next = free_;
   free_ = wp;
@@ -120,6 +121,7 @@ void delete_wp(int N) {
     WP* wp_del = head;
     for (; wp_del != NULL; wp_del = wp_del->next) {
       if (wp_del->NO == N) {
+        printf("2\n");
         free_wp(wp_del);
         break;
       }
