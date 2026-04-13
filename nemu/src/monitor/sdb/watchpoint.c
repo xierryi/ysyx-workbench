@@ -89,7 +89,7 @@ bool diff_wp_val() {
   if(wp_buf == NULL) return false;
   printf("111111111\n");
 
-  while(wp_buf->next != NULL) {
+  while(wp_buf != NULL) {
     buf = expr(wp_buf->exp, &success);
     if(success == false) {
       printf("A syntax erroe in expression!\n");
