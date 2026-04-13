@@ -57,8 +57,8 @@ void new_wp(char *str) {
 
     buf = expr(str, &success);
     if(success == false) {
-      printf("A syntax erroe in expression!\n");
-      assert(0);
+      printf("A syntax error in expression!\n");
+      return;
     }
     wp_new->old_val = buf;
     /* delete the top one in free_ */
