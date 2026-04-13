@@ -102,7 +102,6 @@ bool diff_wp_val() {
 }
 
 static void free_wp(WP *wp) {
-  printf("3\n");
   /* add into free_*/
   wp->next = free_;
   free_ = wp;
@@ -121,7 +120,6 @@ void delete_wp(int N) {
     WP* wp_del = head;
     for (; wp_del != NULL; wp_del = wp_del->next) {
       if (wp_del->NO == N) {
-        printf("2\n");
         free_wp(wp_del);
         break;
       }
@@ -129,5 +127,16 @@ void delete_wp(int N) {
     if(wp_del == NULL) {
       printf("No breakpoint number %d.\n",N);
     }
+  }
+}
+
+void list_all_wp() {
+  if(head == NULL) printf("No watchpoints.\n");
+  else {
+    printf("Num\tWhat\n");
+    for (WP* wp_buf = head; wp_buf != NULL; wp_buf->next = wp_buf) {
+      printf("%d\t%s\n", wp_buf->NO, wp_buf->exp);  
+    }
+    
   }
 }
