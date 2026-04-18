@@ -23,5 +23,6 @@ void engine_start() {
 #else
   /* Receive commands from user. */
   sdb_mainloop();
+  printf("1111\n");
 #endif
 }
