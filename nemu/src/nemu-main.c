@@ -34,7 +34,7 @@ void expr_test() {
   while(fscanf(fp, "%u %[^\n]", &result, express) == 2) {
     expr_result = expr(express, &suceess);
       if(result == expr_result) {
-        //printf("√\n");
+        printf("√\n");
         i ++;
       }
       else {
@@ -59,7 +59,7 @@ int main(int argc, char *argv[]) {
 #endif
 
   /* Test expr*/
-  // expr_test();
+  expr_test();
 
   /* Start engine. */
   engine_start();
