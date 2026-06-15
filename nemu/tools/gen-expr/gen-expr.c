@@ -80,9 +80,8 @@ static void gen_nega() {
     {
     case 0:
         /* code */
-        // break;
+        break;
     case 1:
-      printf("123");
         gen('-');
         break;
     
@@ -164,7 +163,6 @@ static void gen_nonzero_expr() {
 static void gen_rand_expr() {
     switch(rand() % 4) {
         case 0:  // Binary operation: left op right
-                printf("123");
             gen_rand_expr(); 
             gen_rand_op();
             
@@ -185,7 +183,6 @@ static void gen_rand_expr() {
             break;
             
         case 1:  // Parenthesized expression
-                printf("123");
             gen_rand_space();
             gen('('); 
             gen_rand_expr(); 
@@ -194,7 +191,6 @@ static void gen_rand_expr() {
             break;
         
         default:  // Number
-                printf("123");
             gen_rand_space();
             gen_num(); 
             gen_rand_space();
@@ -231,8 +227,6 @@ int main(int argc, char *argv[]) {
         sign_divi_by_zero = 0;
         
         // Generate expression with built-in division-by-zero prevention
-        
-                printf("123");
         gen_rand_expr();
         /* TEST */
         //memset(buf, 0, sizeof(buf));
