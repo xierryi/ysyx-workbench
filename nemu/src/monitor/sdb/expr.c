@@ -350,7 +350,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
       //printf("main_op: %c\n", main_op->type);
 
       /* evaluate sub-expression*/
-      if(op_type != TK_NEGA)
+      if(op_type != TK_DEREF )
       val1 = eval(p, main_op - 1, success);
       val2 = eval(main_op + 1, q, success);
       
