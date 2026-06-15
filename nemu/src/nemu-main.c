@@ -35,7 +35,7 @@ void expr_test() {
     expr_result = expr(express, &suceess);
       if(result == expr_result) {
         // printf("√\n");
-        i ++;
+        // i ++;
       }
       else {
         printf("×××××××××××××××××××××\n");
