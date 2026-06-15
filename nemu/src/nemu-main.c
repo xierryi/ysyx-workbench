@@ -28,7 +28,7 @@ void expr_test() {
 
   unsigned int result;
   char express[65535];
-  #define NUM_EXP 500
+  #define NUM_EXP 10000
   unsigned int i = 0;
   uint32_t expr_result = 0;
   while(fscanf(fp, "%u %[^\n]", &result, express) == 2) {
