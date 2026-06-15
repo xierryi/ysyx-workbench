@@ -37,9 +37,11 @@ static char *code_format =
 
 static void gen_num() {
   char str[20];
-  switch(rand() % 2) {
+  switch(rand() % 4) {
     case 0: sprintf(str, "%uU", rand() % 100); break;
-    case 1: sprintf(str, "0x%uU", rand() % 100); break;
+    case 1: sprintf(str, "0x%xU", rand() % 100); break;
+    case 2: sprintf(str, "-%uU", rand() % 100); break;
+    case 3: sprintf(str, "-0x%xU", rand() % 100); break;
     default: break;
 
   }
