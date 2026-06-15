@@ -172,12 +172,10 @@ static void gen_rand_expr() {
             if (len > 0 && buf[len-1] == '/') {
                 // Division operator - generate non-zero divisor
                 gen('(');
-                gen_nega();
                 gen_nonzero_expr();
                 gen(')');
             } else {
                 // Not division - generate normal expression
-                gen_nega();
                 gen_rand_expr();
             }
             break;
@@ -185,6 +183,7 @@ static void gen_rand_expr() {
         case 1:  // Parenthesized expression
             gen_rand_space();
             gen('('); 
+            gen_nega();
             gen_rand_expr(); 
             gen(')'); 
             gen_rand_space();
