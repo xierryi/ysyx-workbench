@@ -37,8 +37,9 @@ void expr_test() {
         // printf("√\n");
         i ++;
       }
-      // else {
+      else {
         printf("×××××××××××××××××××××\n");
+      }
     
     printf("结果: %u\n", expr_result);
     printf("正确结果: %u\n", result);
