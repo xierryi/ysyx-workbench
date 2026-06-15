@@ -75,6 +75,22 @@ static void gen_rand_space() {
     }
 }
 
+static void gen_nega() {
+    switch (rand() % 2)
+    {
+    case 0:
+        /* code */
+        // break;
+    case 1:
+      printf("123");
+        gen('-');
+        break;
+    
+    default:
+        break;
+    }
+}
+
 // Forward declaration
 static void gen_rand_expr();
 
@@ -146,8 +162,9 @@ static void gen_nonzero_expr() {
  * When generating a division operator, it ensures the divisor is non-zero
  */
 static void gen_rand_expr() {
-    switch(rand() % 5) {
+    switch(rand() % 4) {
         case 0:  // Binary operation: left op right
+                printf("123");
             gen_rand_expr(); 
             gen_rand_op();
             
@@ -157,23 +174,27 @@ static void gen_rand_expr() {
             if (len > 0 && buf[len-1] == '/') {
                 // Division operator - generate non-zero divisor
                 gen('(');
+                gen_nega();
                 gen_nonzero_expr();
                 gen(')');
             } else {
                 // Not division - generate normal expression
+                gen_nega();
                 gen_rand_expr();
             }
             break;
             
         case 1:  // Parenthesized expression
+                printf("123");
             gen_rand_space();
             gen('('); 
             gen_rand_expr(); 
             gen(')'); 
             gen_rand_space();
             break;
-            
+        
         default:  // Number
+                printf("123");
             gen_rand_space();
             gen_num(); 
             gen_rand_space();
@@ -210,6 +231,8 @@ int main(int argc, char *argv[]) {
         sign_divi_by_zero = 0;
         
         // Generate expression with built-in division-by-zero prevention
+        
+                printf("123");
         gen_rand_expr();
         /* TEST */
         //memset(buf, 0, sizeof(buf));
