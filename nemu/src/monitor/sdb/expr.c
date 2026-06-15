@@ -39,6 +39,7 @@ const int op_low_preced[][4] = {
   {'+', '-'},
   {'*', '/'},
   {TK_DEREF},
+  {TK_NEGA},
 };
 
 /* For reg name regex */
