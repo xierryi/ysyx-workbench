@@ -48,19 +48,21 @@ char reg_name_regex[256];
 static void reg_name_config() {
   char regex_buf[256] = "\\$(";
   char temp[8];
+  bool first = true;
   
   // 从 isa.h 或外部获取 regs 数组
   extern const char *regs[];
   extern int size;
   
-  strcat(regex_buf, "pc");
-
   for (int i = 0; i < size; i++) {
-    strcat(regex_buf, "|");
+    if (!first) {
+      strcat(regex_buf, "|");
+    }
+    first = false;
     
     /* Be aware of $0 */
     const char *p = regs[i];
-    // \\$0
+    //
     if(*p == '$') {
       sprintf(temp, "\\%s", regs[i]);
     }
