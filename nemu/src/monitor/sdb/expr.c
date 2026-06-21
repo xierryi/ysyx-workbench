@@ -290,7 +290,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
       * Return the value of number.
       */
       char *endptr;
-      if(p->type == TK_INTDEC || p->type == TK_INTHEX)
+      if(p->type == TK_INTDEC || p->type == TK_INTHEX || p->type == TK_REGVAL)
         return (unsigned int)strtol(p->str, &endptr, 0);
       else {
         *success = false;
