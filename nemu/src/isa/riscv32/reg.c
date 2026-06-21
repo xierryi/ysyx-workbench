@@ -26,12 +26,15 @@ const char *regs[] = {
 int size = sizeof(regs) / sizeof(char *);
 
 void isa_reg_display() {
+  // pc reg
+  printf("pc\t\t0x%-8x\t%-d\n", cpu.pc, cpu.pc);
+
+  // gpr
   int i = 0;
   for (i = 0; i < size; i++)
   {
     printf("%s\t\t0x%-8x\t%-d\n",regs[i], gpr(i), gpr(i));
   }
-  printf("pc\t\t0x%-8x\t%-d\n", cpu.pc, cpu.pc);
 }
 
 word_t isa_reg_str2val(const char *s, bool *success) {
