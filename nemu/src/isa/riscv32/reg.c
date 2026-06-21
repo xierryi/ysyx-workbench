@@ -31,6 +31,7 @@ void isa_reg_display() {
   {
     printf("%s\t\t0x%-8x\t%-d\n",regs[i], gpr(i), gpr(i));
   }
+  printf("pc\t\t0x%-8x\t%-d\n", cpu.pc, cpu.pc);
 }
 
 word_t isa_reg_str2val(const char *s, bool *success) {
