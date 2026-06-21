@@ -44,6 +44,10 @@ word_t isa_reg_str2val(const char *s, bool *success) {
       *success = true;
       return gpr(i);
     }
+    else if (strcmp(s, "pc") == 0) {
+      *success = true;
+      return cpu.pc;
+    }
   }
   *success = false;
   return 0;
