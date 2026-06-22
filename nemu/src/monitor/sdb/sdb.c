@@ -263,6 +263,7 @@ void display_format(char* str, char* exp, int *format_idx, bool *success) {
 
   for (int i = 0; i < strlen(str); i++)
   {
+    // capture the first non-space char
     if(str[i] != ' ') {
       if(str[i] == '/') {
         if(str[i+1] == '\0') *success = false;
@@ -306,8 +307,8 @@ static int cmd_p(char* args) {
     if(success == true) {
       switch (format_idx)
       {
-        case FORMAT_OCT: printf("$%d = %o\n", idx, result); break;
-        case FORMAT_HEX: printf("$%d = %x\n", idx, result); break;
+        case FORMAT_OCT: printf("$%d = 0%o\n", idx, result); break;
+        case FORMAT_HEX: printf("$%d = 0x%x\n", idx, result); break;
         case FORMAT_DEC: printf("$%d = %d\n", idx, result); break;
         case FORMAT_UND: printf("$%d = %u\n", idx, result); break;
       
