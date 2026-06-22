@@ -300,7 +300,7 @@ static int cmd_p(char* args) {
     // display format figure
 
     display_format(arg, exp, &format_idx, &success);
-    if(success == true) result = expr(arg, &success);
+    if(success == true) result = expr(exp, &success);
 
     if(success == true) {
       switch (format_idx)
