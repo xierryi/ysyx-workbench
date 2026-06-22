@@ -255,7 +255,7 @@ static int cmd_x(char* args) {
 #define FORMAT_DEC 3
 #define FORMAT_UND 4
 
-void display_format(char* str, char* exp, int *format_idx, bool *success) {
+void display_format(char* str, int *format_idx, bool *success) {
   *format_idx = 0;
   *success = true;
 
@@ -274,11 +274,10 @@ void display_format(char* str, char* exp, int *format_idx, bool *success) {
             case 'u': *format_idx = FORMAT_UND; break;
             default: *success = false; break;
           }
-          strcpy(exp, str+(i+2));
+          strcpy(str, str+(i+2));
         }
       }
       else {
-        strcpy(exp, str);
         *format_idx = FORMAT_DEC;
       }
       break;
@@ -295,12 +294,11 @@ static int cmd_p(char* args) {
   unsigned int result;
 
   char *arg = strtok(NULL, "\0");
-  char *exp = arg;
   if(arg != NULL) {
     // display format figure
 
-    display_format(arg, exp, &format_idx, &success);
-    if(success == true) result = expr(exp, &success);
+    display_format(arg, &format_idx, &success);
+    if(success == true) result = expr(arg, &success);
 
     if(success == true) {
       switch (format_idx)
