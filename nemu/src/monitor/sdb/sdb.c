@@ -278,7 +278,10 @@ void display_format(char* str, char* exp, int *format_idx, bool *success) {
           strcpy(exp, str+(i+2));
         }
       }
-      else strcpy(exp, str);
+      else {
+        strcpy(exp, str);
+        *format_idx = FORMAT_DEC;
+      }
       break;
     }
     /* code */
