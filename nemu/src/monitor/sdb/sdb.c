@@ -252,19 +252,65 @@ static int cmd_x(char* args) {
   return 0;
 
 }
+#define FORMAT_OCT 1
+#define FORMAT_HEX 2
+#define FORMAT_DEC 3
+#define FORMAT_UND 4
+
+void display_format(char* str, char* exp, int *format_idx, bool *success) {
+  *format_idx = 0;
+  *success = true;
+
+  for (int i = 0; i < strlen(str); i++)
+  {
+    if(str[i] != ' ') {
+      if(str[i] == '/') {
+        if(str[i+1] == '\0') *success = false;
+        else {
+          switch (str[i+1])
+          {
+            case 'o': *format_idx = FORMAT_OCT; break;
+            case 'x': *format_idx = FORMAT_HEX; break;
+            case 'd': *format_idx = FORMAT_DEC; break;
+            case 'u': *format_idx = FORMAT_UND; break;
+            default: *success = false; break;
+          }
+          strcpy(exp, str+(i+2));
+        }
+      }
+      else strcpy(exp, str);
+      break;
+    }
+    /* code */
+  }
+  
+}
 
 static int cmd_p(char* args) {
-  bool success;
+  bool success = true;
   static int idx = 1;
+  int format_idx = 0;
   unsigned int result;
 
   char *arg = strtok(NULL, "\0");
+  char *exp = arg;
   if(arg != NULL) {
     // display format figure
-    result = expr(arg, &success);
+
+    display_format(arg, exp, &format_idx, &success);
+    if(success == true) result = expr(arg, &success);
 
     if(success == true) {
-      printf("$%d = %d\n", idx, result);
+      switch (format_idx)
+      {
+        case FORMAT_OCT: printf("$%d = %o\n", idx, result); break;
+        case FORMAT_HEX: printf("$%d = %x\n", idx, result); break;
+        case FORMAT_DEC: printf("$%d = %d\n", idx, result); break;
+        case FORMAT_UND: printf("$%d = %u\n", idx, result); break;
+      
+      default:
+        break;
+      }
       idx ++;
     }
     else {
