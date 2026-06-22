@@ -88,8 +88,6 @@ static struct {
   { "w", "Pause the program execution when the val of expr changes", cmd_w},
   { "d", "Delete the watchpoint with the serial namber N", cmd_d},
 
-  /* TODO: Add more commands */
-
 };
 
 #define NR_CMD ARRLEN(cmd_table)
