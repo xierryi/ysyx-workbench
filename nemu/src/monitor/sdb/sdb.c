@@ -250,6 +250,7 @@ static int cmd_x(char* args) {
   return 0;
 
 }
+
 #define FORMAT_OCT 1
 #define FORMAT_HEX 2
 #define FORMAT_DEC 3
