@@ -260,6 +260,7 @@ static int cmd_p(char* args) {
 
   char *arg = strtok(NULL, "\0");
   if(arg != NULL) {
+    // display format figure
     result = expr(arg, &success);
 
     if(success == true) {
