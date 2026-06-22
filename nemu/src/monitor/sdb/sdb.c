@@ -274,7 +274,7 @@ void display_format(char* str, int *format_idx, bool *success) {
             case 'u': *format_idx = FORMAT_UND; break;
             default: *success = false; break;
           }
-          strcpy(str, str+(i+2));
+          str =  str+(i+2);
         }
       }
       else {
