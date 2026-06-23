@@ -129,7 +129,6 @@ static int cmd_si(char* args) {
     cpu_exec(1);
   else {
     len_arg = strlen(arg);
-    printf("%s\n",arg);
     if(len_arg > 10) {
       printf("Exceed maximum digit.\n");
     }
@@ -144,6 +143,7 @@ static int cmd_si(char* args) {
           printf("Unidentified argument.\n");
           break;
         }
+    printf("%d\n",num_step);
       }
       if(i == len_arg) {
         cpu_exec(num_step);
