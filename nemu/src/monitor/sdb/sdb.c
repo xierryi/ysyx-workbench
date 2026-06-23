@@ -133,7 +133,7 @@ static int cmd_si(char* args) {
       printf("Exceed maximum digit.\n");
     }
     else {
-      for(i = 0; i < len_arg; i ++) {
+      for(i = len_arg; i > 0; i --) {
         ch = arg[i];
         if(ch >= '0' && ch <= '9') {
           num_step = (ch - '0') + num_step * 10; 
