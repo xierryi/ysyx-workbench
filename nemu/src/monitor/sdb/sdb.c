@@ -144,7 +144,6 @@ static int cmd_si(char* args) {
           break;
         }
       }
-      printf("%d\n", num_step);
       if(i == len_arg) {
         cpu_exec(num_step);
       }
