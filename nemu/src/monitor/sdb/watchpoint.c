@@ -111,6 +111,7 @@ bool diff_wp_val() {
 static void free_wp(WP *wp) {
   /* delete wp in head */
   WP *wp_last = head;
+  if(wp_last->next != NULL)
   while (wp_last->next != wp) {
     wp_last = wp_last->next;
   }
