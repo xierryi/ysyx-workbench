@@ -14,7 +14,7 @@ LDFLAGS   += --defsym=_pmem_start=0x80000000 --defsym=_entry_offset=0x0
 LDFLAGS   += --gc-sections -e _start
 NEMUFLAGS += -l $(shell dirname $(IMAGE).elf)/nemu-log.txt
 # NEMUFLAGS_GDB = NEMUFLAGS
-NEMUFLAGS_RUN += --batch
+NEMUFLAGS_RUN = --batch
 # BATCH_MODE += --batch
 
 MAINARGS_MAX_LEN = 64
