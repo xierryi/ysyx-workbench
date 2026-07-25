@@ -111,7 +111,7 @@ static int decode_exec(Decode *s) {
   INSTPAT("0000000 ????? ????? 100 ????? 01100 11", xor    , R, R(rd) = src1 ^ src2);
   INSTPAT("0000001 ????? ????? 000 ????? 01100 11", mul    , R, R(rd) = src1 * src2); 
   #include <stdio.h>
-  INSTPAT("0000001 ????? ????? 100 ????? 01100 11", div    , R, printf("src1=%d, src2=%d\n",src1,src2);if(src2 == 0) R(rd) = -1; else if((sword_t)src1 == 0x80000 && (sword_t)src2 == -1) R(rd) = 0x80000; else R(rd) = (sword_t)src1 / (sword_t)src2); 
+  INSTPAT("0000001 ????? ????? 100 ????? 01100 11", div    , R, printf("src1=%d, src2=%x\n",src1,src2);if(src2 == 0) R(rd) = -1; else if((sword_t)src1 == 0x80000 && (sword_t)src2 == -1) R(rd) = 0x80000; else R(rd) = (sword_t)src1 / (sword_t)src2); 
   INSTPAT("0000001 ????? ????? 110 ????? 01100 11", rem    , R, R(rd) = (sword_t)src1 % (sword_t)src2); 
   INSTPAT("0000000 ????? ????? 010 ????? 01100 11", slt    , R, R(rd) = ((sword_t)src1 < (sword_t)src2) ? 1 : 0);
   INSTPAT("0000001 ????? ????? 001 ????? 01100 11", mulh   , R, R(rd) = ((int64_t)(sword_t)src1 * (int64_t)(sword_t)src2) >> 32); 
