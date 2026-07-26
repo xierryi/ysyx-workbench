@@ -83,7 +83,7 @@ void *memmove(void *dst, const void *src, size_t n) {
   unsigned char *ch_dst = (unsigned char *)dst;
   unsigned char *ch_src = (unsigned char *)src;
   size_t i;
-  if(ch_dst - ch_src < n && ch_dst > ch_src) for (i = n; i > 0; i--) ch_dst[i] = ch_src[i];
+  if(ch_dst < ch_src + n && ch_dst > ch_src) for (i = n; i > 0; i--) ch_dst[i - 1] = ch_src[i - 1];
   else for (i = 0; i < n; i++) ch_dst[i] = ch_src[i];
   return dst;
 }
