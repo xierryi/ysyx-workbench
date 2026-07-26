@@ -59,8 +59,13 @@ int strcmp(const char *s1, const char *s2) {
 }
 
 int strncmp(const char *s1, const char *s2, size_t n) {
-  
-  panic("Not implemented");
+  size_t i;
+  for (i = 0; i < n; i++)
+  {
+    if(*(s1 + i) && (*(s1 + i) == *(s2 + i))) continue;
+    else return *(s1 + i) - *(s2 + i);
+  }
+  return 0;
 }
 
 void *memset(void *s, int c, size_t n) {
