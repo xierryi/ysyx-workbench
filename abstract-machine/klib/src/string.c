@@ -82,11 +82,9 @@ void *memset(void *s, int c, size_t n) {
 void *memmove(void *dst, const void *src, size_t n) {
   unsigned char *ch_dst = (unsigned char *)dst;
   unsigned char *ch_src = (unsigned char *)src;
-  unsigned char *buffer = NULL;
   size_t i;
-  for (i = 0; i < n; i++) buffer[i] = ch_src[i];
-  for (i = 0; i < n; i++) ch_dst[i] = buffer[i];
-
+  if(ch_dst - ch_src < n && ch_dst > ch_src) for (i = n; i > 0; i--) ch_dst[i] = ch_src[i];
+  else for (i = 0; i < n; i++) ch_dst[i] = ch_src[i];
   return dst;
 }
 
