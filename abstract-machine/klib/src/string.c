@@ -87,8 +87,10 @@ int memcmp(const void *s1, const void *s2, size_t n) {
   unsigned char *p2 = (unsigned char *) s2;
   
   size_t i;
-  for (i = 0; i < n - 1 && (p1[i] == p2[i]); i++); 
-  return p1[i] - p2[i];
+  for (i = 0; i < n; i++) {
+    if(p1[i] != p2[i]) return p1[i] - p2[i];
+  } 
+  return 0;
 }
 
 #endif
