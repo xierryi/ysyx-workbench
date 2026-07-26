@@ -62,8 +62,8 @@ int strncmp(const char *s1, const char *s2, size_t n) {
   size_t i;
   for (i = 0; i < n; i++)
   {
-    if(*(s1 + i) && (*(s1 + i) == *(s2 + i))) continue;
-    else return *(s1 + i) - *(s2 + i);
+    if(*(s1 + i) == '\0' || (*(s1 + i) != *(s2 + i)))
+    return *(unsigned char *)(s1 + i) - *(unsigned char *)(s2 + i);
   }
   return 0;
 }
@@ -80,16 +80,30 @@ void *memset(void *s, int c, size_t n) {
 }
 
 void *memmove(void *dst, const void *src, size_t n) {
-  panic("Not implemented");
+  unsigned char *ch_dst = (unsigned char *)dst;
+  unsigned char *ch_src = (unsigned char *)src;
+  unsigned char *buffer = NULL;
+  size_t i;
+  for (i = 0; i < n; i++) buffer[i] = ch_src[i];
+  for (i = 0; i < n; i++) ch_dst[i] = buffer[i];
+
+  return dst;
 }
 
 void *memcpy(void *out, const void *in, size_t n) {
-  panic("Not implemented");
+  unsigned char *ch_out = (unsigned char *)out;
+  const unsigned char *ch_in = (const unsigned char *)in;
+  size_t i;
+  for (i = 0; i < n; i++)
+  {
+    ch_out[i] = ch_in[i];
+  }
+  return out;
 }
 
 int memcmp(const void *s1, const void *s2, size_t n) {
-  unsigned char *p1 = (unsigned char *) s1;
-  unsigned char *p2 = (unsigned char *) s2;
+  const unsigned char *p1 = (const unsigned char *) s1;
+  const unsigned char *p2 = (const unsigned char *) s2;
   
   size_t i;
   for (i = 0; i < n; i++) {
