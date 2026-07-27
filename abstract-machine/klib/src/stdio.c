@@ -23,9 +23,6 @@ int sprintf(char *out, const char *fmt, ...) {
   while (*fmt)
     switch (*fmt)
     {
-    case '\0':
-      return str_len;
-      break;
     case '%'://"%" prefix match
       switch (*(fmt + 1))
       {
@@ -35,20 +32,28 @@ int sprintf(char *out, const char *fmt, ...) {
       case 's':
         s = va_arg(ap, char *);
         strcat(out, s);
+        fmt += 2;
         str_len += strlen(s);
         break;
       case 'd':
         d = va_arg(ap, int);
+        fmt += 2;
         if(d < 0) {
           *out ++ = '-'; 
           d = -d;
           str_len ++;
         }
-        while(d)
+        char buf[20] = {};
+        int i;
+        for (i = 0; d; i++)
         {
-          *out ++ = d % 10 + 48;
-          d /= 10;
-          str_len ++;
+            buf[i] = d % 10 + 48;
+            printf("%d : %d\n", i, buf[i]);
+            d /= 10;
+        }
+        for (; i > 0; i--)
+        {
+            *out ++ = buf[i - 1];
         }
         break;
       default:
@@ -56,13 +61,14 @@ int sprintf(char *out, const char *fmt, ...) {
         *out ++ = *fmt ++;
         break;
       }
+      break;
     default:
       str_len ++;
       *out ++ = *fmt ++;
       break;
     }
   va_end(ap);
-  return 0;
+  return str_len;
 }
 
 int snprintf(char *out, size_t n, const char *fmt, ...) {
