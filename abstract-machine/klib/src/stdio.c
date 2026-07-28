@@ -48,7 +48,6 @@ int sprintf(char *out, const char *fmt, ...) {
         for (i = 0; d; i++)
         {
             buf[i] = d % 10 + 48;
-            printf("%d : %d\n", i, buf[i]);
             d /= 10;
         }
         for (; i > 0; i--)
@@ -67,6 +66,7 @@ int sprintf(char *out, const char *fmt, ...) {
       *out ++ = *fmt ++;
       break;
     }
+  *out = '\0';
   va_end(ap);
   return str_len;
 }
