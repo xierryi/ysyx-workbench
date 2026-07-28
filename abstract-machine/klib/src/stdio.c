@@ -34,6 +34,7 @@ int sprintf(char *out, const char *fmt, ...) {
         strcat(out, s);
         fmt += 2;
         str_len += strlen(s);
+        out += strlen(s);
         break;
       case 'd':
         d = va_arg(ap, int);
