@@ -34,7 +34,7 @@ int sprintf(char *out, const char *fmt, ...) {
         strcat(out, s);
         fmt += 2;
         str_len += strlen(s);
-        out += strlen(s); // out ++ in strcat is not happened
+        out += strlen(s);
         break;
       case 'd':
         d = va_arg(ap, int);
@@ -44,7 +44,7 @@ int sprintf(char *out, const char *fmt, ...) {
           d = -d;
           str_len ++;
         }
-        char buf[20] = {}; // int -> str
+        char buf[20] = {};
         int i;
         for (i = 0; d; i++)
         {
@@ -67,7 +67,7 @@ int sprintf(char *out, const char *fmt, ...) {
       *out ++ = *fmt ++;
       break;
     }
-  *out = '\0'; // avoid residual str in next call
+  *out = '\0';
   va_end(ap);
   return str_len;
 }

@@ -36,8 +36,6 @@ run-env: $(BINARY) $(DIFF_REF_SO)
 run: run-env
 	$(call git_commit, "run NEMU")
 	$(NEMU_EXEC)
-	$(info BINARY:$(BINARY))
-	$(info IMG:$(IMG))
 
 gdb: run-env
 	$(call git_commit, "gdb NEMU")
