@@ -128,10 +128,8 @@ $(IMAGE).elf: $(LINKAGE) $(LDSCRIPTS)
 	@echo + LD "->" $(IMAGE_REL).elf
 ifneq ($(filter $(ARCH),native),)
 	@$(CXX) -o $@ -Wl,--whole-archive $(LINKAGE) -Wl,-no-whole-archive $(LDFLAGS_CXX)
-	$(info 22222222222222222222)
 else
 	@$(LD) $(LDFLAGS) -o $@ --start-group $(LINKAGE) --end-group
-	$(info 12222222222222222222)
 endif
 
 ### Rule (archive): objects (`*.o`) -> `ARCHIVE.a` (ar)
