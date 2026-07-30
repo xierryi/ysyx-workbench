@@ -2,6 +2,9 @@
 #define VL_INCLUDE_OPT include
 #include "Vexample.cpp"
 #include "Vexample___024root__0.cpp"
+#include "Vexample__Trace__0.cpp"
 #include "Vexample___024root__Slow.cpp"
 #include "Vexample___024root__0__Slow.cpp"
 #include "Vexample__Syms__Slow.cpp"
+#include "Vexample__Trace__0__Slow.cpp"
+#include "Vexample__TraceDecls__0__Slow.cpp"
