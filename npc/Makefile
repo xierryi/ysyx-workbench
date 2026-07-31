@@ -1,5 +1,5 @@
 VERILATOR = verilator
-TOPNAME = example
+TOPNAME = top
 
 PROJ_PATH = $(shell pwd)
 
