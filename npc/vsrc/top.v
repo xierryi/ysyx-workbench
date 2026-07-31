@@ -1,2 +1,2 @@
-module example();
+module top();
 endmodule
