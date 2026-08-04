@@ -27,7 +27,13 @@ int main(int argc, char** argv) {
   Vtop* top = new Vtop{contextp};
 
   top->wen_pc = 1;
-  while(!contextp->gotFinish()) {
+  // while(!contextp->gotFinish()) {
+  //   top->inst = pmem_read(top->pc / 4);
+  //   top->clk = ~top->clk;
+  //   top->eval();
+  // }
+  for (int i = 0; i < 10; i++)
+  {
     top->inst = pmem_read(top->pc / 4);
     top->clk = ~top->clk;
     top->eval();
