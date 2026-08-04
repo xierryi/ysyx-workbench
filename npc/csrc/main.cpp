@@ -23,12 +23,12 @@ __uint32_t pmem_read(__uint32_t pc) {
 int main(int argc, char** argv) {
   VerilatedContext* contextp = new VerilatedContext;
   contextp->commandArgs(argc, argv);
-  Vtop* top = new Vtop{contextp};
+  Vtop* ysyx_20260173_topp = new Vtop{contextp};
   while(1) {
-    top->inst = pmem_read(top->pc);
-    top->eval();
+    ysyx_20260173_topp->inst = pmem_read(ysyx_20260173_topp->pc);
+    ysyx_20260173_topp->eval();
   }
-  delete top;
+  delete ysyx_20260173_top;
   delete contextp;
   return 0;
 }
