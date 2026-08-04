@@ -28,7 +28,7 @@ int main(int argc, char** argv) {
 
   top->wen_pc = 1;
   while(!contextp->gotFinish()) {
-    top->inst = pmem_read(top->pc);
+    top->inst = pmem_read(top->pc / 4);
     top->clk = ~top->clk;
     top->eval();
   }
