@@ -80,7 +80,6 @@ ysyx_26060173_EXU u3(
 );
 
 ysyx_26060173_WBU u4(
-    .clk(clk),
     .dnpc(dnpc),
     .rd(rd),
     .result(result),
