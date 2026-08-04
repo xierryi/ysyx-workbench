@@ -34,13 +34,14 @@ void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
+    vlSelfRef.top__DOT__u2__DOT__operand3 = (((- (IData)(
+                                                         (vlSelfRef.inst 
+                                                          >> 0x0000001fU))) 
+                                              << 0x0000000cU) 
+                                             | (vlSelfRef.inst 
+                                                >> 0x00000014U));
     vlSelfRef.top__DOT__u3__DOT__result = ((vlSelfRef.top__DOT__rdata1 
-                                            + (((- (IData)(
-                                                           (vlSelfRef.inst 
-                                                            >> 0x0000001fU))) 
-                                                << 0x0000000cU) 
-                                               | (vlSelfRef.inst 
-                                                  >> 0x00000014U))) 
+                                            + vlSelfRef.top__DOT__u2__DOT__operand3) 
                                            & (- (IData)((IData)(
                                                                 (0x00000013U 
                                                                  == 
@@ -118,37 +119,30 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     CData/*4:0*/ __VdlyDim0__top__DOT__u0__DOT__rf__v0;
     __VdlyDim0__top__DOT__u0__DOT__rf__v0 = 0;
     // Body
-    VL_WRITEF_NX("PC: %x\nwaddr: %x\nresult: %x\nwdata: %x\n",4
-                 , '#',32,vlSelfRef.pc, '#',5,(0x0000001fU 
-                                               & (vlSelfRef.inst 
-                                                  >> 7U))
-                 , '#',32,vlSelfRef.top__DOT__u3__DOT__result
+    VL_WRITEF_NX("PC: %x\noperand1: %x\noperand3: %x\nwdata: %x\n",4
+                 , '#',32,vlSelfRef.pc, '#',32,vlSelfRef.top__DOT__rdata1
+                 , '#',32,vlSelfRef.top__DOT__u2__DOT__operand3
                  , '#',32,vlSelfRef.top__DOT__u3__DOT__result);
     __VdlyVal__top__DOT__u0__DOT__rf__v0 = vlSelfRef.top__DOT__u3__DOT__result;
     __VdlyDim0__top__DOT__u0__DOT__rf__v0 = (0x0000001fU 
                                              & (vlSelfRef.inst 
                                                 >> 7U));
-    vlSelfRef.top__DOT__rdata1 = vlSelfRef.top__DOT__u0__DOT__rf
-        [(0x0000001fU & (vlSelfRef.inst >> 0x0000000fU))];
     if (vlSelfRef.wen_pc) {
         vlSelfRef.pc = vlSelfRef.top__DOT__u3__DOT__dnpc;
     }
+    vlSelfRef.top__DOT__rdata1 = vlSelfRef.top__DOT__u0__DOT__rf
+        [(0x0000001fU & (vlSelfRef.inst >> 0x0000000fU))];
     vlSelfRef.top__DOT__u0__DOT__rf[__VdlyDim0__top__DOT__u0__DOT__rf__v0] 
         = __VdlyVal__top__DOT__u0__DOT__rf__v0;
+    vlSelfRef.top__DOT__u3__DOT__dnpc = ((IData)(4U) 
+                                         + vlSelfRef.pc);
     vlSelfRef.top__DOT__u3__DOT__result = ((vlSelfRef.top__DOT__rdata1 
-                                            + (((- (IData)(
-                                                           (vlSelfRef.inst 
-                                                            >> 0x0000001fU))) 
-                                                << 0x0000000cU) 
-                                               | (vlSelfRef.inst 
-                                                  >> 0x00000014U))) 
+                                            + vlSelfRef.top__DOT__u2__DOT__operand3) 
                                            & (- (IData)((IData)(
                                                                 (0x00000013U 
                                                                  == 
                                                                  (0x0000707fU 
                                                                   & vlSelfRef.inst))))));
-    vlSelfRef.top__DOT__u3__DOT__dnpc = ((IData)(4U) 
-                                         + vlSelfRef.pc);
 }
 
 void Vtop___024root___eval_nba(Vtop___024root* vlSelf) {

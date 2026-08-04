@@ -98,13 +98,14 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
     // Body
     vlSelfRef.top__DOT__u3__DOT__dnpc = ((IData)(4U) 
                                          + vlSelfRef.pc);
+    vlSelfRef.top__DOT__u2__DOT__operand3 = (((- (IData)(
+                                                         (vlSelfRef.inst 
+                                                          >> 0x0000001fU))) 
+                                              << 0x0000000cU) 
+                                             | (vlSelfRef.inst 
+                                                >> 0x00000014U));
     vlSelfRef.top__DOT__u3__DOT__result = ((vlSelfRef.top__DOT__rdata1 
-                                            + (((- (IData)(
-                                                           (vlSelfRef.inst 
-                                                            >> 0x0000001fU))) 
-                                                << 0x0000000cU) 
-                                               | (vlSelfRef.inst 
-                                                  >> 0x00000014U))) 
+                                            + vlSelfRef.top__DOT__u2__DOT__operand3) 
                                            & (- (IData)((IData)(
                                                                 (0x00000013U 
                                                                  == 
@@ -186,6 +187,7 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     for (int __Vi0 = 0; __Vi0 < 32; ++__Vi0) {
         vlSelf->top__DOT__u0__DOT__rf[__Vi0] = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 12246715171773537061ull);
     }
+    vlSelf->top__DOT__u2__DOT__operand3 = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 17296880236766824348ull);
     vlSelf->top__DOT__u3__DOT__result = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 18191861765634538509ull);
     vlSelf->top__DOT__u3__DOT__dnpc = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 6483488620404914423ull);
     for (int __Vi0 = 0; __Vi0 < 1; ++__Vi0) {
