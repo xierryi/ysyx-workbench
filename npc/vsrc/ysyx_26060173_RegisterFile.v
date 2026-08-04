@@ -13,8 +13,6 @@ module ysyx_26060173_RegisterFile #(ADDR_WIDTH = 1, DATA_WIDTH = 1) (
     if (wen) rf[waddr] <= wdata;
   end
 
-  always @(posedge clk) begin
-    rdata1 <= rf[raddr1];
-    // rdata2 <= rf[raddr2];
-  end
+  assign rdata1 = rf[raddr1];
+
 endmodule
