@@ -4,8 +4,10 @@
 
 __uint32_t pmem[] = {
   0x00100093, // ADDI x1, x0, 1
-  0x00208113, // ADDI x2, x1, 2
-  0x00310193, // ADDI x3, x2, 3
+  0x00108093, // ADDI x1, x1, 1
+  0x00108093, // ADDI x1, x1, 1
+  // 0x00208113, // ADDI x2, x1, 2
+  // 0x00310193, // ADDI x3, x2, 3
 };
 
 __uint32_t pmem_read(__uint32_t pc) {
