@@ -10,18 +10,9 @@ void Vysyx_26060173_top___024root___eval_triggers_vec__act(Vysyx_26060173_top___
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
     vlSelfRef.__VactTriggered[0U] = (QData)((IData)(
-                                                    ((((IData)(vlSelfRef.clk) 
-                                                       & (~ (IData)(vlSelfRef.__Vtrigprevexpr___TOP__clk__0))) 
-                                                      << 1U) 
-                                                     | (vlSelfRef.ysyx_26060173_top__DOT__dnpc 
-                                                        != vlSelfRef.__Vtrigprevexpr___TOP__ysyx_26060173_top__DOT__dnpc__0))));
-    vlSelfRef.__Vtrigprevexpr___TOP__ysyx_26060173_top__DOT__dnpc__0 
-        = vlSelfRef.ysyx_26060173_top__DOT__dnpc;
+                                                    ((IData)(vlSelfRef.clk) 
+                                                     & (~ (IData)(vlSelfRef.__Vtrigprevexpr___TOP__clk__0)))));
     vlSelfRef.__Vtrigprevexpr___TOP__clk__0 = vlSelfRef.clk;
-    if (VL_UNLIKELY(((1U & (~ (IData)(vlSelfRef.__VactDidInit)))))) {
-        vlSelfRef.__VactDidInit = 1U;
-        vlSelfRef.__VactTriggered[0U] = (1ULL | vlSelfRef.__VactTriggered[0U]);
-    }
 }
 
 bool Vysyx_26060173_top___024root___trigger_anySet__act(const VlUnpacked<QData/*63:0*/, 1> &in) {
@@ -37,25 +28,6 @@ bool Vysyx_26060173_top___024root___trigger_anySet__act(const VlUnpacked<QData/*
         n = ((IData)(1U) + n);
     } while ((1U > n));
     return (0U);
-}
-
-void Vysyx_26060173_top___024root___act_sequent__TOP__0(Vysyx_26060173_top___024root* vlSelf) {
-    VL_DEBUG_IF(VL_DBG_MSGF("+    Vysyx_26060173_top___024root___act_sequent__TOP__0\n"); );
-    Vysyx_26060173_top__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    auto& vlSelfRef = std::ref(*vlSelf).get();
-    // Body
-    vlSelfRef.ysyx_26060173_top__DOT__dnpc = ((IData)(4U) 
-                                              + vlSelfRef.ysyx_26060173_top__DOT__dnpc);
-}
-
-void Vysyx_26060173_top___024root___eval_act(Vysyx_26060173_top___024root* vlSelf) {
-    VL_DEBUG_IF(VL_DBG_MSGF("+    Vysyx_26060173_top___024root___eval_act\n"); );
-    Vysyx_26060173_top__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    auto& vlSelfRef = std::ref(*vlSelf).get();
-    // Body
-    if ((1ULL & vlSelfRef.__VactTriggered[0U])) {
-        Vysyx_26060173_top___024root___act_sequent__TOP__0(vlSelf);
-    }
 }
 
 void Vysyx_26060173_top___024root___nba_sequent__TOP__0(Vysyx_26060173_top___024root* vlSelf) {
@@ -77,10 +49,12 @@ void Vysyx_26060173_top___024root___nba_sequent__TOP__0(Vysyx_26060173_top___024
     __VdlyDim0__ysyx_26060173_top__DOT__u2__DOT__rf__v0 
         = (0x0000001fU & (vlSelfRef.inst >> 7U));
     if (vlSelfRef.wen_pc) {
-        vlSelfRef.pc = vlSelfRef.ysyx_26060173_top__DOT__dnpc;
+        vlSelfRef.pc = vlSelfRef.ysyx_26060173_top__DOT__u3__DOT__dnpc;
     }
     vlSelfRef.ysyx_26060173_top__DOT__rdata1 = vlSelfRef.ysyx_26060173_top__DOT__u2__DOT__rf
         [(0x0000001fU & (vlSelfRef.inst >> 0x0000000fU))];
+    vlSelfRef.ysyx_26060173_top__DOT__u3__DOT__dnpc 
+        = ((IData)(4U) + vlSelfRef.pc);
     vlSelfRef.ysyx_26060173_top__DOT__u2__DOT__rf[__VdlyDim0__ysyx_26060173_top__DOT__u2__DOT__rf__v0] 
         = __VdlyVal__ysyx_26060173_top__DOT__u2__DOT__rf__v0;
 }
@@ -90,7 +64,7 @@ void Vysyx_26060173_top___024root___eval_nba(Vysyx_26060173_top___024root* vlSel
     Vysyx_26060173_top__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
-    if ((2ULL & vlSelfRef.__VnbaTriggered[0U])) {
+    if ((1ULL & vlSelfRef.__VnbaTriggered[0U])) {
         Vysyx_26060173_top___024root___nba_sequent__TOP__0(vlSelf);
     }
 }
@@ -115,8 +89,6 @@ bool Vysyx_26060173_top___024root___eval_phase__act(Vysyx_26060173_top___024root
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vysyx_26060173_top___024root___eval_phase__act\n"); );
     Vysyx_26060173_top__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
-    // Locals
-    CData/*0:0*/ __VactExecute;
     // Body
     Vysyx_26060173_top___024root___eval_triggers_vec__act(vlSelf);
 #ifdef VL_DEBUG
@@ -125,11 +97,7 @@ bool Vysyx_26060173_top___024root___eval_phase__act(Vysyx_26060173_top___024root
     }
 #endif
     Vysyx_26060173_top___024root___trigger_orInto__act_vec_vec(vlSelfRef.__VnbaTriggered, vlSelfRef.__VactTriggered);
-    __VactExecute = Vysyx_26060173_top___024root___trigger_anySet__act(vlSelfRef.__VactTriggered);
-    if (__VactExecute) {
-        Vysyx_26060173_top___024root___eval_act(vlSelf);
-    }
-    return (__VactExecute);
+    return (0U);
 }
 
 void Vysyx_26060173_top___024root___trigger_clear__act(VlUnpacked<QData/*63:0*/, 1> &out) {

@@ -5,13 +5,14 @@ module ysyx_26060173_top(
     output reg [31:0] pc
 );
 
-wire [31:0] dnpc;
+wire [31:0] d_pcreg;
 wire op_type;
 wire [4:0] rd;
 wire [4:0] rs1;
 // wire [4:0] rs2;
 wire [31:0] imm;
 
+// regfiles interfaces
 wire [4:0] waddr; 
 wire [31:0] wdata;
 // wire wen;
@@ -20,30 +21,22 @@ wire [4:0] raddr1;
 wire [31:0] rdata1;
 // wire [31:0] rdata2;
 
-ysyx_26060173_IFU u0(
-    .clk(clk), 
-    .wen(wen_pc), 
-    .dnpc(dnpc), 
-    .pc(pc)
-);
+// output operand of IDU and 
+// input operand of EXU
+wire [31:0] operand1;
+// wire [31:0] operand2;
+wire [31:0] operand3;
 
-ysyx_26060173_IDU u1(
-    .inst(inst),
-    .op_type(op_type),
-    .rd(rd),
-    .rs1(rs1),
-    // .rs2(rs2),
-    .imm(imm)
-);
+// result of EXU
+wire [31:0] result;
 
-assign raddr1 = rs1;
-// assign raddr2 = rs2;
-assign waddr = rd;
+// output of WBU 
+wire [31:0] dnpc;
 
 ysyx_26060173_RegisterFile #(
     5,
     32
-) u2(
+) u0(
     .clk(clk),
     .wdata(wdata),
     .waddr(waddr),
@@ -55,14 +48,45 @@ ysyx_26060173_RegisterFile #(
     // .rdata2(rdata2)
 );
 
+ysyx_26060173_IFU u1(
+    .clk(clk), 
+    .wen(wen_pc), 
+    .d_pcreg(d_pcreg), 
+    .pc(pc)
+);
+
+ysyx_26060173_IDU u2(
+    .inst(inst),
+    .rdata1(rdata1),
+    // .rdata2(rdata2),
+    .operand1(operand1),
+    // .operand2(operand2),
+    .operand3(operand3),
+    .op_type(op_type),
+    .rd(rd),
+    .rs1(rs1)
+    // .rs2(rs2),
+);
+
 ysyx_26060173_EXU u3(
     .op_type(op_type),
-    .rdata1(rdata1),
+    .operand1(operand1),
+    // .operand2(operand2),
+    .operand3(operand3),
     .pc(pc),
     // .rdata2(rdata2),
-    .wdata(wdata),
-    .imm(imm),
+    .result(result),
     .dnpc(dnpc)
+);
+
+ysyx_26060173_WBU u4(
+    .clk(clk),
+    .dnpc(dnpc),
+    .rd(rd),
+    .result(result),
+    .waddr(waddr),
+    .wdata(wdata),
+    .d_pcreg(d_pcreg)
 );
 
 endmodule

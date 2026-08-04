@@ -1,7 +1,7 @@
 module ysyx_26060173_IFU(
     input clk,
     input wen,
-    input [31:0] dnpc,
+    input [31:0] d_pcreg,
     output reg [31:0] pc
 );
 

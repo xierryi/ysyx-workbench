@@ -28,7 +28,7 @@ void Vysyx_26060173_top___024root__trace_chg_0_sub_0(Vysyx_26060173_top___024roo
     bufp->chgBit(oldp+1,(vlSelfRef.wen_pc));
     bufp->chgIData(oldp+2,(vlSelfRef.inst),32);
     bufp->chgIData(oldp+3,(vlSelfRef.pc),32);
-    bufp->chgIData(oldp+4,(vlSelfRef.ysyx_26060173_top__DOT__dnpc),32);
+    bufp->chgIData(oldp+4,(((IData)(4U) + vlSelfRef.pc)),32);
     bufp->chgBit(oldp+5,((IData)((0x00000013U == (0x0000707fU 
                                                   & vlSelfRef.inst)))));
     bufp->chgCData(oldp+6,((0x0000001fU & (vlSelfRef.inst 
