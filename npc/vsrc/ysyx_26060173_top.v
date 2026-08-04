@@ -33,7 +33,7 @@ ysyx_26060173_IDU u1(
     .rd(rd),
     .rs1(rs1),
     .rs2(rs2),
-    .imm(imm),
+    .imm(imm)
 );
 
 assign raddr1 = rs1;
