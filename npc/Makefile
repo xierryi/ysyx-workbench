@@ -1,5 +1,5 @@
 VERILATOR = verilator
-TOPNAME = top
+TOPNAME = ysyx_26060173_top
 
 PROJ_PATH = $(shell pwd)
 
