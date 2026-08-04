@@ -33,9 +33,7 @@ void Vysyx_26060173_top___024root__trace_chg_0_sub_0(Vysyx_26060173_top___024roo
                                                   & vlSelfRef.inst)))));
     bufp->chgCData(oldp+6,((0x0000001fU & (vlSelfRef.inst 
                                            >> 7U))),5);
-    bufp->chgCData(oldp+7,((0x0000001fU & (vlSelfRef.inst 
-                                           >> 0x0000000fU))),5);
-    bufp->chgIData(oldp+8,(((vlSelfRef.ysyx_26060173_top__DOT__rdata1 
+    bufp->chgIData(oldp+7,(((vlSelfRef.ysyx_26060173_top__DOT__rdata1 
                              + (((- (IData)((vlSelfRef.inst 
                                              >> 0x0000001fU))) 
                                  << 0x0000000cU) | 
@@ -44,6 +42,8 @@ void Vysyx_26060173_top___024root__trace_chg_0_sub_0(Vysyx_26060173_top___024roo
                                                   == 
                                                   (0x0000707fU 
                                                    & vlSelfRef.inst))))))),32);
+    bufp->chgCData(oldp+8,((0x0000001fU & (vlSelfRef.inst 
+                                           >> 0x0000000fU))),5);
     bufp->chgIData(oldp+9,(vlSelfRef.ysyx_26060173_top__DOT__rdata1),32);
     bufp->chgIData(oldp+10,((((- (IData)((vlSelfRef.inst 
                                           >> 0x0000001fU))) 

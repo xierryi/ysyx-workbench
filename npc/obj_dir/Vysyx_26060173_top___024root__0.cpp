@@ -52,7 +52,7 @@ void Vysyx_26060173_top___024root___nba_sequent__TOP__0(Vysyx_26060173_top___024
         vlSelfRef.pc = vlSelfRef.ysyx_26060173_top__DOT__u3__DOT__dnpc;
     }
     vlSelfRef.ysyx_26060173_top__DOT__rdata1 = vlSelfRef.ysyx_26060173_top__DOT__u0__DOT__rf
-        [vlSelfRef.ysyx_26060173_top__DOT__raddr1];
+        [(0x0000001fU & (vlSelfRef.inst >> 0x0000000fU))];
     vlSelfRef.ysyx_26060173_top__DOT__u3__DOT__dnpc 
         = ((IData)(4U) + vlSelfRef.pc);
     vlSelfRef.ysyx_26060173_top__DOT__u0__DOT__rf[__VdlyDim0__ysyx_26060173_top__DOT__u0__DOT__rf__v0] 

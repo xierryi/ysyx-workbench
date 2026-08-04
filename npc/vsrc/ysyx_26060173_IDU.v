@@ -19,7 +19,7 @@ module ysyx_26060173_IDU(
 );
 
 wire [4:0] rs1;
-wire [4:0] rs2;
+// wire [4:0] rs2;
 wire [31:0] imm;
 
 assign rd = inst[11:7];

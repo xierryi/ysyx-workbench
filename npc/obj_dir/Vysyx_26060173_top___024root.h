@@ -16,7 +16,8 @@ class alignas(VL_CACHE_LINE_BYTES) Vysyx_26060173_top___024root final {
     // DESIGN SPECIFIC STATE
     VL_IN8(clk,0,0);
     VL_IN8(wen_pc,0,0);
-    CData/*4:0*/ ysyx_26060173_top__DOT__raddr1;
+    CData/*4:0*/ ysyx_26060173_top__DOT__rs1;
+    CData/*4:0*/ ysyx_26060173_top__DOT__u2__DOT__rs2;
     CData/*0:0*/ __VstlFirstIteration;
     CData/*0:0*/ __VstlPhaseResult;
     CData/*0:0*/ __Vtrigprevexpr___TOP__clk__0;
