@@ -24,6 +24,8 @@ int main(int argc, char** argv) {
   VerilatedContext* contextp = new VerilatedContext;
   contextp->commandArgs(argc, argv);
   Vtop* top = new Vtop{contextp};
+
+  top->wen_pc = 1;
   while(!contextp->gotFinish()) {
     top->inst = pmem_read(top->pc);
     top->clk = ~top->clk;

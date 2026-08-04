@@ -24,26 +24,24 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buf
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
     uint32_t* const oldp VL_ATTR_UNUSED = bufp->oldp(vlSymsp->__Vm_baseCode + 0);
-    if (VL_UNLIKELY((vlSelfRef.__Vm_traceActivity[1U]))) {
-        bufp->chgIData(oldp+0,(vlSelfRef.top__DOT__pc),32);
-        bufp->chgIData(oldp+1,(((IData)(4U) + vlSelfRef.top__DOT__pc)),32);
-        bufp->chgIData(oldp+2,(vlSelfRef.top__DOT__rdata1),32);
-        Vtop___024root__trace_chg_dtype____0(vlSelf, bufp, 3, vlSelfRef.top__DOT__u0__DOT__rf);
-    }
-    bufp->chgBit(oldp+35,(vlSelfRef.clk));
-    bufp->chgBit(oldp+36,(vlSelfRef.wen_pc));
-    bufp->chgIData(oldp+37,(vlSelfRef.inst),32);
-    bufp->chgBit(oldp+38,((IData)((0x00000013U == (0x0000707fU 
-                                                   & vlSelfRef.inst)))));
-    bufp->chgCData(oldp+39,((0x0000001fU & (vlSelfRef.inst 
-                                            >> 7U))),5);
-    bufp->chgIData(oldp+40,(vlSelfRef.top__DOT__u3__DOT__result),32);
-    bufp->chgCData(oldp+41,((0x0000001fU & (vlSelfRef.inst 
-                                            >> 0x0000000fU))),5);
-    bufp->chgIData(oldp+42,((((- (IData)((vlSelfRef.inst 
+    bufp->chgBit(oldp+0,(vlSelfRef.clk));
+    bufp->chgBit(oldp+1,(vlSelfRef.wen_pc));
+    bufp->chgIData(oldp+2,(vlSelfRef.inst),32);
+    bufp->chgIData(oldp+3,(vlSelfRef.pc),32);
+    bufp->chgIData(oldp+4,(((IData)(4U) + vlSelfRef.pc)),32);
+    bufp->chgBit(oldp+5,((IData)((0x00000013U == (0x0000707fU 
+                                                  & vlSelfRef.inst)))));
+    bufp->chgCData(oldp+6,((0x0000001fU & (vlSelfRef.inst 
+                                           >> 7U))),5);
+    bufp->chgIData(oldp+7,(vlSelfRef.top__DOT__u3__DOT__result),32);
+    bufp->chgCData(oldp+8,((0x0000001fU & (vlSelfRef.inst 
+                                           >> 0x0000000fU))),5);
+    bufp->chgIData(oldp+9,(vlSelfRef.top__DOT__rdata1),32);
+    bufp->chgIData(oldp+10,((((- (IData)((vlSelfRef.inst 
                                           >> 0x0000001fU))) 
                               << 0x0000000cU) | (vlSelfRef.inst 
                                                  >> 0x00000014U))),32);
+    Vtop___024root__trace_chg_dtype____0(vlSelf, bufp, 11, vlSelfRef.top__DOT__u0__DOT__rf);
 }
 
 void Vtop___024root__trace_chg_dtype____0(Vtop___024root* vlSelf, VerilatedVcd::Buffer* bufp, uint32_t offset, const VlUnpacked<IData/*31:0*/, 32>& __VdtypeVar) {
@@ -88,10 +86,14 @@ void Vtop___024root__trace_chg_dtype____0(Vtop___024root* vlSelf, VerilatedVcd::
 
 void Vtop___024root__trace_cleanup(void* voidSelf, VerilatedVcd* /*unused*/) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root__trace_cleanup\n"); );
+    // Locals
+    VlUnpacked<CData/*0:0*/, 1> __Vm_traceActivity;
+    for (int __Vi0 = 0; __Vi0 < 1; ++__Vi0) {
+        __Vm_traceActivity[__Vi0] = 0;
+    }
     // Body
     Vtop___024root* const __restrict vlSelf VL_ATTR_UNUSED = static_cast<Vtop___024root*>(voidSelf);
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     vlSymsp->__Vm_activity = false;
-    vlSymsp->TOP.__Vm_traceActivity[0U] = 0U;
-    vlSymsp->TOP.__Vm_traceActivity[1U] = 0U;
+    __Vm_traceActivity[0U] = 0U;
 }
