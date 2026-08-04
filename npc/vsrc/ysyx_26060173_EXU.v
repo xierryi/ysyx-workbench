@@ -15,8 +15,8 @@ parameter jalr_encoded = 3'b001;
 
 wire addi_en, jalr_en;
 
-wire addi_en = (op_encoded == addi_encoded);
-wire jalr_en = (op_encoded == jalr_encoded);
+assign addi_en = (op_encoded == addi_encoded);
+assign jalr_en = (op_encoded == jalr_encoded);
 
 assign result = (operand1 + operand3) & {32{addi_en}};
 assign dnpc = (pc + 4) & {32{~jalr_en}};
