@@ -3,15 +3,12 @@
 #include "verilated.h"
 
 __uint32_t pmem[] = {
-  0x00100093, // ADDI x1, x0, 1
-  0x00208113, // ADDI x2, x1, 2
-  0x00310193, // ADDI x3, x2, 3
-  0xfff18213, // ADDI x4, x3, -1
-  0xffe20213, // ADDI x4, x4, -2
-  0x00120013, // ADDI x0, x4, 1
-  0x00100093, // ADDI x1, x0, 1
-  0x00050513, // ADDI x10, x10, 0
-  0x00000567, // JALR x10, x0, 0
+  0x01400513,
+  0x010000e7,
+  0x00c000e7,
+  0x00c00067,
+  0x00a50513,
+  0x00008067,
 };
 
 __uint32_t pmem_read(__uint32_t pc) {
