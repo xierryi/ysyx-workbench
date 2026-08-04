@@ -13,7 +13,6 @@ Vtop::Vtop(VerilatedContext* _vcontextp__, const char* _vcname__)
     , clk{vlSymsp->TOP.clk}
     , wen_pc{vlSymsp->TOP.wen_pc}
     , inst{vlSymsp->TOP.inst}
-    , pc{vlSymsp->TOP.pc}
     , rootp{&(vlSymsp->TOP)}
 {
     // Register model with the context
