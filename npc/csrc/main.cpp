@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include "Vtop.h"
+#include "verilated.h"
 
 __uint32_t pmem[] = {
   0x00100093,
@@ -9,11 +11,24 @@ __uint32_t pmem_read(__uint32_t pc) {
   return pmem[pc];
 }
 
-int main() {
+// int main() {
+//   while(1) {
+//     ysyx_20260173_top->inst = pmem_read(ysyx_20260173_top->pc);
+//     ysyx_20260173_top->eval();
+//   }
+//   printf("Hello, ysyx!\n");
+//   return 0;
+// }
+
+int main(int argc, char** argv) {
+  VerilatedContext* contextp = new VerilatedContext;
+  contextp->commandArgs(argc, argv);
+  Vtop* top = new Vtop{contextp};
   while(1) {
-    ysyx_20260173_top->inst = pmem_read(ysyx_20260173_top->pc);
-    ysyx_20260173_top->eval();
+    top->inst = pmem_read(top->pc);
+    top->eval();
   }
-  printf("Hello, ysyx!\n");
+  delete top;
+  delete contextp;
   return 0;
 }
