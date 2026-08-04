@@ -16,9 +16,9 @@ wire [4:0] waddr;
 wire [31:0] wdata;
 wire wen;
 wire [4:0] raddr1; 
-wire [4:0] raddr2; 
+// wire [4:0] raddr2; 
 wire [31:0] rdata1;
-wire [31:0] rdata2;
+// wire [31:0] rdata2;
 
 ysyx_26060173_IFU u0(
     .clk(clk), 
@@ -32,12 +32,12 @@ ysyx_26060173_IDU u1(
     .op_type(op_type),
     .rd(rd),
     .rs1(rs1),
-    .rs2(rs2),
+    // .rs2(rs2),
     .imm(imm)
 );
 
 assign raddr1 = rs1;
-assign raddr2 = rs2;
+// assign raddr2 = rs2;
 assign waddr = rd;
 
 ysyx_26060173_RegisterFile #(
@@ -49,15 +49,15 @@ ysyx_26060173_RegisterFile #(
     .waddr(waddr),
     .wen(wen),
     .raddr1(raddr1),
-    .raddr2(raddr2),
-    .rdata1(rdata1),
-    .rdata2(rdata2)
+    // .raddr2(raddr2),
+    .rdata1(rdata1)
+    // .rdata2(rdata2)
 );
 
 ysyx_26060173_EXU u3(
     .op_type(op_type),
     .rdata1(rdata1),
-    .rdata2(rdata2),
+    // .rdata2(rdata2),
     .wdata(wdata),
     .imm(imm),
     .dnpc(dnpc)
