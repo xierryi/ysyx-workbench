@@ -24,7 +24,6 @@ class alignas(VL_CACHE_LINE_BYTES) Vysyx_26060173_top___024root final {
     CData/*0:0*/ __VnbaPhaseResult;
     VL_IN(inst,31,0);
     VL_OUT(pc,31,0);
-    IData/*31:0*/ ysyx_26060173_top__DOT__imm;
     IData/*31:0*/ ysyx_26060173_top__DOT__rdata1;
     IData/*31:0*/ ysyx_26060173_top__DOT__u3__DOT__dnpc;
     IData/*31:0*/ __VactIterCount;
