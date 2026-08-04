@@ -88,8 +88,6 @@ void Vysyx_26060173_top___024root___nba_sequent__TOP__0(Vysyx_26060173_top___024
     }
     vlSelfRef.ysyx_26060173_top__DOT__rdata1 = vlSelfRef.ysyx_26060173_top__DOT__u2__DOT__rf
         [(0x0000001fU & (vlSelfRef.inst >> 0x0000000fU))];
-    vlSelfRef.ysyx_26060173_top__DOT__rdata2 = vlSelfRef.ysyx_26060173_top__DOT__u2__DOT__rf
-        [(0x0000001fU & (vlSelfRef.inst >> 0x00000014U))];
     if (__VdlySet__ysyx_26060173_top__DOT__u2__DOT__rf__v0) {
         vlSelfRef.ysyx_26060173_top__DOT__u2__DOT__rf[__VdlyDim0__ysyx_26060173_top__DOT__u2__DOT__rf__v0] 
             = __VdlyVal__ysyx_26060173_top__DOT__u2__DOT__rf__v0;
@@ -103,7 +101,6 @@ void Vysyx_26060173_top___024root___eval_nba(Vysyx_26060173_top___024root* vlSel
     // Body
     if ((2ULL & vlSelfRef.__VnbaTriggered[0U])) {
         Vysyx_26060173_top___024root___nba_sequent__TOP__0(vlSelf);
-        vlSelfRef.__Vm_traceActivity[1U] = 1U;
     }
 }
 

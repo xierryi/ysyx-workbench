@@ -24,37 +24,34 @@ void Vysyx_26060173_top___024root__trace_chg_0_sub_0(Vysyx_26060173_top___024roo
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
     uint32_t* const oldp VL_ATTR_UNUSED = bufp->oldp(vlSymsp->__Vm_baseCode + 0);
-    if (VL_UNLIKELY((vlSelfRef.__Vm_traceActivity[1U]))) {
-        bufp->chgIData(oldp+0,(vlSelfRef.ysyx_26060173_top__DOT__rdata1),32);
-        bufp->chgIData(oldp+1,(vlSelfRef.ysyx_26060173_top__DOT__rdata2),32);
-        Vysyx_26060173_top___024root__trace_chg_dtype____0(vlSelf, bufp, 2, vlSelfRef.ysyx_26060173_top__DOT__u2__DOT__rf);
-    }
-    bufp->chgBit(oldp+34,(vlSelfRef.clk));
-    bufp->chgBit(oldp+35,(vlSelfRef.wen_pc));
-    bufp->chgIData(oldp+36,(vlSelfRef.inst),32);
-    bufp->chgIData(oldp+37,(vlSelfRef.pc),32);
-    bufp->chgIData(oldp+38,(vlSelfRef.ysyx_26060173_top__DOT__dnpc),32);
-    bufp->chgBit(oldp+39,((IData)((0x00000013U == (0x0000707fU 
-                                                   & vlSelfRef.inst)))));
-    bufp->chgCData(oldp+40,((0x0000001fU & (vlSelfRef.inst 
-                                            >> 7U))),5);
-    bufp->chgCData(oldp+41,((0x0000001fU & (vlSelfRef.inst 
-                                            >> 0x0000000fU))),5);
-    bufp->chgCData(oldp+42,((0x0000001fU & (vlSelfRef.inst 
+    bufp->chgBit(oldp+0,(vlSelfRef.clk));
+    bufp->chgBit(oldp+1,(vlSelfRef.wen_pc));
+    bufp->chgIData(oldp+2,(vlSelfRef.inst),32);
+    bufp->chgIData(oldp+3,(vlSelfRef.pc),32);
+    bufp->chgIData(oldp+4,(vlSelfRef.ysyx_26060173_top__DOT__dnpc),32);
+    bufp->chgBit(oldp+5,((IData)((0x00000013U == (0x0000707fU 
+                                                  & vlSelfRef.inst)))));
+    bufp->chgCData(oldp+6,((0x0000001fU & (vlSelfRef.inst 
+                                           >> 7U))),5);
+    bufp->chgCData(oldp+7,((0x0000001fU & (vlSelfRef.inst 
+                                           >> 0x0000000fU))),5);
+    bufp->chgIData(oldp+8,((((- (IData)((vlSelfRef.inst 
+                                         >> 0x0000001fU))) 
+                             << 0x0000000cU) | (vlSelfRef.inst 
+                                                >> 0x00000014U))),32);
+    bufp->chgIData(oldp+9,(((vlSelfRef.ysyx_26060173_top__DOT__rdata1 
+                             + (((- (IData)((vlSelfRef.inst 
+                                             >> 0x0000001fU))) 
+                                 << 0x0000000cU) | 
+                                (vlSelfRef.inst >> 0x00000014U))) 
+                            & (- (IData)((IData)((0x00000013U 
+                                                  == 
+                                                  (0x0000707fU 
+                                                   & vlSelfRef.inst))))))),32);
+    bufp->chgIData(oldp+10,(vlSelfRef.ysyx_26060173_top__DOT__rdata1),32);
+    bufp->chgCData(oldp+11,((0x0000001fU & (vlSelfRef.inst 
                                             >> 0x00000014U))),5);
-    bufp->chgIData(oldp+43,((((- (IData)((vlSelfRef.inst 
-                                          >> 0x0000001fU))) 
-                              << 0x0000000cU) | (vlSelfRef.inst 
-                                                 >> 0x00000014U))),32);
-    bufp->chgIData(oldp+44,(((vlSelfRef.ysyx_26060173_top__DOT__rdata1 
-                              + (((- (IData)((vlSelfRef.inst 
-                                              >> 0x0000001fU))) 
-                                  << 0x0000000cU) | 
-                                 (vlSelfRef.inst >> 0x00000014U))) 
-                             & (- (IData)((IData)((0x00000013U 
-                                                   == 
-                                                   (0x0000707fU 
-                                                    & vlSelfRef.inst))))))),32);
+    Vysyx_26060173_top___024root__trace_chg_dtype____0(vlSelf, bufp, 12, vlSelfRef.ysyx_26060173_top__DOT__u2__DOT__rf);
 }
 
 void Vysyx_26060173_top___024root__trace_chg_dtype____0(Vysyx_26060173_top___024root* vlSelf, VerilatedVcd::Buffer* bufp, uint32_t offset, const VlUnpacked<IData/*31:0*/, 32>& __VdtypeVar) {
@@ -99,10 +96,14 @@ void Vysyx_26060173_top___024root__trace_chg_dtype____0(Vysyx_26060173_top___024
 
 void Vysyx_26060173_top___024root__trace_cleanup(void* voidSelf, VerilatedVcd* /*unused*/) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vysyx_26060173_top___024root__trace_cleanup\n"); );
+    // Locals
+    VlUnpacked<CData/*0:0*/, 1> __Vm_traceActivity;
+    for (int __Vi0 = 0; __Vi0 < 1; ++__Vi0) {
+        __Vm_traceActivity[__Vi0] = 0;
+    }
     // Body
     Vysyx_26060173_top___024root* const __restrict vlSelf VL_ATTR_UNUSED = static_cast<Vysyx_26060173_top___024root*>(voidSelf);
     Vysyx_26060173_top__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     vlSymsp->__Vm_activity = false;
-    vlSymsp->TOP.__Vm_traceActivity[0U] = 0U;
-    vlSymsp->TOP.__Vm_traceActivity[1U] = 0U;
+    __Vm_traceActivity[0U] = 0U;
 }

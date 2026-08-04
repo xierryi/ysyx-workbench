@@ -16,6 +16,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vysyx_26060173_top___024root final {
     // DESIGN SPECIFIC STATE
     VL_IN8(clk,0,0);
     VL_IN8(wen_pc,0,0);
+    CData/*4:0*/ ysyx_26060173_top__DOT__rs2;
     CData/*0:0*/ ysyx_26060173_top__DOT__wen;
     CData/*0:0*/ __VstlDidInit;
     CData/*0:0*/ __VstlFirstIteration;
@@ -28,14 +29,13 @@ class alignas(VL_CACHE_LINE_BYTES) Vysyx_26060173_top___024root final {
     VL_OUT(pc,31,0);
     IData/*31:0*/ ysyx_26060173_top__DOT__dnpc;
     IData/*31:0*/ ysyx_26060173_top__DOT__rdata1;
-    IData/*31:0*/ ysyx_26060173_top__DOT__rdata2;
+    IData/*31:0*/ ysyx_26060173_top__DOT__u3__DOT__rdata2;
     IData/*31:0*/ __Vtrigprevexpr___TOP__ysyx_26060173_top__DOT__dnpc__0;
     IData/*31:0*/ __VactIterCount;
     VlUnpacked<IData/*31:0*/, 32> ysyx_26060173_top__DOT__u2__DOT__rf;
     VlUnpacked<QData/*63:0*/, 2> __VstlTriggered;
     VlUnpacked<QData/*63:0*/, 1> __VactTriggered;
     VlUnpacked<QData/*63:0*/, 1> __VnbaTriggered;
-    VlUnpacked<CData/*0:0*/, 2> __Vm_traceActivity;
 
     // INTERNAL VARIABLES
     Vysyx_26060173_top__Syms* vlSymsp;
