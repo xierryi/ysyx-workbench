@@ -41,8 +41,8 @@ assign raddr2 = rs2;
 assign waddr = rd;
 
 ysyx_26060173_RegisterFile #(
-    ADDR_WIDTH = 5,
-    DATA_WIDTH = 32
+    5,
+    32
 ) u2(
     .clk(clk),
     .wdata(wdata),
