@@ -35,28 +35,28 @@ void Vysyx_26060173_top___024root___nba_sequent__TOP__0(Vysyx_26060173_top___024
     Vysyx_26060173_top__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Locals
-    IData/*31:0*/ __VdlyVal__ysyx_26060173_top__DOT__u2__DOT__rf__v0;
-    __VdlyVal__ysyx_26060173_top__DOT__u2__DOT__rf__v0 = 0;
-    CData/*4:0*/ __VdlyDim0__ysyx_26060173_top__DOT__u2__DOT__rf__v0;
-    __VdlyDim0__ysyx_26060173_top__DOT__u2__DOT__rf__v0 = 0;
+    IData/*31:0*/ __VdlyVal__ysyx_26060173_top__DOT__u0__DOT__rf__v0;
+    __VdlyVal__ysyx_26060173_top__DOT__u0__DOT__rf__v0 = 0;
+    CData/*4:0*/ __VdlyDim0__ysyx_26060173_top__DOT__u0__DOT__rf__v0;
+    __VdlyDim0__ysyx_26060173_top__DOT__u0__DOT__rf__v0 = 0;
     // Body
-    __VdlyVal__ysyx_26060173_top__DOT__u2__DOT__rf__v0 
+    __VdlyVal__ysyx_26060173_top__DOT__u0__DOT__rf__v0 
         = ((vlSelfRef.ysyx_26060173_top__DOT__rdata1 
             + (((- (IData)((vlSelfRef.inst >> 0x0000001fU))) 
                 << 0x0000000cU) | (vlSelfRef.inst >> 0x00000014U))) 
            & (- (IData)((IData)((0x00000013U == (0x0000707fU 
                                                  & vlSelfRef.inst))))));
-    __VdlyDim0__ysyx_26060173_top__DOT__u2__DOT__rf__v0 
+    __VdlyDim0__ysyx_26060173_top__DOT__u0__DOT__rf__v0 
         = (0x0000001fU & (vlSelfRef.inst >> 7U));
     if (vlSelfRef.wen_pc) {
         vlSelfRef.pc = vlSelfRef.ysyx_26060173_top__DOT__u3__DOT__dnpc;
     }
-    vlSelfRef.ysyx_26060173_top__DOT__rdata1 = vlSelfRef.ysyx_26060173_top__DOT__u2__DOT__rf
-        [(0x0000001fU & (vlSelfRef.inst >> 0x0000000fU))];
+    vlSelfRef.ysyx_26060173_top__DOT__rdata1 = vlSelfRef.ysyx_26060173_top__DOT__u0__DOT__rf
+        [vlSelfRef.ysyx_26060173_top__DOT__raddr1];
     vlSelfRef.ysyx_26060173_top__DOT__u3__DOT__dnpc 
         = ((IData)(4U) + vlSelfRef.pc);
-    vlSelfRef.ysyx_26060173_top__DOT__u2__DOT__rf[__VdlyDim0__ysyx_26060173_top__DOT__u2__DOT__rf__v0] 
-        = __VdlyVal__ysyx_26060173_top__DOT__u2__DOT__rf__v0;
+    vlSelfRef.ysyx_26060173_top__DOT__u0__DOT__rf[__VdlyDim0__ysyx_26060173_top__DOT__u0__DOT__rf__v0] 
+        = __VdlyVal__ysyx_26060173_top__DOT__u0__DOT__rf__v0;
 }
 
 void Vysyx_26060173_top___024root___eval_nba(Vysyx_26060173_top___024root* vlSelf) {

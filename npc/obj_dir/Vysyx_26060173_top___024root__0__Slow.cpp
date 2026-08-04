@@ -155,9 +155,11 @@ VL_ATTR_COLD void Vysyx_26060173_top___024root___ctor_var_reset(Vysyx_26060173_t
     vlSelf->wen_pc = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 18226285444263916044ull);
     vlSelf->inst = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 9812503827101699671ull);
     vlSelf->pc = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 4211327832146562899ull);
+    vlSelf->ysyx_26060173_top__DOT__imm = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 15675611678602838374ull);
+    vlSelf->ysyx_26060173_top__DOT__raddr1 = VL_SCOPED_RAND_RESET_I(5, __VscopeHash, 13329791336260488943ull);
     vlSelf->ysyx_26060173_top__DOT__rdata1 = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 8791192529551916619ull);
     for (int __Vi0 = 0; __Vi0 < 32; ++__Vi0) {
-        vlSelf->ysyx_26060173_top__DOT__u2__DOT__rf[__Vi0] = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 14650984979921395622ull);
+        vlSelf->ysyx_26060173_top__DOT__u0__DOT__rf[__Vi0] = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 6561481144131190688ull);
     }
     vlSelf->ysyx_26060173_top__DOT__u3__DOT__dnpc = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 11015411571742981377ull);
     for (int __Vi0 = 0; __Vi0 < 1; ++__Vi0) {
