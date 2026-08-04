@@ -166,7 +166,6 @@ VL_ATTR_COLD void Vysyx_26060173_top___024root___ctor_var_reset(Vysyx_26060173_t
     vlSelf->inst = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 9812503827101699671ull);
     vlSelf->pc = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 4211327832146562899ull);
     vlSelf->ysyx_26060173_top__DOT__dnpc = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 11372658351095523139ull);
-    vlSelf->ysyx_26060173_top__DOT__wen = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 10647793352023534906ull);
     vlSelf->ysyx_26060173_top__DOT__rdata1 = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 8791192529551916619ull);
     for (int __Vi0 = 0; __Vi0 < 32; ++__Vi0) {
         vlSelf->ysyx_26060173_top__DOT__u2__DOT__rf[__Vi0] = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 14650984979921395622ull);
