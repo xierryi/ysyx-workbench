@@ -5,7 +5,7 @@ module ysyx_26060173_IFU(
     output reg [31:0] pc
 );
 
-ysyx_26060173_PCRegister #(DATA_WIDTH = 32) u0(
+ysyx_26060173_PCRegister #(32) u0(
     .clk(clk),
     .wen(wen),
     .dnpc(dnpc),
