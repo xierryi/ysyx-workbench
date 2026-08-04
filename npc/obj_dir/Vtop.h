@@ -29,6 +29,10 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop VL_NOT_FINAL : public VerilatedModel {
     // PORTS
     // The application code writes and reads these signals to
     // propagate new values into/out from the Verilated model.
+    VL_IN8(&clk,0,0);
+    VL_IN8(&wen_pc,0,0);
+    VL_IN(&inst,31,0);
+    VL_OUT(&pc,31,0);
 
     // CELLS
     // Public to allow access to /* verilator public */ items.

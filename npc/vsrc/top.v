@@ -87,4 +87,10 @@ ysyx_26060173_WBU u4(
     .d_pcreg(d_pcreg)
 );
 
+always @(posedge clk) begin
+    $display("PC: %x", PC);
+    $display("waddr: %x", waddr);
+    $display("wdata: %x", wdata);
+end
+
 endmodule
