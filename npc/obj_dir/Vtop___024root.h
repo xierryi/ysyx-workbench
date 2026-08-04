@@ -16,6 +16,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     // DESIGN SPECIFIC STATE
     VL_IN8(clk,0,0);
     VL_IN8(wen_pc,0,0);
+    CData/*0:0*/ top__DOT__u3__DOT__jalr_en;
     CData/*0:0*/ __VstlFirstIteration;
     CData/*0:0*/ __VstlPhaseResult;
     CData/*0:0*/ __VicoFirstIteration;
@@ -25,16 +26,16 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     CData/*0:0*/ __VnbaPhaseResult;
     VL_IN(inst,31,0);
     VL_OUT(pc,31,0);
+    IData/*31:0*/ top__DOT__result;
+    IData/*31:0*/ top__DOT__dnpc;
     IData/*31:0*/ top__DOT__u2__DOT__operand3;
-    IData/*31:0*/ top__DOT__u3__DOT__result;
-    IData/*31:0*/ top__DOT__u3__DOT__dnpc;
     IData/*31:0*/ __VactIterCount;
     VlUnpacked<IData/*31:0*/, 32> top__DOT__u0__DOT__rf;
     VlUnpacked<QData/*63:0*/, 1> __VstlTriggered;
     VlUnpacked<QData/*63:0*/, 1> __VicoTriggered;
     VlUnpacked<QData/*63:0*/, 1> __VactTriggered;
     VlUnpacked<QData/*63:0*/, 1> __VnbaTriggered;
-    VlUnpacked<CData/*0:0*/, 2> __Vm_traceActivity;
+    VlUnpacked<CData/*0:0*/, 3> __Vm_traceActivity;
 
     // INTERNAL VARIABLES
     Vtop__Syms* vlSymsp;

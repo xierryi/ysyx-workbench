@@ -18,10 +18,10 @@ wire addi_en, jalr_en;
 assign addi_en = (op_encoded == addi_encoded);
 assign jalr_en = (op_encoded == jalr_encoded);
 
-assign result = (operand1 + operand3) & {32{addi_en}};
-assign dnpc = (pc + 4) & {32{~jalr_en}};
+assign result = (operand1 + operand3) & {32{addi_en}} |
+                (pc + 4) & {32{jalr_en}};
 
-assign result = (pc + 4) & {32{jalr_en}};
-assign dnpc = ((operand1 + operand3) & 32'hFFFFFFFE) & {32{jalr_en}};
+assign dnpc = (pc + 4) & {32{~jalr_en}} |
+              ((operand1 + operand3) & 32'hFFFFFFFE) & {32{jalr_en}};
 
 endmodule
