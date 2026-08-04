@@ -8,7 +8,7 @@ module ysyx_26060173_IFU(
 ysyx_26060173_PCRegister #(32) u0(
     .clk(clk),
     .wen(wen),
-    .dnpc(dnpc),
+    .d_pcreg(d_pcreg),
     .pc(pc)
 );
 
