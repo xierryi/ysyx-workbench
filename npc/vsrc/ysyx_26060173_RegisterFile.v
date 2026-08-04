@@ -12,7 +12,7 @@ module ysyx_26060173_RegisterFile #(ADDR_WIDTH = 1, DATA_WIDTH = 1) (
   always @(posedge clk) begin
     if (wen) 
       begin
-        if(waddr) rf[waddr] <= wdata;
+        if(waddr != 0) rf[waddr] <= wdata;
       end
   end
 

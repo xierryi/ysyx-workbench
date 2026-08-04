@@ -121,7 +121,10 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     __VdlyVal__top__DOT__u0__DOT__rf__v0 = 0;
     CData/*4:0*/ __VdlyDim0__top__DOT__u0__DOT__rf__v0;
     __VdlyDim0__top__DOT__u0__DOT__rf__v0 = 0;
+    CData/*0:0*/ __VdlySet__top__DOT__u0__DOT__rf__v0;
+    __VdlySet__top__DOT__u0__DOT__rf__v0 = 0;
     // Body
+    __VdlySet__top__DOT__u0__DOT__rf__v0 = 0U;
     VL_WRITEF_NX("PC: %x\nrdata1: %x\nraddr1: %x\noperand3: %x\nwaddr: %x\nwdata: %x\n   \n",6
                  , '#',32,vlSelfRef.pc, '#',32,vlSelfRef.top__DOT__u0__DOT__rf
                  [(0x0000001fU & (vlSelfRef.inst >> 0x0000000fU))]
@@ -130,12 +133,17 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                  , '#',32,vlSelfRef.top__DOT__u2__DOT__operand3
                  , '#',5,(0x0000001fU & (vlSelfRef.inst 
                                          >> 7U)), '#',32,vlSelfRef.top__DOT__u3__DOT__result);
-    __VdlyVal__top__DOT__u0__DOT__rf__v0 = vlSelfRef.top__DOT__u3__DOT__result;
-    __VdlyDim0__top__DOT__u0__DOT__rf__v0 = (0x0000001fU 
-                                             & (vlSelfRef.inst 
-                                                >> 7U));
-    vlSelfRef.top__DOT__u0__DOT__rf[__VdlyDim0__top__DOT__u0__DOT__rf__v0] 
-        = __VdlyVal__top__DOT__u0__DOT__rf__v0;
+    if ((0U != (0x0000001fU & (vlSelfRef.inst >> 7U)))) {
+        __VdlyVal__top__DOT__u0__DOT__rf__v0 = vlSelfRef.top__DOT__u3__DOT__result;
+        __VdlyDim0__top__DOT__u0__DOT__rf__v0 = (0x0000001fU 
+                                                 & (vlSelfRef.inst 
+                                                    >> 7U));
+        __VdlySet__top__DOT__u0__DOT__rf__v0 = 1U;
+    }
+    if (__VdlySet__top__DOT__u0__DOT__rf__v0) {
+        vlSelfRef.top__DOT__u0__DOT__rf[__VdlyDim0__top__DOT__u0__DOT__rf__v0] 
+            = __VdlyVal__top__DOT__u0__DOT__rf__v0;
+    }
     if (vlSelfRef.wen_pc) {
         vlSelfRef.pc = vlSelfRef.top__DOT__u3__DOT__dnpc;
     }
@@ -160,6 +168,7 @@ void Vtop___024root___eval_nba(Vtop___024root* vlSelf) {
     // Body
     if ((1ULL & vlSelfRef.__VnbaTriggered[0U])) {
         Vtop___024root___nba_sequent__TOP__0(vlSelf);
+        vlSelfRef.__Vm_traceActivity[1U] = 1U;
     }
 }
 
