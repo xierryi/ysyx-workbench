@@ -2,7 +2,7 @@ module ysyx_26060173_top(
     input clk,
     input wen_pc,
     input [31:0] inst,
-    output pc
+    output [31:0] pc
 );
 
 wire [31:0] dnpc;
