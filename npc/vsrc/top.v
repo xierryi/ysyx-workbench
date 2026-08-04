@@ -1,9 +1,12 @@
 module top(
     input clk,
     input wen_pc,
-    input [31:0] inst,
-    output reg [31:0] pc
+    input [31:0] inst
+    // output reg [31:0] pc
 );
+
+
+reg [31:0] pc;
 
 wire [31:0] d_pcreg;
 wire op_type;
