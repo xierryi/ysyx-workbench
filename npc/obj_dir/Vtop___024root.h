@@ -16,7 +16,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     // DESIGN SPECIFIC STATE
     VL_IN8(clk,0,0);
     VL_IN8(wen_pc,0,0);
-    CData/*0:0*/ top__DOT__u3__DOT__jalr_en;
+    CData/*2:0*/ top__DOT__u2__DOT__op_encoded;
     CData/*0:0*/ __VstlFirstIteration;
     CData/*0:0*/ __VstlPhaseResult;
     CData/*0:0*/ __VicoFirstIteration;
