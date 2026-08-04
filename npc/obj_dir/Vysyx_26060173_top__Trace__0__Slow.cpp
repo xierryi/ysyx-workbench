@@ -70,7 +70,6 @@ VL_ATTR_COLD void Vysyx_26060173_top___024root__trace_init_sub__TOP__0(Vysyx_260
     VL_TRACE_DECL_BIT(tracep,c+5,0,"op_type",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC);
     VL_TRACE_DECL_BUS(tracep,c+6,0,"rd",-1, VerilatedTraceSigDirection::OUTPUT, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, 4,0);
     VL_TRACE_DECL_BUS(tracep,c+8,0,"rs1",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, 4,0);
-    VL_TRACE_DECL_BUS(tracep,c+47,0,"rs2",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, 4,0);
     VL_TRACE_DECL_BUS(tracep,c+10,0,"imm",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, 31,0);
     VL_TRACE_POP_PREFIX(tracep);
     VL_TRACE_PUSH_PREFIX(tracep, "u3", VerilatedTracePrefixType::SCOPE_MODULE, 0, 0);
@@ -158,7 +157,6 @@ VL_ATTR_COLD void Vysyx_26060173_top___024root__trace_const_0_sub_0(Vysyx_260601
     bufp->fullIData(oldp+44,(5U),32);
     bufp->fullIData(oldp+45,(0x00000020U),32);
     bufp->fullBit(oldp+46,(1U));
-    bufp->fullCData(oldp+47,(vlSelfRef.ysyx_26060173_top__DOT__u2__DOT__rs2),5);
 }
 
 VL_ATTR_COLD void Vysyx_26060173_top___024root__trace_full_0_sub_0(Vysyx_26060173_top___024root* vlSelf, VerilatedVcd::Buffer* bufp);

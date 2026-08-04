@@ -8,7 +8,6 @@ module ysyx_26060173_top(
 wire [31:0] d_pcreg;
 wire op_type;
 wire [4:0] rd;
-wire [4:0] rs1;
 // wire [4:0] rs2;
 
 // regfiles interfaces
