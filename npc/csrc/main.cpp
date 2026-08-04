@@ -8,7 +8,7 @@ __uint32_t pmem[] = {
   0x00310193, // ADDI x3, x2, 3
   0xfff18213, // ADDI x4, x3, -1
   0xffe20213, // ADDI x4, x4, -2
-  0x00120093, // ADDI x0, x4, 1
+  0x00120013, // ADDI x0, x4, 1
   0x00100093, // ADDI x1, x0, 1
 };
 
