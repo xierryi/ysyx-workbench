@@ -8,7 +8,7 @@ module ysyx_26060173_EXU(
 
 );
 
-assign wdata = (radata1 + imm) & {32{op_type}};
+assign wdata = (rdata1 + imm) & {32{op_type}};
 assign dnpc = dnpc + 4;
 
 endmodule
