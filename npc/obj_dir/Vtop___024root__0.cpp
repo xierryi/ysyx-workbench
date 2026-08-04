@@ -119,8 +119,10 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     CData/*4:0*/ __VdlyDim0__top__DOT__u0__DOT__rf__v0;
     __VdlyDim0__top__DOT__u0__DOT__rf__v0 = 0;
     // Body
-    VL_WRITEF_NX("PC: %x\noperand1: %x\noperand3: %x\nwdata: %x\n",4
+    VL_WRITEF_NX("PC: %x\noperand1: %x\nraddr1: %x\noperand3: %x\nwdata: %x\n",5
                  , '#',32,vlSelfRef.pc, '#',32,vlSelfRef.top__DOT__rdata1
+                 , '#',5,(0x0000001fU & (vlSelfRef.inst 
+                                         >> 0x0000000fU))
                  , '#',32,vlSelfRef.top__DOT__u2__DOT__operand3
                  , '#',32,vlSelfRef.top__DOT__u3__DOT__result);
     __VdlyVal__top__DOT__u0__DOT__rf__v0 = vlSelfRef.top__DOT__u3__DOT__result;

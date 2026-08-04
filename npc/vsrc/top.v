@@ -92,6 +92,7 @@ always @(posedge clk) begin
     $display("operand1: %x", operand1);
     $display("raddr1: %x", raddr1);
     $display("operand3: %x", operand3);
+    $display("waddr: %x", waddr);
     $display("wdata: %x", wdata);
 end
 
