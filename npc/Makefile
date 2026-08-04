@@ -40,4 +40,10 @@ sim:
 	@echo "--RUN----------------------"
 	obj_dir/Vexample
 
+clean:
+	rm -rf obj_dir/
+
 include ../Makefile
+
+.PHONY: clean
+
