@@ -49,9 +49,7 @@ void Vysyx_26060173_top___024root__trace_chg_0_sub_0(Vysyx_26060173_top___024roo
                                                   (0x0000707fU 
                                                    & vlSelfRef.inst))))))),32);
     bufp->chgIData(oldp+10,(vlSelfRef.ysyx_26060173_top__DOT__rdata1),32);
-    bufp->chgCData(oldp+11,((0x0000001fU & (vlSelfRef.inst 
-                                            >> 0x00000014U))),5);
-    Vysyx_26060173_top___024root__trace_chg_dtype____0(vlSelf, bufp, 12, vlSelfRef.ysyx_26060173_top__DOT__u2__DOT__rf);
+    Vysyx_26060173_top___024root__trace_chg_dtype____0(vlSelf, bufp, 11, vlSelfRef.ysyx_26060173_top__DOT__u2__DOT__rf);
 }
 
 void Vysyx_26060173_top___024root__trace_chg_dtype____0(Vysyx_26060173_top___024root* vlSelf, VerilatedVcd::Buffer* bufp, uint32_t offset, const VlUnpacked<IData/*31:0*/, 32>& __VdtypeVar) {
