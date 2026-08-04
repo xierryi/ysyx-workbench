@@ -89,7 +89,7 @@ ysyx_26060173_WBU u4(
 
 always @(posedge clk) begin
     $display("PC: %x", pc);
-    $display("operand1: %x", operand1);
+    $display("rdata1: %x", rdata1);
     $display("raddr1: %x", raddr1);
     $display("operand3: %x", operand3);
     $display("waddr: %x", waddr);
