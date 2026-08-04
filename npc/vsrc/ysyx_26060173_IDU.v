@@ -30,8 +30,8 @@ assign rs1 = inst[19:15];
 // assign rs2 = inst[24:20];
 assign imm = {{20{inst[31]}}, inst[31:20]};
 
-assign op_encoded = (inst[14:12] == 0) && (inst[6:0] == 7'b0010011) && addi_encoded ||
-                    (inst[14:12] == 0) && (inst[6:0] == 7'b1100111) && jalr_encoded;
+assign op_encoded = {3{(inst[14:12] == 0) && (inst[6:0] == 7'b0010011)}} & addi_encoded |
+                    {3{(inst[14:12] == 0) && (inst[6:0] == 7'b1100111)}} & jalr_encoded;
 
 assign raddr1 = rs1;
 assign operand1 = rdata1;
