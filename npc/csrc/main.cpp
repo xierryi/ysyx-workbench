@@ -26,6 +26,7 @@ int main(int argc, char** argv) {
   Vtop* top = new Vtop{contextp};
   while(!contextp->gotFinish()) {
     top->inst = pmem_read(top->pc);
+    top->clk = ~top->clk;
     top->eval();
   }
   delete top;

@@ -88,7 +88,7 @@ ysyx_26060173_WBU u4(
 );
 
 always @(posedge clk) begin
-    $display("PC: %x", PC);
+    $display("PC: %x", pc);
     $display("waddr: %x", waddr);
     $display("wdata: %x", wdata);
 end
