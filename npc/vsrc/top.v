@@ -1,4 +1,4 @@
-module ysyx_26060173_top(
+module top(
     input clk,
     input wen_pc,
     input [31:0] inst,
