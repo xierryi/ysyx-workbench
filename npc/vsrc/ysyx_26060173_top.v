@@ -58,12 +58,13 @@ ysyx_26060173_IDU u2(
     .inst(inst),
     .rdata1(rdata1),
     // .rdata2(rdata2),
+    .raddr1(raddr1),
+    // .raddr2(raddr2),
     .operand1(operand1),
     // .operand2(operand2),
     .operand3(operand3),
     .op_type(op_type),
-    .rd(rd),
-    .rs1(rs1)
+    .rd(rd)
     // .rs2(rs2),
 );
 
