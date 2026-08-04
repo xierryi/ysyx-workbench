@@ -2,7 +2,7 @@ module ysyx_26060173_top(
     input clk,
     input wen_pc,
     input [31:0] inst,
-    output [31:0] pc
+    output reg [31:0] pc
 );
 
 wire [31:0] dnpc;
@@ -58,6 +58,7 @@ ysyx_26060173_RegisterFile #(
 ysyx_26060173_EXU u3(
     .op_type(op_type),
     .rdata1(rdata1),
+    .pc(pc),
     // .rdata2(rdata2),
     .wdata(wdata),
     .imm(imm),
