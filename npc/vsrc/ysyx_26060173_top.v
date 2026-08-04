@@ -9,7 +9,7 @@ wire [31:0] dnpc;
 wire op_type;
 wire [4:0] rd;
 wire [4:0] rs1;
-wire [4:0] rs2;
+// wire [4:0] rs2;
 wire [31:0] imm;
 
 wire [4:0] waddr; 
