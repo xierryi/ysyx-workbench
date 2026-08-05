@@ -37,10 +37,10 @@ assign dnpc = (pc + 4) & {32{~jalr_en}}
 //   npc_trap(pc);
 // end
 
-import "DPI-C" function void add (input int a, input int b);
+import "DPI-C" function void add (input int a);
 always @(posedge clk) begin
     if(op_encoded != ebreak_encoded) begin
-        add(pc,1);
+        add(pc);
     end
 end
 
