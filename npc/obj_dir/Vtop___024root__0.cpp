@@ -161,7 +161,9 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     CData/*0:0*/ __VdlySet__top__DOT__u0__DOT__rf__v0;
     __VdlySet__top__DOT__u0__DOT__rf__v0 = 0;
     // Body
-    Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__add_TOP(1U, 2U);
+    if ((8U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))) {
+        Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__add_TOP(1U, 2U);
+    }
     __VdlySet__top__DOT__u0__DOT__rf__v0 = 0U;
     VL_WRITEF_NX("PC: %x\nrdata1: %x\nraddr1: %x\noperand3: %x\nwaddr: %x\nwdata: %x\n   \n",6
                  , '#',32,vlSelfRef.pc, '#',32,vlSelfRef.top__DOT__u0__DOT__rf
