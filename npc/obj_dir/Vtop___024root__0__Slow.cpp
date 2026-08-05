@@ -31,8 +31,8 @@ VL_ATTR_COLD void Vtop___024root___eval_initial__TOP(Vtop___024root* vlSelf) {
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
-    vlSelfRef.top__DOT__u0__DOT__rf[0U] = 0U;
     Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__add_TOP(1U, 2U);
+    vlSelfRef.top__DOT__u0__DOT__rf[0U] = 0U;
 }
 
 VL_ATTR_COLD void Vtop___024root___eval_final(Vtop___024root* vlSelf) {
