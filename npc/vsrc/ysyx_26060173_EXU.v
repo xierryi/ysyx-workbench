@@ -33,7 +33,7 @@ assign dnpc = (pc + 4) & {32{~jalr_en}}
 import "DPI-C" function void npc_trap();
 
 initial begin
-  npc_trap(ebreak_en);
+  npc_trap();
 end
 
 endmodule
