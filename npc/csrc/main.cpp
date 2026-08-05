@@ -3,7 +3,9 @@
 #include "verilated.h"
 #include "svdpi.h"
 #include "Vtop__Dpi.h"
-int add(int a, int b) { return a+b; }
+
+void npc_trap(bool en) { if(en) top->final; }
+
 __uint32_t pmem[] = {
   0x01400513,
   0x010000e7,

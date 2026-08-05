@@ -28,4 +28,12 @@ assign result = (operand1 + operand3) & {32{addi_en}}
 assign dnpc = (pc + 4) & {32{~jalr_en}}
             | ((operand1 + operand3) & 32'hFFFFFFFE) & {32{jalr_en}};
 
+
+
+import "DPI-C" function void npc_trap (bool en);
+
+initial begin
+  npc_trap(ebreak_en);
+end
+
 endmodule
