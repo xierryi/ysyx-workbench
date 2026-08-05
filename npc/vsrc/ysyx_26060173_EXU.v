@@ -39,7 +39,7 @@ assign dnpc = (pc + 4) & {32{~jalr_en}}
 
 import "DPI-C" function void add (input int a, input int b);
 always @(posedge clk) begin
-    if(op_encoded == ebreak_encoded) begin
+    if(op_encoded != ebreak_encoded) begin
         add(pc,1);
     end
 end
