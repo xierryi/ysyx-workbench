@@ -12,7 +12,7 @@ initial begin
 end
 
 wire [31:0] d_pcreg;
-wire [2:0] op_encoded;
+wire [3:0] op_encoded;
 wire [4:0] rd;
 // wire [4:0] rs2;
 
