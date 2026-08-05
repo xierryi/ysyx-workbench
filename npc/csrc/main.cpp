@@ -22,8 +22,9 @@ __uint32_t pmem[] = {
   0x00008067, // jalr	zero,0(ra)
 };
 
-__uint32_t pmem_read(int pc) {
-  return pmem[pc];
+int pmem_read(int raddr) {
+  // Address alignment
+  return pmem[raddr & ~0x3];
 }
 // int main() {
 //   while(1) {

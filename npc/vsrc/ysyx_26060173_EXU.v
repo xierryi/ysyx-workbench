@@ -38,7 +38,7 @@ assign result = (operand1 + operand2) & {32{add_en}}
 assign dnpc = (pc + 4) & {32{~jalr_en}}
             | ((operand1 + operand3) & 32'hFFFFFFFE) & {32{jalr_en}};
 
-// ebreak match and execute module
+/* ebreak match and execute module */
 import "DPI-C" function void npc_trap (input int pc);
 always @(posedge clk) begin
     if(op_encoded == ebreak_encoded) begin
