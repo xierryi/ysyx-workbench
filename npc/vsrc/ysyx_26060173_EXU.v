@@ -30,7 +30,7 @@ assign dnpc = (pc + 4) & {32{~jalr_en}}
 
 
 
-import "DPI-C" function void npc_trap (bool en);
+import "DPI-C" function void npc_trap (bit en);
 
 initial begin
   npc_trap(ebreak_en);
