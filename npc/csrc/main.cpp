@@ -3,8 +3,8 @@
 #include "verilated.h"
 #include "svdpi.h"
 #include "Vtop__Dpi.h"
-extern Vtop* top;
-void npc_trap(bool en) { if(en) top->final(); }
+
+void npc_trap(bool en) { if(en) printf("1");}
 
 __uint32_t pmem[] = {
   0x01400513,
