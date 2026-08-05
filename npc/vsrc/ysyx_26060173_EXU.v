@@ -21,7 +21,6 @@ wire addi_en, jalr_en ;
 assign addi_en = (op_encoded == addi_encoded);
 assign jalr_en = (op_encoded == jalr_encoded);
 
-assign ebreak_en = (op_encoded == ebreak_encoded);
 
 assign result = (operand1 + operand3) & {32{addi_en}}
               | (pc + 4) & {32{jalr_en}};
