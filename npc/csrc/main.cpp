@@ -10,6 +10,8 @@ void npc_trap(__uint32_t pc) {
 }
 
 
+int add(int a, int b) { return a+b; }
+
 __uint32_t pmem[] = {
   0x01400513,
   0x010000e7,
@@ -19,10 +21,9 @@ __uint32_t pmem[] = {
   0x00008067,
 };
 
-// __uint32_t pmem_read(int pc) {
-//   return pmem[pc];
-// }
-int add(int a, int b) { return a+b; }
+__uint32_t pmem_read(int pc) {
+  return pmem[pc];
+}
 // int main() {
 //   while(1) {
 //     ysyx_20260173_top->inst = pmem_read(ysyx_20260173_top->pc);
