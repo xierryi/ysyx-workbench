@@ -17,6 +17,7 @@ __uint32_t pmem[] = {
   0x00100073, // ebreak jalr	zero,12(zero) # c <halt>
   0x00a50533, // add a0, a0, a0
   0xfff50513, // addi a0, a0, -1
+  0x00002537, // lui a0, 2 << 12
   0x00008067, // jalr	zero,0(ra)
 };
 
