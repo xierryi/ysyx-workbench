@@ -17,7 +17,7 @@ extern "C" {
 
     // DPI IMPORTS
     // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_EXU.v:33:30
-    extern void npc_trap(svBit en);
+    extern void npc_trap();
 
 #ifdef __cplusplus
 }
