@@ -18,6 +18,7 @@ module ysyx_26060173_IDU(
     // output [4:0] rs2,
 );
 
+// opcode encoded module
 parameter add_encoded  = 4'b0000;
 parameter addi_encoded = 4'b0001;
 parameter lui_encoded  = 4'b0010;
@@ -35,6 +36,7 @@ assign op_encoded = {4{(inst[31:25] == 0) && (inst[14:12] == 0) && (inst[6:0] ==
 
                   | {4{(inst == 32'b100000000000001110011)}}                                   & ebreak_encoded;
 
+// opcode type module
 // parameter R_type = 3'b000;
 parameter I_type = 3'b001;
 // parameter S_type = 3'b010;
@@ -49,6 +51,8 @@ assign op_type = // R_type & {3{(op_encoded == add_encoded )}}
                | U_type & {3{(op_encoded == lui_encoded)}} 
                ;
 
+
+// field fetch module
 wire [4:0] rs1;
 wire [4:0] rs2;
 wire [31:0] imm;
@@ -62,6 +66,7 @@ assign imm = {{20{inst[31]}}, inst[31:20]} & {32{op_type == I_type}}
            | {inst[31:12], 12'b0}          & {32{op_type == U_type}}
 ;
 
+// interfaces for GPR and EXU
 assign raddr1 = rs1;
 assign operand1 = rdata1;
 assign raddr2 = rs2;
