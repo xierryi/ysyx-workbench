@@ -1,4 +1,5 @@
 module ysyx_26060173_EXU(
+    input clk,
     input [3:0] op_encoded,
     input [31:0] operand1,
     // input [31:0] operand2,
@@ -38,7 +39,7 @@ assign dnpc = (pc + 4) & {32{~jalr_en}}
 // end
 
 import "DPI-C" function void add (input int a, input int b);
-always begin
+always @(posedge clk) begin
 add(1,2);
 end
 
