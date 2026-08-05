@@ -3,7 +3,7 @@
 #include "verilated.h"
 #include "svdpi.h"
 #include "Vtop__Dpi.h"
-
+extern Vtop* top;
 void npc_trap(bool en) { if(en) top->final(); }
 
 __uint32_t pmem[] = {
