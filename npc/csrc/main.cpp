@@ -26,7 +26,10 @@ __uint32_t pmem[] = {
 //   // Address alignment
 //   return pmem[raddr & ~0x3];
 // }
-
+int pmem_read(int raddr) {
+  // Address alignment
+  return pmem[raddr];
+}
 // int main() {
 //   while(1) {
 //     ysyx_20260173_top->inst = pmem_read(ysyx_20260173_top->pc);
