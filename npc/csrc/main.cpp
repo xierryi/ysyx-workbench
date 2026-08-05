@@ -4,6 +4,10 @@
 #include "svdpi.h"
 #include "Vtop__Dpi.h"
 
+VerilatedContext* contextp = new VerilatedContext;
+contextp->commandArgs(argc, argv);
+Vtop* top = new Vtop{contextp};
+
 void npc_trap(bool en) { if(en) top->final; }
 
 __uint32_t pmem[] = {
@@ -29,9 +33,6 @@ __uint32_t pmem_read(__uint32_t pc) {
 // }
 
 int main(int argc, char** argv) {
-  VerilatedContext* contextp = new VerilatedContext;
-  contextp->commandArgs(argc, argv);
-  Vtop* top = new Vtop{contextp};
 
   top->wen_pc = 1;
   // while(!contextp->gotFinish()) {
