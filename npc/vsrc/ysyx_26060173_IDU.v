@@ -37,8 +37,8 @@ assign op_encoded = {4{(inst[31:25] == 0) && (inst[14:12] == 0) && (inst[6:0] ==
 
 // parameter R_type = 3'b000;
 parameter I_type = 3'b001;
-parameter S_type = 3'b010;
-parameter B_type = 3'b011;
+// parameter S_type = 3'b010;
+// parameter B_type = 3'b011;
 parameter U_type = 3'b100;
 wire [2:0] op_type;
 
