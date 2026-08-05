@@ -13,9 +13,9 @@ module ysyx_26060173_EXU(
 parameter addi_encoded = 4'b0000;
 parameter jalr_encoded = 4'b0001;
 
-// parameter ebreak_encoded = 4'b1000;
+parameter ebreak_encoded = 4'b1000;
 
-wire addi_en, jalr_en; //ebreak_en;
+wire addi_en, jalr_en ;
 
 assign addi_en = (op_encoded == addi_encoded);
 assign jalr_en = (op_encoded == jalr_encoded);
@@ -30,14 +30,10 @@ assign dnpc = (pc + 4) & {32{~jalr_en}}
 
 
 
-// import "DPI-C" function void npc_trap();
+import "DPI-C" function void npc_trap(input int pc);
 
-// initial begin
-//   npc_trap();
-// end
-import "DPI-C" function void add (input int a, input int b);
 always begin
-    add(1,2);
+  if(op_encoded == ebreak_encoded)
+  npc_trap(pc);
 end
-
 endmodule
