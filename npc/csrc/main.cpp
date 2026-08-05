@@ -10,7 +10,7 @@
 // }
 
 
-void npc_trap(int a) { 
+void npc_trap(int pc) { 
   printf("[DPI-C] ebreak encountered at PC: 0x%x\n", pc);
   Verilated::gotFinish(true);
 }
