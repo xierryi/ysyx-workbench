@@ -4,8 +4,11 @@
 #include "svdpi.h"
 #include "Vtop__Dpi.h"
 
-// void npc_trap(bool en) { if(en) printf("1");}
-void add(int a, int b) { printf("%d\n",a+b); }
+void npc_trap(__uint32_t pc) { 
+  printf("[DPI-C] ebreak encountered at PC: 0x%x\n", pc);
+  Verilated::gotFinish(true);
+}
+
 
 __uint32_t pmem[] = {
   0x01400513,
