@@ -46,14 +46,20 @@ void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
     // Body
     vlSelfRef.top__DOT__u2__DOT__op_encoded = ((1U 
                                                 & (- (IData)((IData)(
-                                                                     (0x00000067U 
+                                                                     (0x00000013U 
                                                                       == 
                                                                       (0x0000707fU 
                                                                        & vlSelfRef.inst)))))) 
-                                               | (8U 
-                                                  & (- (IData)(
-                                                               (0x00100073U 
-                                                                == vlSelfRef.inst)))));
+                                               | ((7U 
+                                                   & (- (IData)((IData)(
+                                                                        (0x00000067U 
+                                                                         == 
+                                                                         (0x0000707fU 
+                                                                          & vlSelfRef.inst)))))) 
+                                                  | (8U 
+                                                     & (- (IData)(
+                                                                  (0x00100073U 
+                                                                   == vlSelfRef.inst))))));
     vlSelfRef.top__DOT__u2__DOT__operand3 = (((- (IData)(
                                                          (vlSelfRef.inst 
                                                           >> 0x0000001fU))) 
@@ -67,22 +73,22 @@ void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                 + vlSelfRef.top__DOT__u2__DOT__operand3);
     vlSelfRef.top__DOT__u3__DOT__result = ((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
                                             & (- (IData)(
-                                                         (0U 
+                                                         (1U 
                                                           == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
                                            | (((IData)(4U) 
                                                + vlSelfRef.pc) 
                                               & (- (IData)(
-                                                           (1U 
+                                                           (7U 
                                                             == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))));
     vlSelfRef.top__DOT__u3__DOT__dnpc = ((((IData)(4U) 
                                            + vlSelfRef.pc) 
                                           & (- (IData)(
-                                                       (1U 
+                                                       (7U 
                                                         != (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
                                          | (0xfffffffeU 
                                             & (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
                                                & (- (IData)(
-                                                            (1U 
+                                                            (7U 
                                                              == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))));
 }
 
@@ -192,22 +198,22 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                 + vlSelfRef.top__DOT__u2__DOT__operand3);
     vlSelfRef.top__DOT__u3__DOT__result = ((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
                                             & (- (IData)(
-                                                         (0U 
+                                                         (1U 
                                                           == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
                                            | (((IData)(4U) 
                                                + vlSelfRef.pc) 
                                               & (- (IData)(
-                                                           (1U 
+                                                           (7U 
                                                             == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))));
     vlSelfRef.top__DOT__u3__DOT__dnpc = ((((IData)(4U) 
                                            + vlSelfRef.pc) 
                                           & (- (IData)(
-                                                       (1U 
+                                                       (7U 
                                                         != (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
                                          | (0xfffffffeU 
                                             & (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
                                                & (- (IData)(
-                                                            (1U 
+                                                            (7U 
                                                              == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))));
 }
 
