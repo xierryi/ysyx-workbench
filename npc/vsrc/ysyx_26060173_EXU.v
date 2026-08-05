@@ -21,7 +21,7 @@ wire addi_en, jalr_en ;
 assign addi_en = (op_encoded == addi_encoded);
 assign jalr_en = (op_encoded == jalr_encoded);
 
-// assign ebreak_en = (op_encoded == ebreak_encoded);
+assign ebreak_en = (op_encoded == ebreak_encoded);
 
 assign result = (operand1 + operand3) & {32{addi_en}}
               | (pc + 4) & {32{jalr_en}};
@@ -40,7 +40,9 @@ assign dnpc = (pc + 4) & {32{~jalr_en}}
 
 import "DPI-C" function void add (input int a, input int b);
 always @(posedge clk) begin
-add(1,2);
+    if(op_encoded == ebreak_encoded) begin
+        add(1,2);
+    end
 end
 
 endmodule
