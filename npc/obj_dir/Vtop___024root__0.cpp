@@ -62,15 +62,23 @@ void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                     == 
                                                                     (0x0000007fU 
                                                                      & vlSelfRef.inst))))) 
-                                                     | (8U 
-                                                        & (- (IData)(
-                                                                     (0x00100073U 
-                                                                      == vlSelfRef.inst)))))));
+                                                     | ((1U 
+                                                         & (- (IData)((IData)(
+                                                                              (0x00002003U 
+                                                                               == 
+                                                                               (0x0000707fU 
+                                                                                & vlSelfRef.inst)))))) 
+                                                        | (8U 
+                                                           & (- (IData)(
+                                                                        (0x00100073U 
+                                                                         == vlSelfRef.inst))))))));
     vlSelfRef.top__DOT__u2__DOT__op_type = ((1U & (- (IData)(
                                                              ((1U 
                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)) 
-                                                              | (7U 
-                                                                 == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))) 
+                                                              | ((7U 
+                                                                  == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)) 
+                                                                 | (3U 
+                                                                    == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))) 
                                             | (4U & 
                                                (- (IData)(
                                                           (2U 

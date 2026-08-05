@@ -29,7 +29,7 @@ parameter lw_encoded   = 4'b0011;
 parameter jalr_encoded = 4'b0111;
 parameter ebreak_encoded = 4'b1000;
 
-assign op_encoded = {4{(inst[31:25] == 3'b000) && (inst[14:12] == 0) && (inst[6:0] == 7'b0110011)}} & add_encoded
+assign op_encoded = {4{(inst[31:25] == 0) && (inst[14:12] == 0) && (inst[6:0] == 7'b0110011)}} & add_encoded
                   | {4{(inst[14:12] == 3'b000) && (inst[6:0] == 7'b0010011)}}                       & addi_encoded
                   | {4{(inst[14:12] == 3'b000) && (inst[6:0] == 7'b1100111)}}                       & jalr_encoded
                   | {4{(inst[6:0] == 7'b0110111)}}                                             & lui_encoded
