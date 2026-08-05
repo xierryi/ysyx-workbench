@@ -36,6 +36,8 @@ assign dnpc = (pc + 4) & {32{~jalr_en}}
 //   npc_trap();
 // end
 import "DPI-C" function void add (input int a, input int b);
+always @(*) begin
+    add(1,2);
+end
 
-add(1,2);
 endmodule
