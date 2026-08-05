@@ -15,7 +15,7 @@ parameter jalr_encoded = 4'b0001;
 
 parameter ebreak_encoded = 4'b1000;
 
-wire addi_en, jalr_en;
+wire addi_en, jalr_en, ebreak_en;
 
 assign addi_en = (op_encoded == addi_encoded);
 assign jalr_en = (op_encoded == jalr_encoded);

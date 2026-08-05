@@ -48,12 +48,16 @@ void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
-    vlSelfRef.top__DOT__u2__DOT__op_encoded = (1U & 
-                                               (- (IData)((IData)(
-                                                                  (0x00000067U 
-                                                                   == 
-                                                                   (0x0000707fU 
-                                                                    & vlSelfRef.inst))))));
+    vlSelfRef.top__DOT__u2__DOT__op_encoded = ((1U 
+                                                & (- (IData)((IData)(
+                                                                     (0x00000067U 
+                                                                      == 
+                                                                      (0x0000707fU 
+                                                                       & vlSelfRef.inst)))))) 
+                                               | (8U 
+                                                  & (- (IData)(
+                                                               (0x00100073U 
+                                                                == vlSelfRef.inst)))));
     vlSelfRef.top__DOT__u2__DOT__operand3 = (((- (IData)(
                                                          (vlSelfRef.inst 
                                                           >> 0x0000001fU))) 
