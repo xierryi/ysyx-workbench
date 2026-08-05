@@ -5,7 +5,7 @@
 #include "Vtop__Dpi.h"
 
 // void npc_trap(bool en) { if(en) printf("1");}
-int add(int a, int b) { return a+b; }
+void add(int a, int b) { printf("%d\n",a+b); }
 
 __uint32_t pmem[] = {
   0x01400513,
