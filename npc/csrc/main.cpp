@@ -4,6 +4,7 @@
 #include "svdpi.h"
 #include "Vtop__Dpi.h"
 
+// npc trap supported by DPI-C 
 void npc_trap(int pc) { 
   printf("[DPI-C] ebreak encountered at PC: 0x%x\n", pc);
   Verilated::gotFinish(true);
@@ -13,7 +14,7 @@ __uint32_t pmem[] = {
   0x01400513,
   0x010000e7,
   0x00c000e7,
-  0x00100073,
+  0x00100073, // ebreak
   0x00a50513,
   0x00008067,
 };
