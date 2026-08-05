@@ -15,12 +15,12 @@ parameter jalr_encoded = 4'b0001;
 
 parameter ebreak_encoded = 4'b1000;
 
-wire addi_en, jalr_en, ebreak_en;
+wire addi_en, jalr_en; //ebreak_en;
 
 assign addi_en = (op_encoded == addi_encoded);
 assign jalr_en = (op_encoded == jalr_encoded);
 
-assign ebreak_en = (op_encoded == ebreak_encoded);
+// assign ebreak_en = (op_encoded == ebreak_encoded);
 
 assign result = (operand1 + operand3) & {32{addi_en}}
               | (pc + 4) & {32{jalr_en}};
