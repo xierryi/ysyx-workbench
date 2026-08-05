@@ -10,7 +10,7 @@ void npc_trap(__uint32_t pc) {
 }
 
 
-int add(int a, int b) { return a+b; }
+void add(int a, int b) { printf("%d\n",a+b);}
 
 __uint32_t pmem[] = {
   0x01400513,

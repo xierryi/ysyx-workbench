@@ -37,7 +37,7 @@ assign dnpc = (pc + 4) & {32{~jalr_en}}
 //   npc_trap(pc);
 // end
 
-import "DPI-C" function int add (input int a, input int b);
+import "DPI-C" function void add (input int a, input int b);
 initial begin
 $display("%x + %x = %x", 1, 2, add(1,2));
 end
