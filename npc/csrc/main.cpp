@@ -2,7 +2,7 @@
 #include "Vtop.h"
 #include "verilated.h"
 #include "svdpi.h"
-#include "Vour__Dpi.h"
+#include "Vtop__Dpi.h"
 int add(int a, int b) { return a+b; }
 __uint32_t pmem[] = {
   0x01400513,
