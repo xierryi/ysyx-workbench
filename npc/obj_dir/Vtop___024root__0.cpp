@@ -4,14 +4,14 @@
 
 #include "Vtop__pch.h"
 
-extern "C" void npc_trap(int a);
+extern "C" void npc_trap(int pc);
 
-void Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(IData/*31:0*/ a) {
+void Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(IData/*31:0*/ pc) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP\n"); );
     // Body
-    int a__Vcvt;
-    a__Vcvt = a;
-    npc_trap(a__Vcvt);
+    int pc__Vcvt;
+    pc__Vcvt = pc;
+    npc_trap(pc__Vcvt);
 }
 
 void Vtop___024root___eval_triggers_vec__ico(Vtop___024root* vlSelf) {
