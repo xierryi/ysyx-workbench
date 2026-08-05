@@ -74,7 +74,6 @@ ysyx_26060173_EXU u3(
     .operand2(operand2),
     .operand3(operand3),
     .pc(pc),
-    .rdata2(rdata2),
     .result(result),
     .dnpc(dnpc)
 );
