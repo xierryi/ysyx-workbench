@@ -14,7 +14,7 @@ module ysyx_26060173_EXU(
 parameter addi_encoded = 4'b0000;
 parameter jalr_encoded = 4'b0001;
 
-// parameter ebreak_encoded = 4'b1000;
+parameter ebreak_encoded = 4'b1000;
 
 wire addi_en, jalr_en ;
 
