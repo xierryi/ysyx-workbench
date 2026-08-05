@@ -37,6 +37,6 @@ assign dnpc = (pc + 4) & {32{~jalr_en}}
 // end
 import "DPI-C" function int add (input int a, input int b);
 initial begin
-$display("%x + %x = %x", 1, 2, iadd(1,2));
+$display("%x + %x = %x", 1, 2, add(1,2));
 end
 endmodule
