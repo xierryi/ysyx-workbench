@@ -4,16 +4,14 @@
 
 #include "Vtop__pch.h"
 
-extern "C" void add(int a, int b);
+extern "C" void npc_trap(int pc);
 
-void Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__add_TOP(IData/*31:0*/ a, IData/*31:0*/ b) {
-    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__add_TOP\n"); );
+void Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(IData/*31:0*/ pc) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP\n"); );
     // Body
-    int a__Vcvt;
-    a__Vcvt = a;
-    int b__Vcvt;
-    b__Vcvt = b;
-    add(a__Vcvt, b__Vcvt);
+    int pc__Vcvt;
+    pc__Vcvt = pc;
+    npc_trap(pc__Vcvt);
 }
 
 void Vtop___024root___eval_triggers_vec__ico(Vtop___024root* vlSelf) {
@@ -62,6 +60,9 @@ void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
                                               << 0x0000000cU) 
                                              | (vlSelfRef.inst 
                                                 >> 0x00000014U));
+    if ((8U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))) {
+        Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(vlSelfRef.pc);
+    }
     vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 = (vlSelfRef.top__DOT__u0__DOT__rf
                                                 [(0x0000001fU 
                                                   & (vlSelfRef.inst 
@@ -189,6 +190,9 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                   & (vlSelfRef.inst 
                                                      >> 0x0000000fU))] 
                                                 + vlSelfRef.top__DOT__u2__DOT__operand3);
+    if ((8U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))) {
+        Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(vlSelfRef.pc);
+    }
     vlSelfRef.top__DOT__u3__DOT__result = ((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
                                             & (- (IData)(
                                                          (0U 
