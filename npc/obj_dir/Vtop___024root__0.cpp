@@ -4,14 +4,14 @@
 
 #include "Vtop__pch.h"
 
-extern "C" void add(int a);
+extern "C" void npc_trap(int a);
 
-void Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__add_TOP(IData/*31:0*/ a) {
-    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__add_TOP\n"); );
+void Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(IData/*31:0*/ a) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP\n"); );
     // Body
     int a__Vcvt;
     a__Vcvt = a;
-    add(a__Vcvt);
+    npc_trap(a__Vcvt);
 }
 
 void Vtop___024root___eval_triggers_vec__ico(Vtop___024root* vlSelf) {
@@ -160,7 +160,7 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     __VdlySet__top__DOT__u0__DOT__rf__v0 = 0;
     // Body
     if ((8U != (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))) {
-        Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__add_TOP(vlSelfRef.pc);
+        Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(vlSelfRef.pc);
     }
     __VdlySet__top__DOT__u0__DOT__rf__v0 = 0U;
     VL_WRITEF_NX("PC: %x\nrdata1: %x\nraddr1: %x\noperand3: %x\nwaddr: %x\nwdata: %x\n   \n",6

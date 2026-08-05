@@ -10,7 +10,10 @@
 // }
 
 
-void npc_trap(int a) { printf("%d\n",a);}
+void npc_trap(int a) { 
+  printf("[DPI-C] ebreak encountered at PC: 0x%x\n", pc);
+  Verilated::gotFinish(true);
+}
 
 __uint32_t pmem[] = {
   0x01400513,
