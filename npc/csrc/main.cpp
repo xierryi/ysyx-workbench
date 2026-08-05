@@ -19,7 +19,7 @@ __uint32_t pmem[] = {
   0x00008067,
 };
 
-__uint32_t pmem_read(__uint32_t pc) {
+__uint32_t pmem_read(int pc) {
   return pmem[pc];
 }
 
