@@ -42,8 +42,8 @@ int main(int argc, char** argv) {
   //   top->eval();
   // }
 
-  // while(!contextp->gotFinish())
-  for (int i = 0; i < 20; i++)
+  while(!contextp->gotFinish())
+  // for (int i = 0; i < 20; i++)
   {
     top->inst = pmem_read(top->pc / 4);
     top->clk = ~top->clk;
