@@ -4,7 +4,7 @@
 #include "svdpi.h"
 #include "Vtop__Dpi.h"
 
-extern "C" void npc_trap(__uint32_t pc) { 
+void npc_trap(__uint32_t pc) { 
   printf("[DPI-C] ebreak encountered at PC: 0x%x\n", pc);
   Verilated::gotFinish(true);
 }
