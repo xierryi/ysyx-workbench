@@ -15,14 +15,14 @@ wire [4:0] waddr;
 wire [31:0] wdata;
 // wire wen;
 wire [4:0] raddr1; 
-// wire [4:0] raddr2; 
+wire [4:0] raddr2; 
 wire [31:0] rdata1;
-// wire [31:0] rdata2;
+wire [31:0] rdata2;
 
 // output operand of IDU and 
 // input operand of EXU
 wire [31:0] operand1;
-// wire [31:0] operand2;
+wire [31:0] operand2;
 wire [31:0] operand3;
 
 // result of EXU
@@ -41,9 +41,9 @@ ysyx_26060173_RegisterFile #(
     // .wen(wen),
     .wen(1),
     .raddr1(raddr1),
-    // .raddr2(raddr2),
-    .rdata1(rdata1)
-    // .rdata2(rdata2)
+    .raddr2(raddr2),
+    .rdata1(rdata1),
+    .rdata2(rdata2)
 );
 
 ysyx_26060173_IFU u1(
@@ -56,11 +56,11 @@ ysyx_26060173_IFU u1(
 ysyx_26060173_IDU u2(
     .inst(inst),
     .rdata1(rdata1),
-    // .rdata2(rdata2),
+    .rdata2(rdata2),
     .raddr1(raddr1),
-    // .raddr2(raddr2),
+    .raddr2(raddr2),
     .operand1(operand1),
-    // .operand2(operand2),
+    .operand2(operand2),
     .operand3(operand3),
     .op_encoded(op_encoded),
     .rd(rd)
@@ -71,10 +71,10 @@ ysyx_26060173_EXU u3(
     .clk(clk),
     .op_encoded(op_encoded),
     .operand1(operand1),
-    // .operand2(operand2),
+    .operand2(operand2),
     .operand3(operand3),
     .pc(pc),
-    // .rdata2(rdata2),
+    .rdata2(rdata2),
     .result(result),
     .dnpc(dnpc)
 );

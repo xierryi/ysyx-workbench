@@ -2,7 +2,7 @@ module ysyx_26060173_EXU(
     input clk,
     input [3:0] op_encoded,
     input [31:0] operand1,
-    // input [31:0] operand2,
+    input [31:0] operand2,
     input [31:0] operand3,
     input [31:0] pc,
 
@@ -11,7 +11,7 @@ module ysyx_26060173_EXU(
 
 );
 
-// parameter add_encoded  = 4'b0000;
+parameter add_encoded  = 4'b0000;
 parameter addi_encoded = 4'b0001;
 // parameter lui_encoded  = 4'b0010;
 // parameter lw_encoded   = 4'b0011;
@@ -22,13 +22,15 @@ parameter jalr_encoded = 4'b0111;
 
 parameter ebreak_encoded = 4'b1000;
 
-wire addi_en, jalr_en ;
+wire add_en, addi_en, jalr_en ;
 
+assign add_en  = (op_encoded == add_encoded);
 assign addi_en = (op_encoded == addi_encoded);
 assign jalr_en = (op_encoded == jalr_encoded);
 
 
-assign result = (operand1 + operand3) & {32{addi_en}}
+assign result = (operand1 + operand2) & {32{add_en}}
+              | (operand1 + operand3) & {32{addi_en}}
               | (pc + 4) & {32{jalr_en}};
 
 assign dnpc = (pc + 4) & {32{~jalr_en}}
