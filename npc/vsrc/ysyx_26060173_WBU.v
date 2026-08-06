@@ -3,7 +3,7 @@ module ysyx_26060173_WBU(
     input [4:0] rd,
     // input [3:0] op_encoded,
     input [31:0] result,
-    input [31:0] M_rdata,
+    // input [31:0] M_rdata,
 
     // write into reg
     output [4:0] waddr,

@@ -89,7 +89,7 @@ ysyx_26060173_WBU u4(
     .rd(rd),
     // .op_encoded(op_encoded),
     .result(result),
-    .M_rdata(M_rdata),
+    // .M_rdata(M_rdata),
     .waddr(waddr),
     .wdata(wdata),
     .d_pcreg(d_pcreg)

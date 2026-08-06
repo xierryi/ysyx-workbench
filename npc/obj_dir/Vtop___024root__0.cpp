@@ -182,12 +182,12 @@ void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                      & (- (IData)(
                                                                   (2U 
                                                                    == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
-                                                    | ((vlSelfRef.top__DOT__u3__DOT__M_rdata 
+                                                    | ((vlSelfRef.top__DOT__M_rdata 
                                                         & (- (IData)(
                                                                      (3U 
                                                                       == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
                                                        | (0x000000ffU 
-                                                          & ((vlSelfRef.top__DOT__u3__DOT__M_rdata 
+                                                          & ((vlSelfRef.top__DOT__M_rdata 
                                                               >> 
                                                               (0x00000018U 
                                                                & (vlSelfRef.top__DOT__u3__DOT__M_raddr 
@@ -346,12 +346,12 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                      & (- (IData)(
                                                                   (2U 
                                                                    == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
-                                                    | ((vlSelfRef.top__DOT__u3__DOT__M_rdata 
+                                                    | ((vlSelfRef.top__DOT__M_rdata 
                                                         & (- (IData)(
                                                                      (3U 
                                                                       == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
                                                        | (0x000000ffU 
-                                                          & ((vlSelfRef.top__DOT__u3__DOT__M_rdata 
+                                                          & ((vlSelfRef.top__DOT__M_rdata 
                                                               >> 
                                                               (0x00000018U 
                                                                & (vlSelfRef.top__DOT__u3__DOT__M_raddr 
