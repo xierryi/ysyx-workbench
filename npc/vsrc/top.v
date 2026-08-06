@@ -78,6 +78,7 @@ ysyx_26060173_EXU u3(
     .operand2(operand2),
     .operand3(operand3),
     .pc(pc),
+    .M_rdata(M_rdata),
     .result(result),
     .M_raddr(M_raddr),
     .dnpc(dnpc)
@@ -86,7 +87,7 @@ ysyx_26060173_EXU u3(
 ysyx_26060173_WBU u4(
     .dnpc(dnpc),
     .rd(rd),
-    .op_encoded(op_encoded),
+    // .op_encoded(op_encoded),
     .result(result),
     .M_rdata(M_rdata),
     .waddr(waddr),

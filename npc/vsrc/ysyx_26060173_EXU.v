@@ -10,7 +10,6 @@ module ysyx_26060173_EXU(
 
     output [31:0] result, // result -> wdata
     output [31:0] M_raddr,
-    output [31:0] M_rmask,
     output [31:0] dnpc
 
 );
