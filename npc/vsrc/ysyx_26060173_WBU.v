@@ -22,8 +22,6 @@ parameter lw_encoded   = 4'b0011;
 // parameter sb_encoded   = 4'b0110;
 parameter jalr_encoded = 4'b0111;
 
-parameter ebreak_encoded = 4'b1000;
-
 wire add_en, addi_en, jalr_en, lui_en, lw_en ;
 
 assign add_en  = (op_encoded == add_encoded);

@@ -16,8 +16,13 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     // DESIGN SPECIFIC STATE
     VL_IN8(clk,0,0);
     VL_IN8(wen_pc,0,0);
+    CData/*0:0*/ top__DOT__M_valid;
+    CData/*0:0*/ top__DOT__M_wen;
+    CData/*0:0*/ top__DOT___waddr;
+    CData/*0:0*/ top__DOT__M_wdata;
     CData/*3:0*/ top__DOT__u2__DOT__op_encoded;
     CData/*2:0*/ top__DOT__u2__DOT__op_type;
+    CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_1;
     CData/*0:0*/ __VstlFirstIteration;
     CData/*0:0*/ __VstlPhaseResult;
     CData/*0:0*/ __VicoFirstIteration;
@@ -27,9 +32,11 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     CData/*0:0*/ __VnbaPhaseResult;
     VL_IN(inst,31,0);
     VL_OUT(pc,31,0);
+    IData/*31:0*/ top__DOT__M_rdata;
     IData/*31:0*/ top__DOT__u2__DOT__operand3;
-    IData/*31:0*/ top__DOT__u3__DOT__result;
     IData/*31:0*/ top__DOT__u3__DOT__dnpc;
+    IData/*31:0*/ top__DOT__u4__DOT__wdata;
+    IData/*31:0*/ __Vfunc_top__DOT__u5__DOT__pmem_read__1__Vfuncout;
     IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_0;
     IData/*31:0*/ __VactIterCount;
     VlUnpacked<IData/*31:0*/, 32> top__DOT__u0__DOT__rf;
