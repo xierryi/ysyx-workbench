@@ -19,6 +19,7 @@ wire [4:0] raddr2;
 wire [31:0] rdata1;
 wire [31:0] rdata2;
 
+wire [31:0] M_raddr; 
 // output operand of IDU and 
 // input operand of EXU
 wire [31:0] operand1;
@@ -30,6 +31,9 @@ wire [31:0] result;
 
 // output of WBU 
 wire [31:0] dnpc;
+
+// output of LSU
+wire [31:0] M_rdata;
 
 ysyx_26060173_RegisterFile #(
     5,
@@ -75,16 +79,29 @@ ysyx_26060173_EXU u3(
     .operand3(operand3),
     .pc(pc),
     .result(result),
+    .M_raddr(M_raddr),
     .dnpc(dnpc)
 );
 
 ysyx_26060173_WBU u4(
     .dnpc(dnpc),
     .rd(rd),
+    .op_encoded(op_encoded),
     .result(result),
+    .M_rdata(M_rdata),
     .waddr(waddr),
     .wdata(wdata),
     .d_pcreg(d_pcreg)
+);
+
+ysyx_26060173_LSU u5(
+    .valid(M_valid),
+    .wen(M_wen),
+    .waddr(_waddr),
+    .wdata(M_wdata),
+    .wmask(M_wdata),
+    .raddr(M_raddr),
+    .rdata(M_rdata)
 );
 
 always @(posedge clk) begin

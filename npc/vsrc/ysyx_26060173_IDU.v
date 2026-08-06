@@ -1,11 +1,12 @@
 module ysyx_26060173_IDU(
     input [31:0] inst,
 
-    // read from reg
+    // read from reg and M
     input [31:0] rdata1,
     input [31:0] rdata2,
     output [4:0] raddr1,
     output [4:0] raddr2,
+    // output [31:0] M_raddr,
 
     // output operand and ctrl signal to EXU
     output [31:0] operand1,
@@ -22,7 +23,7 @@ module ysyx_26060173_IDU(
 parameter add_encoded  = 4'b0000;
 parameter addi_encoded = 4'b0001;
 parameter lui_encoded  = 4'b0010;
-// parameter lw_encoded   = 4'b0011;
+parameter lw_encoded   = 4'b0011;
 // parameter lbu_encoded  = 4'b0100;
 // parameter sw_encoded   = 4'b0101;
 // parameter sb_encoded   = 4'b0110;
@@ -33,7 +34,7 @@ assign op_encoded = {4{(inst[31:25] == 0) && (inst[14:12] == 0) && (inst[6:0] ==
                   | {4{(inst[14:12] == 0) && (inst[6:0] == 7'b0010011)}}                       & addi_encoded
                   | {4{(inst[14:12] == 0) && (inst[6:0] == 7'b1100111)}}                       & jalr_encoded
                   | {4{(inst[6:0] == 7'b0110111)}}                                             & lui_encoded
-                //   | {4{(inst[14:12] == 3'b10) && (inst[6:0] == 7'b0000011)}}                   & lw_encoded
+                  | {4{(inst[14:12] == 3'b10) && (inst[6:0] == 7'b0000011)}}                   & lw_encoded
 
                   | {4{(inst == 32'b100000000000001110011)}}                                   & ebreak_encoded;
 
@@ -48,6 +49,7 @@ wire [2:0] op_type;
 assign op_type = // R_type & {3{(op_encoded == add_encoded )}} 
                  I_type & {3{(op_encoded == addi_encoded) 
                            | (op_encoded == jalr_encoded) 
+                           | (op_encoded == lw_encoded) 
                           }}
                | U_type & {3{(op_encoded == lui_encoded)}} 
                ;
@@ -73,4 +75,6 @@ assign operand1 = rdata1;
 assign raddr2 = rs2;
 assign operand2 = rdata2;
 assign operand3 = imm;
+
+/* interfaces for LSU */
 endmodule
