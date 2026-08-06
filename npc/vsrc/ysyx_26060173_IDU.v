@@ -24,17 +24,18 @@ parameter add_encoded  = 4'b0000;
 parameter addi_encoded = 4'b0001;
 parameter lui_encoded  = 4'b0010;
 parameter lw_encoded   = 4'b0011;
-// parameter lbu_encoded  = 4'b0100;
+parameter lbu_encoded  = 4'b0100;
 // parameter sw_encoded   = 4'b0101;
 // parameter sb_encoded   = 4'b0110;
 parameter jalr_encoded = 4'b0111;
 parameter ebreak_encoded = 4'b1000;
 
-assign op_encoded = {4{(inst[31:25] == 0) && (inst[14:12] == 0) && (inst[6:0] == 7'b0110011)}} & add_encoded
-                  | {4{(inst[14:12] == 0) && (inst[6:0] == 7'b0010011)}}                       & addi_encoded
-                  | {4{(inst[14:12] == 0) && (inst[6:0] == 7'b1100111)}}                       & jalr_encoded
-                  | {4{(inst[6:0] == 7'b0110111)}}                                             & lui_encoded
-                  | {4{(inst[14:12] == 3'b10) && (inst[6:0] == 7'b0000011)}}                   & lw_encoded
+assign op_encoded = {4{(inst[31:25] == 0) && (inst[14:12] == 0) && (inst[6:0] == 7'b0110011)}}  & add_encoded
+                  | {4{(inst[14:12] == 0) && (inst[6:0] == 7'b0010011)}}                        & addi_encoded
+                  | {4{(inst[14:12] == 0) && (inst[6:0] == 7'b1100111)}}                        & jalr_encoded
+                  | {4{(inst[6:0] == 7'b0110111)}}                                              & lui_encoded
+                  | {4{(inst[14:12] == 3'b010) && (inst[6:0] == 7'b0000011)}}                   & lw_encoded
+                  | {4{(inst[14:12] == 3'b100) && (inst[6:0] == 7'b0000011)}}                   & lbu_encoded
 
                   | {4{(inst == 32'b100000000000001110011)}}                                   & ebreak_encoded;
 
@@ -50,6 +51,7 @@ assign op_type = // R_type & {3{(op_encoded == add_encoded )}}
                  I_type & {3{(op_encoded == addi_encoded) 
                            | (op_encoded == jalr_encoded) 
                            | (op_encoded == lw_encoded) 
+                           | (op_encoded == lbu_encoded) 
                           }}
                | U_type & {3{(op_encoded == lui_encoded)}} 
                ;

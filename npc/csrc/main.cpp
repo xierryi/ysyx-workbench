@@ -24,7 +24,8 @@ __uint32_t pmem[] = {
 
 int pmem_read(int raddr) {
   // Address alignment
-  return pmem[raddr & ~0x3];
+  // return pmem[raddr & ~0x3];
+  return pmem[raddr >> 2]; // avoid any shift in RTL
 }
 // int pmem_read(int raddr) {
 //   // Address alignment
