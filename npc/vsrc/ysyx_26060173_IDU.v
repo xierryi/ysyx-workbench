@@ -85,5 +85,5 @@ assign operand2 = rdata2;
 assign operand3 = imm;
 
 /* interfaces for LSU */
-assign wen = I_type | U_type;
+assign wen = (op_type == I_type) || (op_type == U_type);
 endmodule
