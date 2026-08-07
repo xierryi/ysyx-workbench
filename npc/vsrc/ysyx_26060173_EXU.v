@@ -46,7 +46,7 @@ assign jalr_en = (op_encoded == jalr_encoded);
 assign ebreak_en = (op_encoded == ebreak_encoded);
 
 /* M interfaces */
-assign M_valid = lw_en | lbu_en | sw_en;
+assign M_valid = lw_en | lbu_en | sw_en | sb_en;
 // M_raddr handle module 
 assign M_raddr = (operand1 + operand3) & {32{lw_en | lbu_en}};
 assign M_raddr_shiftbit = M_raddr[1:0] << 3;
