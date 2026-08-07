@@ -28,7 +28,7 @@ __uint32_t pmem[65535] = {
   0x00002023, // sw x0,  0(x0)
   0x00102023, // sw x1,  0(x0)
   0x00200223, // sb x2,  4(x0)
-  0x003002a3, // sb x3,  5(x0)
+  0x003002a3, // sb x3,  5(x0) // x2-> a3 x3->02 x4->30
   0x00400323, // sb x4,  6(x0)
   0x005003a3, // sb x5,  7(x0)
   0x00100073, // ebreak
@@ -55,6 +55,7 @@ void pmem_write(int waddr, int wdata, char wmask) {
   /* get bit mask */
   int wmask_4byte = wmask_byte[3] << 24 + wmask_byte[2] << 16 + wmask_byte[1] << 8 + wmask_byte[0]; 
   pmem[waddr >> 2] = (pmem[waddr >> 2] & ~wmask_4byte) | (wdata & wmask_4byte);
+  printf("pmem[%d]:%x\n",waddr, pmem[waddr >> 2]);
 }
 
 // int pmem_read(int raddr) {
