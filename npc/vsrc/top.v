@@ -124,6 +124,7 @@ always @(posedge clk) begin
     $display("operand3: %x", operand3);
     $display("waddr: %x", waddr);
     $display("wdata: %x", wdata);
+    $display("M_wdata: %x", M_wdata);
     $display("   ");
 end
 
