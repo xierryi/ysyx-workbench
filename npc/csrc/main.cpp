@@ -38,6 +38,7 @@ __uint32_t pmem[65535] = {
   0x00018013,
   0x00028013,
   0x00100073, // ebreak
+  0x12345678,
 };
 
 int pmem_read(int raddr) {
