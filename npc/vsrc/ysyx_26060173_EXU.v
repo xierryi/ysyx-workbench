@@ -9,6 +9,9 @@ module ysyx_26060173_EXU(
     input [31:0] M_rdata,
 
     output [31:0] result, // result -> wdata
+
+    output M_valid,
+    output M_wen,
     output [31:0] M_raddr,
     output [31:0] M_waddr,
     output [31:0] M_wdata,
@@ -42,12 +45,14 @@ assign jalr_en = (op_encoded == jalr_encoded);
 
 assign ebreak_en = (op_encoded == ebreak_encoded);
 
-
+/* M interfaces */
+assign M_valid = lw_en | lbu_en | sw_en;
 /* M_raddr handle module */
 assign M_raddr = (operand1 + operand3) & {32{lw_en | lbu_en}};
 assign M_raddr_shiftbit = M_raddr[1:0] << 3;
 
 /* M_wxxxx handle module */
+assign M_wen = sw_en;
 assign M_waddr = (operand1 + operand3) & {32{sw_en}};
 assign M_wdata = operand2 & {32{sw_en}};
 assign M_wmask = 8'b1111 & {8{sw_en}};

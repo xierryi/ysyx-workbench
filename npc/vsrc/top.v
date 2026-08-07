@@ -86,6 +86,9 @@ ysyx_26060173_EXU u3(
     .pc(pc),
     .M_rdata(M_rdata),
     .result(result),
+
+    .M_valid(M_valid),
+    .M_wen(M_wen),
     .M_raddr(M_raddr),
     .M_waddr(M_waddr),
     .M_wdata(M_wdata),
