@@ -45,7 +45,7 @@ void pmem_write(int waddr, int wdata, char wmask) {
   // `wmask`中每比特表示`wdata`中1个字节的掩码,
   // 如`wmask = 0x3`代表只写入最低2个字节, 内存中的其它字节保持不变
   unsigned wmask_buf = wmask;
-  unsigned int wmask_byte[4];
+  unsigned char wmask_byte[4];
   /* hex to binary */
   wmask_byte[3] = (wmask_buf / 8) * 0xFF; wmask_buf = wmask_buf % 8;
   wmask_byte[2] = (wmask_buf / 4) * 0xFF; wmask_buf = wmask_buf % 4;
@@ -53,7 +53,7 @@ void pmem_write(int waddr, int wdata, char wmask) {
   wmask_byte[0] = (wmask_buf)     * 0xFF;
 
   /* get bit mask */
-  int wmask_4byte = wmask_byte[1] << 8 + wmask_byte[0]; 
+  unsigned int wmask_4byte = wmask_byte[1] << 8 + wmask_byte[0]; 
   pmem[waddr >> 2] = (pmem[waddr >> 2] & ~wmask_4byte) | (wdata & wmask_4byte);
   printf("wmask_byte[3]:%x\n",wmask_byte[3]);
   printf("pmem[%d]:%x\n",waddr, pmem[waddr >> 2]);
