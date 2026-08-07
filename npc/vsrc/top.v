@@ -15,7 +15,7 @@ wire [4:0] rd;
 // regfiles interfaces
 wire [4:0] waddr; 
 wire [31:0] wdata;
-// wire wen;
+wire wen;
 wire [4:0] raddr1; 
 wire [4:0] raddr2; 
 wire [31:0] rdata1;
@@ -47,8 +47,8 @@ ysyx_26060173_RegisterFile #(
     .clk(clk),
     .wdata(wdata),
     .waddr(waddr),
-    // .wen(wen),
-    .wen(1),
+    .wen(wen),
+    // .wen(1),
     .raddr1(raddr1),
     .raddr2(raddr2),
     .rdata1(rdata1),
@@ -65,6 +65,7 @@ ysyx_26060173_IFU u1(
 
 ysyx_26060173_IDU u2(
     .inst(inst),
+    .wen(wen),
     .rdata1(rdata1),
     .rdata2(rdata2),
     .raddr1(raddr1),

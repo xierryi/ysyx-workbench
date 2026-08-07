@@ -1,6 +1,7 @@
 module ysyx_26060173_IDU(
     input [31:0] inst,
 
+    output wen,
     // read from reg and M
     input [31:0] rdata1,
     input [31:0] rdata2,
@@ -84,4 +85,5 @@ assign operand2 = rdata2;
 assign operand3 = imm;
 
 /* interfaces for LSU */
+assign wen = I_type | U_type;
 endmodule

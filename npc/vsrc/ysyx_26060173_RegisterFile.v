@@ -12,11 +12,11 @@ module ysyx_26060173_RegisterFile #(ADDR_WIDTH = 1, DATA_WIDTH = 1) (
   always @(posedge clk) begin
     if (wen) 
       begin
-        rf[waddr] <= wdata;
+        if(waddr != 0) rf[waddr] <= wdata;
       end
   end
 
-  // assign rf[0] = 0; // R[0] = 0
+  assign rf[0] = 0; // R[0] = 0
   assign rdata1 = rf[raddr1]; // rdata1 = R[raddr1]
   assign rdata2 = rf[raddr2]; // rdata2 = R[raddr2]
 
