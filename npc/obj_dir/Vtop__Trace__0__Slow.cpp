@@ -281,7 +281,26 @@ VL_ATTR_COLD void Vtop___024root__trace_full_0_sub_0(Vtop___024root* vlSelf, Ver
     bufp->fullCData(oldp+14,(((0x0fU & (- (IData)((5U 
                                                    == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
                               | ((- (IData)((6U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))) 
-                                 & (0U == (3U & vlSelfRef.top__DOT__u3__DOT__M_waddr))))),8);
+                                 & ((1U & (- (IData)(
+                                                     (0U 
+                                                      == 
+                                                      (3U 
+                                                       & vlSelfRef.top__DOT__u3__DOT__M_waddr))))) 
+                                    | ((2U & (- (IData)(
+                                                        (1U 
+                                                         == 
+                                                         (3U 
+                                                          & vlSelfRef.top__DOT__u3__DOT__M_waddr))))) 
+                                       | ((4U & (- (IData)(
+                                                           (2U 
+                                                            == 
+                                                            (3U 
+                                                             & vlSelfRef.top__DOT__u3__DOT__M_waddr))))) 
+                                          | (8U & (- (IData)(
+                                                             (3U 
+                                                              == 
+                                                              (3U 
+                                                               & vlSelfRef.top__DOT__u3__DOT__M_waddr))))))))))),8);
     bufp->fullIData(oldp+15,(vlSelfRef.top__DOT__M_rdata),32);
     bufp->fullIData(oldp+16,(vlSelfRef.top__DOT__u3__DOT__M_raddr),32);
     bufp->fullIData(oldp+17,(vlSelfRef.top__DOT__u2__DOT__operand3),32);

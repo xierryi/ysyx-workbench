@@ -235,10 +235,30 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                             | ((- (IData)(
                                                                                 (6U 
                                                                                 == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))) 
-                                                                               & (0U 
+                                                                               & ((1U 
+                                                                                & (- (IData)(
+                                                                                (0U 
                                                                                 == 
                                                                                 (3U 
-                                                                                & vlSelfRef.top__DOT__u3__DOT__M_waddr)))));
+                                                                                & vlSelfRef.top__DOT__u3__DOT__M_waddr))))) 
+                                                                                | ((2U 
+                                                                                & (- (IData)(
+                                                                                (1U 
+                                                                                == 
+                                                                                (3U 
+                                                                                & vlSelfRef.top__DOT__u3__DOT__M_waddr))))) 
+                                                                                | ((4U 
+                                                                                & (- (IData)(
+                                                                                (2U 
+                                                                                == 
+                                                                                (3U 
+                                                                                & vlSelfRef.top__DOT__u3__DOT__M_waddr))))) 
+                                                                                | (8U 
+                                                                                & (- (IData)(
+                                                                                (3U 
+                                                                                == 
+                                                                                (3U 
+                                                                                & vlSelfRef.top__DOT__u3__DOT__M_waddr)))))))))));
         }
     } else {
         vlSelfRef.top__DOT__M_rdata = 0U;
