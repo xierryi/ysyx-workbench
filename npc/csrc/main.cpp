@@ -55,7 +55,7 @@ void pmem_write(int waddr, int wdata, char wmask) {
 
   /* get bit mask */
   int wmask_4byte = (wmask_byte[3] << 24) + (wmask_byte[2] << 16) + (wmask_byte[1] << 8) + wmask_byte[0]; 
-  char one_pos = (wmask & ~wmask);
+  char one_pos = (wmask & -wmask);
   pmem[waddr >> 2] = (pmem[waddr >> 2] & ~wmask_4byte) | ((wdata << one_pos) & wmask_4byte);
   
   printf("~wmask:%x, one_pos: %d\n",~wmask, one_pos);
