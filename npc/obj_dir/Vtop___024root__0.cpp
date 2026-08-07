@@ -150,6 +150,10 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                  & (- (IData)(
                                                                               (0x00100073U 
                                                                                == vlSelfRef.top__DOT__inst))))))))));
+    vlSelfRef.__VdfgRegularize_h6e95ff9d_0_2 = ((3U 
+                                                 == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)) 
+                                                | (4U 
+                                                   == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)));
     vlSelfRef.__Vtableidx1 = vlSelfRef.top__DOT__u2__DOT__op_encoded;
     vlSelfRef.top__DOT__u2__DOT__op_type = Vtop__ConstPool__TABLE_h998f8fef_0
         [vlSelfRef.__Vtableidx1];
@@ -196,15 +200,12 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                             (7U 
                                                              == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))));
     vlSelfRef.top__DOT__u3__DOT__M_raddr = (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
-                                            & (- (IData)(
-                                                         ((3U 
-                                                           == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)) 
-                                                          | (4U 
-                                                             == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))));
-    if (vlSelfRef.top__DOT__M_valid) {
+                                            & (- (IData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_2))));
+    if (((5U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)) 
+         | (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_2))) {
         Vtop___024root____Vdpiimwrap_top__DOT__u1__DOT__pmem_read_TOP(vlSelfRef.top__DOT__u3__DOT__M_raddr, vlSelfRef.__Vfunc_top__DOT__u5__DOT__pmem_read__2__Vfuncout);
         vlSelfRef.top__DOT__M_rdata = vlSelfRef.__Vfunc_top__DOT__u5__DOT__pmem_read__2__Vfuncout;
-        if (vlSelfRef.top__DOT__M_wen) {
+        if ((5U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))) {
             Vtop___024root____Vdpiimwrap_top__DOT__u5__DOT__pmem_write_TOP(
                                                                            (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
                                                                             & (- (IData)(

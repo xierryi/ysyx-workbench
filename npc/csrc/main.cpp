@@ -11,15 +11,20 @@ void npc_trap(int pc) {
 }
 
 __uint32_t pmem[65535] = {
-  0x01400513, // addi	a0,zero,20
-  0x010000e7, // jalr	ra,16(zero) # 10 <fun>
-  0x00c000e7, // jalr	ra,12(zero) # c <halt>
-  0x00100073, // ebreak jalr	zero,12(zero) # c <halt>
-  0x00a50533, // add a0, a0, a0
-  0xfff50513, // addi a0, a0, -1
-  0x00002537, // lui a0, 2 << 12
-  0xfff50513, // addi a0, a0, -1
-  0x00008067, // jalr	zero,0(ra)
+  // 0x01400513, // addi	a0,zero,20
+  // 0x010000e7, // jalr	ra,16(zero) # 10 <fun>
+  // 0x00c000e7, // jalr	ra,12(zero) # c <halt>
+  // 0x00100073, // ebreak jalr	zero,12(zero) # c <halt>
+  // 0x00a50533, // add a0, a0, a0
+  // 0xfff50513, // addi a0, a0, -1
+  // 0x00002537, // lui a0, 2 << 12
+  // 0xfff50513, // addi a0, a0, -1
+  // 0x00008067, // jalr	zero,0(ra)
+  0x02002083, // lw x1, 32(x0)
+  0x02004103, // lbu x2, 32(x0) 
+  0x02104183, // lbu x3, 33(x0)
+  0x02204203, // lbu x4, 34(x0)
+  0x02304283, // lbu x5, 35(x0)
 };
 
 int pmem_read(int raddr) {
