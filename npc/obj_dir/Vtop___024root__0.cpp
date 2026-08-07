@@ -218,8 +218,8 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                             & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_wen))));
     vlSelfRef.top__DOT__u3__DOT__M_raddr = (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
                                             & (- (IData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_2))));
-    if (((5U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)) 
-         | (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_2))) {
+    if (((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_2) 
+         | (IData)(vlSelfRef.top__DOT__u3__DOT__M_wen))) {
         Vtop___024root____Vdpiimwrap_top__DOT__u1__DOT__pmem_read_TOP(vlSelfRef.top__DOT__u3__DOT__M_raddr, vlSelfRef.__Vfunc_top__DOT__u5__DOT__pmem_read__2__Vfuncout);
         vlSelfRef.top__DOT__M_rdata = vlSelfRef.__Vfunc_top__DOT__u5__DOT__pmem_read__2__Vfuncout;
         if (vlSelfRef.top__DOT__u3__DOT__M_wen) {
