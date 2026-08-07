@@ -122,6 +122,7 @@ always @(posedge clk) begin
     $display("rdata1: %x", rdata1);
     $display("raddr1: %x", raddr1);
     $display("operand3: %x", operand3);
+    $display("operand2: %x", operand2);
     $display("waddr: %x", waddr);
     $display("wdata: %x", wdata);
     $display("M_waddr: %x", M_waddr);
