@@ -31,7 +31,7 @@ __uint32_t pmem[65535] = {
   0x0,
   0x003000a3,
   0x00400123,
-  00005001a3,
+  0x005001a3,
 };
 
 int pmem_read(int raddr) {
