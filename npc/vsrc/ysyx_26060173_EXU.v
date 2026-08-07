@@ -26,12 +26,12 @@ parameter lui_encoded  = 4'b0010;
 parameter lw_encoded   = 4'b0011;
 parameter lbu_encoded  = 4'b0100;
 parameter sw_encoded   = 4'b0101;
-// parameter sb_encoded   = 4'b0110;
+parameter sb_encoded   = 4'b0110;
 parameter jalr_encoded = 4'b0111;
 
 parameter ebreak_encoded = 4'b1000;
 
-wire add_en, addi_en, lui_en, lw_en, lbu_en, sw_en,  jalr_en, ebreak_en;
+wire add_en, addi_en, lui_en, lw_en, lbu_en, sw_en, sb_en, jalr_en, ebreak_en;
 wire [4:0] M_raddr_shiftbit;
 
 assign add_en  = (op_encoded == add_encoded);
@@ -40,7 +40,7 @@ assign lui_en  = (op_encoded == lui_encoded);
 assign lw_en   = (op_encoded == lw_encoded);
 assign lbu_en  = (op_encoded == lbu_encoded);
 assign sw_en   = (op_encoded == sw_encoded);
-
+assign sb_en   = (op_encoded == sb_encoded);
 assign jalr_en = (op_encoded == jalr_encoded);
 
 assign ebreak_en = (op_encoded == ebreak_encoded);
@@ -51,10 +51,14 @@ assign M_valid = lw_en | lbu_en | sw_en;
 assign M_raddr = (operand1 + operand3) & {32{lw_en | lbu_en}};
 assign M_raddr_shiftbit = M_raddr[1:0] << 3;
 // M_wxxxx handle module
-assign M_wen = sw_en;
-assign M_waddr = (operand1 + operand3) & {32{sw_en}};
-assign M_wdata = operand2 & {32{sw_en}};
-assign M_wmask = 8'b1111 & {8{sw_en}};
+assign M_wen = sw_en | sb_en;
+assign M_waddr = (operand1 + operand3) & {32{sw_en | sb_en}};
+assign M_wdata = operand2 & {32{sw_en | sb_en}};
+assign M_wmask = 8'b1111 & {8{sw_en}}
+               | (8'b0001 & (M_waddr[1:0] == 2'b00) 
+                | 8'b0010 & (M_waddr[1:0] == 2'b01) 
+                | 8'b0100 & (M_waddr[1:0] == 2'b10) 
+                | 8'b1000 & (M_waddr[1:0] == 2'b11)) & {8{sb_en}};
 
 
 /* result and dnpc handle module */
