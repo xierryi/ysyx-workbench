@@ -84,13 +84,16 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     if ((8U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))) {
         Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(vlSelfRef.top__DOT__pc);
     }
-    VL_WRITEF_NX("PC: %x\nrdata1: %x\nraddr1: %x\noperand3: %x\nwaddr: %x\nwdata: %x\nM_waddr: %x\nM_wdata: %x\n   \n",8
+    VL_WRITEF_NX("PC: %x\nrdata1: %x\nraddr1: %x\noperand3: %x\noperand2: %x\nwaddr: %x\nwdata: %x\nM_waddr: %x\nM_wdata: %x\n   \n",9
                  , '#',32,vlSelfRef.top__DOT__pc, '#',32,vlSelfRef.top__DOT__u0__DOT__rf
                  [(0x0000001fU & (vlSelfRef.top__DOT__inst 
                                   >> 0x0000000fU))]
                  , '#',5,(0x0000001fU & (vlSelfRef.top__DOT__inst 
                                          >> 0x0000000fU))
                  , '#',32,vlSelfRef.top__DOT__u2__DOT__operand3
+                 , '#',32,vlSelfRef.top__DOT__u0__DOT__rf
+                 [(0x0000001fU & (vlSelfRef.top__DOT__inst 
+                                  >> 0x00000014U))]
                  , '#',5,(0x0000001fU & (vlSelfRef.top__DOT__inst 
                                          >> 7U)), '#',32,vlSelfRef.top__DOT__u3__DOT__result
                  , '#',32,vlSelfRef.top__DOT__u3__DOT__M_waddr
