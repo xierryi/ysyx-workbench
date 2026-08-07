@@ -55,10 +55,10 @@ assign M_wen = sw_en | sb_en;
 assign M_waddr = (operand1 + operand3) & {32{sw_en | sb_en}};
 assign M_wdata = operand2 & {32{sw_en | sb_en}};
 assign M_wmask = 8'b1111 & {8{sw_en}}
-               | (8'b0001 & (M_waddr[1:0] == 2'b00) 
-                | 8'b0010 & (M_waddr[1:0] == 2'b01) 
-                | 8'b0100 & (M_waddr[1:0] == 2'b10) 
-                | 8'b1000 & (M_waddr[1:0] == 2'b11)) & {8{sb_en}};
+               | (8'b0001 & {8{(M_waddr[1:0] == 2'b00)}} 
+                | 8'b0010 & {8{(M_waddr[1:0] == 2'b01)}} 
+                | 8'b0100 & {8{(M_waddr[1:0] == 2'b10)}} 
+                | 8'b1000 & {8{(M_waddr[1:0] == 2'b11)}}) & {8{sb_en}};
 
 
 /* result and dnpc handle module */
