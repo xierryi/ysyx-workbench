@@ -4,6 +4,8 @@ module top(
     // input [31:0] inst,
     // output reg [31:0] pc
 );
+wire [31:0] inst;
+wire [31:0] pc;
 
 wire [31:0] d_pcreg;
 wire [3:0] op_encoded;

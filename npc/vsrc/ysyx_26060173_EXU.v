@@ -50,7 +50,7 @@ assign M_raddr_shiftbit = M_raddr[1:0] << 3;
 /* M_wxxxx handle module */
 assign M_waddr = (operand1 + operand3) & {32{sw_en}};
 assign M_wdata = operand2 & {32{sw_en}};
-assign M_wmask = 4'b1111 & {32{sw_en}};
+assign M_wmask = 4'b1111 & {4{sw_en}};
 
 /* result and dnpc handle module */
 assign result = (operand1 + operand2)                  & {32{add_en}}
