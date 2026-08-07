@@ -25,6 +25,7 @@ __uint32_t pmem[65535] = {
   0x02104183, // lbu x3, 33(x0)
   0x02204203, // lbu x4, 34(x0)
   0x02304283, // lbu x5, 35(x0)
+  0x00100073
 };
 
 int pmem_read(int raddr) {
