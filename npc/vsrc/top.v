@@ -1,8 +1,8 @@
 module top(
     input clk,
-    input wen_pc,
-    input [31:0] inst,
-    output reg [31:0] pc
+    input wen_pc 
+    // input [31:0] inst,
+    // output reg [31:0] pc
 );
 
 wire [31:0] d_pcreg;
@@ -19,6 +19,12 @@ wire [4:0] raddr2;
 wire [31:0] rdata1;
 wire [31:0] rdata2;
 
+wire M_valid;
+wire M_wen;
+wire [31:0] M_waddr;
+wire [31:0] M_wdata;
+wire [7:0] M_wmask;
+wire [31:0] M_rdata;
 wire [31:0] M_raddr; 
 // output operand of IDU and 
 // input operand of EXU
@@ -31,9 +37,6 @@ wire [31:0] result;
 
 // output of WBU 
 wire [31:0] dnpc;
-
-// output of LSU
-wire [31:0] M_rdata;
 
 ysyx_26060173_RegisterFile #(
     5,
@@ -54,7 +57,7 @@ ysyx_26060173_IFU u1(
     .clk(clk), 
     .wen(wen_pc), 
     .d_pcreg(d_pcreg), 
-    .pc(pc)
+    .inst(inst)
 );
 
 ysyx_26060173_IDU u2(
@@ -81,6 +84,9 @@ ysyx_26060173_EXU u3(
     .M_rdata(M_rdata),
     .result(result),
     .M_raddr(M_raddr),
+    .M_waddr(M_waddr),
+    .M_wdata(M_wdata),
+    .M_wmask(M_wmask),
     .dnpc(dnpc)
 );
 
@@ -98,9 +104,9 @@ ysyx_26060173_WBU u4(
 ysyx_26060173_LSU u5(
     .valid(M_valid),
     .wen(M_wen),
-    .waddr(_waddr),
+    .waddr(M_waddr),
     .wdata(M_wdata),
-    .wmask(M_wdata),
+    .wmask(M_wmask),
     .raddr(M_raddr),
     .rdata(M_rdata)
 );

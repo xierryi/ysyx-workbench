@@ -10,6 +10,9 @@ module ysyx_26060173_EXU(
 
     output [31:0] result, // result -> wdata
     output [31:0] M_raddr,
+    output [31:0] M_waddr,
+    output [31:0] M_wdata,
+    output [7:0] M_wmask,
     output [31:0] dnpc
 
 );
@@ -19,13 +22,13 @@ parameter addi_encoded = 4'b0001;
 parameter lui_encoded  = 4'b0010;
 parameter lw_encoded   = 4'b0011;
 parameter lbu_encoded  = 4'b0100;
-// parameter sw_encoded   = 4'b0101;
+parameter sw_encoded   = 4'b0101;
 // parameter sb_encoded   = 4'b0110;
 parameter jalr_encoded = 4'b0111;
 
 parameter ebreak_encoded = 4'b1000;
 
-wire add_en, addi_en, jalr_en, lui_en, lw_en, lbu_en, ebreak_en;
+wire add_en, addi_en, lui_en, lw_en, lbu_en, sw_en,  jalr_en, ebreak_en;
 wire [4:0] M_raddr_shiftbit;
 
 assign add_en  = (op_encoded == add_encoded);
@@ -33,13 +36,23 @@ assign addi_en = (op_encoded == addi_encoded);
 assign lui_en  = (op_encoded == lui_encoded);
 assign lw_en   = (op_encoded == lw_encoded);
 assign lbu_en  = (op_encoded == lbu_encoded);
+assign sw_en   = (op_encoded == sw_encoded);
+
 assign jalr_en = (op_encoded == jalr_encoded);
 
 assign ebreak_en = (op_encoded == ebreak_encoded);
 
+
+/* M_raddr handle module */
 assign M_raddr = (operand1 + operand3) & {32{lw_en | lbu_en}};
 assign M_raddr_shiftbit = M_raddr[1:0] << 3;
 
+/* M_wxxxx handle module */
+assign M_waddr = (operand1 + operand3) & {32{sw_en}};
+assign M_wdata = operand2 & {32{sw_en}};
+assign M_wmask = 4'b1111 & {32{sw_en}};
+
+/* result and dnpc handle module */
 assign result = (operand1 + operand2)                  & {32{add_en}}
               | (operand1 + operand3)                  & {32{addi_en}}
               | (pc + 4)                               & {32{jalr_en}} 

@@ -25,7 +25,7 @@ parameter addi_encoded = 4'b0001;
 parameter lui_encoded  = 4'b0010;
 parameter lw_encoded   = 4'b0011;
 parameter lbu_encoded  = 4'b0100;
-// parameter sw_encoded   = 4'b0101;
+parameter sw_encoded   = 4'b0101;
 // parameter sb_encoded   = 4'b0110;
 parameter jalr_encoded = 4'b0111;
 parameter ebreak_encoded = 4'b1000;
@@ -36,13 +36,14 @@ assign op_encoded = {4{(inst[31:25] == 0) && (inst[14:12] == 0) && (inst[6:0] ==
                   | {4{(inst[6:0] == 7'b0110111)}}                                              & lui_encoded
                   | {4{(inst[14:12] == 3'b010) && (inst[6:0] == 7'b0000011)}}                   & lw_encoded
                   | {4{(inst[14:12] == 3'b100) && (inst[6:0] == 7'b0000011)}}                   & lbu_encoded
+                  | {4{(inst[14:12] == 3'b010) && (inst[6:0] == 7'b0100011)}}                   & sw_encoded
 
-                  | {4{(inst == 32'b100000000000001110011)}}                                   & ebreak_encoded;
+                  | {4{(inst == 32'b100000000000001110011)}}                                    & ebreak_encoded;
 
 /* opcode type module */
 // parameter R_type = 3'b000;
 parameter I_type = 3'b001;
-// parameter S_type = 3'b010;
+parameter S_type = 3'b010;
 // parameter B_type = 3'b011;
 parameter U_type = 3'b100;
 wire [2:0] op_type;
@@ -53,6 +54,7 @@ assign op_type = // R_type & {3{(op_encoded == add_encoded )}}
                            | (op_encoded == lw_encoded) 
                            | (op_encoded == lbu_encoded) 
                           }}
+               | S_type & {3{(op_encoded == sw_encoded)}} 
                | U_type & {3{(op_encoded == lui_encoded)}} 
                ;
 
@@ -66,9 +68,10 @@ assign rd = inst[11:7];
 assign rs1 = inst[19:15];
 assign rs2 = inst[24:20];
 
-assign imm = {{20{inst[31]}}, inst[31:20]} & {32{op_type == I_type}}
+assign imm = {{20{inst[31]}}, inst[31:20]}             & {32{op_type == I_type}}
 
-           | {inst[31:12], 12'b0}          & {32{op_type == U_type}}
+           | {{20{inst[31]}}, inst[31:25], inst[11:7]} & {32{op_type == S_type}}
+           | {inst[31:12], 12'b0}                      & {32{op_type == U_type}}
 ;
 
 /* interfaces for GPR and EXU */

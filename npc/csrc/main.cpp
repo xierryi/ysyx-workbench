@@ -10,7 +10,7 @@ void npc_trap(int pc) {
   Verilated::gotFinish(true);
 }
 
-__uint32_t pmem[] = {
+__uint32_t pmem[65535] = {
   0x01400513, // addi	a0,zero,20
   0x010000e7, // jalr	ra,16(zero) # 10 <fun>
   0x00c000e7, // jalr	ra,12(zero) # c <halt>
@@ -27,6 +27,24 @@ int pmem_read(int raddr) {
   // return pmem[raddr & ~0x3];
   return pmem[raddr >> 2]; // avoid any shift in RTL
 }
+
+void pmem_write(int waddr, int wdata, char wmask) {
+  // 总是往地址为`waddr & ~0x3u`的4字节按写掩码`wmask`写入`wdata`
+  // `wmask`中每比特表示`wdata`中1个字节的掩码,
+  // 如`wmask = 0x3`代表只写入最低2个字节, 内存中的其它字节保持不变
+  char wmask_buf = wmask;
+  char wmask_byte[4];
+  /* hex to binary */
+  wmask_byte[3] = (wmask_buf / 8) * 0xFF; wmask_buf = wmask_buf % 8;
+  wmask_byte[2] = (wmask_buf / 4) * 0xFF; wmask_buf = wmask_buf % 4;
+  wmask_byte[1] = (wmask_buf / 2) * 0xFF; wmask_buf = wmask_buf % 2;
+  wmask_byte[0] = (wmask_buf)     * 0xFF;
+
+  /* get bit mask */
+  int wmask_4byte = wmask_byte[3] << 24 + wmask_byte[2] << 16 + wmask_byte[1] << 8 + wmask_byte[0]; 
+  pmem[waddr >> 2] = (pmem[waddr >> 2] & ~wmask_4byte) | (wdata & wmask_4byte);
+}
+
 // int pmem_read(int raddr) {
 //   // Address alignment
 //   return pmem[raddr];
@@ -55,7 +73,7 @@ int main(int argc, char** argv) {
   while(!contextp->gotFinish())
   // for (int i = 0; i < 20; i++)
   {
-    top->inst = pmem_read(top->pc / 4);
+    // top->inst = pmem_read(top->pc / 4);
     top->clk = ~top->clk;
     top->eval();
   }
