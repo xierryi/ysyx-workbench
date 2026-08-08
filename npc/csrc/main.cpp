@@ -92,10 +92,10 @@ int main(int argc, char** argv) {
 
 
   printf("\nvar:\n");
-  printf("%s ",argv[0]);
-  printf("%s ",argv[1]);
-  printf("%s ",argv[2]);
-  printf("%s ",argv[3]);
+  printf("0:%s ",argv[0]);
+  printf("1:%s ",argv[1]);
+  printf("2:%s ",argv[2]);
+  printf("3:%s ",argv[3]);
   Load_Memory();
 
   // system_init(top);
