@@ -39,7 +39,7 @@ __uint32_t pmem[65535] = {
 
 void Load_Memory()
 {
-    FILE *file = fopen("sum.bin", "rb");
+    FILE *file = fopen("bin/sum.bin", "rb");
     if(file == NULL)
     {
         printf("Error opening memory initialization file.\n");
@@ -107,6 +107,7 @@ int main(int argc, char** argv) {
   VerilatedContext* contextp = new VerilatedContext;
   contextp->commandArgs(argc, argv);
   Vtop* top = new Vtop{contextp};
+  Load_Memory();
 
   top->wen_pc = 1;
 
