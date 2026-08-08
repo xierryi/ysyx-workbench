@@ -12,7 +12,7 @@ int pmem[655350];
 
 void Load_Memory()
 {
-    FILE *file = fopen("bin/mem.bin", "rb");
+    FILE *file = fopen("bin/sum.bin", "rb");
     if(file == NULL)
     {
         printf("Error opening memory initialization file.\n");
