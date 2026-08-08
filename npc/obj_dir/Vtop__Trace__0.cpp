@@ -79,13 +79,7 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buf
         bufp->chgIData(oldp+15,(vlSelfRef.top__DOT__u3__DOT__M_raddr),32);
         bufp->chgCData(oldp+16,(vlSelfRef.top__DOT__u2__DOT__op_encoded),4);
         bufp->chgIData(oldp+17,(vlSelfRef.top__DOT__u2__DOT__operand3),32);
-        bufp->chgIData(oldp+18,(((((IData)(4U) + vlSelfRef.top__DOT__pc) 
-                                  & (- (IData)((7U 
-                                                != (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
-                                 | (0xfffffffeU & (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
-                                                   & (- (IData)(
-                                                                (7U 
-                                                                 == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))))),32);
+        bufp->chgIData(oldp+18,(vlSelfRef.top__DOT__u3__DOT__dnpc),32);
         bufp->chgIData(oldp+19,(vlSelfRef.top__DOT__u0__DOT__rf[31]),32);
         bufp->chgIData(oldp+20,(vlSelfRef.top__DOT__u0__DOT__rf[30]),32);
         bufp->chgIData(oldp+21,(vlSelfRef.top__DOT__u0__DOT__rf[29]),32);
