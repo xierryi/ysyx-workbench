@@ -123,6 +123,7 @@ always @(posedge clk) begin
     // $display("operand2: %x", operand2);
     // $display("waddr: %x", waddr);
     $display("wdata: %x", wdata);
+    $display("dnpc: %x", dnpc);
     // $display("M_waddr: %x", M_waddr);
     // $display("M_wdata: %x", M_wdata);
     // $display("op_encoded: %d", op_encoded);
