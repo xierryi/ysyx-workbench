@@ -112,22 +112,22 @@ ysyx_26060173_LSU u5(
 );
 
 /* test module */
-// always @(posedge clk) begin
-//     $display("PC: %x", pc);
-//     $display("inst: %x", inst);
-//     $display("rdata1: %x", rdata1);
-//     $display("rdata2: %x", rdata2);
-//     $display("raddr1: %x", raddr1);
-//     $display("raddr2: %x", raddr2);
-//     $display("operand3: %x", operand3);
-//     $display("operand2: %x", operand2);
-//     $display("waddr: %x", waddr);
-//     $display("wdata: %x", wdata);
-//     $display("M_waddr: %x", M_waddr);
-//     $display("M_wdata: %x", M_wdata);
-//     $display("op_encoded: %d", op_encoded);
+always @(posedge clk) begin
+    $display("PC: %x", pc);
+    $display("inst: %x", inst);
+    // $display("rdata1: %x", rdata1);
+    // $display("rdata2: %x", rdata2);
+    // $display("raddr1: %x", raddr1);
+    // $display("raddr2: %x", raddr2);
+    // $display("operand3: %x", operand3);
+    // $display("operand2: %x", operand2);
+    // $display("waddr: %x", waddr);
+    // $display("wdata: %x", wdata);
+    // $display("M_waddr: %x", M_waddr);
+    // $display("M_wdata: %x", M_wdata);
+    // $display("op_encoded: %d", op_encoded);
 
-//     $display("   ");
-// end
+    $display("   ");
+end
 
 endmodule
