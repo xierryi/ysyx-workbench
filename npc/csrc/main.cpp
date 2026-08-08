@@ -40,7 +40,7 @@ void Load_Memory()
 
     for (int i = 0; i < 584; i++)
     {
-      printf("pmem[%x]:%x\n",i,pmem[i]);
+      printf("pmem[%.8x]:%x\n",i,pmem[i]);
     }
     
 }
