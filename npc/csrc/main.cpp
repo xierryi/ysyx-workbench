@@ -35,19 +35,21 @@ void Load_Memory()
     pmem[EBREAK_ADDR/4] = 0x100073; // 在内存中设置EBREAK指令
 }
 
-// npc trap supported by DPI-C 
+/* DPI-C module */
+// ebreak implement
 void npc_trap(int pc) { 
   printf("[DPI-C] ebreak encountered at PC: 0x%x\n", pc);
   Verilated::gotFinish(true);
 }
 
-
+// load inst api
 int pmem_read(int raddr) {
   // Address alignment
   // return pmem[raddr & ~0x3];
   return pmem[raddr >> 2]; // avoid any shift in RTL
 }
 
+// store inst api
 void pmem_write(int waddr, int wdata, char wmask) {
   // 总是往地址为`waddr & ~0x3u`的4字节按写掩码`wmask`写入`wdata`
   // `wmask`中每比特表示`wdata`中1个字节的掩码,
@@ -70,6 +72,19 @@ void pmem_write(int waddr, int wdata, char wmask) {
   // printf("wmask: %x, wmask_4byte:%x\n",wmask,wmask_4byte);
 }
 
+void system_init(Vtop* top){
+  top->wen_pc = 0;
+  top->clk = 0;
+  top->eval();
+  top->clk= 1;
+  top->eval();
+  top->wen_pc = 1;
+  top->clk = 0;
+  top->eval();
+  top->clk= 1;
+  top->eval();
+}
+
 int main(int argc, char** argv) {
   VerilatedContext* contextp = new VerilatedContext;
   contextp->commandArgs(argc, argv);
@@ -77,13 +92,7 @@ int main(int argc, char** argv) {
 
   Load_Memory();
 
-  top->wen_pc = 0;
-  top->clk = 0;
-  top->eval();
-  top->wen_pc = 1;
-  top->eval();
-  top->clk = ~top->clk;
-  top->eval();
+  system_init(top);
 
   // while(!contextp->gotFinish())
   for(int i=0; i < 10; i ++)
