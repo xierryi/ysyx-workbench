@@ -76,7 +76,13 @@ int main(int argc, char** argv) {
 
   Load_Memory();
 
+  top->wen_pc = 0;
+  top->clk = 0;
+  top->eval();
   top->wen_pc = 1;
+  top->eval();
+  top->clk = ~top->clk;
+  top->eval();
 
   while(!contextp->gotFinish())
   {
