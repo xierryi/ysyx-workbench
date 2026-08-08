@@ -84,7 +84,8 @@ int main(int argc, char** argv) {
   top->clk = ~top->clk;
   top->eval();
 
-  while(!contextp->gotFinish())
+  // while(!contextp->gotFinish())
+  for(int i=0; i < 10; i ++)
   {
     top->clk = ~top->clk;
     top->eval();
