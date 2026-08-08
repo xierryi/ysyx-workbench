@@ -7,11 +7,12 @@
 
 int pmem[655350]; 
 
-#define EBREAK_ADDR 0x224 //0x1220 for mem.bin
+// #define EBREAK_ADDR 0x224 //sum.bin
+#define EBREAK_ADDR 0x1218 //mem.bin
 
 void Load_Memory()
 {
-    FILE *file = fopen("bin/sum.bin", "rb");
+    FILE *file = fopen("bin/mem.bin", "rb");
     if(file == NULL)
     {
         printf("Error opening memory initialization file.\n");
