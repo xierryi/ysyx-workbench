@@ -89,7 +89,8 @@ int main(int argc, char** argv) {
 
   top->wen_pc = 1;
 
-  while(!contextp->gotFinish())
+  // while(!contextp->gotFinish())
+  for (int i = 0; i < 30; i++)
   {
     top->clk = ~top->clk;
     top->eval();
