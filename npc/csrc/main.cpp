@@ -51,7 +51,7 @@ void Load_Memory()
     size_t bytes_read;
 
     // 假设文件包含连续的32位值
-    while(fread(&value, sizeof(int32_t), 1, file) == 1 && address < sizeof(M))
+    while(fread(&value, sizeof(int32_t), 1, file) == 1 && address < sizeof(pmem))
     {
         pmem[address/4] = value;
         address += 4;  // 每次读取4字节，地址增加4
@@ -60,7 +60,7 @@ void Load_Memory()
    //在内存中设置EBREAK指令 
     for(int i = 16; i > 0; i--)
     {
-        M[EBREAK_ADDR/4 + i] = M[EBREAK_ADDR/4 + i - 1]; // 将EBREAK指令后面的内存内容向后移动
+        pmem[EBREAK_ADDR/4 + i] = pmem[EBREAK_ADDR/4 + i - 1]; // 将EBREAK指令后面的内存内容向后移动
     }
     pmem[EBREAK_ADDR/4] = 0x100073; // 在内存中设置EBREAK指令
     pmem[0xc/4] = 0x23000093; // 因为< trm_init >当中的指令PC都加了4，所以在0x14地址的JALR指令的目标地址也要加4，原来是000080e7，现在改为0x4080e7。
