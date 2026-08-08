@@ -85,7 +85,7 @@ int main(int argc, char** argv) {
   contextp->commandArgs(argc, argv);
   Vtop* top = new Vtop{contextp};
 
-  // Load_Memory();
+  Load_Memory();
 
   top->wen_pc = 1;
 
