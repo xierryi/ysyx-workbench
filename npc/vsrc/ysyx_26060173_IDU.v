@@ -43,14 +43,14 @@ assign op_encoded = {4{(inst[31:25] == 0) && (inst[14:12] == 0) && (inst[6:0] ==
 /* opcode type module */
 wire [2:0] op_type;
 
-// parameter R_type = 3'b000;
+parameter R_type = 3'b000;
 parameter I_type = 3'b001;
 parameter S_type = 3'b010;
 // parameter B_type = 3'b011;
 parameter U_type = 3'b100;
 
-assign op_type = // R_type & {3{(op_encoded == add_encoded )}} 
-                 I_type & {3{(op_encoded == addi_encoded) 
+assign op_type = R_type & {3{(op_encoded == add_encoded )}} 
+               | I_type & {3{(op_encoded == addi_encoded) 
                            | (op_encoded == jalr_encoded) 
                            | (op_encoded == lw_encoded) 
                            | (op_encoded == lbu_encoded) 
@@ -85,5 +85,5 @@ assign operand2 = rdata2;
 assign operand3 = imm;
 
 /* interfaces for LSU */
-assign wen = (op_type == I_type) || (op_type == U_type);
+assign wen = (op_type == R_type) || (op_type == I_type) || (op_type == U_type);
 endmodule
