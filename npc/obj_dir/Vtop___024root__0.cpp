@@ -84,8 +84,9 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     if ((8U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))) {
         Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(vlSelfRef.top__DOT__pc);
     }
-    VL_WRITEF_NX("PC: %x\ninst: %x\n   \n",2, '#',32,vlSelfRef.top__DOT__pc
-                 , '#',32,vlSelfRef.top__DOT__inst);
+    VL_WRITEF_NX("PC: %x\ninst: %x\nop_encoded: %d\n   \n",3
+                 , '#',32,vlSelfRef.top__DOT__pc, '#',32,vlSelfRef.top__DOT__inst
+                 , '#',4,(IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded));
     if (((1U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type)) 
          | (4U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type)))) {
         if ((0U != (0x0000001fU & (vlSelfRef.top__DOT__inst 
