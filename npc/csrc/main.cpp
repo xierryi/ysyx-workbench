@@ -90,6 +90,11 @@ int main(int argc, char** argv) {
   contextp->commandArgs(argc, argv);
   Vtop* top = new Vtop{contextp};
 
+
+  printf("\n%s ",argv[0]);
+  printf("%s ",argv[1]);
+  printf("%s ",argv[2]);
+  printf("%s ",argv[3]);
   Load_Memory();
 
   // system_init(top);
