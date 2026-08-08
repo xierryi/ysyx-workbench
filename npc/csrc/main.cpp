@@ -93,6 +93,7 @@ int main(int argc, char** argv) {
   Load_Memory();
 
   // system_init(top);
+  top->wen = 1;
 
   // while(!contextp->gotFinish())
   for(int i=0; i < 10; i ++)
