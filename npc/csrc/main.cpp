@@ -7,8 +7,8 @@
 
 int pmem[655350]; 
 
-// #define EBREAK_ADDR 0x224 //sum.bin
-#define EBREAK_ADDR 0x1218 //mem.bin
+#define EBREAK_ADDR 0x224 //sum.bin
+// #define EBREAK_ADDR 0x1218 //mem.bin
 
 void Load_Memory()
 {
