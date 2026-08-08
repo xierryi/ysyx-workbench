@@ -6,7 +6,7 @@
 #include <math.h>
 
 #define CONFIG_MBASE 0x80000000
-int pmem[655350]; 
+int pmem[0x40000000]; 
 
 // #define EBREAK_ADDR 0x224 //sum.bin
 #define EBREAK_ADDR 0x1218 //mem.bin
@@ -92,7 +92,7 @@ int main(int argc, char** argv) {
 
   Load_Memory();
 
-  system_init(top);
+  // system_init(top);
 
   // while(!contextp->gotFinish())
   for(int i=0; i < 10; i ++)
