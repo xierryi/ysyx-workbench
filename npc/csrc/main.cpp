@@ -5,7 +5,7 @@
 #include "Vtop__Dpi.h"
 #include <math.h>
 
-int pmem[6]; 
+int pmem[0x248/4]; 
 
 #define EBREAK_ADDR 0x224 //0x1220 for mem.bin
 
