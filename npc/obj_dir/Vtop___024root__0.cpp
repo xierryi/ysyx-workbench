@@ -75,7 +75,7 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     // Locals
     IData/*31:0*/ __VdlyVal__top__DOT__u0__DOT__rf__v0;
     __VdlyVal__top__DOT__u0__DOT__rf__v0 = 0;
-    CData/*4:0*/ __VdlyDim0__top__DOT__u0__DOT__rf__v0;
+    CData/*5:0*/ __VdlyDim0__top__DOT__u0__DOT__rf__v0;
     __VdlyDim0__top__DOT__u0__DOT__rf__v0 = 0;
     CData/*0:0*/ __VdlySet__top__DOT__u0__DOT__rf__v0;
     __VdlySet__top__DOT__u0__DOT__rf__v0 = 0;
