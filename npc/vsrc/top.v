@@ -39,7 +39,7 @@ wire [31:0] dnpc;
 wire [31:0] d_pcreg;
 
 ysyx_26060173_RegisterFile #(
-    5,
+    6,
     32
 ) u0(
     .clk(clk),
