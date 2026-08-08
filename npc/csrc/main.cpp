@@ -5,35 +5,7 @@
 #include "Vtop__Dpi.h"
 #include <math.h>
 
-__uint32_t pmem[65535] = {
-  // 0x01400513, // addi	a0,zero,20
-  // 0x010000e7, // jalr	ra,16(zero) # 10 <fun>
-  // 0x00c000e7, // jalr	ra,12(zero) # c <halt>
-  // 0x00100073, // ebreak jalr	zero,12(zero) # c <halt>
-  // 0x00a50533, // add a0, a0, a0
-  // 0xfff50513, // addi a0, a0, -1
-  // 0x00002537, // lui a0, 2 << 12
-  // 0xfff50513, // addi a0, a0, -1
-  // 0x00008067, // jalr	zero,0(ra)
-  0x04402083, // lw x1, 0x44(x0)
-  0x04404103, // lbu x2, 0x44(x0) 
-  0x04504183, // lbu x3, 0x45(x0)
-  0x04604203, // lbu x4, 0x46(x0)
-  0x04704283, // lbu x5, 0x47(x0)
-  0x00008013, // addi x0, 0(x1)
-  0x00010013, // addi x0, 0(x2)
-  0x00018013, // addi x0, 0(x3)
-  0x00020013, // addi x0, 0(x4)
-  0x00028013, // addi x0, 0(x5)
-  0x00002023, // sw x0,  0(x0)
-  0x00102023, // sw x1,  0(x0)
-  0x00200223, // sb x2,  4(x0)
-  0x003002a3, // sb x3,  5(x0) 
-  0x00400323, // sb x4,  6(x0)
-  0x005003a3, // sb x5,  7(x0)
-  0x00100073, // ebreak
-  0x12345678,
-};
+__uint32_t pmem[65535]; 
 
 #define EBREAK_ADDR 0x228 //0x1220 for mem.bin
 
