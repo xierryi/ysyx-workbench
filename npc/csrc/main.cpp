@@ -76,10 +76,11 @@ void pmem_write(int waddr, int wdata, char wmask) {
 }
 
 int main(int argc, char** argv) {
-  //Load_Memory();
   VerilatedContext* contextp = new VerilatedContext;
   contextp->commandArgs(argc, argv);
   Vtop* top = new Vtop{contextp};
+
+  Load_Memory();
 
   top->wen_pc = 1;
 
