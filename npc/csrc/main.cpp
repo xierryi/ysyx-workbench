@@ -11,7 +11,7 @@ int pmem[655350];
 
 void Load_Memory()
 {
-    FILE *file = fopen("bin/sum.bin", "rb");
+    FILE *file = fopen("bin/mem.bin", "rb");
     if(file == NULL)
     {
         printf("Error opening memory initialization file.\n");
@@ -34,14 +34,14 @@ void Load_Memory()
     // {
     //     pmem[EBREAK_ADDR/4 + i] = pmem[EBREAK_ADDR/4 + i - 1]; // 将EBREAK指令后面的内存内容向后移动
     // }
-    pmem[EBREAK_ADDR/4] = 0x100073; // 在内存中设置EBREAK指令
+    // pmem[EBREAK_ADDR/4] = 0x100073; // 在内存中设置EBREAK指令
     // pmem[0xc/4] = 0x23000093; // 因为< trm_init >当中的指令PC都加了4，所以在0x14地址的JALR指令的目标地址也要加4，原来是000080e7，现在改为0x4080e7。
     // // //M[0x1220/4] = 0x420067; // 原因是第一次跳转到< trm_init >后，跳回的JALR会保存PC+4到ra寄存器中，<_trm_init>整体地址的变化不受影响。
 
-    for (int i = 0; i < 588/4; i++)
-    {
-      printf("pmem[%x]:\t0x%.8x\n",i*4,pmem[i]);
-    }
+    // for (int i = 0; i < 588/4; i++)
+    // {
+    //   printf("pmem[%x]:\t0x%.8x\n",i*4,pmem[i]);
+    // }
     
 }
 
@@ -89,8 +89,8 @@ int main(int argc, char** argv) {
 
   top->wen_pc = 1;
 
-  // while(!contextp->gotFinish())
-  for (int i = 0; i < 360; i++)
+  while(!contextp->gotFinish())
+  // for (int i = 0; i < 360; i++)
   {
     top->clk = ~top->clk;
     top->eval();
