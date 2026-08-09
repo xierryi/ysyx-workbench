@@ -73,9 +73,9 @@ void load_img(int argc, char** argv) {
 /* DPI-C module */
 // ebreak implement
 void npc_trap(int pc, int halt_ret) { 
-  switch (R_a0)
+  switch (halt_ret)
   {
-  case constant expression:
+  case 0:
     /* code */
     break;
   
