@@ -13,7 +13,7 @@ static char *img_file = NULL;
 // #define EBREAK_ADDR 0x224 //sum.bin
 // #define EBREAK_ADDR 0x1218 //mem.bin
 
-void load_img(char** argv) {
+void load_img(int argc, char** argv) {
   img_file = argv[1];
   if(img_file == NULL) {
     printf("Error loading img.\n");
@@ -110,7 +110,8 @@ int main(int argc, char** argv) {
   printf("4:%s\n",argv[4]);
   printf("5:%s\n",argv[5]);
   printf("6:%s\n",argv[6]);
-  load_img(char** argv);
+
+  load_img(int argc, char** argv);
 
   // system_init(top);
   top->wen_pc = 1;
