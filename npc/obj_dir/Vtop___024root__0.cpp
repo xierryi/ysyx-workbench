@@ -179,9 +179,9 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
         vlSelfRef.top__DOT__u0__DOT__rf[__VdlyDim0__top__DOT__u0__DOT__rf__v0] 
             = __VdlyVal__top__DOT__u0__DOT__rf__v0;
     }
-    if (vlSelfRef.wen_pc) {
-        vlSelfRef.top__DOT__pc = vlSelfRef.top__DOT__u1__DOT__d_pcreg;
-    }
+    vlSelfRef.top__DOT__pc = ((IData)(vlSelfRef.wen_pc)
+                               ? vlSelfRef.top__DOT__u1__DOT__d_pcreg
+                               : 8U);
     Vtop___024root____Vdpiimwrap_top__DOT__u1__DOT__pmem_read_TOP(vlSelfRef.top__DOT__pc, vlSelfRef.__Vfunc_top__DOT__u1__DOT__pmem_read__0__Vfuncout);
     vlSelfRef.top__DOT__inst = vlSelfRef.__Vfunc_top__DOT__u1__DOT__pmem_read__0__Vfuncout;
     vlSelfRef.top__DOT__u2__DOT__op_encoded = ((1U 
