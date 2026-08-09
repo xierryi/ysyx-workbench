@@ -6,34 +6,46 @@
 #include <math.h>
 
 #define CONFIG_MBASE 0x80000000
+
 int pmem[655350]; 
+static char *img_file = NULL;
 
 // #define EBREAK_ADDR 0x224 //sum.bin
-#define EBREAK_ADDR 0x1218 //mem.bin
+// #define EBREAK_ADDR 0x1218 //mem.bin
 
-void Load_Memory()
-{
-    FILE *file = fopen("bin/mem.bin", "rb");
-    if(file == NULL)
-    {
-        printf("Error opening memory initialization file.\n");
-        exit(1);
-    }
-
-    uint32_t address = 0;
-    int32_t value;
-    size_t bytes_read;
-
-    // 假设文件包含连续的32位值
-    while(fread(&value, sizeof(int32_t), 1, file) == 1 && address < sizeof(pmem))
-    {
-        pmem[address/4] = value;
-        address += 4;  // 每次读取4字节，地址增加4
-    }
-    fclose(file);
-   //在内存中设置EBREAK指令 
-    pmem[EBREAK_ADDR/4] = 0x100073; // 在内存中设置EBREAK指令
+void load_img(char** argv) {
+  img_file = argv[1];
+  if(img_file == NULL) {
+    printf("Error loading img.\n");
+  }
+  else {
+    printf("file img is %s\n",img_file);
+  }
+  // FILE *file = fopen(img_file, "rb");
 }
+// void load_img()
+// {
+//     FILE *file = fopen("bin/mem.bin", "rb");
+//     if(file == NULL)
+//     {
+//         printf("Error opening memory initialization file.\n");
+//         exit(1);
+//     }
+
+//     uint32_t address = 0;
+//     int32_t value;
+//     size_t bytes_read;
+
+//     // 假设文件包含连续的32位值
+//     while(fread(&value, sizeof(int32_t), 1, file) == 1 && address < sizeof(pmem))
+//     {
+//         pmem[address/4] = value;
+//         address += 4;  // 每次读取4字节，地址增加4
+//     }
+//     fclose(file);
+//    //在内存中设置EBREAK指令 
+//     pmem[EBREAK_ADDR/4] = 0x100073; // 在内存中设置EBREAK指令
+// }
 
 /* DPI-C module */
 // ebreak implement
@@ -90,7 +102,6 @@ int main(int argc, char** argv) {
   contextp->commandArgs(argc, argv);
   Vtop* top = new Vtop{contextp};
 
-
   printf("\nvar:\n");
   printf("0:%s ",argv[0]);
   printf("1:%s ",argv[1]);
@@ -99,7 +110,7 @@ int main(int argc, char** argv) {
   printf("4:%s\n",argv[4]);
   printf("5:%s\n",argv[5]);
   printf("6:%s\n",argv[6]);
-  Load_Memory();
+  load_img(char** argv);
 
   // system_init(top);
   top->wen_pc = 1;
