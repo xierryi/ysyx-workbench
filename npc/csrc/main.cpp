@@ -139,6 +139,7 @@ void system_init(Vtop* top){
   top->clk = 0;
   top->wen_pc = 1;
   top->rst_pc = 0;
+  top->d_init_pc = CONFIG_MBASE;
   top->eval();
   // top->d_pcreg_outside = CONFIG_MBASE;
   top->rst_pc = 1;
