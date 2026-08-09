@@ -26,6 +26,7 @@ void load_img(int argc, char** argv) {
   long size = ftell(fp);
   
   if(fp) printf("The image is %s, size = %ld", img_file, size);
+  else printf("Erroe loading img.\n");
 
   fseek(fp, 0, SEEK_SET);
   int ret = fread(pmem, size, 4, fp);
