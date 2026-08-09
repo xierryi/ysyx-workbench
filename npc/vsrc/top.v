@@ -100,7 +100,7 @@ ysyx_26060173_WBU u4(
     .result(result),
     .waddr(waddr),
     .wdata(wdata),
-    .d_pcreg(d_pcreg_inside),
+    .d_pcreg(d_pcreg_inside)
 );
 
 ysyx_26060173_LSU u5(
