@@ -30,8 +30,7 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buf
         bufp->chgBit(oldp+2,(((1U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type)) 
                               | ((4U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type)) 
                                  | (0U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type))))));
-        bufp->chgCData(oldp+3,((0x0000001fU & (vlSelfRef.top__DOT__inst 
-                                               >> 0x0000000fU))),5);
+        bufp->chgCData(oldp+3,(vlSelfRef.top__DOT__u2__DOT__raddr1),5);
         bufp->chgCData(oldp+4,((0x0000001fU & (vlSelfRef.top__DOT__inst 
                                                >> 0x00000014U))),5);
         bufp->chgBit(oldp+5,(vlSelfRef.top__DOT__u3__DOT__M_ren));
@@ -89,8 +88,7 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buf
     bufp->chgIData(oldp+54,(vlSelfRef.d_init_pc),32);
     bufp->chgIData(oldp+55,(vlSelfRef.top__DOT__pc),32);
     bufp->chgIData(oldp+56,((((vlSelfRef.top__DOT__u0__DOT__rf
-                               [(0x0000001fU & (vlSelfRef.top__DOT__inst 
-                                                >> 0x0000000fU))] 
+                               [vlSelfRef.top__DOT__u2__DOT__raddr1] 
                                + vlSelfRef.top__DOT__u0__DOT__rf
                                [(0x0000001fU & (vlSelfRef.top__DOT__inst 
                                                 >> 0x00000014U))]) 
@@ -117,8 +115,7 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buf
                                                             (4U 
                                                              == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))))))))),32);
     bufp->chgIData(oldp+57,(vlSelfRef.top__DOT__u0__DOT__rf
-                            [(0x0000001fU & (vlSelfRef.top__DOT__inst 
-                                             >> 0x0000000fU))]),32);
+                            [vlSelfRef.top__DOT__u2__DOT__raddr1]),32);
     bufp->chgIData(oldp+58,(vlSelfRef.top__DOT__u0__DOT__rf
                             [(0x0000001fU & (vlSelfRef.top__DOT__inst 
                                              >> 0x00000014U))]),32);
