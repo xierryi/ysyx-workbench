@@ -40,6 +40,83 @@ void Vtop___024root____Vdpiimwrap_top__DOT__u5__DOT__pmem_write_TOP(IData/*31:0*
     pmem_write(waddr__Vcvt, wdata__Vcvt, wmask__Vcvt);
 }
 
+void Vtop___024root___eval_triggers_vec__ico(Vtop___024root* vlSelf) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___eval_triggers_vec__ico\n"); );
+    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    auto& vlSelfRef = std::ref(*vlSelf).get();
+    // Body
+    vlSelfRef.__VicoTriggered[0U] = ((0xfffffffffffffffeULL 
+                                      & vlSelfRef.__VicoTriggered[0U]) 
+                                     | (IData)((IData)(vlSelfRef.__VicoFirstIteration)));
+}
+
+bool Vtop___024root___trigger_anySet__ico(const VlUnpacked<QData/*63:0*/, 1> &in) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___trigger_anySet__ico\n"); );
+    // Locals
+    IData/*31:0*/ n;
+    // Body
+    n = 0U;
+    do {
+        if (in[n]) {
+            return (1U);
+        }
+        n = ((IData)(1U) + n);
+    } while ((1U > n));
+    return (0U);
+}
+
+void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___ico_sequent__TOP__0\n"); );
+    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    auto& vlSelfRef = std::ref(*vlSelf).get();
+    // Body
+    vlSelfRef.top__DOT__u1__DOT__d_pcreg = (vlSelfRef.d_pcreg_outside 
+                                            | ((((IData)(4U) 
+                                                 + vlSelfRef.top__DOT__pc) 
+                                                & (- (IData)(
+                                                             (7U 
+                                                              != (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
+                                               | (0xfffffffeU 
+                                                  & (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
+                                                     & (- (IData)(
+                                                                  (7U 
+                                                                   == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))));
+}
+
+void Vtop___024root___eval_ico(Vtop___024root* vlSelf) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___eval_ico\n"); );
+    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    auto& vlSelfRef = std::ref(*vlSelf).get();
+    // Body
+    if ((1ULL & vlSelfRef.__VicoTriggered[0U])) {
+        Vtop___024root___ico_sequent__TOP__0(vlSelf);
+    }
+}
+
+#ifdef VL_DEBUG
+VL_ATTR_COLD void Vtop___024root___dump_triggers__ico(const VlUnpacked<QData/*63:0*/, 1> &triggers, const std::string &tag);
+#endif  // VL_DEBUG
+
+bool Vtop___024root___eval_phase__ico(Vtop___024root* vlSelf) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___eval_phase__ico\n"); );
+    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    auto& vlSelfRef = std::ref(*vlSelf).get();
+    // Locals
+    CData/*0:0*/ __VicoExecute;
+    // Body
+    Vtop___024root___eval_triggers_vec__ico(vlSelf);
+#ifdef VL_DEBUG
+    if (VL_UNLIKELY(vlSymsp->_vm_contextp__->debug())) {
+        Vtop___024root___dump_triggers__ico(vlSelfRef.__VicoTriggered, "ico"s);
+    }
+#endif
+    __VicoExecute = Vtop___024root___trigger_anySet__ico(vlSelfRef.__VicoTriggered);
+    if (__VicoExecute) {
+        Vtop___024root___eval_ico(vlSelf);
+    }
+    return (__VicoExecute);
+}
+
 void Vtop___024root___eval_triggers_vec__act(Vtop___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___eval_triggers_vec__act\n"); );
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
@@ -73,8 +150,6 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Locals
-    IData/*31:0*/ __Vfunc_top__DOT__u1__DOT__pmem_read__0__Vfuncout;
-    __Vfunc_top__DOT__u1__DOT__pmem_read__0__Vfuncout = 0;
     IData/*31:0*/ __VdlyVal__top__DOT__u0__DOT__rf__v0;
     __VdlyVal__top__DOT__u0__DOT__rf__v0 = 0;
     CData/*4:0*/ __VdlyDim0__top__DOT__u0__DOT__rf__v0;
@@ -82,12 +157,12 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     CData/*0:0*/ __VdlySet__top__DOT__u0__DOT__rf__v0;
     __VdlySet__top__DOT__u0__DOT__rf__v0 = 0;
     // Body
+    __VdlySet__top__DOT__u0__DOT__rf__v0 = 0U;
     if ((8U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))) {
         Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(vlSelfRef.top__DOT__pc);
     }
     VL_WRITEF_NX("PC: %x\ninst: %x\n   \n",2, '#',32,vlSelfRef.top__DOT__pc
                  , '#',32,vlSelfRef.top__DOT__inst);
-    __VdlySet__top__DOT__u0__DOT__rf__v0 = 0U;
     if (((1U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type)) 
          | ((4U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type)) 
             | (0U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type))))) {
@@ -105,12 +180,10 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
             = __VdlyVal__top__DOT__u0__DOT__rf__v0;
     }
     if (vlSelfRef.wen_pc) {
-        Vtop___024root____Vdpiimwrap_top__DOT__u1__DOT__pmem_read_TOP(vlSelfRef.top__DOT__pc, __Vfunc_top__DOT__u1__DOT__pmem_read__0__Vfuncout);
-        vlSelfRef.top__DOT__inst = __Vfunc_top__DOT__u1__DOT__pmem_read__0__Vfuncout;
+        vlSelfRef.top__DOT__pc = vlSelfRef.top__DOT__u1__DOT__d_pcreg;
     }
-    vlSelfRef.top__DOT__pc = ((IData)(vlSelfRef.wen_pc)
-                               ? vlSelfRef.top__DOT__u3__DOT__dnpc
-                               : 0x80000000U);
+    Vtop___024root____Vdpiimwrap_top__DOT__u1__DOT__pmem_read_TOP(vlSelfRef.top__DOT__pc, vlSelfRef.__Vfunc_top__DOT__u1__DOT__pmem_read__0__Vfuncout);
+    vlSelfRef.top__DOT__inst = vlSelfRef.__Vfunc_top__DOT__u1__DOT__pmem_read__0__Vfuncout;
     vlSelfRef.top__DOT__u2__DOT__op_encoded = ((1U 
                                                 & (- (IData)((IData)(
                                                                      (0x00000013U 
@@ -198,16 +271,17 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                   & (vlSelfRef.top__DOT__inst 
                                                      >> 0x0000000fU))] 
                                                 + vlSelfRef.top__DOT__u2__DOT__operand3);
-    vlSelfRef.top__DOT__u3__DOT__dnpc = ((((IData)(4U) 
-                                           + vlSelfRef.top__DOT__pc) 
-                                          & (- (IData)(
-                                                       (7U 
-                                                        != (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
-                                         | (0xfffffffeU 
-                                            & (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
-                                               & (- (IData)(
-                                                            (7U 
-                                                             == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))));
+    vlSelfRef.top__DOT__u1__DOT__d_pcreg = (vlSelfRef.d_pcreg_outside 
+                                            | ((((IData)(4U) 
+                                                 + vlSelfRef.top__DOT__pc) 
+                                                & (- (IData)(
+                                                             (7U 
+                                                              != (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
+                                               | (0xfffffffeU 
+                                                  & (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
+                                                     & (- (IData)(
+                                                                  (7U 
+                                                                   == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))));
     vlSelfRef.top__DOT__u3__DOT__M_waddr = (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
                                             & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_wen))));
     vlSelfRef.top__DOT__u3__DOT__M_raddr = (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
@@ -372,8 +446,22 @@ void Vtop___024root___eval(Vtop___024root* vlSelf) {
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Locals
+    IData/*31:0*/ __VicoIterCount;
     IData/*31:0*/ __VnbaIterCount;
     // Body
+    __VicoIterCount = 0U;
+    vlSelfRef.__VicoFirstIteration = 1U;
+    do {
+        if (VL_UNLIKELY(((0x00002710U < __VicoIterCount)))) {
+#ifdef VL_DEBUG
+            Vtop___024root___dump_triggers__ico(vlSelfRef.__VicoTriggered, "ico"s);
+#endif
+            VL_FATAL_MT("/home/xierry/ysyx-workbench/npc/vsrc/top.v", 1, "", "DIDNOTCONVERGE: Input combinational region did not converge after '--converge-limit' of 10000 tries");
+        }
+        __VicoIterCount = ((IData)(1U) + __VicoIterCount);
+        vlSelfRef.__VicoPhaseResult = Vtop___024root___eval_phase__ico(vlSelf);
+        vlSelfRef.__VicoFirstIteration = 0U;
+    } while (vlSelfRef.__VicoPhaseResult);
     __VnbaIterCount = 0U;
     do {
         if (VL_UNLIKELY(((0x00002710U < __VnbaIterCount)))) {
