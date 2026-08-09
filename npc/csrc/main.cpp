@@ -111,7 +111,7 @@ int main(int argc, char** argv) {
   printf("5:%s\n",argv[5]);
   printf("6:%s\n",argv[6]);
 
-  load_img(int argc, char** argv);
+  load_img(argc, argv);
 
   // system_init(top);
   top->wen_pc = 1;
