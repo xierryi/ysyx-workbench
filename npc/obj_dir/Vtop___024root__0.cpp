@@ -49,12 +49,13 @@ void Vtop___024root___eval_triggers_vec__act(Vtop___024root* vlSelf) {
                                                     ((((IData)(vlSelfRef.rst_pc) 
                                                        & (~ (IData)(vlSelfRef.__Vtrigprevexpr___TOP__rst_pc__0))) 
                                                       << 2U) 
-                                                     | ((((IData)(vlSelfRef.rst_pc) 
-                                                          != (IData)(vlSelfRef.__Vtrigprevexpr___TOP__rst_pc__0)) 
+                                                     | ((((IData)(vlSelfRef.wen_pc) 
+                                                          != (IData)(vlSelfRef.__Vtrigprevexpr___TOP__wen_pc__0)) 
                                                          << 1U) 
                                                         | ((IData)(vlSelfRef.clk) 
                                                            & (~ (IData)(vlSelfRef.__Vtrigprevexpr___TOP__clk__0)))))));
     vlSelfRef.__Vtrigprevexpr___TOP__clk__0 = vlSelfRef.clk;
+    vlSelfRef.__Vtrigprevexpr___TOP__wen_pc__0 = vlSelfRef.wen_pc;
     vlSelfRef.__Vtrigprevexpr___TOP__rst_pc__0 = vlSelfRef.rst_pc;
     if (VL_UNLIKELY(((1U & (~ (IData)(vlSelfRef.__VactDidInit)))))) {
         vlSelfRef.__VactDidInit = 1U;
