@@ -19,6 +19,8 @@ always @(*) begin
             pmem_write(waddr, wdata, wmask);
         end
     end
+        rdata = 0;
+    end
 end
 
 endmodule
