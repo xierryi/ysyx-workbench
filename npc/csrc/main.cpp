@@ -79,10 +79,10 @@ void npc_trap(int pc, int halt_ret) {
   printf("npc: ");
   switch (halt_ret)
   {
-    case 0: printf(GREEN "HIT GOOD TRAP" RESET);
-    case 1: printf(RED "HIT BAD TRAP" RESET);
+    case 0: printf(GREEN "HIT GOOD TRAP" RESET); break
+    case 1: printf(RED "HIT BAD TRAP" RESET); break
   }
-  printf("at pc = 0x%.8x\n",pc);
+  printf(" at pc = 0x%.8x\n",pc);
   Verilated::gotFinish(true);
 }
 
