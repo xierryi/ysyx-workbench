@@ -8,8 +8,8 @@
 #define CONFIG_MBASE 0x80000000
 #define RESET_VECTOR 0x80000000
 
-uint32_t pmem[655350] ;
-// {
+uint32_t pmem[655350] 
+{
 0x04402083, // lw x1, 0x44(x0)
   0x04404103, // lbu x2, 0x44(x0) 
   0x04504183, // lbu x3, 0x45(x0)
@@ -28,7 +28,7 @@ uint32_t pmem[655350] ;
   0x005003a3, // sb x5,  7(x0)
   0x00100073, // ebreak
   0x12345678,
-// }; 
+}; 
 
 static char *img_file = NULL;
 
