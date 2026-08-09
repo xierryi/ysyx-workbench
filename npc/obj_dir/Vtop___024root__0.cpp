@@ -344,9 +344,8 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     if ((8U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))) {
         Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(vlSelfRef.top__DOT__pc);
     }
-    VL_WRITEF_NX("PC: %x\ninst: %x\nwdata: %x\n   \n",3
-                 , '#',32,vlSelfRef.top__DOT__pc, '#',32,vlSelfRef.top__DOT__inst
-                 , '#',32,vlSelfRef.top__DOT__u3__DOT__result);
+    VL_WRITEF_NX("PC: %x\ninst: %x\n   \n",2, '#',32,vlSelfRef.top__DOT__pc
+                 , '#',32,vlSelfRef.top__DOT__inst);
     if (((1U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type)) 
          | ((4U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type)) 
             | (0U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type))))) {
@@ -588,7 +587,6 @@ void Vtop___024root___eval_nba(Vtop___024root* vlSelf) {
     }
     if ((3ULL & vlSelfRef.__VnbaTriggered[0U])) {
         Vtop___024root___nba_comb__TOP__0(vlSelf);
-        vlSelfRef.__Vm_traceActivity[4U] = 1U;
     }
 }
 
