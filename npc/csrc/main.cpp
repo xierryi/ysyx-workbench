@@ -140,7 +140,7 @@ int main(int argc, char** argv) {
 
   // system_init(top);
 
-  top->wen = 1;
+  top->wen_pc = 1;
   while(!contextp->gotFinish())
   // for(int i=0; i < 10; i ++)
   {
