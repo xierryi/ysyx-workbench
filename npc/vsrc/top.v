@@ -1,7 +1,8 @@
 module top(
     input clk,
     input rst_pc,
-    input wen_pc
+    input wen_pc,
+    input [31:0] d_init_pc
 );
 // output of IFU module
 wire [31:0] inst;
@@ -57,6 +58,7 @@ ysyx_26060173_IFU u1(
     .clk(clk), 
     .rst(rst_pc),
     .wen(wen_pc), 
+    .d_init(d_init),
     .d_pcreg(d_pcreg), 
     .pc(pc),
     .inst(inst)
