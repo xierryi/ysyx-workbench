@@ -6,7 +6,7 @@ module ysyx_26060173_PCRegister #(DATA_WIDTH = 32)(
     output reg [DATA_WIDTH-1:0] pc
 );
     always @(posedge clk or posedge rst) begin
-        if(rst) pc <= 32'h8;
+        if(rst) pc <= d_pcreg;
         else if(wen) pc <= d_pcreg;
     end
 endmodule 
