@@ -136,6 +136,8 @@ void pmem_write(int waddr, int wdata, char wmask) {
 }
 
 void system_init(Vtop* top){
+  top->rst_pc = 0;
+  top->eval();
   top->wen_pc = 1;
   top->d_pcreg_outside = CONFIG_MBASE;
   top->rst_pc = 1;
