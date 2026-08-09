@@ -87,8 +87,8 @@ int pmem_read(int raddr) {
   // Address alignment
   // return pmem[raddr & ~0x3];
   printf("raddr:%x, (raddr - CONFIG_MBASE) >> 2:%x\n",raddr,(raddr - CONFIG_MBASE) >> 2);
-  return pmem[raddr >> 2]; // avoid any shift in RTL
-  // return pmem[(raddr - CONFIG_MBASE) >> 2]; // avoid any shift in RTL
+  // return pmem[raddr >> 2]; // avoid any shift in RTL
+  return pmem[(raddr - CONFIG_MBASE) >> 2]; // avoid any shift in RTL
 }
 
 // store inst api
