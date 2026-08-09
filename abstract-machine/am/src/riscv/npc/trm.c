@@ -15,7 +15,7 @@ void putch(char ch) {
 }
 
 void halt(int code) {
-  nemu_trap(code);
+  asm volatile ("mv a0, %0; ebreak" : :"r"(code));
 
   while (1);
 }
