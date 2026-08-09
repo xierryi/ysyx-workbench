@@ -122,7 +122,7 @@ void system_init(Vtop* top){
   top->eval();
   top->clk= 1;
   top->eval();
-  top->d_pcreg_outside = 0;
+  // top->d_pcreg_outside = 0;
   top->clk = 0;
   top->eval();
   top->clk= 1;
