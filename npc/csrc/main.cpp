@@ -72,9 +72,16 @@ void load_img(int argc, char** argv) {
 
 /* DPI-C module */
 // ebreak implement
-void npc_trap(int pc, int R_a0) { 
-  printf("R[a0]:%d\n", R_a0);
-  printf("[DPI-C] ebreak encountered at PC: 0x%x\n", pc);
+void npc_trap(int pc, int halt_ret) { 
+  switch (R_a0)
+  {
+  case constant expression:
+    /* code */
+    break;
+  
+  default:
+    break;
+  }
   Verilated::gotFinish(true);
 }
 
