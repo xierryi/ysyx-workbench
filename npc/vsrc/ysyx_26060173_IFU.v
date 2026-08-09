@@ -18,8 +18,8 @@ ysyx_26060173_PCRegister #(32) u0(
 );
 
 import "DPI-C" function int pmem_read(input int raddr);
-always @(wen) begin
-    inst = pmem_read(pc); 
+always @(*) begin
+    inst = wen ? pmem_read(pc) : 0; 
 end    
 
 endmodule
