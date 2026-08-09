@@ -51,9 +51,6 @@ uint32_t pmem[655350];
 
 static char *img_file = NULL;
 
-// #define EBREAK_ADDR 0x224 //sum.bin
-// #define EBREAK_ADDR 0x1218 //mem.bin
-
 void load_img(int argc, char** argv) {
   img_file = argv[1];
   if(img_file == NULL) {
@@ -85,7 +82,6 @@ int pmem_read(int raddr) {
   // Address alignment
   // return pmem[raddr & ~0x3];
   // printf("raddr:%x, (raddr - CONFIG_MBASE) >> 2:%x\n",raddr,(raddr - CONFIG_MBASE) >> 2);
-  // return pmem[raddr >> 2]; // avoid any shift in RTL
   return pmem[(raddr - CONFIG_MBASE) >> 2]; // avoid any shift in RTL
 }
 
