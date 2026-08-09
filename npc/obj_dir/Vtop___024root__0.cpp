@@ -16,16 +16,16 @@ void Vtop___024root____Vdpiimwrap_top__DOT__u1__DOT__pmem_read_TOP(IData/*31:0*/
     pmem_read__Vfuncrtn = (pmem_read__Vfuncrtn__Vcvt);
 }
 
-extern "C" void npc_trap(int pc, int R_a0);
+extern "C" void npc_trap(int pc, int halt_ret);
 
-void Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(IData/*31:0*/ pc, IData/*31:0*/ R_a0) {
+void Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(IData/*31:0*/ pc, IData/*31:0*/ halt_ret) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP\n"); );
     // Body
     int pc__Vcvt;
     pc__Vcvt = pc;
-    int R_a0__Vcvt;
-    R_a0__Vcvt = R_a0;
-    npc_trap(pc__Vcvt, R_a0__Vcvt);
+    int halt_ret__Vcvt;
+    halt_ret__Vcvt = halt_ret;
+    npc_trap(pc__Vcvt, halt_ret__Vcvt);
 }
 
 extern "C" void pmem_write(int waddr, int wdata, char wmask);
