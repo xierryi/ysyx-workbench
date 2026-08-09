@@ -8,7 +8,7 @@
 #define CONFIG_MBASE 0x80000000
 #define RESET_VECTOR 0x80000000
 
-uint32_t pmem[655350] ;
+uint32_t pmem[655350];
 // {
 //   0x00000413,
 //   0x80009137,
@@ -72,29 +72,6 @@ void load_img(int argc, char** argv) {
 
   fclose(fp);
 }
-// void load_img()
-// {
-//     FILE *file = fopen("bin/mem.bin", "rb");
-//     if(file == NULL)
-//     {
-//         printf("Error opening memory initialization file.\n");
-//         exit(1);
-//     }
-
-//     uint32_t address = 0;
-//     int32_t value;
-//     size_t bytes_read;
-
-//     // 假设文件包含连续的32位值
-//     while(fread(&value, sizeof(int32_t), 1, file) == 1 && address < sizeof(pmem))
-//     {
-//         pmem[address/4] = value;
-//         address += 4;  // 每次读取4字节，地址增加4
-//     }
-//     fclose(file);
-//    //在内存中设置EBREAK指令 
-//     pmem[EBREAK_ADDR/4] = 0x100073; // 在内存中设置EBREAK指令
-// }
 
 /* DPI-C module */
 // ebreak implement
