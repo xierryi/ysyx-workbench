@@ -77,7 +77,7 @@ void load_img(int argc, char** argv) {
 #define GREEN "\033[32m"
 #define RESET "\033[0m"
 void npc_trap(int pc, int halt_ret) { 
-  printf("npc: ");
+  printf("\nnpc: ");
   switch (halt_ret)
   {
     case 0: printf(BOLD GREEN "HIT GOOD TRAP" RESET); break;
