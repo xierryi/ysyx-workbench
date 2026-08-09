@@ -6,8 +6,13 @@
 #include <math.h>
 
 #define CONFIG_MBASE 0x80000000
+#define RESET_VECTOR 0x80000000
 
-int pmem[655350]; 
+uint32_t pmem[655350]; 
+
+uint8_t* guest_to_host(uint32_t paddr) { return pmem + paddr - CONFIG_MBASE; }
+uint32_t host_to_guest(uint8_t *haddr) { return haddr - pmem + CONFIG_MBASE; }
+
 static char *img_file = NULL;
 
 // #define EBREAK_ADDR 0x224 //sum.bin
@@ -18,10 +23,17 @@ void load_img(int argc, char** argv) {
   if(img_file == NULL) {
     printf("Error loading img.\n");
   }
-  else {
-    printf("file img is %s\n",img_file);
-  }
-  // FILE *file = fopen(img_file, "rb");
+  FILE *fp = fopen(img_file, "rb");
+
+  fseek(fp, 0, SEEK_END);
+  long size = ftell(fp);
+  
+  if(fp) printf("The image is %s, size = %d", img_file, size);
+
+  fseek(fp, 0, SEEK_SET);
+  int ret = fread(guest_to_host(RESET_VECTOR), size, 1, fp);
+
+  fclose(fp);
 }
 // void load_img()
 // {
@@ -58,7 +70,7 @@ void npc_trap(int pc) {
 int pmem_read(int raddr) {
   // Address alignment
   // return pmem[raddr & ~0x3];
-  return pmem[raddr >> 2]; // avoid any shift in RTL
+  return pmem[(raddr - CONFIG_MBASE) >> 2]; // avoid any shift in RTL
 }
 
 // store inst api
@@ -77,7 +89,7 @@ void pmem_write(int waddr, int wdata, char wmask) {
   /* get bit mask */
   int wmask_4byte = (wmask_byte[3] << 24) + (wmask_byte[2] << 16) + (wmask_byte[1] << 8) + wmask_byte[0]; 
   char one_pos = log2(wmask & -wmask);
-  pmem[waddr >> 2] = (pmem[waddr >> 2] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
+  pmem[(waddr - CONFIG_MBASE) >> 2] = (pmem[(waddr - CONFIG_MBASE) >> 2] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
   
   // printf("one_pos: %d\n", one_pos);
   // printf("pmem[%d]:%x\n",waddr, pmem[waddr >> 2]);
@@ -113,8 +125,8 @@ int main(int argc, char** argv) {
 
   load_img(argc, argv);
 
-  // system_init(top);
-  top->wen_pc = 1;
+  system_init(top);
+  // top->wen_pc = 1;
 
   while(!contextp->gotFinish())
   // for(int i=0; i < 10; i ++)
