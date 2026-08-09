@@ -45,7 +45,7 @@ void load_img(int argc, char** argv) {
   long size = ftell(fp);
   
   if(fp) printf("The image is %s, size = %ld", img_file, size);
-  else printf("Erroe loading img.\n");
+  else printf("Error loading img.\n");
 
   fseek(fp, 0, SEEK_SET);
   int ret = fread(pmem, size, 4, fp);
@@ -136,9 +136,9 @@ int main(int argc, char** argv) {
 
   printf("file_img:%s\n",argv[1]);
 
-  system_init(top);
-
   load_img(argc, argv);
+
+  system_init(top);
 
   while(!contextp->gotFinish())
   // for(int i=0; i < 10; i ++)
