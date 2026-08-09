@@ -1,6 +1,7 @@
 module top(
     input clk,
-    input wen_pc 
+    input wen_pc,
+    input [31:0] d_pcreg_outside 
 );
 // output of IFU module
 wire [31:0] inst;
@@ -36,7 +37,7 @@ wire [31:0] result;
 wire [31:0] dnpc;
 
 // output of WBU 
-wire [31:0] d_pcreg;
+wire [31:0] d_pcreg_inside;
 
 ysyx_26060173_RegisterFile #(
     5,
@@ -55,7 +56,8 @@ ysyx_26060173_RegisterFile #(
 ysyx_26060173_IFU u1(
     .clk(clk), 
     .wen(wen_pc), 
-    .d_pcreg(d_pcreg), 
+    .d_pcreg_inside(d_pcreg_inside), 
+    .d_pcreg_outside(d_pcreg_outside), 
     .pc(pc),
     .inst(inst)
 );
@@ -98,7 +100,7 @@ ysyx_26060173_WBU u4(
     .result(result),
     .waddr(waddr),
     .wdata(wdata),
-    .d_pcreg(d_pcreg)
+    .d_pcreg(d_pcreg_inside),
 );
 
 ysyx_26060173_LSU u5(

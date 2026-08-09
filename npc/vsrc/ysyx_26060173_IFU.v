@@ -1,10 +1,15 @@
 module ysyx_26060173_IFU(
     input clk,
     input wen,
-    input [31:0] d_pcreg,
+    input [31:0] d_pcreg_inside,
+    input [31:0] d_pcreg_outside,
     output reg [31:0] pc,
     output [31:0] inst 
 );
+
+wire [31:0] d_pcreg;
+
+assign d_pcreg = d_pcreg_inside | d_pcreg_outside;
 
 ysyx_26060173_PCRegister #(32) u0(
     .clk(clk),
@@ -14,8 +19,8 @@ ysyx_26060173_PCRegister #(32) u0(
 );
 
 import "DPI-C" function int pmem_read(input int raddr);
-always @(posedge clk) begin
-    if(wen) inst <= pmem_read(pc); 
+always @(*) begin
+    inst = pmem_read(pc); 
 end    
 
 endmodule
