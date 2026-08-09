@@ -13,7 +13,6 @@ Vtop::Vtop(VerilatedContext* _vcontextp__, const char* _vcname__)
     , clk{vlSymsp->TOP.clk}
     , rst_pc{vlSymsp->TOP.rst_pc}
     , wen_pc{vlSymsp->TOP.wen_pc}
-    , d_pcreg_outside{vlSymsp->TOP.d_pcreg_outside}
     , rootp{&(vlSymsp->TOP)}
 {
     // Register model with the context
@@ -139,6 +138,6 @@ VL_ATTR_COLD void Vtop::traceBaseModel(VerilatedTraceBaseC* tfp, int levels, int
             " use --trace-fst with VerilatedFst object, and --trace-vcd with VerilatedVcd object");
     }
     stfp->spTrace()->addModel(this);
-    stfp->spTrace()->addInitCb(&trace_init, &(vlSymsp->TOP), name(), false, 82);
+    stfp->spTrace()->addInitCb(&trace_init, &(vlSymsp->TOP), name(), false, 80);
     Vtop___024root__trace_register(&(vlSymsp->TOP), stfp->spTrace());
 }
