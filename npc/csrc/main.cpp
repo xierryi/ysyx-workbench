@@ -160,7 +160,7 @@ int main(int argc, char** argv) {
 
   system_init(top);
   // while(!contextp->gotFinish())
-  for(int i=0; i < 10; i ++)
+  for(int i=0; i < 20; i ++)
   {
     top->clk = ~top->clk;
     top->eval();
