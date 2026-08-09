@@ -10,23 +10,24 @@
 
 uint32_t pmem[655350] ;
 // {
-//   0x00000413,
-//   0x80009137,
-//   0x00010113,
-//   0x800000b7,
-//   0x02008093,
-//   0x000080e7,
-//   0x00000513,
-//   0x00008067,
-//   0x80000537,
-//   0x04850513,
-//   0x00112423,
-//   0x800000b7,
-//   0x01808093,
-//   0x000080e7,
-//   0x80000237,
-//   0x03c20213,
-//   0x00020067,
+0x04402083, // lw x1, 0x44(x0)
+  0x04404103, // lbu x2, 0x44(x0) 
+  0x04504183, // lbu x3, 0x45(x0)
+  0x04604203, // lbu x4, 0x46(x0)
+  0x04704283, // lbu x5, 0x47(x0)
+  0x00008013, // addi x0, 0(x1)
+  0x00010013, // addi x0, 0(x2)
+  0x00018013, // addi x0, 0(x3)
+  0x00020013, // addi x0, 0(x4)
+  0x00028013, // addi x0, 0(x5)
+  0x00002023, // sw x0,  0(x0)
+  0x00102023, // sw x1,  0(x0)
+  0x00200223, // sb x2,  4(x0)
+  0x003002a3, // sb x3,  5(x0) 
+  0x00400323, // sb x4,  6(x0)
+  0x005003a3, // sb x5,  7(x0)
+  0x00100073, // ebreak
+  0x12345678,
 // }; 
 
 static char *img_file = NULL;
@@ -89,7 +90,7 @@ int pmem_read(int raddr) {
   // return pmem[raddr & ~0x3];
   // printf("raddr:%x, (raddr - CONFIG_MBASE) >> 2:%x\n",raddr,(raddr - CONFIG_MBASE) >> 2);
   // return pmem[raddr >> 2]; // avoid any shift in RTL
-  return pmem[(raddr - CONFIG_MBASE) >> 2]; // avoid any shift in RTL
+  return pmem[(raddr ) >> 2]; // avoid any shift in RTL
 }
 
 // store inst api
@@ -108,7 +109,7 @@ void pmem_write(int waddr, int wdata, char wmask) {
   /* get bit mask */
   int wmask_4byte = (wmask_byte[3] << 24) + (wmask_byte[2] << 16) + (wmask_byte[1] << 8) + wmask_byte[0]; 
   char one_pos = log2(wmask & -wmask);
-  pmem[(waddr - CONFIG_MBASE) >> 2] = (pmem[(waddr - CONFIG_MBASE) >> 2] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
+  pmem[(waddr ) >> 2] = (pmem[(waddr ) >> 2] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
   
   // printf("one_pos: %d\n", one_pos);
   // printf("pmem[%d]:%x\n",waddr, pmem[waddr >> 2]);
@@ -135,9 +136,10 @@ int main(int argc, char** argv) {
 
   printf("file_img:%s\n",argv[1]);
 
-  load_img(argc, argv);
+  // load_img(argc, argv);
 
-  system_init(top);
+  // system_init(top);
+  top->wen_pc = 1;
 
   while(!contextp->gotFinish())
   // for(int i=0; i < 10; i ++)
