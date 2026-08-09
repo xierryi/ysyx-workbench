@@ -2,15 +2,10 @@ module ysyx_26060173_IFU(
     input clk,
     input rst,
     input wen,
-    input [31:0] d_pcreg_inside,
-    input [31:0] d_pcreg_outside,
+    input [31:0] d_pcreg,
     output reg [31:0] pc,
     output [31:0] inst 
 );
-
-wire [31:0] d_pcreg;
-
-assign d_pcreg = d_pcreg_inside | d_pcreg_outside;
 
 ysyx_26060173_PCRegister #(32) u0(
     .clk(clk),
