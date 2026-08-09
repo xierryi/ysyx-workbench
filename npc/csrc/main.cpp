@@ -10,9 +10,6 @@
 
 uint32_t pmem[655350]; 
 
-uint8_t* guest_to_host(uint32_t paddr) { return pmem + paddr - CONFIG_MBASE; }
-uint32_t host_to_guest(uint8_t *haddr) { return haddr - pmem + CONFIG_MBASE; }
-
 static char *img_file = NULL;
 
 // #define EBREAK_ADDR 0x224 //sum.bin
