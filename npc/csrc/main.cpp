@@ -136,9 +136,9 @@ int main(int argc, char** argv) {
 
   printf("file_img:%s\n",argv[1]);
 
-  load_img(argc, argv);
-
   system_init(top);
+
+  load_img(argc, argv);
 
   while(!contextp->gotFinish())
   // for(int i=0; i < 10; i ++)
