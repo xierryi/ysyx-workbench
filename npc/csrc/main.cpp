@@ -106,6 +106,7 @@ void pmem_write(int waddr, int wdata, char wmask) {
   /* get bit mask */
   int wmask_4byte = (wmask_byte[3] << 24) + (wmask_byte[2] << 16) + (wmask_byte[1] << 8) + wmask_byte[0]; 
   char one_pos = log2(wmask & -wmask);
+  printf("waddr:%x\twaddr - CONFIG_MBASE:%x\n", waddr, waddr - CONFIG_MBASE);
   pmem[(waddr - CONFIG_MBASE) >> 2] = (pmem[(waddr - CONFIG_MBASE) >> 2] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
   
   // printf("one_pos: %d\n", one_pos);
