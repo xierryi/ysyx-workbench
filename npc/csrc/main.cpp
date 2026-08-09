@@ -141,7 +141,6 @@ void system_init(Vtop* top){
   top->rst_pc = 0;
   top->d_init_pc = CONFIG_MBASE;
   top->eval();
-  // top->d_pcreg_outside = CONFIG_MBASE;
   top->rst_pc = 1;
   top->eval();
   top->rst_pc = 0;
@@ -158,8 +157,8 @@ int main(int argc, char** argv) {
   // load_img(argc, argv);
 
   system_init(top);
-  // while(!contextp->gotFinish())
-  for(int i=0; i < 40; i ++)
+  while(!contextp->gotFinish())
+  // for(int i=0; i < 40; i ++)
   {
     top->clk = ~top->clk;
     top->eval();
