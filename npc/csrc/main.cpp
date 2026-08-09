@@ -157,8 +157,8 @@ int main(int argc, char** argv) {
   // load_img(argc, argv);
 
   system_init(top);
-  // while(!contextp->gotFinish())
-  for(int i=0; i < 40; i ++)
+  while(!contextp->gotFinish())
+  // for(int i=0; i < 40; i ++)
   {
     top->clk = ~top->clk;
     top->eval();
