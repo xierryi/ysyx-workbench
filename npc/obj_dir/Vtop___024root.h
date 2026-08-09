@@ -23,8 +23,6 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_2;
     CData/*0:0*/ __VstlFirstIteration;
     CData/*0:0*/ __VstlPhaseResult;
-    CData/*0:0*/ __VicoFirstIteration;
-    CData/*0:0*/ __VicoPhaseResult;
     CData/*0:0*/ __Vtrigprevexpr___TOP__clk__0;
     CData/*0:0*/ __VactPhaseResult;
     CData/*0:0*/ __VnbaPhaseResult;
@@ -36,16 +34,14 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     IData/*31:0*/ top__DOT__u3__DOT__M_waddr;
     IData/*31:0*/ top__DOT__u3__DOT__result;
     IData/*31:0*/ top__DOT__u3__DOT__dnpc;
-    IData/*31:0*/ __Vfunc_top__DOT__u1__DOT__pmem_read__0__Vfuncout;
     IData/*31:0*/ __Vfunc_top__DOT__u5__DOT__pmem_read__2__Vfuncout;
     IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_0;
     IData/*31:0*/ __VactIterCount;
     VlUnpacked<IData/*31:0*/, 32> top__DOT__u0__DOT__rf;
     VlUnpacked<QData/*63:0*/, 1> __VstlTriggered;
-    VlUnpacked<QData/*63:0*/, 1> __VicoTriggered;
     VlUnpacked<QData/*63:0*/, 1> __VactTriggered;
     VlUnpacked<QData/*63:0*/, 1> __VnbaTriggered;
-    VlUnpacked<CData/*0:0*/, 3> __Vm_traceActivity;
+    VlUnpacked<CData/*0:0*/, 2> __Vm_traceActivity;
 
     // INTERNAL VARIABLES
     Vtop__Syms* vlSymsp;
