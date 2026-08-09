@@ -87,7 +87,8 @@ int pmem_read(int raddr) {
   // Address alignment
   // return pmem[raddr & ~0x3];
   printf("raddr:%x, (raddr - CONFIG_MBASE) >> 2:%x\n",raddr,(raddr - CONFIG_MBASE) >> 2);
-  return pmem[(raddr - CONFIG_MBASE) >> 2]; // avoid any shift in RTL
+  return pmem[raddr >> 2]; // avoid any shift in RTL
+  // return pmem[(raddr - CONFIG_MBASE) >> 2]; // avoid any shift in RTL
 }
 
 // store inst api
@@ -138,8 +139,8 @@ int main(int argc, char** argv) {
   system_init(top);
   // top->wen_pc = 1;
 
-  while(!contextp->gotFinish())
-  // for(int i=0; i < 10; i ++)
+  // while(!contextp->gotFinish())
+  for(int i=0; i < 10; i ++)
   {
     top->clk = ~top->clk;
     top->eval();
