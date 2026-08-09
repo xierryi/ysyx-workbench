@@ -8,25 +8,26 @@
 #define CONFIG_MBASE 0x80000000
 #define RESET_VECTOR 0x80000000
 
-uint32_t pmem[655350] = {
-  0x00000413,
-  0x80009137,
-  0x00010113,
-  0x800000b7,
-  0x02008093,
-  0x000080e7,
-  0x00000513,
-  0x00008067,
-  0x80000537,
-  0x04850513,
-  0x00112423,
-  0x800000b7,
-  0x01808093,
-  0x000080e7,
-  0x80000237,
-  0x03c20213,
-  0x00020067,
-}; 
+uint32_t pmem[655350] ;
+// {
+//   0x00000413,
+//   0x80009137,
+//   0x00010113,
+//   0x800000b7,
+//   0x02008093,
+//   0x000080e7,
+//   0x00000513,
+//   0x00008067,
+//   0x80000537,
+//   0x04850513,
+//   0x00112423,
+//   0x800000b7,
+//   0x01808093,
+//   0x000080e7,
+//   0x80000237,
+//   0x03c20213,
+//   0x00020067,
+// }; 
 
 static char *img_file = NULL;
 
@@ -86,7 +87,7 @@ void npc_trap(int pc) {
 int pmem_read(int raddr) {
   // Address alignment
   // return pmem[raddr & ~0x3];
-  printf("raddr:%x, (raddr - CONFIG_MBASE) >> 2:%x\n",raddr,(raddr - CONFIG_MBASE) >> 2);
+  // printf("raddr:%x, (raddr - CONFIG_MBASE) >> 2:%x\n",raddr,(raddr - CONFIG_MBASE) >> 2);
   // return pmem[raddr >> 2]; // avoid any shift in RTL
   return pmem[(raddr - CONFIG_MBASE) >> 2]; // avoid any shift in RTL
 }
