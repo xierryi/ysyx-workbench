@@ -72,6 +72,7 @@ void load_img(int argc, char** argv) {
 
 /* DPI-C module */
 // ebreak implement
+#define BOLD     "\033[1m"
 #define RED   "\033[31m"
 #define GREEN "\033[32m"
 #define RESET "\033[0m"
@@ -79,8 +80,8 @@ void npc_trap(int pc, int halt_ret) {
   printf("npc: ");
   switch (halt_ret)
   {
-    case 0: printf(GREEN "HIT GOOD TRAP" RESET); break;
-    case 1: printf(RED "HIT BAD TRAP" RESET); break;
+    case 0: printf(BOLD GREEN "HIT GOOD TRAP" RESET); break;
+    case 1: printf(BOLD RED "HIT BAD TRAP" RESET); break;
   }
   printf(" at pc = 0x%.8x\n",pc);
   Verilated::gotFinish(true);
