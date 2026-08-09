@@ -138,7 +138,7 @@ void pmem_write(int waddr, int wdata, char wmask) {
 void system_init(Vtop* top){
   top->clk = 0;
   top->rst_pc = 0;
-  top->d_init_pc = 0;
+  top->d_init_pc = CONFIG_MBASE;
   top->eval();
   top->rst_pc = 1;
   top->eval();
