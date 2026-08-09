@@ -6,6 +6,6 @@ module ysyx_26060173_PCRegister #(DATA_WIDTH = 32)(
 );
     always @(posedge clk) begin
         if(wen) pc <= d_pcreg;
-        // else pc <= 32'h80000000;
+        else pc <= 32'h8;
     end
 endmodule 
