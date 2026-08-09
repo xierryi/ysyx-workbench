@@ -124,7 +124,9 @@ void Vtop___024root___nba_sequent__TOP__1(Vtop___024root* vlSelf) {
     IData/*31:0*/ __Vfunc_top__DOT__u1__DOT__pmem_read__0__Vfuncout;
     __Vfunc_top__DOT__u1__DOT__pmem_read__0__Vfuncout = 0;
     // Body
-    Vtop___024root____Vdpiimwrap_top__DOT__u1__DOT__pmem_read_TOP(vlSelfRef.top__DOT__pc, __Vfunc_top__DOT__u1__DOT__pmem_read__0__Vfuncout);
+    Vtop___024root____Vdpiimwrap_top__DOT__u1__DOT__pmem_read_TOP(
+                                                                  (vlSelfRef.top__DOT__pc 
+                                                                   - (IData)(0x80000000U)), __Vfunc_top__DOT__u1__DOT__pmem_read__0__Vfuncout);
     vlSelfRef.top__DOT__inst = __Vfunc_top__DOT__u1__DOT__pmem_read__0__Vfuncout;
     vlSelfRef.top__DOT__u2__DOT__op_encoded = ((1U 
                                                 & (- (IData)((IData)(
