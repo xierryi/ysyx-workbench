@@ -28,7 +28,7 @@ void load_img(int argc, char** argv) {
   fseek(fp, 0, SEEK_END);
   long size = ftell(fp);
   
-  if(fp) printf("The image is %s, size = %d", img_file, size);
+  if(fp) printf("The image is %s, size = %ld", img_file, size);
 
   fseek(fp, 0, SEEK_SET);
   int ret = fread(guest_to_host(RESET_VECTOR), size, 1, fp);
