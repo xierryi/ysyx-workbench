@@ -5,7 +5,7 @@
 #include "Vtop__Dpi.h"
 #include <math.h>
 
-#define CONFIG_MBASE 0x0
+#define CONFIG_MBASE 0x8
 #define RESET_VECTOR 0x80000000
 
 uint32_t pmem[655350] 
@@ -157,8 +157,8 @@ int main(int argc, char** argv) {
   // load_img(argc, argv);
 
   system_init(top);
-  while(!contextp->gotFinish())
-  // for(int i=0; i < 40; i ++)
+  // while(!contextp->gotFinish())
+  for(int i=0; i < 40; i ++)
   {
     top->clk = ~top->clk;
     top->eval();
