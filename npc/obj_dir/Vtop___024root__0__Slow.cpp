@@ -203,6 +203,7 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->top__DOT__u2__DOT__operand3 = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 17296880236766824348ull);
     vlSelf->top__DOT__u2__DOT__op_encoded = VL_SCOPED_RAND_RESET_I(4, __VscopeHash, 2249525941459003166ull);
     vlSelf->top__DOT__u2__DOT__op_type = VL_SCOPED_RAND_RESET_I(3, __VscopeHash, 13301834075107919186ull);
+    vlSelf->top__DOT__u3__DOT__M_valid = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 4196379674264731533ull);
     vlSelf->top__DOT__u3__DOT__M_wen = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 5932320230445147276ull);
     vlSelf->top__DOT__u3__DOT__M_raddr = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 11188281265537036746ull);
     vlSelf->top__DOT__u3__DOT__M_waddr = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 7724367165059228144ull);
@@ -211,7 +212,6 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->__Vfunc_top__DOT__u5__DOT__pmem_read__2__Vfuncout = 0;
     vlSelf->__Vtableidx1 = 0;
     vlSelf->__VdfgRegularize_h6e95ff9d_0_0 = 0;
-    vlSelf->__VdfgRegularize_h6e95ff9d_0_2 = 0;
     for (int __Vi0 = 0; __Vi0 < 1; ++__Vi0) {
         vlSelf->__VstlTriggered[__Vi0] = 0;
     }

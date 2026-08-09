@@ -19,9 +19,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     VL_IN8(wen_pc,0,0);
     CData/*3:0*/ top__DOT__u2__DOT__op_encoded;
     CData/*2:0*/ top__DOT__u2__DOT__op_type;
+    CData/*0:0*/ top__DOT__u3__DOT__M_valid;
     CData/*0:0*/ top__DOT__u3__DOT__M_wen;
     CData/*3:0*/ __Vtableidx1;
-    CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_2;
     CData/*0:0*/ __VstlFirstIteration;
     CData/*0:0*/ __VstlPhaseResult;
     CData/*0:0*/ __VicoFirstIteration;

@@ -18,7 +18,7 @@ wire [31:0] rdata1;
 wire [31:0] rdata2;
 
 // LSU interfaces
-wire M_valid;
+wire M_ren;
 wire M_wen;
 wire [31:0] M_waddr;
 wire [31:0] M_wdata;
@@ -87,7 +87,7 @@ ysyx_26060173_EXU u3(
     .pc(pc),
     .M_rdata(M_rdata),
     .result(result),
-    .M_valid(M_valid),
+    .M_ren(M_ren),
     .M_wen(M_wen),
     .M_raddr(M_raddr),
     .M_waddr(M_waddr),
@@ -106,7 +106,7 @@ ysyx_26060173_WBU u4(
 );
 
 ysyx_26060173_LSU u5(
-    .valid(M_valid),
+    .ren(M_ren),
     .wen(M_wen),
     .waddr(M_waddr),
     .wdata(M_wdata),

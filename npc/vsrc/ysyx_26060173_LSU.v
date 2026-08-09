@@ -1,5 +1,5 @@
 module ysyx_26060173_LSU(
-    input valid,
+    input ren,
     input wen,
     input [31:0] waddr,
     input [31:0] wdata,
@@ -13,7 +13,7 @@ import "DPI-C" function void pmem_write(
   input int waddr, input int wdata, input byte wmask);
 
 always @(*) begin
-    if(valid) begin
+    if(ren) begin
         rdata = pmem_read(raddr);
     end
     else begin
