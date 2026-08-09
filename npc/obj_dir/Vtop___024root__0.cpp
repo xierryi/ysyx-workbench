@@ -224,6 +224,8 @@ void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                                 (3U 
                                                                                 & vlSelfRef.top__DOT__u3__DOT__M_waddr)))))))))));
         }
+    } else {
+        vlSelfRef.top__DOT__M_rdata = 0U;
     }
     vlSelfRef.top__DOT__u3__DOT__result = (((vlSelfRef.top__DOT__u0__DOT__rf
                                              [(0x0000001fU 
@@ -535,6 +537,8 @@ void Vtop___024root___nba_comb__TOP__0(Vtop___024root* vlSelf) {
                                                                                 (3U 
                                                                                 & vlSelfRef.top__DOT__u3__DOT__M_waddr)))))))))));
         }
+    } else {
+        vlSelfRef.top__DOT__M_rdata = 0U;
     }
     vlSelfRef.top__DOT__u3__DOT__result = (((vlSelfRef.top__DOT__u0__DOT__rf
                                              [(0x0000001fU 

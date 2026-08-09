@@ -15,12 +15,12 @@ import "DPI-C" function void pmem_write(
 always @(*) begin
     if(valid) begin
         rdata = pmem_read(raddr);
-        if(wen) begin
-            pmem_write(waddr, wdata, wmask);
-        end
     end
     else begin
         rdata = 0;
+    end
+    if(wen) begin
+        pmem_write(waddr, wdata, wmask);
     end
 end
 

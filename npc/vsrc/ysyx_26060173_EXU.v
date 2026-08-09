@@ -52,7 +52,7 @@ assign jalr_en = (op_encoded == jalr_encoded);
 assign ebreak_en = (op_encoded == ebreak_encoded);
 
 /* M interfaces */
-assign M_valid = lw_en | lbu_en | sw_en | sb_en;
+assign M_valid = lw_en | lbu_en ;
 
 // M_raddr handle module 
 
