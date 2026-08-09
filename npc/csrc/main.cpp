@@ -159,8 +159,6 @@ int main(int argc, char** argv) {
   // load_img(argc, argv);
 
   system_init(top);
-
-  top->wen_pc = 1;
   // while(!contextp->gotFinish())
   for(int i=0; i < 10; i ++)
   {
