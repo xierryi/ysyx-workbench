@@ -293,7 +293,7 @@ void Vtop___024root___nba_sequent__TOP__2(Vtop___024root* vlSelf) {
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
     if (vlSelfRef.rst_pc) {
-        vlSelfRef.top__DOT__pc = 4U;
+        vlSelfRef.top__DOT__pc = 0x0000000cU;
     } else if (vlSelfRef.wen_pc) {
         vlSelfRef.top__DOT__pc = vlSelfRef.top__DOT__u1__DOT__d_pcreg;
     }
