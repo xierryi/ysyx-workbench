@@ -134,13 +134,12 @@ int main(int argc, char** argv) {
 
   printf("file_img:%s\n",argv[1]);
 
-  // load_img(argc, argv);
+  load_img(argc, argv);
 
   system_init(top);
-  // top->wen_pc = 1;
 
-  // while(!contextp->gotFinish())
-  for(int i=0; i < 10; i ++)
+  while(!contextp->gotFinish())
+  // for(int i=0; i < 10; i ++)
   {
     top->clk = ~top->clk;
     top->eval();
