@@ -1,5 +1,6 @@
 module ysyx_26060173_IFU(
     input clk,
+    input rst,
     input wen,
     input [31:0] d_pcreg_inside,
     input [31:0] d_pcreg_outside,
@@ -13,6 +14,7 @@ assign d_pcreg = d_pcreg_inside | d_pcreg_outside;
 
 ysyx_26060173_PCRegister #(32) u0(
     .clk(clk),
+    .rst(rst),
     .wen(wen),
     .d_pcreg(d_pcreg),
     .pc(pc)

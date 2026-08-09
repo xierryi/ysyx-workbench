@@ -1,5 +1,6 @@
 module top(
     input clk,
+    input rst_pc,
     input wen_pc,
     input [31:0] d_pcreg_outside 
 );
@@ -55,6 +56,7 @@ ysyx_26060173_RegisterFile #(
 
 ysyx_26060173_IFU u1(
     .clk(clk), 
+    .rst(rst_pc),
     .wen(wen_pc), 
     .d_pcreg_inside(d_pcreg_inside), 
     .d_pcreg_outside(d_pcreg_outside), 
