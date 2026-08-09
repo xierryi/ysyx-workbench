@@ -86,7 +86,7 @@ int pmem_read(int raddr) {
   // return pmem[raddr & ~0x3];
   // printf("raddr:%x, (raddr - CONFIG_MBASE) >> 2:%x\n",raddr,(raddr - CONFIG_MBASE) >> 2);
   // return pmem[raddr >> 2]; // avoid any shift in RTL
-  printf("raddr - CONFIG_MBASE:%x\n", raddr - CONFIG_MBASE);
+  printf("raddr:%x\traddr - CONFIG_MBASE:%x\n", raddr, raddr - CONFIG_MBASE);
   return pmem[(raddr - CONFIG_MBASE) >> 2]; // avoid any shift in RTL
 }
 
