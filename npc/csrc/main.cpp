@@ -112,15 +112,6 @@ int main(int argc, char** argv) {
   contextp->commandArgs(argc, argv);
   Vtop* top = new Vtop{contextp};
 
-  printf("\nvar:\n");
-  printf("0:%s ",argv[0]);
-  printf("1:%s ",argv[1]);
-  printf("2:%s ",argv[2]);
-  printf("3:%s\n",argv[3]);
-  printf("4:%s\n",argv[4]);
-  printf("5:%s\n",argv[5]);
-  printf("6:%s\n",argv[6]);
-
   load_img(argc, argv);
 
   system_init(top);
