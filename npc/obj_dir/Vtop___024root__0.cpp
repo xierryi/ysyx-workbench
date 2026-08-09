@@ -16,14 +16,16 @@ void Vtop___024root____Vdpiimwrap_top__DOT__u1__DOT__pmem_read_TOP(IData/*31:0*/
     pmem_read__Vfuncrtn = (pmem_read__Vfuncrtn__Vcvt);
 }
 
-extern "C" void npc_trap(int pc);
+extern "C" void npc_trap(int pc, svLogic R_a0);
 
-void Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(IData/*31:0*/ pc) {
+void Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(IData/*31:0*/ pc, CData/*0:0*/ R_a0) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP\n"); );
     // Body
     int pc__Vcvt;
     pc__Vcvt = pc;
-    npc_trap(pc__Vcvt);
+    svLogic R_a0__Vcvt;
+    R_a0__Vcvt = R_a0;
+    npc_trap(pc__Vcvt, R_a0__Vcvt);
 }
 
 extern "C" void pmem_write(int waddr, int wdata, char wmask);
@@ -348,7 +350,10 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     // Body
     __VdlySet__top__DOT__u0__DOT__rf__v0 = 0U;
     if ((8U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))) {
-        Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(vlSelfRef.top__DOT__pc);
+        Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(vlSelfRef.top__DOT__pc, 
+                                                                     (1U 
+                                                                      & vlSelfRef.top__DOT__u0__DOT__rf
+                                                                      [vlSelfRef.top__DOT__u2__DOT__raddr1]));
     }
     VL_WRITEF_NX("PC: %x\ninst: %x\n   \n",2, '#',32,vlSelfRef.top__DOT__pc
                  , '#',32,vlSelfRef.top__DOT__inst);

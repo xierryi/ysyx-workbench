@@ -82,7 +82,7 @@ assign dnpc = (pc + 4) & {32{~jalr_en}}
 
 
 /* ebreak match and execute module */
-import "DPI-C" function void npc_trap (input int pc, input R_a0);
+import "DPI-C" function void npc_trap (input int pc, input int R_a0);
 always @(posedge clk) begin
     if(ebreak_en) begin
         // npc trap supported by DPI-C
