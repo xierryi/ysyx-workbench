@@ -5,7 +5,7 @@
 #include "Vtop__Dpi.h"
 #include <math.h>
 
-#define CONFIG_MBASE 0x80
+#define CONFIG_MBASE 0x8
 #define RESET_VECTOR 0x80000000
 
 uint32_t pmem[655350] 
