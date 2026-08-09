@@ -58,7 +58,7 @@ ysyx_26060173_IFU u1(
     .clk(clk), 
     .rst(rst_pc),
     .wen(wen_pc), 
-    .d_init(d_init),
+    .d_init(d_init_pc),
     .d_pcreg(d_pcreg), 
     .pc(pc),
     .inst(inst)
