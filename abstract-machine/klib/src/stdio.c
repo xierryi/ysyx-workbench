@@ -102,6 +102,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
         break;
       case 's':
         s = va_arg(ap, char *);
+        putstr(str);
         strcat(str, s);
         putstr(s);
         fmt += 2;
