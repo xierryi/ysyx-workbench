@@ -46,7 +46,7 @@ static int fmt2sting(char *str, const char *fmt, ...) {
         }
         for (; i > 0; i--)
         {
-            *p++ = buf[i - 1];
+            *p++ = buf[i ];
         }
         break;
       default:
