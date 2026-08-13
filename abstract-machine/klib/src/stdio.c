@@ -102,8 +102,8 @@ static int fmt2str(char *str, const char *fmt, va_list *ap) {
         break;
       case 's':
         s = va_arg(*ap, char *);
-        putstr(str);
-        putstr(s);
+        // putstr(str);
+        // putstr(s);
         strcat(str, s);
         fmt += 2;
         str_len += strlen(s);
@@ -167,7 +167,7 @@ int sprintf(char *out, const char *fmt, ...) {
   va_list ap;
 
   va_start(ap, fmt);
-  fmt2str(out, fmt, ap);
+  fmt2str(out, fmt, &ap);
   va_end(ap);
 
   return str_len;
