@@ -103,7 +103,7 @@ static int fmt2str(char *str, const char *fmt, va_list *ap) {
       case 's':
         s = va_arg(*ap, char *);
         // putstr(str);
-        // putstr(s);
+        putstr(s);
         strcat(str, s);
         fmt += 2;
         str_len += strlen(s);
