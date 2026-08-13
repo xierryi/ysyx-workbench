@@ -90,8 +90,9 @@ static int fmt2str(char *str, const char *fmt, va_list *ap) {
   int str_len = 0;
   int d;
   char *s;
+  putstr(str);
 
-  while (*fmt) { putstr(str);
+  while (*fmt) { //putstr(str);
     switch (*fmt)
     {
     case '%'://"%" prefix match
