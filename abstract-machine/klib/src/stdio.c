@@ -36,12 +36,12 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
           str_len ++;
         }
         char buf[20] = {};
-        int i;
-        for (i = 0; d; i++)
-        {
-            buf[i] = d % 10 + 48;
-            d /= 10;
-        }
+        int i = 0;
+        do {
+          buf[i] = d % 10 + 48;
+          d /= 10;
+          i ++;
+        } while(d);
         for (; i > 0; i--)
         {
             *str++ = buf[i - 1];
