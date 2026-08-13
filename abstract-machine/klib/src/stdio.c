@@ -30,7 +30,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
 
               int fmt_len = 0;
               char place_type = ' ';
-              if(placeholder_len > 1) {fmt_len = *(placeholder_r - 1);}
+              if(placeholder_len > 1) {fmt_len = *(placeholder_r - 1) - '0';}
               if(placeholder_len > 2) {place_type = *(placeholder_r - 2);}
               switch (placeholder_type)
               {
