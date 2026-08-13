@@ -67,12 +67,11 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
   panic("Not implemented");
 }
 
-int sprintf(char *out, const char *fmt, ...) {
-  va_list ap;
+int fmt2sting(char *str, const char *fmt, ...) {
   int str_len = 0;
   int d;
   char *s;
-
+  va_list ap;
   va_start(ap, fmt);
   while (*fmt)
     switch (*fmt)
@@ -85,16 +84,16 @@ int sprintf(char *out, const char *fmt, ...) {
         break;
       case 's':
         s = va_arg(ap, char *);
-        strcat(out, s);
+        strcat(str, s);
         fmt += 2;
         str_len += strlen(s);
-        out += strlen(s);
+        str += strlen(s);
         break;
       case 'd':
         d = va_arg(ap, int);
         fmt += 2;
         if(d < 0) {
-          *out ++ = '-'; 
+          *str++ = '-'; 
           d = -d;
           str_len ++;
         }
@@ -107,22 +106,30 @@ int sprintf(char *out, const char *fmt, ...) {
         }
         for (; i > 0; i--)
         {
-            *out ++ = buf[i - 1];
+            *str++ = buf[i - 1];
         }
         break;
       default:
         str_len ++;
-        *out ++ = *fmt ++;
+        *str++ = *fmt ++;
         break;
       }
       break;
     default:
       str_len ++;
-      *out ++ = *fmt ++;
+      *str++ = *fmt ++;
       break;
     }
-  *out = '\0';
+  *str= '\0';
+  return str_len;
   va_end(ap);
+}
+
+int sprintf(char *out, const char *fmt, ...) {
+  int str_len;
+  va_list ap;
+  va_start(ap, fmt);
+  str_len = fmt2sting(out, fmt);
   return str_len;
 }
 
