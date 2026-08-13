@@ -1,11 +1,20 @@
 #include <am.h>
 #include <nemu.h>
 
+static uint64_t boot_time = 0;
+
+static uint64_t read_time() {
+  static uint64_t t;
+  t += 1000000;
+  return t;
+}
+
 void __am_timer_init() {
+  boot_time = read_time();
 }
 
 void __am_timer_uptime(AM_TIMER_UPTIME_T *uptime) {
-  uptime->us = 0;
+  uptime->us = read_time() - boot_time;
   outb(SERIAL_PORT, uptime->us);
 }
 
