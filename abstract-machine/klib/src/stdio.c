@@ -128,8 +128,6 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
 
 int sprintf(char *out, const char *fmt, ...) {
   int str_len;
-  va_list ap;
-  va_start(ap, fmt);
   str_len = fmt2sting(out, fmt);
   return str_len;
 }
