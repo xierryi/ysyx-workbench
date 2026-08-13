@@ -66,7 +66,7 @@ static int fmt2sting(char *str, const char *fmt, ...) {
 
 int printf(const char *fmt, ...) {
   int str_len = 0;
-  char *buf = "0";
+  char buf[100]; 
   fmt2sting(buf, fmt);
   for (const char *p = buf; *p; p++) putch(*buf);
   return str_len;
