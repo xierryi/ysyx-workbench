@@ -102,13 +102,12 @@ static int fmt2str(char *str, const char *fmt, va_list *ap) {
         break;
       case 's':
         s = va_arg(*ap, char *);
-        // putstr(s);
-        // putstr(str);
-        strcat(str, s);
+        while (*s) {
+            *str++ = *s++;
+            str_len++;
+        }
         fmt += 2;
-        str_len += strlen(s);
-        str += strlen(s);
-        break;
+        break; 
       case 'd':
         d = va_arg(*ap, int);
         fmt += 2;
@@ -146,7 +145,18 @@ static int fmt2str(char *str, const char *fmt, va_list *ap) {
 }
 
 int printf(const char *fmt, ...) {
-  char *out = "1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq";
+  // int str_len = 0;
+  // char buf[500]; 
+  // va_list ap;
+
+  // va_start(ap, fmt);
+  // fmt2str(buf, fmt, &ap);
+
+  // va_end(ap);
+
+  // for (char *p = buf; *p; p++) putch(*p);
+  // return str_len;
+  char out[1000];
   int str_len = 0;
   va_list ap;
 
