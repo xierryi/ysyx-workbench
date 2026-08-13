@@ -26,6 +26,7 @@ va_list ap;
         fmt += 2;
         str_len += strlen(s);
         for (const char *p = s; *p; p++) putch(*p);
+        break;
       case 'd':
         d = va_arg(ap, int);
         fmt += 2;
