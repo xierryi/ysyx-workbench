@@ -69,7 +69,7 @@ int printf(const char *fmt, ...) {
   int str_len = 0;
   char buf[200]; 
   fmt2sting(buf, fmt);
-  for (const char *p = buf; *p; p++) putch(*buf);
+  for (const char *p = buf; *p; p++) putch(*p);
   return str_len;
 }
 
