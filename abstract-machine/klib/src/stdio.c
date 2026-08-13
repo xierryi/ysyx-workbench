@@ -57,7 +57,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                   i ++;
                 } while(d);
                 if(i < fmt_len) {
-                  for(; i < fmt_len + 1; i ++){
+                  for(; i < fmt_len; i ++){
                     buf[i] = place_type;
                   }
                 }
