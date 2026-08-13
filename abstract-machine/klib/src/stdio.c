@@ -43,7 +43,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                 break;
               case 'd':
                 d = va_arg(ap, int);
-                fmt += placeholder_len ;
+                fmt += placeholder_len + 1;
                 if(d < 0) {
                   *str++ = '-'; 
                   d = -d;
@@ -63,7 +63,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                 }
                 for (; i > 0; i--)
                 {
-                    *str++ = buf[i - 1];
+                  *str++ = buf[i - 1];
                 }
                 break;
               default:
@@ -72,6 +72,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
               break;
             }
           } 
+          if(placeholder_len > 0) break;
         }
       }
     default:
