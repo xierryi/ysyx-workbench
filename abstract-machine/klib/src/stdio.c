@@ -30,6 +30,9 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
 
               int fmt_len = 0;
               char place_type = ' ';
+              // collect the length of placeholder format 
+              // support %02d
+              // BUGFIX: illegal input figure
               if(placeholder_len > 1) {fmt_len = *(placeholder_r - 1) - '0';}
               if(placeholder_len > 2) {place_type = *(placeholder_r - 2);}
               switch (placeholder_type)
@@ -72,7 +75,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
               break;
             }
           } 
-          if(placeholder_len > 0) break;
+          if(placeholder_len > 0) break; // stop scope 's', 'd' ...
         }
       }
     default:
