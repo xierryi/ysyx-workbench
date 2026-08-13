@@ -146,17 +146,6 @@ static int fmt2str(char *str, const char *fmt, va_list *ap) {
 }
 
 int printf(const char *fmt, ...) {
-  // int str_len = 0;
-  // char buf[500]; 
-  // va_list ap;
-
-  // va_start(ap, fmt);
-  // fmt2str(buf, fmt, &ap);
-
-  // va_end(ap);
-
-  // for (char *p = buf; *p; p++) putch(*p);
-  // return str_len;
   char out[1000];
   int str_len = 0;
   va_list ap;
@@ -180,9 +169,6 @@ int sprintf(char *out, const char *fmt, ...) {
   va_start(ap, fmt);
   fmt2str(out, fmt, &ap);
   va_end(ap);
-
-  for (char *p = out; *p; p++) putch(*p);
-
 
   return str_len;
 }
