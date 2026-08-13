@@ -144,7 +144,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
 
 int printf(const char *fmt, ...) {
   int str_len = 0;
-  char buf[500]; 
+  char *buf = NULL; 
   va_list ap;
 
   va_start(ap, fmt);
