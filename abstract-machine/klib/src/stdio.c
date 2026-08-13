@@ -12,15 +12,13 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
   char *s;
   #define LENGTH_TYPE 2
   const char fmt_type[LENGTH_TYPE] = {'s', 'd'};
-
   while (*fmt)
     switch (*fmt)
     {
     case '%'://"%" prefix match
       int placeholder_len = 0;
-      const char *placeholder_r = NULL;
-      const char *placeholder_l = NULL;
-      placeholder_l = fmt + 1; placeholder_r = fmt + 1; 
+      const char *placeholder_r = fmt + 1;
+      const char *placeholder_l = fmt + 1;
       char placeholder_type;
       for (; placeholder_r - placeholder_l < 10; placeholder_r ++) 
       {
@@ -29,6 +27,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
             if(fmt_type[j] == *placeholder_r) {
               placeholder_type = *placeholder_r;
               placeholder_len = placeholder_r - placeholder_l + 1;
+
               int fmt_len = 0;
               char place_type = ' ';
               if(placeholder_len > 1) {fmt_len = *(placeholder_r - 1);}
@@ -44,7 +43,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                 break;
               case 'd':
                 d = va_arg(ap, int);
-                fmt += placeholder_len + 1;
+                fmt += placeholder_len ;
                 if(d < 0) {
                   *str++ = '-'; 
                   d = -d;
