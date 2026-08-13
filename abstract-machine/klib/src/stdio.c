@@ -5,7 +5,7 @@
 
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
 
-static int fmt2sting(char *str, const char *fmt, ...) {
+static int fmt2str(char *str, const char *fmt, ...) {
 
   int str_len = 0;
   int d;
@@ -68,7 +68,7 @@ static int fmt2sting(char *str, const char *fmt, ...) {
 int printf(const char *fmt, ...) {
   int str_len = 0;
   char buf[200]; 
-  fmt2sting(buf, fmt);
+  fmt2str(buf, fmt);
   for (const char *p = buf; *p; p++) putch(*p);
   return str_len;
 }
@@ -79,7 +79,7 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
 
 int sprintf(char *out, const char *fmt, ...) {
   int str_len = 0;
-  str_len = fmt2sting(out, fmt);
+  str_len = fmt2str(out, fmt);
   return str_len;
 }
 
