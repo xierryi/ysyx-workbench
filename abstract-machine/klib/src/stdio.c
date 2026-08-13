@@ -91,7 +91,7 @@ static int fmt2str(char *str, const char *fmt, va_list *ap) {
   int d;
   char *s;
 
-  while (*fmt)
+  while (*fmt) { putstr(str);
     switch (*fmt)
     {
     case '%'://"%" prefix match
@@ -102,9 +102,8 @@ static int fmt2str(char *str, const char *fmt, va_list *ap) {
         break;
       case 's':
         s = va_arg(*ap, char *);
+        // putstr(s);
         // putstr(str);
-        putstr(s);
-        putstr(str);
         strcat(str, s);
         fmt += 2;
         str_len += strlen(s);
@@ -141,6 +140,7 @@ static int fmt2str(char *str, const char *fmt, va_list *ap) {
       *str++ = *fmt ++;
       break;
     }
+  }
   *str= '\0';
   return str_len;
 }
