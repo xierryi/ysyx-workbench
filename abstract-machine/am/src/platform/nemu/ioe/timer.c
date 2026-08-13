@@ -4,9 +4,7 @@
 static uint64_t boot_time = 0;
 
 static uint64_t read_time() {
-  static uint64_t t;
-  t += 1;
-  return t;
+  return inl(RTC_ADDR);
 }
 
 void __am_timer_init() {
@@ -14,9 +12,8 @@ void __am_timer_init() {
 }
 
 void __am_timer_uptime(AM_TIMER_UPTIME_T *uptime) {
-  // uptime->us = read_time() - boot_time;
+  uptime->us = read_time() - boot_time;
   // uptime->us = 1;
-  inl(RTC_ADDR);
 }
 
 void __am_timer_rtc(AM_TIMER_RTC_T *rtc) {
