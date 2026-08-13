@@ -8,7 +8,7 @@
 static int fmt2str(char *str, const char *fmt, va_list ap) { 
   int str_len = 0;
   int d = 0;
-  char *s = NULL;
+  char *s;
   #define LENGTH_TYPE 2
   const char fmt_type[LENGTH_TYPE] = {'s', 'd'};
   while (*fmt)
