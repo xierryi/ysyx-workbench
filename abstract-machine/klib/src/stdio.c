@@ -149,9 +149,9 @@ int printf(const char *fmt, ...) {
 
   va_start(ap, fmt);
   fmt2str(buf, fmt, ap);
-  va_end(ap);
 
   for (char *p = buf; *p; p++) putch(*p);
+  va_end(ap);
   return str_len;
 }
 
