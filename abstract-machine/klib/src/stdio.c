@@ -5,14 +5,12 @@
 
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
 
-static int fmt2str(char *str, const char *fmt, ...) {
+static int fmt2str(char *str, const char *fmt, va_list ap) { 
 
   int str_len = 0;
   int d;
   char *s;
-  va_list ap;
 
-  va_start(ap, fmt);
   while (*fmt)
     switch (*fmt)
     {
@@ -62,13 +60,17 @@ static int fmt2str(char *str, const char *fmt, ...) {
     }
   *str= '\0';
   return str_len;
-  va_end(ap);
 }
 
 int printf(const char *fmt, ...) {
   int str_len = 0;
   char buf[200]; 
-  fmt2str(buf, fmt);
+  va_list ap;
+
+  va_start(ap, fmt);
+  fmt2str(buf, fmt, ap);
+  va_end(ap);
+
   for (const char *p = buf; *p; p++) putch(*p);
   return str_len;
 }
@@ -79,7 +81,12 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
 
 int sprintf(char *out, const char *fmt, ...) {
   int str_len = 0;
-  str_len = fmt2str(out, fmt);
+  va_list ap;
+
+  va_start(ap, fmt);
+  fmt2str(out, fmt, ap);
+  va_end(ap);
+
   return str_len;
 }
 
