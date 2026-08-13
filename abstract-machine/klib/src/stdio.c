@@ -104,7 +104,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
         s = va_arg(ap, char *);
         putstr(str);
         strcat(str, s);
-        putstr(s);
+        // putstr(s);
         fmt += 2;
         str_len += strlen(s);
         str += strlen(s);
