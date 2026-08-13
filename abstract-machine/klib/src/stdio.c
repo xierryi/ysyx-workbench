@@ -6,7 +6,6 @@
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
 
 static int fmt2str(char *str, const char *fmt, va_list ap) { 
-
   int str_len = 0;
   int d;
   char *s;
