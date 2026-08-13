@@ -89,7 +89,6 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
 
   int str_len = 0;
   int d;
-  char *p = str;
   char *s;
 
   while (*fmt)
@@ -103,16 +102,16 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
         break;
       case 's':
         s = va_arg(ap, char *);
-        strcat(p, s);
+        strcat(str, s);
         fmt += 2;
         str_len += strlen(s);
-        p += strlen(s);
+        str += strlen(s);
         break;
       case 'd':
         d = va_arg(ap, int);
         fmt += 2;
         if(d < 0) {
-          *p++ = '-'; 
+          *str++ = '-'; 
           d = -d;
           str_len ++;
         }
@@ -125,21 +124,21 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
         } while(d);
         for (; i > 0; i--)
         {
-            *p++ = buf[i - 1];
+            *str++ = buf[i - 1];
         }
         break;
       default:
         str_len ++;
-        *p++ = *fmt ++;
+        *str++ = *fmt ++;
         break;
       }
       break;
     default:
       str_len ++;
-      *p++ = *fmt ++;
+      *str++ = *fmt ++;
       break;
     }
-  *p = '\0';
+  *str= '\0';
   return str_len;
 }
 
