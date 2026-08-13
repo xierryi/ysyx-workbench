@@ -6,6 +6,7 @@
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
 
 static int fmt2sting(char *str, const char *fmt, ...) {
+  char *p = str;
   int str_len = 0;
   int d;
   char *s;
@@ -26,13 +27,13 @@ static int fmt2sting(char *str, const char *fmt, ...) {
         strcat(str, s);
         fmt += 2;
         str_len += strlen(s);
-        str += strlen(s);
+        p += strlen(s);
         break;
       case 'd':
         d = va_arg(ap, int);
         fmt += 2;
         if(d < 0) {
-          *str++ = '-'; 
+          *p++ = '-'; 
           d = -d;
           str_len ++;
         }
@@ -45,21 +46,21 @@ static int fmt2sting(char *str, const char *fmt, ...) {
         }
         for (; i > 0; i--)
         {
-            *str++ = buf[i - 1];
+            *p++ = buf[i - 1];
         }
         break;
       default:
         str_len ++;
-        *str++ = *fmt ++;
+        *p++ = *fmt ++;
         break;
       }
       break;
     default:
       str_len ++;
-      *str++ = *fmt ++;
+      *p++ = *fmt ++;
       break;
     }
-  *str= '\0';
+  *p = '\0';
   return str_len;
   va_end(ap);
 }
