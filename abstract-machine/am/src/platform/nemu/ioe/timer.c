@@ -12,7 +12,7 @@ static uint32_t read_time() {
 
 void __am_timer_init() {
   boot_time = read_time();
-  printf("%u\n", boot_time);
+  printf("%d\n", boot_time);
 }
 
 void __am_timer_uptime(AM_TIMER_UPTIME_T *uptime) {
