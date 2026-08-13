@@ -5,7 +5,7 @@ static uint64_t boot_time = 0;
 
 static uint64_t read_time() {
   static uint64_t t;
-  t += 1000000;
+  t += 1;
   return t;
 }
 
