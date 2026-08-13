@@ -7,6 +7,7 @@ static uint32_t boot_time = 0;
 static uint32_t read_time() {
   static uint32_t t;
   t = inl(RTC_ADDR);
+  printf("%d\n", inl(RTC_ADDR));
   return t;
 }
 
@@ -17,7 +18,6 @@ void __am_timer_init() {
 void __am_timer_uptime(AM_TIMER_UPTIME_T *uptime) {
   uptime->us = read_time() - boot_time;
   // uptime->us = 1;
-  printf("%d\n", uptime->us);
 }
 
 void __am_timer_rtc(AM_TIMER_RTC_T *rtc) {
