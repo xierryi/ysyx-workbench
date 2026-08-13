@@ -2,12 +2,13 @@
 #include <nemu.h>
 #include <stdio.h>
 
-static uint32_t boot_time = 0;
+static uint64_t boot_time = 0;
 
-static uint32_t read_time() {
-  static uint32_t t;
-  t = inl(RTC_ADDR);
-  return t;
+static uint64_t read_time() {
+  uint32_t lo = *(volatile uint32_t *)inl(RTC_ADDR);
+  uint32_t hi = *(volatile uint32_t *)inl(RTC_ADDR + 4);
+  uint64_t time = ((uint64_t)hi << 32) | lo;
+  return time;
 }
 
 void __am_timer_init() {
