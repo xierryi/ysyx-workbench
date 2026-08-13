@@ -91,7 +91,7 @@ static int fmt2str(char *str, const char *fmt, va_list *ap) {
   int d;
   char *s;
 
-  while (*fmt) { putch(*str);
+  while (*fmt) { 
     switch (*fmt)
     {
     case '%'://"%" prefix match
