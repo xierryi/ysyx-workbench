@@ -164,6 +164,7 @@ int printf(const char *fmt, ...) {
   va_start(ap, fmt);
   fmt2str(out, fmt, &ap);
   va_end(ap);
+  for (char *p = out; *p; p++) putch(*p);
 
   return str_len;
 }
