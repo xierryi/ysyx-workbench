@@ -44,7 +44,7 @@ va_list ap;
         }
         for (; i > 0; i--)
         {
-            putch(buf[i - 1]);
+            putch(buf[i ]);
         }
         break;
       default:
