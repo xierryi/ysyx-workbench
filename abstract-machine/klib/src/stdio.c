@@ -74,11 +74,16 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
               case 'x':
                 x = va_arg(ap, int);
                 fmt += placeholder_len + 1;
-                char buf_x[20] = {};  
+                if(x < 0) {
+                  *str++ = '-'; 
+                  x = -x;
+                  str_len ++;
+                }
+                char buf_x[20] = {};
                 i = 0;
                 do {
-                  buf_x[i] = (x % 16 < 10) ? ((x % 16) + 48) : ((x % 16) + 87);
-                  x /= 16;
+                  buf_x[i] = x % 10 + 48;
+                  x /= 10;
                   i ++;
                 } while(x);
                 if(i < fmt_len) {
