@@ -78,7 +78,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                 i = 0;
                 do {
                   buf_x[i] = (x % 16 < 10) ? ((x % 16) + 48) : ((x % 16) + 87);
-                  d /= 16;
+                  x /= 16;
                   i ++;
                 } while(d);
                 if(i < fmt_len) {
