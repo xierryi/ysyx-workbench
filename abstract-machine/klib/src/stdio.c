@@ -38,7 +38,6 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
               {
               case 's':
                 s = va_arg(ap, char *);
-                putstr(s);
                 fmt += placeholder_len + 1;
                 while(*s){
                   *str ++ = *s ++;
@@ -152,7 +151,7 @@ int printf(const char *fmt, ...) {
   va_list ap;
 
   va_start(ap, fmt);
-  fmt2str(out, fmt, &ap);
+  fmt2str(out, fmt, ap);
   va_end(ap);
   for (char *p = out; *p; p++) putch(*p);
 
@@ -168,7 +167,7 @@ int sprintf(char *out, const char *fmt, ...) {
   va_list ap;
 
   va_start(ap, fmt);
-  fmt2str(out, fmt, &ap);
+  fmt2str(out, fmt, ap);
   va_end(ap);
 
   return str_len;
