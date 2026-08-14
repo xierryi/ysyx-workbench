@@ -53,7 +53,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                   d = -d;
                   str_len ++;
                 }
-                char buf_d[128] = {};
+                char buf_d[28] = {};
                 int i = 0;
                 do {
                   buf_d[i] = d % 10 + 48;
