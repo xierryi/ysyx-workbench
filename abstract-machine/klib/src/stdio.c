@@ -38,6 +38,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
               {
               case 's':
                 s = va_arg(ap, char *);
+                putstr(s);
                 fmt += placeholder_len + 1;
                 while(*s){
                   *str ++ = *s ++;
