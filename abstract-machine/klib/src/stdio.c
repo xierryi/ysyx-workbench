@@ -80,7 +80,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                   buf_x[i] = (x % 16 < 10) ? ((x % 16) + 48) : ((x % 16) + 87);
                   x /= 16;
                   i ++;
-                } while(d);
+                } while(x);
                 if(i < fmt_len) {
                   for(; i < fmt_len; i ++){
                     buf_x[i] = place_type;
