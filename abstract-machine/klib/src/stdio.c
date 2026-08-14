@@ -53,7 +53,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                   d = -d;
                   str_len ++;
                 }
-                char buf_d[20] = {};
+                char buf_d[32] = {};
                 int i = 0;
                 do {
                   buf_d[i] = d % 10 + 48;
@@ -74,7 +74,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
               case 'x':
                 x = va_arg(ap, int);
                 fmt += placeholder_len + 1;
-                char buf_x[20] = {};  
+                char buf_x[32] = {};  
                 i = 0;
                 do {
                   buf_x[i] = (x % 16 < 10) ? ((x % 16) + 48) : ((x % 16) + 87);
