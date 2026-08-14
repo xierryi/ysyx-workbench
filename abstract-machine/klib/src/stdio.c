@@ -8,7 +8,7 @@
 static int fmt2str(char *str, const char *fmt, va_list ap) { 
   int str_len = 0;
   int d = 0;
-  int x = 0x0;
+  // int x = 0x0;
   char *s;
   #define LENGTH_TYPE 2
   const char fmt_type[LENGTH_TYPE] = {'s', 'd'};
@@ -71,32 +71,32 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                   str_len ++;
                 }
                 break;
-              case 'x':
-                x = va_arg(ap, int);
-                fmt += placeholder_len + 1;
-                if(x < 0) {
-                  *str++ = '-'; 
-                  x = -x;
-                  str_len ++;
-                }
-                char buf_x[20] = {};
-                i = 0;
-                do {
-                  buf_x[i] = x % 10 + 48;
-                  x /= 10;
-                  i ++;
-                } while(x);
-                if(i < fmt_len) {
-                  for(; i < fmt_len; i ++){
-                    buf_x[i] = place_type;
-                  }
-                }
-                for (; i > 0; i--)
-                {
-                  *str++ = buf_x[i - 1];
-                  str_len ++;
-                }
-                break;
+              // case 'x':
+              //   x = va_arg(ap, int);
+              //   fmt += placeholder_len + 1;
+              //   if(x < 0) {
+              //     *str++ = '-'; 
+              //     x = -x;
+              //     str_len ++;
+              //   }
+              //   char buf_x[20] = {};
+              //   i = 0;
+              //   do {
+              //     buf_x[i] = x % 10 + 48;
+              //     x /= 10;
+              //     i ++;
+              //   } while(x);
+              //   if(i < fmt_len) {
+              //     for(; i < fmt_len; i ++){
+              //       buf_x[i] = place_type;
+              //     }
+              //   }
+              //   for (; i > 0; i--)
+              //   {
+              //     *str++ = buf_x[i - 1];
+              //     str_len ++;
+              //   }
+              //   break;
               default:
                 break;
               }
