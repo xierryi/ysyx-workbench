@@ -102,7 +102,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
 //         return str_len;
 //         break;
 //       case 's':
-//         s = va_arg(*ap, char *);
+//         s = va_arg(ap, char *);
 //         fmt += 2;
 //         while(*s){
 //           str_len ++;
@@ -110,7 +110,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
 //         }
 //         break;
 //       case 'd':
-//         d = va_arg(*ap, int);
+//         d = va_arg(ap, int);
 //         fmt += 2;
 //         if(d < 0) {
 //           *str++ = '-'; 
