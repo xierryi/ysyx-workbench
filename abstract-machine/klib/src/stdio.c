@@ -74,7 +74,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
               case 'x':
                 x = va_arg(ap, int);
                 fmt += placeholder_len + 1;
-                char buf_x[128] = {};  
+                char buf_x[120] = {};  
                 i = 0;
                 do {
                   buf_x[i] = (x % 16 < 10) ? ((x % 16) + 48) : ((x % 16) + 87);
@@ -174,7 +174,7 @@ int printf(const char *fmt, ...) {
   va_list ap;
 
   va_start(ap, fmt);
-  fmt2str(out, fmt, ap);
+  str_len = fmt2str(out, fmt, ap);
   va_end(ap);
   for (char *p = out; *p; p++) putch(*p);
 
@@ -190,7 +190,7 @@ int sprintf(char *out, const char *fmt, ...) {
   va_list ap;
 
   va_start(ap, fmt);
-  fmt2str(out, fmt, ap);
+  str_len = fmt2str(out, fmt, ap);
   va_end(ap);
 
   return str_len;
