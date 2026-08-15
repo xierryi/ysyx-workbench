@@ -10,12 +10,6 @@ void get_key() {
 }
 
 void __am_input_keybrd(AM_INPUT_KEYBRD_T *kbd) {
-  if(key & KEYDOWN_MASK) {
-    kbd->keydown = 1;
-    kbd->keycode = key;
-  }
-  else {
-    kbd->keydown = 0;
-    kbd->keycode = AM_KEY_NONE;
-  }
+  kbd->keydown = (key & KEYDOWN_MASK) ? true: false;
+  kbd->keycode = key & ~KEYDOWN_MASK;
 }
