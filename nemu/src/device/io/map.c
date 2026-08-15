@@ -18,6 +18,7 @@
 #include <memory/vaddr.h>
 #include <device/map.h>
 
+#define DTRACE_ENABLED
 #define IO_SPACE_MAX (32 * 1024 * 1024)
 
 static uint8_t *io_space = NULL;
@@ -51,8 +52,6 @@ void init_map() {
   assert(io_space);
   p_space = io_space;
 }
-
-#define DTRACE_ENABLED
 
 void dtrace_read(paddr_t addr, int len, IOMap *map) {
   #ifdef DTRACE_ENABLED
