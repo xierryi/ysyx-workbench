@@ -6,6 +6,6 @@
 void __am_input_keybrd(AM_INPUT_KEYBRD_T *kbd) {
   uint32_t key = AM_KEY_NONE;
   key = inl(KBD_ADDR);
-  kbd->keydown = true;//((key & KEYDOWN_MASK) ? true : false);
+  kbd->keydown = ((key & KEYDOWN_MASK) ? true : false);
   kbd->keycode = key & ~KEYDOWN_MASK;
 }
