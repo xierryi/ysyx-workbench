@@ -52,6 +52,17 @@ void init_map() {
   p_space = io_space;
 }
 
+#define DTRACE_ENABLED
+
+void dtrace_read(paddr_t addr, int len, IOMap *map) {
+  #ifdef DTRACE_ENABLED
+    if (map && map->name) {
+      Log("Reading '%s' at [0x%08x, 0x%08x]", 
+        map->name, addr, addr + len );
+    }
+  #endif
+}
+
 word_t map_read(paddr_t addr, int len, IOMap *map) {
   assert(len >= 1 && len <= 8);
   check_bound(map, addr);
