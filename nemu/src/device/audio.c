@@ -31,8 +31,8 @@ static uint8_t *sbuf = NULL;
 static uint32_t *audio_base = NULL;
 
 static void audio_play(void *userdata, uint8_t *stream, int len){
-  printf("reg_count:%d\n", audio_base[reg_count]);
-  printf("len: %d\n",len);
+  // printf("reg_count:%d\n", audio_base[reg_count]);
+  // printf("len: %d\n",len);
 
   int nread = len; 
   static int play_pos = 0;
