@@ -30,21 +30,56 @@ enum {
 static uint8_t *sbuf = NULL;
 static uint32_t *audio_base = NULL;
 
-static void audio_play(void *userdata, uint8_t *stream, int len){
-  printf("reg_count:%d\n", audio_base[reg_count]);
-  printf("len: %d\n",len);
+// static void audio_play(void *userdata, uint8_t *stream, int len){
+//   printf("reg_count:%d\n", audio_base[reg_count]);
+//   printf("len: %d\n",len);
 
-  int nread = len; 
-  static int play_pos = 0;
-  if(audio_base[reg_count] < len) nread = audio_base[reg_count];
-  // printf("nread:%d\n",nread);
+//   int nread = len; 
+//   static int play_pos = 0;
+//   if(audio_base[reg_count] < len) nread = audio_base[reg_count];
+//   // printf("nread:%d\n",nread);
 
-  SDL_memcpy(stream, sbuf + play_pos, nread);
-  audio_base[reg_count] -= nread;
-  play_pos += nread;
+//   SDL_memcpy(stream, sbuf + play_pos, nread);
+//   audio_base[reg_count] -= nread;
+//   play_pos += nread;
 
 
-  if(nread < len) memset(stream + nread, 0, (len - nread));
+//   if(nread < len) memset(stream + nread, 0, (len - nread));
+// }
+
+static void audio_play(void *userdata, Uint8 *stream, int len) {
+    int nread = len;
+    static int play_pos = 0;
+    int sbuf_size = CONFIG_SB_SIZE;
+    
+    // 确保 play_pos 在有效范围内
+    if (play_pos >= sbuf_size) {
+        play_pos = 0;  // 或 play_pos %= sbuf_size;
+    }
+    
+    // 读取可用数据
+    int available = audio_base[reg_count];
+    if (available < len) {
+        nread = available;
+    }
+    
+    if (nread > 0 && play_pos + nread <= sbuf_size) {
+        SDL_memcpy(stream, sbuf + play_pos, nread);
+        play_pos += nread;
+        audio_base[reg_count] -= nread;
+        
+        // 如果读到末尾，从头开始
+        if (play_pos >= sbuf_size) {
+            play_pos = 0;
+        }
+    } else {
+        nread = 0;
+    }
+    
+    // 填充静音
+    if (nread < len) {
+        SDL_memset(stream + nread, 0, len - nread);
+    }
 }
 
 static void audio_io_handler(uint32_t offset, int len, bool is_write) {
