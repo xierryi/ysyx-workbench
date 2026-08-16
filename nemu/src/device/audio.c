@@ -38,9 +38,9 @@ static void audio_play(void *userdata, uint8_t *stream, int len){
   char *read_addr = (char *)CONFIG_SB_ADDR;
   while(audio_base[reg_count] > 0) {
     memcpy(stream, read_addr, nread);
+    read_addr += nread;
     audio_base[reg_count] -= nread;
   }
-
 
   if(nread < len) memset(stream + nread, 0, (len - nread));
 }
