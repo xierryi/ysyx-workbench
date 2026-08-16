@@ -31,6 +31,7 @@ static uint8_t *sbuf = NULL;
 static uint32_t *audio_base = NULL;
 
 static void audio_play(void *userdata, uint8_t *stream, int len){
+  printf("%d\n", audio_base[reg_count]);
   int nread = len; 
   static int play_pos = 0;
   if(audio_base[reg_count] < len) nread = audio_base[reg_count];
@@ -43,7 +44,6 @@ static void audio_play(void *userdata, uint8_t *stream, int len){
 
 static void audio_io_handler(uint32_t offset, int len, bool is_write) {
   if(audio_base[reg_init]) {
-    printf("1111111111\n");
     audio_base[reg_sbuf_size] = CONFIG_SB_SIZE;
     audio_base[reg_count] = 0;
     SDL_AudioSpec s = {};
