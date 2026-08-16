@@ -48,9 +48,10 @@ static uint32_t *audio_base = NULL;
 // }
 
 static void audio_play(void *userdata, Uint8 *stream, int len) {
+    len /= 2;
     int nread = len;
     static int play_pos = 0;
-    int sbuf_size = CONFIG_SB_SIZE;
+    int sbuf_size = CONFIG_SB_SIZE / 2; //8->16
     
     // make sure play_pos in valid range
     if (play_pos >= sbuf_size) {
@@ -64,7 +65,7 @@ static void audio_play(void *userdata, Uint8 *stream, int len) {
     }
     
     if (nread > 0 && play_pos + nread <= sbuf_size) {
-        SDL_memcpy(stream, sbuf + play_pos, nread);
+        SDL_memcpy((int16_t *)stream, (int16_t *)sbuf + play_pos, 2 * nread);
         play_pos += nread;
         audio_base[reg_count] -= nread;
         
@@ -78,7 +79,7 @@ static void audio_play(void *userdata, Uint8 *stream, int len) {
     
     // mute
     if (nread < len) {
-        SDL_memset(stream + nread, 0, len - nread);
+        SDL_memset((int16_t *)stream + nread, 0, len - nread);
     }
 }
 
