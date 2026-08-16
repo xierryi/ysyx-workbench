@@ -1,18 +1,16 @@
 #include <am.h>
 #include <nemu.h>
-#include <stdio.h>
 
 #define SYNC_ADDR (VGACTL_ADDR + 4)
 #define N 32
 
 void __am_gpu_init() {
-     int i;
-   int w = io_read(AM_GPU_CONFIG).width ;  // TODO: get the correct width
-   int h = io_read(AM_GPU_CONFIG).height ;  // TODO: get the correct height
-   printf("w : %d,h: %d \n",w,h);
-  //  uint32_t *fb = (uint32_t *)(uintptr_t)FB_ADDR;
-   for (i = 0; i < w * h; i ++) outl((FB_ADDR + 4*i), i);
-   outl(SYNC_ADDR, 1);
+  //  int i;
+  //  int w = io_read(AM_GPU_CONFIG).width ;  // TODO: get the correct width
+  //  int h = io_read(AM_GPU_CONFIG).height ;  // TODO: get the correct height
+  // //  uint32_t *fb = (uint32_t *)(uintptr_t)FB_ADDR;
+  //  for (i = 0; i < w * h; i ++) outl((FB_ADDR + 4*i), i);
+  //  outl(SYNC_ADDR, 1);
 }
 
 void __am_gpu_config(AM_GPU_CONFIG_T *cfg) {
