@@ -52,12 +52,12 @@ static void audio_play(void *userdata, Uint8 *stream, int len) {
     static int play_pos = 0;
     int sbuf_size = CONFIG_SB_SIZE;
     
-    // 确保 play_pos 在有效范围内
+    // make sure play_pos in valid range
     if (play_pos >= sbuf_size) {
-        play_pos = 0;  // 或 play_pos %= sbuf_size;
+        play_pos = 0;  // or play_pos %= sbuf_size;
     }
     
-    // 读取可用数据
+    // read available data
     int available = audio_base[reg_count];
     if (available < len) {
         nread = available;
@@ -68,7 +68,7 @@ static void audio_play(void *userdata, Uint8 *stream, int len) {
         play_pos += nread;
         audio_base[reg_count] -= nread;
         
-        // 如果读到末尾，从头开始
+        // read at beginning if reads end
         if (play_pos >= sbuf_size) {
             play_pos = 0;
         }
@@ -76,7 +76,7 @@ static void audio_play(void *userdata, Uint8 *stream, int len) {
         nread = 0;
     }
     
-    // 填充静音
+    // mute
     if (nread < len) {
         SDL_memset(stream + nread, 0, len - nread);
     }
