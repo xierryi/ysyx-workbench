@@ -43,4 +43,5 @@ void __am_audio_play(AM_AUDIO_PLAY_T *ctl) {
   {
     outb(AUDIO_SBUF_ADDR + subf_offset, sbuf_start[subf_offset]);
   }
+  outl(AUDIO_COUNT_ADDR, (sbuf_count + subf_offset));
 }
