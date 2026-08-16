@@ -42,7 +42,7 @@ void __am_audio_play(AM_AUDIO_PLAY_T *ctl) {
   if(sbuf_size - sbuf_count >= sbuf_len) {
     for (subf_offset = 0; subf_offset < sbuf_len; subf_offset ++)
     {
-      outw((AUDIO_SBUF_ADDR + sbuf_count + subf_offset), sbuf_start[subf_offset]);
+      outw((AUDIO_SBUF_ADDR + 2 * (sbuf_count + subf_offset)), sbuf_start[subf_offset]);
     }
     sbuf_count += subf_offset;
     // printf("sbuf_size:%d\n",sbuf_size);
