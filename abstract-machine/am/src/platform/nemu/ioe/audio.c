@@ -31,7 +31,7 @@ void __am_audio_status(AM_AUDIO_STATUS_T *stat) {
   stat->count = inl(AUDIO_COUNT_ADDR);
   sbuf_count = stat->count;
 }
-
+#include <stdio.h>
 void __am_audio_play(AM_AUDIO_PLAY_T *ctl) {
   uint8_t *sbuf_start  = (uint8_t *)ctl->buf.start;
   uint8_t *sbuf_end    = (uint8_t *)ctl->buf.end;
@@ -44,6 +44,7 @@ void __am_audio_play(AM_AUDIO_PLAY_T *ctl) {
       outb((AUDIO_SBUF_ADDR + sbuf_count + subf_offset), sbuf_start[subf_offset]);
     }
     sbuf_count += subf_offset;
+    printf("%d\n",sbuf_count);
     outl(AUDIO_COUNT_ADDR, sbuf_count);
   }
 }
