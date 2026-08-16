@@ -31,13 +31,18 @@ static uint8_t *sbuf = NULL;
 static uint32_t *audio_base = NULL;
 
 static void audio_play(void *userdata, uint8_t *stream, int len){
+  printf("reg_count:%d\n", audio_base[reg_count]);
+  printf("len: %d\n",len);
+
   int nread = len; 
   static int play_pos = 0;
   if(audio_base[reg_count] < len) nread = audio_base[reg_count];
+  printf("nread:%d\n",nread);
 
-  SDL_memcpy(stream, sbuf + play_pos, nread); // use sbuf !!
+  SDL_memcpy(stream, sbuf + play_pos, nread);
   audio_base[reg_count] -= nread;
   play_pos += nread;
+
 
   if(nread < len) memset(stream + nread, 0, (len - nread));
 }
