@@ -33,6 +33,7 @@ static uint32_t *audio_base = NULL;
 static void audio_play(void *userdata, uint8_t *stream, int len){
   printf("reg_count:%d\n", audio_base[reg_count]);
   printf("len: %d\n",len);
+
   int nread = len; 
   static int play_pos = 0;
   if(audio_base[reg_count] < len) nread = audio_base[reg_count];
