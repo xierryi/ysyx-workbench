@@ -30,7 +30,36 @@ enum {
 static uint8_t *sbuf = NULL;
 static uint32_t *audio_base = NULL;
 
+static void audio_play(void *userdata, uint8_t *stream, int len){
+  int nread = len;
+  int count = audio_base[reg_count];
+  if (count < len) nread = count;
+  int b = 0;
+  while(b < nread) {
+    strncpy((char *)stream, (char *)CONFIG_SB_ADDR, nread);
+    b += nread;
+  }
+
+  audio_base[reg_count] -= nread;
+  if(len > nread) {
+    memset(stream + nread, 0, len - nread);
+  }
+}
+
 static void audio_io_handler(uint32_t offset, int len, bool is_write) {
+  if(audio_base[reg_init]) {
+    audio_base[reg_sbuf_size] = CONFIG_SB_SIZE;
+    SDL_AudioSpec s = {};
+    s.freq = audio_base[reg_freq];
+    s.channels = audio_base[reg_channels];
+    s.samples = audio_base[reg_samples];
+    s.format = AUDIO_S16SYS;  // 假设系统中音频数据的格式总是使用16位有符号数来表示
+    s.callback = audio_play;
+    s.userdata = NULL;        // 不使用
+    SDL_InitSubSystem(SDL_INIT_AUDIO);
+    SDL_OpenAudio(&s, NULL);
+    SDL_PauseAudio(0);
+  }
 }
 
 void init_audio() {
