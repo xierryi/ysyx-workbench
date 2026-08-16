@@ -36,7 +36,6 @@ void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl) {
       outl((FB_ADDR + 4 * (i + j * width)), pixels[k]);
       k ++;
     }
-
   if (ctl->sync) {
     outl(SYNC_ADDR, 1);
   }
