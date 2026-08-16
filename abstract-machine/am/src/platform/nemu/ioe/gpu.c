@@ -25,8 +25,19 @@ void __am_gpu_config(AM_GPU_CONFIG_T *cfg) {
 }
 
 void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl) {
-  // int w = ctl->w;
-  // int h = ctl->h;
+  int width = io_read(AM_GPU_CONFIG).width;
+  int x = ctl->x;
+  int y = ctl->y;
+  int w = ctl->w;
+  int h = ctl->h;
+  uint32_t *pixels = (uint32_t *)ctl->pixels;
+  int i, j;
+  int k = 0;
+  for(j = y; j < y + h; j ++)
+    for(i = x; i < x + w; i ++) {
+      outl((FB_ADDR + 4 * (i + j * width)), pixels[k]);
+      k ++;
+    }
 
   if (ctl->sync) {
     outl(SYNC_ADDR, 1);
