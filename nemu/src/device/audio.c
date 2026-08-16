@@ -37,7 +37,7 @@ static void audio_play(void *userdata, uint8_t *stream, int len){
   int nread = len; 
   static int play_pos = 0;
   if(audio_base[reg_count] < len) nread = audio_base[reg_count];
-  printf("nread:%d\n",nread);
+  // printf("nread:%d\n",nread);
 
   SDL_memcpy(stream, sbuf + play_pos, nread);
   audio_base[reg_count] -= nread;
