@@ -38,10 +38,12 @@ void __am_audio_play(AM_AUDIO_PLAY_T *ctl) {
   uint16_t subf_len = sbuf_end - sbuf_start;
 
   uint16_t subf_offset = 0;
-  if(sbuf_size - sbuf_count >= subf_len)
-  for (; subf_offset < subf_len; subf_offset ++)
-  {
-    outb((AUDIO_SBUF_ADDR + subf_offset), sbuf_start[subf_offset]);
+  if(sbuf_size - sbuf_count >= subf_len) {
+    for (; subf_offset < subf_len; subf_offset ++)
+    {
+      outb((AUDIO_SBUF_ADDR + subf_offset), sbuf_start[subf_offset]);
+    }
+    sbuf_count += subf_offset;
+    outl(AUDIO_COUNT_ADDR, sbuf_count);
   }
-  outl(AUDIO_COUNT_ADDR, (sbuf_count + subf_offset));
 }

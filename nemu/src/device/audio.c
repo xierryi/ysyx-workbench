@@ -31,24 +31,17 @@ static uint8_t *sbuf = NULL;
 static uint32_t *audio_base = NULL;
 
 static void audio_play(void *userdata, uint8_t *stream, int len){
-  int nread = len;
-  int count = audio_base[reg_count];
-  if (count < len) nread = count;
-  int b = 0;
-  while(b < nread) {
-    memcpy(stream, (char *)CONFIG_SB_ADDR, nread);
-    b += nread;
-  }
-
+  int nread = len; 
+  if(audio_base[reg_count] < len) nread = audio_base[reg_count];
+  memcpy(stream, (char *)CONFIG_SB_ADDR, nread);
   audio_base[reg_count] -= nread;
-  if(len > nread) {
-    memset(stream + nread, 0, len - nread);
-  }
+  if(nread < len) memset(stream + nread, 0, (len - nread));
 }
 
 static void audio_io_handler(uint32_t offset, int len, bool is_write) {
   if(audio_base[reg_init]) {
     audio_base[reg_sbuf_size] = CONFIG_SB_SIZE;
+    audio_base[reg_count] = 0;
     SDL_AudioSpec s = {};
     s.freq = audio_base[reg_freq];
     s.channels = audio_base[reg_channels];
