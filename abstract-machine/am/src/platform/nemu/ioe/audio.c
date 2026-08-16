@@ -37,9 +37,9 @@ void __am_audio_play(AM_AUDIO_PLAY_T *ctl) {
   uint8_t *sbuf_end    = (uint8_t *)ctl->buf.end;
   uint16_t sbuf_len = sbuf_end - sbuf_start;
 
-  uint16_t subf_offset = 0;
+  uint16_t subf_offset;
   if(sbuf_size - sbuf_count >= sbuf_len) {
-    for (; subf_offset < sbuf_len; subf_offset ++)
+    for (subf_offset = 0; subf_offset < sbuf_len; subf_offset ++)
     {
       outb((AUDIO_SBUF_ADDR + sbuf_count + subf_offset), sbuf_start[subf_offset]);
     }
