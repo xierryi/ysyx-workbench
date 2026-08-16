@@ -32,13 +32,16 @@ static uint32_t *audio_base = NULL;
 
 static void audio_play(void *userdata, uint8_t *stream, int len){
   printf("reg_count:%d\n", audio_base[reg_count]);
+  printf("len: %d\n",len);
   int nread = len; 
-  static int play_pos = 0;
   if(audio_base[reg_count] < len) nread = audio_base[reg_count];
   char *read_addr = (char *)CONFIG_SB_ADDR;
-  memcpy(stream, read_addr + play_pos, nread);
-  play_pos = ((play_pos + nread) < CONFIG_SB_SIZE) ? (play_pos + nread) : 0;
-  audio_base[reg_count] -= nread;
+  while(audio_base[reg_count] > 0) {
+    memcpy(stream, read_addr, nread);
+    audio_base[reg_count] -= nread;
+  }
+
+
   if(nread < len) memset(stream + nread, 0, (len - nread));
 }
 
