@@ -79,6 +79,7 @@ static void audio_play(void *userdata, Uint8 *stream, int len) {
         }
     } else {
         nread = 0;
+        play_pos = 0;
     }
     
     // mute
