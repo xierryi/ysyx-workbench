@@ -17,7 +17,7 @@ static const char mainargs[MAINARGS_MAX_LEN] = TOSTRING(MAINARGS_PLACEHOLDER); /
 
 void putch(char ch) {
   volatile char *serial_port = (char *)SERIAL_PORT;
-  serial_port = ch;
+  *serial_port = ch;
 }
 
 void halt(int code) {
