@@ -8,7 +8,7 @@ extern char _pmem_start;
 #define PMEM_SIZE (128 * 1024 * 1024)
 #define PMEM_END  ((uintptr_t)&_pmem_start + PMEM_SIZE)
 
-#define MMIO_BASE 0x70000100U
+#define MMIO_BASE 0x70001000U
 
 #define SERIAL_PORT (MMIO_BASE + 0x10000000U)
 
