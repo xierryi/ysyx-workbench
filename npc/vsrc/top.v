@@ -136,7 +136,7 @@ always @(posedge clk) begin
     // $display("M_wdata: %x", M_wdata);
     // $display("op_encoded: %d", op_encoded);
 
-    $display("   ");
+    // $display("   ");
 end
 
 endmodule
