@@ -63,6 +63,7 @@ static void audio_play(void *userdata, Uint8 *stream, int len) {
     //        sbuf[play_pos + 4], sbuf[play_pos + 5], sbuf[play_pos + 6], sbuf[play_pos + 7]);
     // // read available data
     int count = audio_base[reg_count];
+    printf("count:%d\n",count);
     if (count < len) {
         nread = count;
     }
