@@ -16,7 +16,7 @@ Area heap = RANGE(&_heap_start, PMEM_END);
 static const char mainargs[MAINARGS_MAX_LEN] = TOSTRING(MAINARGS_PLACEHOLDER); // defined in CFLAGS
 
 void putch(char ch) {
-  volatile uint8_t  *serial_port = (uint8_t)SERIAL_PORT;
+  volatile uint8_t  *serial_port = (uint8_t *)SERIAL_PORT;
   serial_port = ch;
 }
 
