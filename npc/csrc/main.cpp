@@ -8,9 +8,9 @@
 #define CONFIG_MBASE 0x80000000
 #define RESET_VECTOR 0x80000000
 
-#define MMIO_BASE 0x70100000U
+#define MMIO_BASE 0x70000100U
 
-#define SERIAL_ADDR 0x10000000U
+#define SERIAL_PORT (MMIO_BASE + 0x10000000)
 
 uint32_t pmem[655350];
 
@@ -18,16 +18,16 @@ static char *img_file = NULL;
 
 void load_img(int argc, char** argv) {
   img_file = argv[1];
-  // if(img_file == NULL) {
-  //   printf("Error loading img 1.\n");
-  // }
+  if(img_file == NULL) {
+    printf("Error loading img 1.\n");
+  }
   FILE *fp = fopen(img_file, "rb");
 
   fseek(fp, 0, SEEK_END);
   long size = ftell(fp);
   
-  // if(fp) printf("The image is %s, size = %ld", img_file, size);
-  // else printf("Error loading img.\n");
+  if(fp) printf("The image is %s, size = %ld", img_file, size);
+  else printf("Error loading img.\n");
 
   fseek(fp, 0, SEEK_SET);
   int ret = fread(pmem, size, 4, fp);
@@ -65,7 +65,7 @@ void pmem_write(int waddr, int wdata, char wmask) {
   // 总是往地址为`waddr & ~0x3u`的4字节按写掩码`wmask`写入`wdata`
   // `wmask`中每比特表示`wdata`中1个字节的掩码,
   // 如`wmask = 0x3`代表只写入最低2个字节, 内存中的其它字节保持不变
-  if((waddr - MMIO_BASE) == SERIAL_ADDR) { putchar((char)(wdata & 0xFF));}
+  if(waddr == SERIAL_ADDR) { putchar((char)(wdata & 0xFF));}
   unsigned wmask_buf = wmask;
   unsigned char wmask_byte[4];
   /* hex to binary */
@@ -102,7 +102,7 @@ int main(int argc, char** argv) {
   contextp->commandArgs(argc, argv);
   Vtop* top = new Vtop{contextp};
 
-  // printf("file_img:%s\n",argv[1]);
+  printf("file_img:%s\n",argv[1]);
 
   load_img(argc, argv);
 
