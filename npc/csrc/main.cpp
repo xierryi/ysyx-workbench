@@ -81,9 +81,6 @@ void pmem_write(int waddr, int wdata, char wmask) {
   // printf("waddr:%x\twaddr - CONFIG_MBASE:%x\n", waddr, waddr - CONFIG_MBASE);
   pmem[(waddr - CONFIG_MBASE) >> 2] = (pmem[(waddr - CONFIG_MBASE) >> 2] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
   
-  // printf("one_pos: %d\n", one_pos);
-  // printf("pmem[%d]:%x\n",waddr, pmem[waddr >> 2]);
-  // printf("wmask: %x, wmask_4byte:%x\n",wmask,wmask_4byte);
 }
 
 void system_init(Vtop* top){
