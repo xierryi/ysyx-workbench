@@ -68,10 +68,10 @@ void pmem_write(int waddr, int wdata, char wmask) {
   // 如`wmask = 0x3`代表只写入最低2个字节, 内存中的其它字节保持不变
 
   /* SERIAL PART */
-  static int call_count_2 = 0;
+  static int call_count_2 = 0; // call_count_2 is strange!! TO FIX ME
   if(waddr == SERIAL_ADDR) 
   { 
-    if(call_count_2 > 1) call_count_2 = 0;
+    if(call_count_2 > 1) call_count_2 = 0; 
     else call_count_2 ++;
     // printf("call_count:%d\n",call_count);
     if(!call_count_2)
