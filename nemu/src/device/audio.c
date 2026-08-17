@@ -48,7 +48,7 @@ static uint32_t *audio_base = NULL;
 // }
 
 static void audio_play(void *userdata, Uint8 *stream, int len) {
-    len = len/2;
+    printf("count:%d\n", audio_base[reg_count]);
     int nread = len;
     printf("len:%d\n", len);
     static int play_pos = 0;
@@ -63,13 +63,12 @@ static void audio_play(void *userdata, Uint8 *stream, int len) {
     //        sbuf[play_pos + 4], sbuf[play_pos + 5], sbuf[play_pos + 6], sbuf[play_pos + 7]);
     // // read available data
     int count = audio_base[reg_count];
-    printf("count:%d\n",count);
     if (count < len) {
         nread = count;
     }
     printf("nread:%d\n",nread);
     if (nread > 0 && play_pos + nread <= sbuf_size) {
-        SDL_memcpy(stream, sbuf + 2 * play_pos, nread * 2);
+        SDL_memcpy(stream, sbuf + play_pos, nread);
         play_pos += nread;
         audio_base[reg_count] -= nread;
         
