@@ -1,4 +1,5 @@
 module ysyx_26060173_LSU(
+    input clk,
     input ren,
     input wen,
     input [31:0] waddr,
@@ -12,11 +13,11 @@ import "DPI-C" function int pmem_read(input int raddr);
 import "DPI-C" function void pmem_write(
   input int waddr, input int wdata, input byte wmask);
 
-// reg wen_last;
+reg wen_once;
 
-// always @(posedge clk) begin
-//     wen_last <= wen;
-// end
+always @(posedge clk) begin
+    wen_once <= 1;
+end
 
 always @(*) begin
     if(ren) begin
@@ -25,8 +26,9 @@ always @(*) begin
     else begin
         rdata = 0;
     end
-    if(wen) begin
+    if(wen & wen_once) begin
         pmem_write(waddr, wdata, wmask);
+        wen_once = 0;
     end
 end
 
