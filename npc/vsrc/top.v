@@ -106,7 +106,6 @@ ysyx_26060173_WBU u4(
 );
 
 ysyx_26060173_LSU u5(
-    .clk(clk),
     .ren(M_ren),
     .wen(M_wen),
     .waddr(M_waddr),
