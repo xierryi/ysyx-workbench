@@ -48,9 +48,8 @@ static uint32_t *audio_base = NULL;
 // }
 
 static void audio_play(void *userdata, Uint8 *stream, int len) {
-    printf("count:%d\n", audio_base[reg_count]);
+    // printf("count:%d\n", audio_base[reg_count]);
     int nread = len;
-    printf("len:%d\n", len);
     static int play_pos = 0;
     int sbuf_size = CONFIG_SB_SIZE; 
     
@@ -62,9 +61,9 @@ static void audio_play(void *userdata, Uint8 *stream, int len) {
     //        sbuf[play_pos + 0], sbuf[play_pos + 1], sbuf[play_pos + 2], sbuf[play_pos + 3],
     //        sbuf[play_pos + 4], sbuf[play_pos + 5], sbuf[play_pos + 6], sbuf[play_pos + 7]);
     // // read available data
-    int count = audio_base[reg_count];
-    if (count < len) {
-        nread = count;
+    int available = audio_base[reg_count];
+    if (available < len) {
+        nread = available;
     }
     printf("nread:%d\n",nread);
     if (nread > 0 && play_pos + nread <= sbuf_size) {
@@ -87,11 +86,9 @@ static void audio_play(void *userdata, Uint8 *stream, int len) {
 }
 
 static void audio_io_handler(uint32_t offset, int len, bool is_write) {
-  //static int call_once = 1; 
-  //if(audio_base[reg_init] && call_once) {
-    if(audio_base[reg_init]){
+  if(audio_base[reg_init]) {
     audio_base[reg_sbuf_size] = CONFIG_SB_SIZE;
-    audio_base[reg_count] = 0;
+    // audio_base[reg_count] = 0;
     SDL_AudioSpec s = {};
     s.freq = audio_base[reg_freq];
     s.channels = audio_base[reg_channels];
@@ -99,12 +96,9 @@ static void audio_io_handler(uint32_t offset, int len, bool is_write) {
     s.format = AUDIO_S16SYS;  // 假设系统中音频数据的格式总是使用16位有符号数来表示
     s.callback = audio_play;
     s.userdata = NULL;        // 不使用
-    int ret = SDL_InitSubSystem(SDL_INIT_AUDIO);
-    if (ret == 0) {
-      SDL_OpenAudio(&s, NULL);
-      SDL_PauseAudio(0);
-    }
-    //call_once = 0;
+    SDL_InitSubSystem(SDL_INIT_AUDIO);
+    SDL_OpenAudio(&s, NULL);
+    SDL_PauseAudio(0);
   }
 }
 
