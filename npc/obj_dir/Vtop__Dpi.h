@@ -20,7 +20,7 @@ extern "C" {
     extern void npc_trap(int pc, int halt_ret);
     // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_IFU.v:20:29
     extern int pmem_read(int raddr);
-    // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_LSU.v:13:30
+    // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_LSU.v:12:30
     extern void pmem_write(int waddr, int wdata, char wmask);
 
 #ifdef __cplusplus
