@@ -8,9 +8,6 @@ extern char _pmem_start;
 #define PMEM_SIZE (128 * 1024 * 1024)
 #define PMEM_END  ((uintptr_t)&_pmem_start + PMEM_SIZE)
 
-// #define MMIO_BASE 0x70100000U
-
-// #define SERIAL_PORT (MMIO_BASE + 0x10000000U)
 #define SERIAL_PORT 0x10000000U
 
 Area heap = RANGE(&_heap_start, PMEM_END);
