@@ -48,8 +48,7 @@ static uint32_t *audio_base = NULL;
 // }
 
 static void audio_play(void *userdata, Uint8 *stream, int len) {
-  
-    printf("count:%d\n", audio_base[reg_count]);
+    // printf("count:%d\n", audio_base[reg_count]);
     int nread = len;
     static int play_pos = 0;
     int sbuf_size = CONFIG_SB_SIZE; 
@@ -67,7 +66,7 @@ static void audio_play(void *userdata, Uint8 *stream, int len) {
         nread = available;
     }
     printf("nread:%d\n",nread);
-    //if (nread > 0 && play_pos + nread <= sbuf_size) {
+    if (nread > 0 && play_pos + nread <= sbuf_size) {
         SDL_memcpy(stream, sbuf + play_pos, nread);
         play_pos += nread;
         audio_base[reg_count] -= nread;
@@ -76,9 +75,9 @@ static void audio_play(void *userdata, Uint8 *stream, int len) {
         if (play_pos >= sbuf_size) {
             play_pos = 0;
         }
-    // } else {
-    //     nread = 0;
-    // }
+    } else {
+        nread = 0;
+    }
     
     // mute
     if (nread < len) {
@@ -87,7 +86,8 @@ static void audio_play(void *userdata, Uint8 *stream, int len) {
 }
 
 static void audio_io_handler(uint32_t offset, int len, bool is_write) {
-  if(audio_base[reg_init]) {
+  static int call_once = 1; 
+  if(audio_base[reg_init] && call_once) {
     audio_base[reg_sbuf_size] = CONFIG_SB_SIZE;
     // audio_base[reg_count] = 0;
     SDL_AudioSpec s = {};
@@ -100,6 +100,7 @@ static void audio_io_handler(uint32_t offset, int len, bool is_write) {
     SDL_InitSubSystem(SDL_INIT_AUDIO);
     SDL_OpenAudio(&s, NULL);
     SDL_PauseAudio(0);
+    call_once = 0;
   }
 }
 
