@@ -72,12 +72,7 @@ static void audio_play(void *userdata, Uint8 *stream, int len) {
         //printf("%d\n", play_pos);
         play_pos += nread;
         audio_base[reg_count] -= nread;
-        
-        // read at beginning if reads at end
-        if (play_pos >= sbuf_size) {
-            play_pos = 0;
-        }
-    } else {
+    } else { // read at beginning if reads at end
         nread = 0;
         play_pos = 0;
     }
