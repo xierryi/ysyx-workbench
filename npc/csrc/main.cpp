@@ -102,7 +102,7 @@ int main(int argc, char** argv) {
   contextp->commandArgs(argc, argv);
   Vtop* top = new Vtop{contextp};
 
-  printf("file_img:%s\n",argv[1]);
+  // printf("file_img:%s\n",argv[1]);
 
   load_img(argc, argv);
 
