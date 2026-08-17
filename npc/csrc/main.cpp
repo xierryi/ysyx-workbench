@@ -69,7 +69,7 @@ void pmem_write(int waddr, int wdata, char wmask) {
   static int call_count = 0;
   if(waddr == SERIAL_ADDR && !call_count) { 
     putchar(wdata); 
-    // call_count ++;
+    call_count ++;
     // call_count %= 3;
     return;
   }
