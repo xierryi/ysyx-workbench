@@ -66,13 +66,12 @@ static void audio_play(void *userdata, Uint8 *stream, int len) {
     if (available < len) {
         nread = available;
     }
-  
+    
     if (nread > 0 && play_pos + nread <= sbuf_size) {
-      while(play_pos < nread) {
-        SDL_memcpy(stream, sbuf + play_pos, 1);
-        play_pos += 1;
-        audio_base[reg_count] -= 1;
-      } 
+        SDL_memcpy(stream, sbuf + play_pos, nread);
+        play_pos += nread;
+        audio_base[reg_count] -= nread;
+        
         // read at beginning if reads at end
         if (play_pos >= sbuf_size) {
             play_pos = 0;
