@@ -49,7 +49,7 @@ static uint32_t *audio_base = NULL;
 
 static void audio_play(void *userdata, Uint8 *stream, int len) {
   
-    printf("count:%d\n", audio_base[reg_count]);
+    // printf("count:%d\n", audio_base[reg_count]);
     int nread = len;
     static int play_pos = 0;
     int sbuf_size = CONFIG_SB_SIZE; 
@@ -58,9 +58,9 @@ static void audio_play(void *userdata, Uint8 *stream, int len) {
     if (play_pos >= sbuf_size) {
         play_pos = 0;  // or play_pos %= sbuf_size;
     }
-    printf("sbuf[0..7]: %02x %02x %02x %02x %02x %02x %02x %02x\n",
-           sbuf[play_pos + 0], sbuf[play_pos + 1], sbuf[play_pos + 2], sbuf[play_pos + 3],
-           sbuf[play_pos + 4], sbuf[play_pos + 5], sbuf[play_pos + 6], sbuf[play_pos + 7]);
+    // printf("sbuf[0..7]: %02x %02x %02x %02x %02x %02x %02x %02x\n",
+    //        sbuf[play_pos + 0], sbuf[play_pos + 1], sbuf[play_pos + 2], sbuf[play_pos + 3],
+    //        sbuf[play_pos + 4], sbuf[play_pos + 5], sbuf[play_pos + 6], sbuf[play_pos + 7]);
     // read available data
     int available = audio_base[reg_count];
     if (available < len) {
