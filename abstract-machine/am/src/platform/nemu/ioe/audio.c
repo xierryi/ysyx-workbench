@@ -12,7 +12,7 @@ static uint32_t sbuf_size = 0;
 // static uint32_t sbuf_count = 0;
 
 void __am_audio_init() {
-  outl(AUDIO_INIT_ADDR, 1);
+  
 }
 
 void __am_audio_config(AM_AUDIO_CONFIG_T *cfg) {
@@ -49,5 +49,6 @@ void __am_audio_play(AM_AUDIO_PLAY_T *ctl) {
     // printf("sbuf_count:%d\n",sbuf_count);
     // printf("sbuf_len:%d\n",sbuf_len);
     outl(AUDIO_COUNT_ADDR, sbuf_count);
+    outl(AUDIO_INIT_ADDR, 1);
   }
 }
