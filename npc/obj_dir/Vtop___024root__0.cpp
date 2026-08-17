@@ -365,6 +365,7 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
             __VdlySet__top__DOT__u0__DOT__rf__v0 = 1U;
         }
     }
+    vlSelfRef.top__DOT__u5__DOT__wen_last = vlSelfRef.top__DOT__u3__DOT__M_wen;
     if (__VdlySet__top__DOT__u0__DOT__rf__v0) {
         vlSelfRef.top__DOT__u0__DOT__rf[__VdlyDim0__top__DOT__u0__DOT__rf__v0] 
             = __VdlyVal__top__DOT__u0__DOT__rf__v0;

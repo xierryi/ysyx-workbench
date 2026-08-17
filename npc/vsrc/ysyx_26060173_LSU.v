@@ -26,7 +26,7 @@ always @(*) begin
     else begin
         rdata = 0;
     end
-    if(wen) begin
+    if(wen & ~wen_last) begin
         pmem_write(waddr, wdata, wmask);
     end
 end
