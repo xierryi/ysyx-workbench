@@ -24,13 +24,12 @@ void load_img(int argc, char** argv) {
     printf("Error: Cannot open file %s\n", img_file);
     return;
   }
-  printf("1111\n");
   fseek(fp, 0, SEEK_END);
   long size = ftell(fp);
   
   if(fp) printf("The image is %s, size = %ld", img_file, size);
   else printf("Error loading img.\n");
-  printf("2222\n");
+
   fseek(fp, 0, SEEK_SET);
   int ret = fread(pmem, size, 4, fp);
 
