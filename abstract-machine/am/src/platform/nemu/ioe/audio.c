@@ -33,8 +33,8 @@ void __am_audio_status(AM_AUDIO_STATUS_T *stat) {
 }
 #include <stdio.h>
 void __am_audio_play(AM_AUDIO_PLAY_T *ctl) {
-  int16_t *sbuf_start  = (int16_t *)ctl->buf.start;
-  int16_t *sbuf_end    = (int16_t *)ctl->buf.end;
+  uint8_t *sbuf_start  = (uint8_t *)ctl->buf.start;
+  uint8_t *sbuf_end    = (uint8_t *)ctl->buf.end;
   uint16_t sbuf_len = sbuf_end - sbuf_start;
   uint32_t sbuf_count = inl(AUDIO_COUNT_ADDR);
 
