@@ -58,7 +58,7 @@ int pmem_read(int raddr) {
   // printf("raddr:%x, (raddr - CONFIG_MBASE) >> 2:%x\n",raddr,(raddr - CONFIG_MBASE) >> 2);
   return pmem[(raddr - CONFIG_MBASE) >> 2]; // avoid any shift in RTL
 }
-
+#include <stdio.h>
 // store inst api
 void pmem_write(int waddr, int wdata, char wmask) {
   // 总是往地址为`waddr & ~0x3u`的4字节按写掩码`wmask`写入`wdata`
