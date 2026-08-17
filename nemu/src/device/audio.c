@@ -69,7 +69,7 @@ static void audio_play(void *userdata, Uint8 *stream, int len) {
     // printf("nread:%d\n",nread);
     if (nread > 0 && play_pos + nread <= sbuf_size) {
         SDL_memcpy(stream, sbuf + play_pos, nread);
-        printf("%d\n", play_pos);
+        // printf("%d\n", play_pos);
         play_pos += nread;
         audio_base[reg_count] -= nread;
         
