@@ -91,7 +91,7 @@ static void audio_io_handler(uint32_t offset, int len, bool is_write) {
   static int call_once = 1;
   audio_base[reg_sbuf_size] = CONFIG_SB_SIZE;
   if(audio_base[reg_init] && call_once) {
-    printf("11111\n");
+    // printf("11111\n");
     // audio_base[reg_count] = 0;
     SDL_AudioSpec s = {};
     s.freq = audio_base[reg_freq];
