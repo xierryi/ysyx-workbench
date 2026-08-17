@@ -18,16 +18,16 @@ static char *img_file = NULL;
 
 void load_img(int argc, char** argv) {
   img_file = argv[1];
-  if(img_file == NULL) {
-    printf("Error loading img 1.\n");
-  }
+  // if(img_file == NULL) {
+  //   printf("Error loading img 1.\n");
+  // }
   FILE *fp = fopen(img_file, "rb");
 
   fseek(fp, 0, SEEK_END);
   long size = ftell(fp);
   
-  if(fp) printf("The image is %s, size = %ld", img_file, size);
-  else printf("Error loading img.\n");
+  // if(fp) printf("The image is %s, size = %ld", img_file, size);
+  // else printf("Error loading img.\n");
 
   fseek(fp, 0, SEEK_SET);
   int ret = fread(pmem, size, 4, fp);
