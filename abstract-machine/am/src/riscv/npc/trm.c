@@ -10,7 +10,7 @@ extern char _pmem_start;
 
 #define MMIO_BASE 0x70001000
 
-#define SERIAL_PORT 0x80000000
+#define SERIAL_PORT 0x81000000
 
 Area heap = RANGE(&_heap_start, PMEM_END);
 static const char mainargs[MAINARGS_MAX_LEN] = TOSTRING(MAINARGS_PLACEHOLDER); // defined in CFLAGS
