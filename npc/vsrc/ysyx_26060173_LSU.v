@@ -1,4 +1,5 @@
 module ysyx_26060173_LSU(
+    input clk,
     input ren,
     input wen,
     input [31:0] waddr,
