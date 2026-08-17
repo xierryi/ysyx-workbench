@@ -10,7 +10,7 @@
 
 #define MMIO_BASE 0x70000100U
 
-#define SERIAL_PORT (MMIO_BASE + 0x10000000)
+#define SERIAL_ADDR (MMIO_BASE + 0x10000000)
 
 uint32_t pmem[655350];
 
