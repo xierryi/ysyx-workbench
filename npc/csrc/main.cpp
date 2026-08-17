@@ -67,13 +67,15 @@ void pmem_write(int waddr, int wdata, char wmask) {
   // `wmask`中每比特表示`wdata`中1个字节的掩码,
   // 如`wmask = 0x3`代表只写入最低2个字节, 内存中的其它字节保持不变
   static int call_count = 0;
-  if(call_count > 3) call_count = 0;
-  else call_count ;
   
-  if(waddr == SERIAL_ADDR && !call_count) { 
-    putchar(wdata); 
+
+  if(waddr == SERIAL_ADDR)&& ) 
+  { 
+    if(call_count > 3) call_count = 0;
+    else call_count ;
     printf("call_count:%d\n",call_count);
-    
+    if(!call_count)
+    putchar(wdata);   
     return;
   }
   unsigned wmask_buf = wmask;
