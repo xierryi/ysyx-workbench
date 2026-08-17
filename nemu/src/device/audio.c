@@ -48,6 +48,9 @@ static uint32_t *audio_base = NULL;
 // }
 
 static void audio_play(void *userdata, Uint8 *stream, int len) {
+  printf("sbuf[0..7]: %02x %02x %02x %02x %02x %02x %02x %02x\n",
+           sbuf[0], sbuf[1], sbuf[2], sbuf[3],
+           sbuf[4], sbuf[5], sbuf[6], sbuf[7]);
     printf("count:%d\n", audio_base[reg_count]);
     int nread = len;
     static int play_pos = 0;
