@@ -87,7 +87,8 @@ static void audio_play(void *userdata, Uint8 *stream, int len) {
 }
 
 static void audio_io_handler(uint32_t offset, int len, bool is_write) {
-  if(audio_base[reg_init]) {
+  static int call_once = 1;
+  if(audio_base[reg_init] && call_once) {
     printf("11111\n");
     audio_base[reg_sbuf_size] = CONFIG_SB_SIZE;
     // audio_base[reg_count] = 0;
@@ -101,6 +102,7 @@ static void audio_io_handler(uint32_t offset, int len, bool is_write) {
     SDL_InitSubSystem(SDL_INIT_AUDIO);
     SDL_OpenAudio(&s, NULL);
     SDL_PauseAudio(0);
+    call_once = 0;
   }
 }
 
