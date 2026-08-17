@@ -8,15 +8,15 @@ extern char _pmem_start;
 #define PMEM_SIZE (128 * 1024 * 1024)
 #define PMEM_END  ((uintptr_t)&_pmem_start + PMEM_SIZE)
 
-#define MMIO_BASE 0x70001000U
+#define MMIO_BASE 0x70000100U
 
-#define SERIAL_PORT (MMIO_BASE + 0x10000000U)
+#define SERIAL_PORT (MMIO_BASE + 0x10000000)
 
 Area heap = RANGE(&_heap_start, PMEM_END);
 static const char mainargs[MAINARGS_MAX_LEN] = TOSTRING(MAINARGS_PLACEHOLDER); // defined in CFLAGS
 
 void putch(char ch) {
-  volatile uint8_t  *serial_port = (uint8_t *)SERIAL_PORT;
+  volatile uint8_t  *serial_port = (uint8_t)SERIAL_PORT;
   serial_port = ch;
 }
 
