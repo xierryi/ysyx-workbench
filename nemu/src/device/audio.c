@@ -49,7 +49,7 @@ static uint32_t *audio_base = NULL;
 
 static void audio_play(void *userdata, Uint8 *stream, int len) {
   // printf("len:%d\n",len); 
-  // printf("count:%d\n", audio_base[reg_count]);
+  printf("count:%d\n", audio_base[reg_count]);
     int nread = len;
     static int play_pos = 0;
     int sbuf_size = CONFIG_SB_SIZE; 
