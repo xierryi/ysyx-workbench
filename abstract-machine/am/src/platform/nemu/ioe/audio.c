@@ -25,7 +25,6 @@ void __am_audio_ctrl(AM_AUDIO_CTRL_T *ctrl) {
   outl(AUDIO_FREQ_ADDR     , ctrl->freq);
   outl(AUDIO_CHANNELS_ADDR , ctrl->channels);
   outl(AUDIO_SAMPLES_ADDR  , ctrl->samples);
-  outl(AUDIO_INIT_ADDR, 1);
 }
 
 void __am_audio_status(AM_AUDIO_STATUS_T *stat) {
@@ -34,6 +33,7 @@ void __am_audio_status(AM_AUDIO_STATUS_T *stat) {
 }
 #include <stdio.h>
 void __am_audio_play(AM_AUDIO_PLAY_T *ctl) {
+  outl(AUDIO_INIT_ADDR, 1);
   uint8_t *sbuf_start  = (uint8_t *)ctl->buf.start;
   uint8_t *sbuf_end    = (uint8_t *)ctl->buf.end;
   uint16_t sbuf_len = sbuf_end - sbuf_start;
