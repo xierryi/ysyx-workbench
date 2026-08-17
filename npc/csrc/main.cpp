@@ -23,6 +23,10 @@ void load_img(int argc, char** argv) {
     printf("Error loading img 1.\n");
   }
   FILE *fp = fopen(img_file, "rb");
+  if(fp == NULL) {
+    printf("Error: Cannot open file %s\n", img_file);
+    return;
+  }
 
   fseek(fp, 0, SEEK_END);
   long size = ftell(fp);
