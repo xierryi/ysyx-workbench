@@ -58,15 +58,15 @@ static void audio_play(void *userdata, Uint8 *stream, int len) {
     if (play_pos >= sbuf_size) {
         play_pos = 0;  // or play_pos %= sbuf_size;
     }
-    printf("sbuf[0..7]: %02x %02x %02x %02x %02x %02x %02x %02x\n",
-           sbuf[play_pos + 0], sbuf[play_pos + 1], sbuf[play_pos + 2], sbuf[play_pos + 3],
-           sbuf[play_pos + 4], sbuf[play_pos + 5], sbuf[play_pos + 6], sbuf[play_pos + 7]);
-    // read available data
+    // printf("sbuf[0..7]: %02x %02x %02x %02x %02x %02x %02x %02x\n",
+    //        sbuf[play_pos + 0], sbuf[play_pos + 1], sbuf[play_pos + 2], sbuf[play_pos + 3],
+    //        sbuf[play_pos + 4], sbuf[play_pos + 5], sbuf[play_pos + 6], sbuf[play_pos + 7]);
+    // // read available data
     int available = audio_base[reg_count];
     if (available < len) {
         nread = available;
     }
-    
+    printf("nread:%d\n",nread);
     if (nread > 0 && play_pos + nread <= sbuf_size) {
         SDL_memcpy(stream, sbuf + play_pos, nread);
         play_pos += nread;
