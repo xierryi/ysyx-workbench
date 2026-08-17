@@ -33,8 +33,8 @@ void __am_audio_status(AM_AUDIO_STATUS_T *stat) {
 }
 #include <stdio.h>
 void __am_audio_play(AM_AUDIO_PLAY_T *ctl) {
-  uint8_t *sbuf_start  = (uint8_t *)ctl->buf.start;
-  uint8_t *sbuf_end    = (uint8_t *)ctl->buf.end;
+  int16_t *sbuf_start  = (int16_t *)ctl->buf.start;
+  int16_t *sbuf_end    = (int16_t *)ctl->buf.end;
   uint16_t sbuf_len = sbuf_end - sbuf_start;
   uint32_t sbuf_count = inl(AUDIO_COUNT_ADDR);
 
@@ -42,7 +42,7 @@ void __am_audio_play(AM_AUDIO_PLAY_T *ctl) {
   if(sbuf_size - sbuf_count >= sbuf_len) {
     for (subf_offset = 0; subf_offset < sbuf_len; subf_offset ++)
     {
-      outb((AUDIO_SBUF_ADDR + sbuf_count + subf_offset), sbuf_start[subf_offset]);
+      outw((AUDIO_SBUF_ADDR + 2 * (sbuf_count + subf_offset)), sbuf_start[subf_offset]);
     }
     sbuf_count += subf_offset;
     // printf("sbuf_size:%d\n",sbuf_size);
