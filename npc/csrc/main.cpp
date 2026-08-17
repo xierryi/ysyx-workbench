@@ -68,7 +68,7 @@ void pmem_write(int waddr, int wdata, char wmask) {
   // 如`wmask = 0x3`代表只写入最低2个字节, 内存中的其它字节保持不变
   //static int call_count = 0;
   if(waddr == SERIAL_ADDR ) { 
-    //putchar(wdata); 
+    putchar(wdata); 
     //call_count %= 3;
     //call_count ++;
     return;
