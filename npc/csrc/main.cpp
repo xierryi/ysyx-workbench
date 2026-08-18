@@ -56,8 +56,8 @@ void npc_trap(int pc, int halt_ret) {
   Verilated::gotFinish(true);
 }
 
-  time_t timestamp;
-  uint64_t time = (uint64_t)timestamp;
+time_t timestamp;
+time(&timestamp);
 // load inst api
 int pmem_read(int raddr) {
   // Address alignment
@@ -65,10 +65,10 @@ int pmem_read(int raddr) {
   // printf("raddr:%x, (raddr - CONFIG_MBASE) >> 2:%x\n",raddr,(raddr - CONFIG_MBASE) >> 2);
   /* Time Get */
   if(raddr == RTC_ADDR || raddr == (RTC_ADDR + 4)) {
-    time(&timestamp);
 
+    uint64_t time = (uint64_t)timestamp;
     if(raddr == RTC_ADDR) return (uint32_t)time;
-    if(raddr == RTC_ADDR + 4) return (uint32_t)(time >> 32);
+    if(raddr == RTC_ADDR + 4) return  (uint32_t)(time >> 32);
   }
   return pmem[(raddr - CONFIG_MBASE) >> 2]; // avoid any shift in RTL
 }
