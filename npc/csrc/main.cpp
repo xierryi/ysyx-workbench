@@ -4,11 +4,13 @@
 #include "svdpi.h"
 #include "Vtop__Dpi.h"
 #include <math.h>
+#include <time.h>
 
 #define CONFIG_MBASE 0x80000000
 #define RESET_VECTOR 0x80000000
 
 #define SERIAL_ADDR 0x10000000U
+#define RTC_ADDR    0x10000048U
 
 uint32_t pmem[6553500];
 
@@ -59,6 +61,14 @@ int pmem_read(int raddr) {
   // Address alignment
   // return pmem[raddr & ~0x3];
   // printf("raddr:%x, (raddr - CONFIG_MBASE) >> 2:%x\n",raddr,(raddr - CONFIG_MBASE) >> 2);
+  /* Time Get */
+  if(raddr == RTC_ADDR || raddr == (RTC_ADDR + 4)) {
+    time_t timestamp;
+    uint64_t time = (uint64_t)time(&timestamp);
+    if(raddr == RTC_ADDR) *(uint32_t *)RTC_ADDR = (uint32_t)time;
+    if(raddr == RTC_ADDR + 4) *(uint32_t *)(RTC_ADDR + 4)= (uint32_t)time;
+    return;
+  }
   return pmem[(raddr - CONFIG_MBASE) >> 2]; // avoid any shift in RTL
 }
 // store inst api
