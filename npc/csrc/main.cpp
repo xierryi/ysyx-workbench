@@ -57,6 +57,7 @@ void npc_trap(int pc, int halt_ret) {
 }
 
 struct timeval tv;
+int i=0;
 // load inst api
 int pmem_read(int raddr) {
   // Address alignment
