@@ -57,6 +57,7 @@ void npc_trap(int pc, int halt_ret) {
 }
 
 time_t timestamp;
+uint16_t i=0;
 
 // load inst api
 int pmem_read(int raddr) {
@@ -68,7 +69,7 @@ int pmem_read(int raddr) {
 
     time(&timestamp);
     uint64_t time = (uint64_t)timestamp;
-    if(raddr == RTC_ADDR) return (uint32_t)time;
+    if(raddr == RTC_ADDR) return {printf("%d\n",i++);(uint32_t)time;}
     if(raddr == RTC_ADDR + 4) return  (uint32_t)(time >> 32);
   }
   return pmem[(raddr - CONFIG_MBASE) >> 2]; // avoid any shift in RTL
