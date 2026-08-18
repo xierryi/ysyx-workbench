@@ -64,7 +64,9 @@ int pmem_read(int raddr) {
   /* Time Get */
   if(raddr == RTC_ADDR || raddr == (RTC_ADDR + 4)) {
     time_t timestamp;
-    uint64_t time = (uint64_t)time(&timestamp);
+    time(&timestamp);
+
+    uint64_t time = (uint64_t)timestamp;
     if(raddr == RTC_ADDR) *(uint32_t *)RTC_ADDR = (uint32_t)time;
     if(raddr == RTC_ADDR + 4) *(uint32_t *)(RTC_ADDR + 4)= (uint32_t)time;
     return;
