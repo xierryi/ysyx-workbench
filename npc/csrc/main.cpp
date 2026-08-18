@@ -56,19 +56,18 @@ void npc_trap(int pc, int halt_ret) {
   Verilated::gotFinish(true);
 }
 
-struct timeval tv;
-int i=0;
 // load inst api
 int pmem_read(int raddr) {
   // Address alignment
   // return pmem[raddr & ~0x3];
   // printf("raddr:%x, (raddr - CONFIG_MBASE) >> 2:%x\n",raddr,(raddr - CONFIG_MBASE) >> 2);
-  /* Time Get */
+
+  /* us Get */
   if(raddr == RTC_ADDR || raddr == (RTC_ADDR + 4)) {
+    struct timeval now;
+    gettimeofday(&now, NULL); 
 
-    gettimeofday(&tv, NULL); 
-
-    uint64_t us = tv.tv_sec * 1000000 + tv.tv_usec;
+    uint64_t us = now.tv_sec * 1000000 + now.tv_usec;
     if(raddr == RTC_ADDR) return (uint32_t)us;
     if(raddr == RTC_ADDR + 4) return  (uint32_t)(us >> 32);
   }
