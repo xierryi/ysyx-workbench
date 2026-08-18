@@ -57,7 +57,6 @@ void npc_trap(int pc, int halt_ret) {
 }
 
 time_t timestamp;
-time(&timestamp);
 
 // load inst api
 int pmem_read(int raddr) {
@@ -67,6 +66,7 @@ int pmem_read(int raddr) {
   /* Time Get */
   if(raddr == RTC_ADDR || raddr == (RTC_ADDR + 4)) {
 
+    time(&timestamp);
     uint64_t time = (uint64_t)timestamp;
     if(raddr == RTC_ADDR) return (uint32_t)time;
     if(raddr == RTC_ADDR + 4) return  (uint32_t)(time >> 32);
