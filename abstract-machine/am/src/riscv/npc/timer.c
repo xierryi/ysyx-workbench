@@ -19,7 +19,7 @@ void __am_timer_init() {
 
 #include <stdio.h>
 void __am_timer_uptime(AM_TIMER_UPTIME_T *uptime) {
-  printf("11111111111111111111\n");
+  // printf("11111111111111111111\n");
   uptime->us = read_time() - boot_time;
 }
 
