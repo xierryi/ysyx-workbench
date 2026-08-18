@@ -69,7 +69,7 @@ int pmem_read(int raddr) {
     gettimeofday(&tv, NULL); 
 
     uint64_t us = tv.tv_sec * 1000000 + tv.tv_usec;
-    if(raddr == RTC_ADDR) {printf("%d\n",i++);return (uint32_t)us;}
+    if(raddr == RTC_ADDR) return (uint32_t)us;
     if(raddr == RTC_ADDR + 4) return  (uint32_t)(us >> 32);
   }
   return pmem[(raddr - CONFIG_MBASE) >> 2]; // avoid any shift in RTL
