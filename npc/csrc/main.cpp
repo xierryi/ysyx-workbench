@@ -4,7 +4,7 @@
 #include "svdpi.h"
 #include "Vtop__Dpi.h"
 #include <math.h>
-#include <time.h>
+#include <sys/time.h>
 
 #define CONFIG_MBASE 0x80000000
 #define RESET_VECTOR 0x80000000
@@ -56,9 +56,7 @@ void npc_trap(int pc, int halt_ret) {
   Verilated::gotFinish(true);
 }
 
-time_t timestamp;
-uint16_t i=0;
-
+struct timeval tv;
 // load inst api
 int pmem_read(int raddr) {
   // Address alignment
@@ -67,10 +65,11 @@ int pmem_read(int raddr) {
   /* Time Get */
   if(raddr == RTC_ADDR || raddr == (RTC_ADDR + 4)) {
 
-    time(&timestamp);
-    uint64_t time = (uint64_t)timestamp;
-    if(raddr == RTC_ADDR) {printf("%d\n",i++);return (uint32_t)time;}
-    if(raddr == RTC_ADDR + 4) return  (uint32_t)(time >> 32);
+    gettimeofday(&tv, NULL); 
+
+    uint64_t us = tv.tv_sec * 1000000 + tv.tv_usec;
+    if(raddr == RTC_ADDR) {printf("%d\n",i++);return (uint32_t)us;}
+    if(raddr == RTC_ADDR + 4) return  (uint32_t)(us >> 32);
   }
   return pmem[(raddr - CONFIG_MBASE) >> 2]; // avoid any shift in RTL
 }
