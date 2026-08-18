@@ -10,7 +10,7 @@
 
 #define SERIAL_ADDR 0x10000000U
 
-uint32_t pmem[655350];
+uint32_t pmem[6553500];
 
 static char *img_file = NULL;
 
