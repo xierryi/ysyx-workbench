@@ -58,6 +58,7 @@ void npc_trap(int pc, int halt_ret) {
 
 time_t timestamp;
 time(&timestamp);
+
 // load inst api
 int pmem_read(int raddr) {
   // Address alignment
