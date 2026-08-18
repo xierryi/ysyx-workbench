@@ -69,7 +69,7 @@ int pmem_read(int raddr) {
   printf("11111111111111111111\n");
     time(&timestamp);
     uint64_t time = (uint64_t)timestamp;
-    if(raddr == RTC_ADDR) return (uint32_t)time;
+    if(raddr == RTC_ADDR) {printf("2\n");return (uint32_t)time;}
     if(raddr == RTC_ADDR + 4) return  (uint32_t)(time >> 32);
   }
   return pmem[(raddr - CONFIG_MBASE) >> 2]; // avoid any shift in RTL
