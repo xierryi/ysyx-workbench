@@ -2,6 +2,8 @@
 
 #define RTC_ADDR 0x10000048U
 
+static inline uint32_t inl(uintptr_t addr) { return *(volatile uint32_t *)addr; }
+
 static uint64_t boot_time = 0;
 
 static uint64_t read_time() {
