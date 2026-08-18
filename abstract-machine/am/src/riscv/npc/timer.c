@@ -15,6 +15,7 @@ void __am_timer_init() {
   boot_time = read_time();
 }
 
+#include <stdio.h>
 void __am_timer_uptime(AM_TIMER_UPTIME_T *uptime) {
   printf("11111111111111111111\n");
   uptime->us = read_time() - boot_time;
