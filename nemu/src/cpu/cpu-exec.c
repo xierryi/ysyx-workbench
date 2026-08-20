@@ -17,6 +17,7 @@
 #include <cpu/decode.h>
 #include <cpu/difftest.h>
 #include <locale.h>
+#include <iringbuf.h>
 
 /* The assembly code of instructions executed is only output to the screen
  * when the number of instructions executed is less than this value.
@@ -73,6 +74,10 @@ static void exec_once(Decode *s, vaddr_t pc) {
   disassemble(p, s->logbuf + sizeof(s->logbuf) - p,
       MUXDEF(CONFIG_ISA_x86, s->snpc, s->pc), (uint8_t *)&s->isa.inst, ilen);
 #endif
+
+// #ifdef CONFIG_IRINGBUF
+  IringBuf_write(s, 1);
+// #endif
 }
 
 static void execute(uint64_t n) {
@@ -96,6 +101,7 @@ static void statistic() {
 }
 
 void assert_fail_msg() {
+  free_IringBuf();
   isa_reg_display();
   statistic();
 }
