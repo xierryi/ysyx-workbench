@@ -3,6 +3,8 @@
 
 #include <cpu/decode.h>
 
+#define IRING_LENGTH 32
+
 typedef struct {
     Decode *buffer;
     int length;
@@ -14,7 +16,7 @@ void init_IringBuf(int length);
 
 void free_IringBuf();
 
-int IringBuf_read(Decode *target, int amount);
+void IringBuf_output(int amount); 
 
 int IringBuf_write(Decode *data, int length);
 
