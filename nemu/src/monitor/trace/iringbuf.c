@@ -3,6 +3,8 @@
 #include <iringbuf.h>
 #include <cpu/cpu.h>
 
+void disassemble(char *str, int size, uint64_t pc, uint8_t *code, int nbyte);
+
 RingBuffer *iringbuf = NULL;
 
 RingBuffer *IringBuf_create();
@@ -55,7 +57,6 @@ void IringBuf_output() {
     assert(ret > 0);
     char buf[128];
     char *p = buf;
-    void disassemble(char *str, int size, uint64_t pc, uint8_t *code, int nbyte);
 
     int ilen = s[0].snpc - s[0].pc;
     int ilen_max = MUXDEF(CONFIG_ISA_x86, 8, 4);
