@@ -51,7 +51,7 @@ int IringBuf_write(Decode *data, int length) {
 }
 
 void IringBuf_output(int amount) {
-    Decode *s = NULL;
+    Decode s[36];
     int ret = IringBuf_read(s, amount);
     assert(ret > 0);
     char buf[128];
