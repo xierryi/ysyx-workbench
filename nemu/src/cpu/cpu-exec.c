@@ -120,7 +120,7 @@ void cpu_exec(uint64_t n) {
   uint64_t timer_end = get_time();
   g_timer += timer_end - timer_start;
 
-  if(nemu_state.state) {
+  if(nemu_state.state == NEMU_ABORT) {
     IringBuf_output();
     free_IringBuf();
   }
