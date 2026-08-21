@@ -63,6 +63,7 @@ void IringBuf_output(int amount) {
 
     if (space_len < 0) space_len = 0;
     space_len = space_len * 3 + 1;
+    printf("ret:%d\n",ret);
     for (int i = 0; i < ret; i++)
     {
         p += snprintf(p, sizeof(buf), FMT_WORD ":", s[i].pc);
