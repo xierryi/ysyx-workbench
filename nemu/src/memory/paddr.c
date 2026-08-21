@@ -51,7 +51,7 @@ static void mtrace_log(paddr_t addr, word_t data, int mode){
       char buf[128] = {0};
       char *p = buf;
       p += snprintf(p, sizeof(buf), FMT_WORD ": ", addr);
-      p += snprintf(p, buf + sizeof(buf) - p, "%d(%x)", data, data);
+      p += snprintf(p, buf + sizeof(buf) - p, "%d(0x%x)", data, data);
       switch (mode)
       {
       case READ_MODE: 
