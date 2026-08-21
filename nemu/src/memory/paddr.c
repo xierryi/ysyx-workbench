@@ -45,13 +45,13 @@ enum {
   READ_MODE, WRITE_MODE,
 };
 
-static void mtrace_log(paddr_t addr, word_t data, int mode){
+static void mtrace_log(paddr_t addr, word_t data, int len, int mode){
   #if defined(CONFIG_MTRACE) && defined(CONFIG_MTRACE_BASE) && defined(CONFIG_MTRACE_SIZE)
     if(addr >= CONFIG_MTRACE_BASE && addr <= CONFIG_MTRACE_BASE + CONFIG_MTRACE_SIZE) {
       char buf[128] = {0};
       char *p = buf;
       p += snprintf(p, sizeof(buf), FMT_WORD ": ", addr);
-      p += snprintf(p, buf + sizeof(buf) - p, "%d\t(0x%x)", data, data);
+      p += snprintf(p, buf + sizeof(buf) - p, "%d 0x%x\t(len:%d)", data, data, len);
       switch (mode)
       {
       case READ_MODE: 
@@ -80,7 +80,7 @@ word_t paddr_read(paddr_t addr, int len) {
   if (likely(in_pmem(addr))) {
     word_t data;
     data = pmem_read(addr, len);
-    mtrace_log(addr, data, READ_MODE);
+    mtrace_log(addr, data, len, READ_MODE);
     return data;
   }
   IFDEF(CONFIG_DEVICE, return mmio_read(addr, len));
@@ -91,7 +91,7 @@ word_t paddr_read(paddr_t addr, int len) {
 void paddr_write(paddr_t addr, int len, word_t data) {
   if (likely(in_pmem(addr))) { 
     pmem_write(addr, len, data); 
-    mtrace_log(addr, data, WRITE_MODE);
+    mtrace_log(addr, data, len, WRITE_MODE);
     return; 
   }
   IFDEF(CONFIG_DEVICE, mmio_write(addr, len, data); return);
