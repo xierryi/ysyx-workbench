@@ -5,21 +5,21 @@
 
 RingBuffer *iringbuf = NULL;
 
-RingBuffer *IringBuf_create(int length);
+RingBuffer *IringBuf_create();
 void IringBuf_destroy(RingBuffer *buffer);
 int IringBuf_read(Decode *target, int amount);
 
-void init_IringBuf(int length) {
-    iringbuf = IringBuf_create(length);
+void init_IringBuf() {
+    iringbuf = IringBuf_create();
 }
 
 void free_IringBuf() {
     IringBuf_destroy(iringbuf);
 }
 
-RingBuffer *IringBuf_create(int length) {
+RingBuffer *IringBuf_create() {
     RingBuffer *buffer = calloc(1, sizeof(RingBuffer));
-    buffer->length = length;
+    buffer->length = IRING_LENGTH;
     buffer->start = 0;
     buffer->end = 0;
     buffer->buffer = calloc(buffer->length, sizeof(Decode));
@@ -49,9 +49,9 @@ int IringBuf_write(Decode *data, int length) {
     return length;
 }
 
-void IringBuf_output(int amount) {
-    Decode s[36];
-    int ret = IringBuf_read(s, amount);
+void IringBuf_output() {
+    Decode s[IRING_LENGTH];
+    int ret = IringBuf_read(s, IRING_LENGTH);
     assert(ret > 0);
     char buf[128];
     char *p = buf;
@@ -63,7 +63,7 @@ void IringBuf_output(int amount) {
 
     if (space_len < 0) space_len = 0;
     space_len = space_len * 3 + 1;
-    printf("ret:%d\n",ret);
+    printf("[IringBuf]-last %d insts before error:\n",ret);
     for (int i = 0; i < ret; i++)
     {
         p += snprintf(p, sizeof(buf), FMT_WORD ":", s[i].pc);
