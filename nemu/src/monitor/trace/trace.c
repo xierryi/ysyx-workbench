@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <cpu/decode.h>
+#include <trace.h>
 
 void trace_log_gen(Decode *s) {
     char buf[128];
@@ -25,4 +26,5 @@ void trace_log_gen(Decode *s) {
     void disassemble(char *str, int size, uint64_t pc, uint8_t *code, int nbyte);
     disassemble(p, buf + sizeof(buf) - p,
         MUXDEF(CONFIG_ISA_x86, s->snpc, s->pc), (uint8_t *)&s->isa.inst, ilen);
+    printf("%s\n",buf);
 }
