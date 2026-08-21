@@ -70,6 +70,7 @@ void paddr_write(paddr_t addr, int len, word_t data) {
   // #ifdef CONFIG_MTRACE
     char buf[128];
     char *p = buf;
+    printf("2\n");
     p += snprintf(p, sizeof(buf), FMT_WORD ":", addr);
     p += snprintf(p, buf + sizeof(buf) - p, FMT_WORD, data);
     printf("%s\n",buf);
