@@ -45,9 +45,12 @@ enum {
   READ_MODE, WRITE_MODE,
 };
 
+extern bool g_print_step;
+
 static void mtrace_log(paddr_t addr, word_t data, int len, int mode){
   #if defined(CONFIG_MTRACE) && defined(CONFIG_MTRACE_BASE) && defined(CONFIG_MTRACE_SIZE)
-    if(addr >= CONFIG_MTRACE_BASE && addr <= CONFIG_MTRACE_BASE + CONFIG_MTRACE_SIZE) {
+    if(addr >= CONFIG_MTRACE_BASE && addr <= CONFIG_MTRACE_BASE + CONFIG_MTRACE_SIZE
+    && g_print_step) {
       char buf[128] = {0};
       char *p = buf;
       p += snprintf(p, sizeof(buf), FMT_WORD ": ", addr);
