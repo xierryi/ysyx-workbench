@@ -46,7 +46,7 @@ enum {
 };
 
 static void mtrace_log(paddr_t addr, word_t data, int mode){
-  #ifdef CONFIG_MTRACE
+  #if defined(CONFIG_MTRACE) && defined(CONFIG_MTRACE_BASE) && defined(CONFIG_MTRACE_SIZE)
     if(addr >= CONFIG_MTRACE_BASE && addr <= CONFIG_MTRACE_BASE + CONFIG_MTRACE_SIZE) {
       char buf[128] = {0};
       char *p = buf;
