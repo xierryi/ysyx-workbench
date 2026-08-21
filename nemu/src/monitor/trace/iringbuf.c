@@ -67,6 +67,8 @@ void IringBuf_output() {
     printf("[IringBuf]-last %d insts before error:\n",ret);
     for (int i = 0; i < ret; i++)
     {
+        if(i < ret - 1) p += sprintf(p, "\t");
+        else p += sprintf(p, "-->\t");
         p += snprintf(p, sizeof(buf), FMT_WORD ":", s[i].pc);
         uint8_t *inst = (uint8_t *)&s[i].isa.inst;
         #ifdef CONFIG_ISA_x86
