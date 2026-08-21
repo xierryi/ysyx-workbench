@@ -57,7 +57,7 @@ word_t paddr_read(paddr_t addr, int len) {
     // #ifdef CONFIG_MTRACE
       char buf[128];
       char *p = buf;
-      p += snprintf(p, sizeof(buf), FMT_WORD ":", addr);
+      p += snprintf(p, sizeof(buf), FMT_WORD ": ", addr);
       p += snprintf(p, buf + sizeof(buf) - p, FMT_WORD, data);
       printf("%s\n",buf);
     // #endif
