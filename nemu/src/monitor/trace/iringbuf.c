@@ -63,6 +63,7 @@ void IringBuf_output(int amount) {
 
     if (space_len < 0) space_len = 0;
     space_len = space_len * 3 + 1;
+        printf("1111\n");
     for (int i = 0; i < ret; i++)
     {
         p += snprintf(p, sizeof(buf), FMT_WORD ":", s[i].pc);
@@ -79,7 +80,6 @@ void IringBuf_output(int amount) {
         disassemble(p, buf + sizeof(buf) - p,
             MUXDEF(CONFIG_ISA_x86, s[i].snpc, s[i].pc), (uint8_t *)&s[i].isa.inst, ilen);
         printf("%s\n",buf);
-        printf("1111\n");
         memset(buf, 0, sizeof(buf));
         p = buf;
     }
