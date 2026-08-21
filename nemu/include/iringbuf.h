@@ -3,7 +3,7 @@
 
 #include <cpu/decode.h>
 
-#define IRING_LENGTH 90
+#define IRING_LENGTH 100
 
 typedef struct {
     Decode *buffer;
