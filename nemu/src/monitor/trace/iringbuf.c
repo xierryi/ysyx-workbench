@@ -46,7 +46,6 @@ int IringBuf_write(Decode *data, int length) {
             iringbuf->start = (iringbuf->start + 1) % iringbuf->length;
         }
     }
-    printf("1\n");
     return length;
 }
 
@@ -62,7 +61,6 @@ void IringBuf_output(int amount) {
     int ilen_max = MUXDEF(CONFIG_ISA_x86, 8, 4);
     int space_len = ilen_max - ilen;
 
-    printf("ret:%d\n", ret);
     if (space_len < 0) space_len = 0;
     space_len = space_len * 3 + 1;
     for (int i = 0; i < ret; i++)
