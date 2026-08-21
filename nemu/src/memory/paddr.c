@@ -24,6 +24,13 @@ static uint8_t *pmem = NULL;
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
 #endif
 
+int mtrace_isnifetch;
+enum {
+  READ_MODE, WRITE_MODE,
+};
+
+extern bool g_print_step;
+
 uint8_t* guest_to_host(paddr_t paddr) { return pmem + paddr - CONFIG_MBASE; }
 paddr_t host_to_guest(uint8_t *haddr) { return haddr - pmem + CONFIG_MBASE; }
 
@@ -41,16 +48,10 @@ static void out_of_bound(paddr_t addr) {
       addr, PMEM_LEFT, PMEM_RIGHT, cpu.pc);
 }
 
-enum {
-  READ_MODE, WRITE_MODE,
-};
-
-extern bool g_print_step;
-
 static void mtrace_log(paddr_t addr, word_t data, int len, int mode){
   #if defined(CONFIG_MTRACE) && defined(CONFIG_MTRACE_BASE) && defined(CONFIG_MTRACE_SIZE)
     if(addr >= CONFIG_MTRACE_BASE && addr <= CONFIG_MTRACE_BASE + CONFIG_MTRACE_SIZE
-    && g_print_step) {
+    && g_print_step && mtrace_isnifetch) {
       char buf[128] = {0};
       char *p = buf;
       p += snprintf(p, sizeof(buf), FMT_WORD ": ", addr);
