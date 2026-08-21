@@ -81,6 +81,7 @@ void IringBuf_output(int amount) {
             MUXDEF(CONFIG_ISA_x86, s.snpc, s.pc), (uint8_t *)&s.isa.inst, ilen);
         printf("%s\n",buf);
         memset(buf, 0, sizeof(buf));
+        p = buf;
     }
 }
 
