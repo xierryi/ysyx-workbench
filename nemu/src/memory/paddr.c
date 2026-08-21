@@ -67,5 +67,12 @@ word_t paddr_read(paddr_t addr, int len) {
 void paddr_write(paddr_t addr, int len, word_t data) {
   if (likely(in_pmem(addr))) { pmem_write(addr, len, data); return; }
   IFDEF(CONFIG_DEVICE, mmio_write(addr, len, data); return);
+  // #ifdef CONFIG_MTRACE
+    char buf[128];
+    char *p = buf;
+    p += snprintf(p, sizeof(buf), FMT_WORD ":", addr);
+    p += snprintf(p, buf + sizeof(buf) - p, FMT_WORD, pmem_read(addr, len));
+    printf("%s\n",buf);
+  // #endif
   out_of_bound(addr);
 }
