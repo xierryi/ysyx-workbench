@@ -59,7 +59,6 @@ void IringBuf_output() {
     char *p = buf;
 
     int ilen = s[iringbuf->start].snpc - s[iringbuf->start].pc;
-    printf("%08x, %08x\n",s[iringbuf->start].snpc, s[iringbuf->start].pc );
     int ilen_max = MUXDEF(CONFIG_ISA_x86, 8, 4);
     int space_len = ilen_max - ilen;
 
@@ -79,7 +78,6 @@ void IringBuf_output() {
         }
         memset(p, ' ', space_len);
         p += space_len;
-        printf("[DEBUG] nbyte=%d\n", ilen);
         printf("%8x\n",s[i].isa.inst);
         disassemble(p, buf + sizeof(buf) - p,
             MUXDEF(CONFIG_ISA_x86, s[i].snpc, s[i].pc), (uint8_t *)&s[i].isa.inst, ilen);
