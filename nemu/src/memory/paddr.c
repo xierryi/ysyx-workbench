@@ -41,6 +41,30 @@ static void out_of_bound(paddr_t addr) {
       addr, PMEM_LEFT, PMEM_RIGHT, cpu.pc);
 }
 
+enum {
+  READ_MODE, WRITE_MODE,
+};
+
+static void mtrace_log(paddr_t addr, word_t data, int mode){
+  // #ifdef CONFIG_MTRACE
+    char buf[128] = {0};
+    char *p = buf;
+    p += snprintf(p, sizeof(buf), FMT_WORD ": ", addr);
+    p += snprintf(p, buf + sizeof(buf) - p, FMT_WORD, data);
+    switch (mode)
+    {
+    case READ_MODE: 
+      p += snprintf(p, buf + sizeof(buf) - p, "\t[READ]");
+      break;
+    case WRITE_MODE:
+      p += snprintf(p, buf + sizeof(buf) - p, "\t[WRITE]");
+      break;
+    default: assert(0); break;
+    }
+    printf("%s\n",buf);
+  // #endif
+}
+
 void init_mem() {
 #if   defined(CONFIG_PMEM_MALLOC)
   pmem = malloc(CONFIG_MSIZE);
@@ -54,13 +78,7 @@ word_t paddr_read(paddr_t addr, int len) {
   if (likely(in_pmem(addr))) {
     word_t data;
     data = pmem_read(addr, len);
-    // #ifdef CONFIG_MTRACE
-      char buf[128];
-      char *p = buf;
-      p += snprintf(p, sizeof(buf), FMT_WORD ": ", addr);
-      p += snprintf(p, buf + sizeof(buf) - p, FMT_WORD, data);
-      printf("%s\n",buf);
-    // #endif
+    mtrace_log(addr, data, READ_MODE);
     return data;
   }
   IFDEF(CONFIG_DEVICE, return mmio_read(addr, len));
@@ -71,12 +89,7 @@ word_t paddr_read(paddr_t addr, int len) {
 void paddr_write(paddr_t addr, int len, word_t data) {
   if (likely(in_pmem(addr))) { 
     pmem_write(addr, len, data); 
-    char buf[128];
-    char *p = buf;
-    p += snprintf(p, sizeof(buf), FMT_WORD ": ", addr);
-    p += snprintf(p, buf + sizeof(buf) - p, FMT_WORD, data);
-    printf("%s\n",buf);
-    memset(buf, 0, sizeof(buf));
+    mtrace_log(addr, data, WRITE_MODE);
     return; 
   }
   IFDEF(CONFIG_DEVICE, mmio_write(addr, len, data); return);
