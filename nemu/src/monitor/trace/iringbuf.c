@@ -77,8 +77,8 @@ void IringBuf_output(int amount) {
         }
         memset(p, ' ', space_len);
         p += space_len;
-        // disassemble(p, buf + sizeof(buf) - p,
-        //     MUXDEF(CONFIG_ISA_x86, s.snpc, s.pc), (uint8_t *)&s.isa.inst, ilen);
+        disassemble(p, buf + sizeof(buf) - p,
+            MUXDEF(CONFIG_ISA_x86, s.snpc, s.pc), (uint8_t *)&s.isa.inst, ilen);
         printf("%s\n",buf);
         memset(buf, 0, sizeof(buf));
     }
