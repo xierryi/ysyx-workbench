@@ -1,11 +1,13 @@
 #include <assert.h>
 #include <stdlib.h>
-#include "iringbuf.h"
+#include <iringbuf.h>
+#include <cpu/cpu.h>
 
 RingBuffer *iringbuf = NULL;
 
 RingBuffer *IringBuf_create(int length);
 void IringBuf_destroy(RingBuffer *buffer);
+int IringBuf_read(Decode *target, int amount);
 
 void init_IringBuf(int length) {
     iringbuf = IringBuf_create(length);
@@ -45,6 +47,38 @@ int IringBuf_write(Decode *data, int length) {
         }
     }
     return length;
+}
+
+void IringBuf_output(int amount) {
+    Decode s;
+    int ret = IringBuf_read(&s, amount);
+    assert(ret > 0);
+    char buf[128];
+    char *p = buf;
+    void disassemble(char *str, int size, uint64_t pc, uint8_t *code, int nbyte);
+
+    int ilen = s.snpc - s.pc;
+    int ilen_max = MUXDEF(CONFIG_ISA_x86, 8, 4);
+    int space_len = ilen_max - ilen;
+
+    if (space_len < 0) space_len = 0;
+    space_len = space_len * 3 + 1;
+    for (int i = 0; i < ret; i++)
+    {
+        p += snprintf(p, sizeof(buf), FMT_WORD ":", s.pc);
+        uint8_t *inst = (uint8_t *)&s.isa.inst;
+        #ifdef CONFIG_ISA_x86
+        for (i = 0; i < ilen; i ++) {
+        #else
+        for (i = ilen - 1; i >= 0; i --) {
+        #endif
+            p += snprintf(p, 4, " %02x", inst[i]);
+        }
+        memset(p, ' ', space_len);
+        p += space_len;
+        disassemble(p, buf + sizeof(buf) - p,
+            MUXDEF(CONFIG_ISA_x86, s.snpc, s.pc), (uint8_t *)&s.isa.inst, ilen);
+    }
 }
 
 int IringBuf_read(Decode *target, int amount) {
