@@ -17,6 +17,7 @@
 #include <memory/paddr.h>
 
 word_t vaddr_ifetch(vaddr_t addr, int len) {
+  #undef CONFIG_MTRACE_COND
   return paddr_read(addr, len);
 }
 
