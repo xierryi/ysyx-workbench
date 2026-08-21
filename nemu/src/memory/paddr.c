@@ -57,6 +57,8 @@ word_t paddr_read(paddr_t addr, int len) {
     char buf[128];
     char *p = buf;
     p += snprintf(p, sizeof(buf), FMT_WORD ":", addr);
+    p += snprintf(p, buf + sizeof(buf) - p, FMT_WORD, pmem_read(addr, len));
+    printf("%s\n",buf);
   // #endif
   out_of_bound(addr);
   return 0;
