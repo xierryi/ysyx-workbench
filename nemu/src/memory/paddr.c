@@ -71,7 +71,7 @@ void paddr_write(paddr_t addr, int len, word_t data) {
     char buf[128];
     char *p = buf;
     p += snprintf(p, sizeof(buf), FMT_WORD ":", addr);
-    p += snprintf(p, buf + sizeof(buf) - p, FMT_WORD, pmem_read(addr, len));
+    p += snprintf(p, buf + sizeof(buf) - p, FMT_WORD, data);
     printf("%s\n",buf);
   // #endif
   out_of_bound(addr);
