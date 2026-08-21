@@ -50,7 +50,7 @@ static void exec_once(Decode *s, vaddr_t pc) {
   s->snpc = pc;
 
 // #ifdef CONFIG_IRINGBUF
-  IringBuf_write(s, 1);
+  // IringBuf_write(s, 1);
 // #endif
 
   isa_exec_once(s);

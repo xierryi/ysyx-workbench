@@ -49,6 +49,6 @@ void invalid_inst(vaddr_t thispc) {
         "* Every line of untested code is always wrong!\n\n", ANSI_FG_RED), isa_logo);
 
   // IringBuf_output(32);
-  free_IringBuf();
+  // free_IringBuf();
   set_nemu_state(NEMU_ABORT, thispc, -1);
 }
