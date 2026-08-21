@@ -51,15 +51,19 @@ void init_mem() {
 }
 
 word_t paddr_read(paddr_t addr, int len) {
-  if (likely(in_pmem(addr))) return pmem_read(addr, len);
+  if (likely(in_pmem(addr))) {
+    word_t data;
+    data = pmem_read(addr, len);
+    // #ifdef CONFIG_MTRACE
+      char buf[128];
+      char *p = buf;
+      p += snprintf(p, sizeof(buf), FMT_WORD ":", addr);
+      p += snprintf(p, buf + sizeof(buf) - p, FMT_WORD, data);
+      printf("%s\n",buf);
+    // #endif
+    return data;
+  }
   IFDEF(CONFIG_DEVICE, return mmio_read(addr, len));
-  // #ifdef CONFIG_MTRACE
-    char buf[128];
-    char *p = buf;
-    p += snprintf(p, sizeof(buf), FMT_WORD ":", addr);
-    p += snprintf(p, buf + sizeof(buf) - p, FMT_WORD, pmem_read(addr, len));
-    printf("%s\n",buf);
-  // #endif
   out_of_bound(addr);
   return 0;
 }
