@@ -58,7 +58,7 @@ void IringBuf_output() {
     char buf[128];
     char *p = buf;
 
-    int ilen = s[0].snpc - s[0].pc;
+    int ilen = s[iringbuf->start].snpc - s[iringbuf->start].pc;
     int ilen_max = MUXDEF(CONFIG_ISA_x86, 8, 4);
     int space_len = ilen_max - ilen;
 
