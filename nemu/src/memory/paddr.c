@@ -55,10 +55,10 @@ static void mtrace_log(paddr_t addr, word_t data, int len, int mode){
       switch (mode)
       {
       case READ_MODE: 
-        p += snprintf(p, buf + sizeof(buf) - p, "\t[mtrace:read");
+        p += snprintf(p, buf + sizeof(buf) - p, "\t[mtrace: read");
         break;
       case WRITE_MODE:
-        p += snprintf(p, buf + sizeof(buf) - p, "\t[mtrace:write");
+        p += snprintf(p, buf + sizeof(buf) - p, "\t[mtrace: write");
         break;
       default: assert(0); break;
       }
