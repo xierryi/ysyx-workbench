@@ -46,6 +46,7 @@ int IringBuf_write(Decode *data, int length) {
             iringbuf->start = (iringbuf->start + 1) % iringbuf->length;
         }
     }
+    printf("1\n");
     return length;
 }
 
