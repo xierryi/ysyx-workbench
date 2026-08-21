@@ -101,8 +101,8 @@ static void statistic() {
 }
 
 void assert_fail_msg() {
-  IringBuf_output(32);
-  free_IringBuf();
+  // IringBuf_output(32);
+  // free_IringBuf();
   isa_reg_display();
   statistic();
 }
