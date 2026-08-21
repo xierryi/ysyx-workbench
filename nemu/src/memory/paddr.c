@@ -47,22 +47,23 @@ enum {
 
 static void mtrace_log(paddr_t addr, word_t data, int mode){
   #ifdef CONFIG_MTRACE
-    char buf[128] = {0};
-    char *p = buf;
-    p += snprintf(p, sizeof(buf), FMT_WORD ": ", addr);
-    p += snprintf(p, buf + sizeof(buf) - p, FMT_WORD, data);
-    switch (mode)
-    {
-    case READ_MODE: 
-      p += snprintf(p, buf + sizeof(buf) - p, "\t[mtrace:read]");
-      break;
-    case WRITE_MODE:
-      p += snprintf(p, buf + sizeof(buf) - p, "\t[mtrace:write]");
-      break;
-    default: assert(0); break;
+    if(addr >= CONFIG_MTRACE_BASE && addr <= CONFIG_MTRACE_BASE + CONFIG_MTRACE_SIZE) {
+      char buf[128] = {0};
+      char *p = buf;
+      p += snprintf(p, sizeof(buf), FMT_WORD ": ", addr);
+      p += snprintf(p, buf + sizeof(buf) - p, FMT_WORD, data);
+      switch (mode)
+      {
+      case READ_MODE: 
+        p += snprintf(p, buf + sizeof(buf) - p, "\t[mtrace:read]");
+        break;
+      case WRITE_MODE:
+        p += snprintf(p, buf + sizeof(buf) - p, "\t[mtrace:write]");
+        break;
+      default: assert(0); break;
+      }
+      printf("%s\n",buf);
     }
-    
-    printf("%s\n",buf);
   #endif
 }
 
