@@ -103,7 +103,9 @@ static void load_elf() {
     /* section header table parse */
     uint8_t section_header_tbl[1024];
     int symtbl_offset = 0;
+    int symtbl_size = 0;
     int strtbl_offset = 0;
+    int strtbl_size = 0;
     fseek(fp, e_shoff, SEEK_SET);
     int ret = fread(section_header_tbl, e_shentsize * e_shnum, 1, fp);
     assert(ret == 1);
@@ -116,16 +118,27 @@ static void load_elf() {
       /* locate symbol tbl  */
       if(shdr->sh_type == SHT_SYMTAB) {
         symtbl_offset = shdr->sh_offset;
+        symtbl_size   = shdr->sh_size;
         printf("symbol_off:0x%x\n", symtbl_offset);
+        printf("symbol_size:0x%x\n", symtbl_size);
       }
 
       /* locate string tbl */
       // else if(shdr->sh_type == SHT_STRTAB && shdr->sh_name == e_shstrndx) {
       else if(shdr->sh_name == e_shstrndx) {
         strtbl_offset = shdr->sh_offset;
+        strtbl_size   = shdr->sh_size;
         printf("strtbl_offset:0x%x\n", strtbl_offset);
+        printf("strtbl_size:0x%x\n", strtbl_size);
       }
     }
+    
+    /* symbol table parse */
+    // uint8_t sym_tbl[1024];
+    // assert(symtbl_offset != 0);
+    // fseek(fp, symtbl_offset, SEEK_SET);
+    // int ret = fread(section_header_tbl, e_shentsize * e_shnum, 1, fp);
+    // assert(ret == 1);
     
 
     
