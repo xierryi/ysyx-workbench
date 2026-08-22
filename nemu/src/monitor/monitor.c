@@ -116,13 +116,13 @@ static void load_elf() {
       /* locate symbol tbl  */
       if(shdr->sh_type == SHT_SYMTAB) {
         symtbl_offset = shdr->sh_offset;
-        printf("symbol_off:%d\n", symtbl_offset);
+        printf("symbol_off:0x%x\n", symtbl_offset);
       }
 
       /* locate string tbl */
       else if(shdr->sh_type == SHT_STRTAB && shdr->sh_name != e_shstrndx) {
         strtbl_offset = shdr->sh_offset;
-        printf("strtbl_offset:%d\n", strtbl_offset);
+        printf("strtbl_offset:0x%x\n", strtbl_offset);
       }
     }
     
