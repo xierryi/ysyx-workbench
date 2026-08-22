@@ -90,7 +90,6 @@ static void load_elf() {
 
   Assert(magic_ident == true, "Can't indentify elf file '%s'", elf_file);
 
-  printf("%x\n",header[EI_NIDENT]);
   /* ELF header parse */
   if(header[EI_NIDENT] == ELFCLASS32) {
   printf("1111111111111111111111\n");
@@ -99,11 +98,12 @@ static void load_elf() {
     Elf32_Off e_shoff = ehdr->e_shoff;
     printf("e_phoff:%d,e_shoff:%d\n",e_phoff, e_shoff);
   }
-  // else {
-  //   Elf64_Ehdr *ehdr = (Elf64_Ehdr *)header;
-  //   Elf64_Off e_phoff = ehdr->e_phoff;
-  //   Elf64_Off e_shoff = ehdr->e_shoff;
-  // }
+  else {
+    Elf64_Ehdr *ehdr = (Elf64_Ehdr *)header;
+    Elf64_Off e_phoff = ehdr->e_phoff;
+    Elf64_Off e_shoff = ehdr->e_shoff;
+    printf("e_phoff:%ld,e_shoff:%ld\n",e_phoff, e_shoff);
+  }
 }
 
 static int parse_args(int argc, char *argv[]) {
