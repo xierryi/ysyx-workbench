@@ -16,6 +16,7 @@
 #include <isa.h>
 #include <memory/paddr.h>
 #include <iringbuf.h>
+#include <elf.h>
 
 void init_rand();
 void init_log(const char *log_file);
@@ -68,6 +69,39 @@ static long load_img() {
 
   fclose(fp);
   return size;
+}
+
+static void load_elf() {
+  if(elf_file == NULL) {
+    Log("No elf is given.");
+  }
+  FILE *fp = fopen(elf_file, "rb");
+  Assert(fp, "Can not open '%s'", elf_file);
+
+  /* ELF file header def */
+  uint8_t header[EI_NIDENT + sizeof(Elf64_Ehdr)] = {0};
+  int ret = fread(header, 1, sizeof(header), fp);
+  assert(ret == 1);
+  fclose(fp);
+
+  /* Magic number identify */
+  bool magic_ident = header[0] == 0x7f && 
+  header[1] == 'E' && header[2] == 'L' && header[3] == 'F';
+
+  Assert(magic_ident == true, "Can't indentify elf file '%s'", elf_file);
+
+  /* ELF header parse */
+  if(header[EI_NIDENT] == ELFCLASS32) {
+    Elf32_Ehdr *ehdr = (Elf32_Ehdr *)header;
+    Elf32_Off e_phoff = ehdr->e_phoff;
+    Elf32_Off e_shoff = ehdr->e_shoff;
+    printf("e_phoff:%d,e_shoff:%d\n",e_phoff, e_shoff);
+  }
+  // else {
+  //   Elf64_Ehdr *ehdr = (Elf64_Ehdr *)header;
+  //   Elf64_Off e_phoff = ehdr->e_phoff;
+  //   Elf64_Off e_shoff = ehdr->e_shoff;
+  // }
 }
 
 static int parse_args(int argc, char *argv[]) {
@@ -125,6 +159,9 @@ void init_monitor(int argc, char *argv[]) {
 
   /* Load the image to memory. This will overwrite the built-in image. */
   long img_size = load_img();
+
+  /* Load the elf file to parse the function information*/
+  load_elf();
 
   /* Initialize differential testing. */
   init_difftest(diff_so_file, img_size, difftest_port);
