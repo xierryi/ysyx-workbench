@@ -49,6 +49,13 @@ static char *img_file = NULL;
 static char *elf_file = NULL;
 static int difftest_port = 1234;
 
+typedef struct{
+  uint32_t name_idx;
+  uint32_t laddr;
+  uint32_t haddr;
+  uint8_t name_str[20];
+} elf_func;
+
 static long load_img() {
   if (img_file == NULL) {
     Log("No image is given. Use the default build-in image.");
@@ -114,7 +121,6 @@ static void load_elf() {
     for (int i = 0; i < e_shnum; i++)
     {
       shdr = (Elf32_Shdr *)(section_header_tbl + i * e_shentsize);
-    printf("size of shdr = %ld\n", sizeof(Elf32_Shdr));
       // printf("%d\n", i * e_shentsize);
       /* locate symbol tbl  */
       if(shdr->sh_type == SHT_SYMTAB) {
@@ -135,19 +141,30 @@ static void load_elf() {
     }
     
     /* symbol table parse */
-    // uint8_t sym_tbl[4096];
-    // assert(symtbl_offset != 0);
-    // fseek(fp, symtbl_offset, SEEK_SET);
-    // int ret = fread(sym_tbl, symtbl_size, 1, fp);
-    // assert(ret == 1);
+    uint8_t sym_tbl[4096];
+    assert(symtbl_offset != 0);
+    fseek(fp, symtbl_offset, SEEK_SET);
+    ret = fread(sym_tbl, symtbl_size, 1, fp);
+    assert(ret == 1);
 
-    // Elf32_Sym *symtbl = NULL;
-    // int symtbl_size = sizeof(Elf32_Sym);
-    // for (int i = 0; i < count; i++)
-    // {
-    //   symtbl = (Elf32_Sym *)
-    //   /* code */
-    // }
+    Elf32_Sym *symtbl = NULL;
+    elf_func func_list[64];
+    int func_count = 0;
+    int symtbl_unitsize = sizeof(Elf32_Sym);
+    int symtbl_count = symtbl_size / symtbl_unitsize; 
+    for (int i = 0; i < symtbl_count; i++)
+    {
+      symtbl = (Elf32_Sym *)(sym_tbl + i * symtbl_unitsize);
+      if(ELF32_ST_TYPE(symtbl->st_info) == STT_FUNC) { // filter func type
+        func_list[func_count].name_idx = symtbl->st_name; 
+        printf("name_idx:%d\n", func_list[func_count].name_idx);
+        func_list[func_count].laddr    = symtbl->st_value; 
+        printf("laddr:%d\n", func_list[func_count].laddr);
+        func_list[func_count].haddr    = (symtbl->st_value + symtbl->st_size); 
+        printf("haddr:%d\n", func_list[func_count].laddr);
+        func_count ++; 
+      }
+    }
     
     
 
