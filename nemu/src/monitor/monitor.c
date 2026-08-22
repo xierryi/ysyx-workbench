@@ -90,7 +90,7 @@ static void load_elf() {
 
   Assert(magic_ident == true, "Can't indentify elf file '%s'", elf_file);
 
-  printf("%c\n",header[EI_NIDENT]);
+  printf("%x\n",header[EI_NIDENT]);
   /* ELF header parse */
   if(header[EI_NIDENT] == ELFCLASS32) {
   printf("1111111111111111111111\n");
