@@ -102,7 +102,7 @@ static void load_elf() {
     Elf64_Ehdr *ehdr = (Elf64_Ehdr *)header;
     Elf64_Off e_phoff = ehdr->e_phoff;
     Elf64_Off e_shoff = ehdr->e_shoff;
-    printf("e_phoff:%ld,e_shoff:%ld\n",e_phoff, e_shoff);
+    printf("e_phoff:%lx,e_shoff:%lx\n",e_phoff, e_shoff);
   }
 }
 
