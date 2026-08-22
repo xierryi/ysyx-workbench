@@ -182,9 +182,9 @@ static void load_elf() {
     for (int i = 0; i < func_count; i++)
     {
       name_offset = func_list[i].name_idx;
+      dst_p = func_list[i].name_str;
       for (src_p = str_seq + name_offset; *src_p; src_p ++)
       {
-        dst_p = func_list[i].name_str;
         *dst_p = *src_p;
         dst_p ++;
       }
