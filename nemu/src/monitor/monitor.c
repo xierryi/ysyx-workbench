@@ -101,7 +101,9 @@ static void load_elf() {
     e_shnum);
 
     /* section header table parse */
-    uint8_t section_header_tbl[512];
+    uint8_t section_header_tbl[1024];
+    int symtbl_offset = 0;
+    int strtbl_offset = 0;
     fseek(fp, e_shoff, SEEK_SET);
     int ret = fread(section_header_tbl, e_shentsize * e_shnum, 1, fp);
     assert(ret == 1);
@@ -113,13 +115,13 @@ static void load_elf() {
       // printf("%d\n", i * e_shentsize);
       /* locate symbol tbl  */
       if(shdr->sh_type == SHT_SYMTAB) {
-        int symtbl_offset = shdr->sh_offset;
+        symtbl_offset = shdr->sh_offset;
         printf("symbol_off:%d\n", symtbl_offset);
       }
 
       /* locate string tbl */
       else if(shdr->sh_type == SHT_STRTAB && shdr->sh_name != e_shstrndx) {
-        int strtbl_offset = shdr->sh_offset;
+        strtbl_offset = shdr->sh_offset;
         printf("strtbl_offset:%d\n", strtbl_offset);
       }
     }
