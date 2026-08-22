@@ -114,6 +114,7 @@ static void load_elf() {
     for (int i = 0; i < e_shnum; i++)
     {
       shdr = (Elf32_Shdr *)(section_header_tbl + i * e_shentsize);
+    printf("size of shdr = %ld\n", sizeof(shdr));
       // printf("%d\n", i * e_shentsize);
       /* locate symbol tbl  */
       if(shdr->sh_type == SHT_SYMTAB) {
@@ -134,11 +135,20 @@ static void load_elf() {
     }
     
     /* symbol table parse */
-    // uint8_t sym_tbl[1024];
+    // uint8_t sym_tbl[4096];
     // assert(symtbl_offset != 0);
     // fseek(fp, symtbl_offset, SEEK_SET);
-    // int ret = fread(section_header_tbl, e_shentsize * e_shnum, 1, fp);
+    // int ret = fread(sym_tbl, symtbl_size, 1, fp);
     // assert(ret == 1);
+
+    // Elf32_Sym *symtbl = NULL;
+    // int symtbl_size = sizeof(Elf32_Sym);
+    // for (int i = 0; i < count; i++)
+    // {
+    //   symtbl = (Elf32_Sym *)
+    //   /* code */
+    // }
+    
     
 
     
