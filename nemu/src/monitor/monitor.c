@@ -109,9 +109,9 @@ static void load_elf() {
     Elf32_Shdr *shdr = NULL;
     for (int i = 0; i < e_shnum; i++)
     {
-      shdr = (Elf32_Shdr *)(section_header_tbl + e_shentsize);
+      shdr = (Elf32_Shdr *)(section_header_tbl + i * e_shentsize);
 
-      printf("0x%p\n", (char *)(section_header_tbl + e_shentsize));
+      printf("0x%p\n", (char *)(section_header_tbl + i * e_shentsize));
       // printf("%d\n", i * e_shentsize);
       /* locate symbol tbl  */
       if(shdr->sh_type == SHT_SYMTAB) {
