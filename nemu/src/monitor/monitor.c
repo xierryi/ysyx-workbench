@@ -82,7 +82,6 @@ static void load_elf() {
   uint8_t header[EI_NIDENT + sizeof(Elf64_Ehdr)] = {0};
   int ret = fread(header, sizeof(header), 1, fp);
   assert(ret == 1);
-  fclose(fp);
 
   /* Magic number identify */
   bool magic_ident = header[0] == 0x7f && 
@@ -97,15 +96,39 @@ static void load_elf() {
     Elf32_Half e_shentsize = ehdr->e_shentsize;
     Elf32_Half e_shnum = ehdr->e_shnum;
     Elf32_Half e_shstrndx = ehdr->e_shstrndx;
-    printf("%x, %x, %x, %x\n", e_shoff, e_shentsize,
-    e_shnum, e_shstrndx);
+    int e_shunitsize = e_shentsize / e_shnum;
+    printf("%x, %x, %x\n", e_shoff, e_shentsize,
+    e_shnum);
+
+    /* section header table parse */
+    uint8_t section_header_tbl[128];
+    fseek(fp, e_shoff, SEEK_SET);
+    int ret = fread(section_header_tbl, e_shentsize, 1, fp);
+    assert(ret == 1);
+
+    Elf32_Shdr *shdr = NULL;
+    for (int i = 0; i < e_shnum; i++)
+    {
+      shdr = (Elf32_Shdr *)(section_header_tbl + i * e_shunitsize);
+
+      /* locate symbol tbl  */
+      if(shdr->sh_type == SHT_SYMTAB) {
+        int symtbl_offset = shdr->sh_offset;
+        printf("symbol_off:%d\n", symtbl_offset);
+      }
+
+      /* locate string tbl */
+      else if(shdr->sh_type == SHT_STRTAB && shdr->sh_name != e_shstrndx) {
+        int strtbl_offset = shdr->sh_offset;
+        printf("strtbl_offset:%d\n", strtbl_offset);
+      }
+    }
+    
+
     
   }
-  // else {
-  //   Elf64_Ehdr *ehdr = (Elf64_Ehdr *)header;
-  //   Elf64_Off e_shoff = ehdr->e_shoff;
-  //   Elf64_Half e_shnum = ehdr->e_shnum;
-  // }
+  // else { }
+  fclose(fp);
 }
 
 static int parse_args(int argc, char *argv[]) {
