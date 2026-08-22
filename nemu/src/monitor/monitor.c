@@ -95,8 +95,8 @@ static void load_elf() {
     Elf32_Ehdr *ehdr = (Elf32_Ehdr *)header;
     Elf32_Off e_shoff = ehdr->e_shoff;
     Elf32_Half e_shentsize = ehdr->e_shentsize;
-    Elf32_Half e_shnum = ehdr->e_ehsize;
-    Elf32_Half e_shstrndx = ehdr->e_shentsize;
+    Elf32_Half e_shnum = ehdr->e_shnum;
+    Elf32_Half e_shstrndx = ehdr->e_shstrndx;
     printf("%x, %x, %x, %x\n", e_shoff, e_shentsize,
     e_shnum, e_shstrndx);
     
