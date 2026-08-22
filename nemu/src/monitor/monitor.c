@@ -93,18 +93,19 @@ static void load_elf() {
   /* ELF header parse */
   if(header[EI_CLASS] == ELFCLASS32) {
     Elf32_Ehdr *ehdr = (Elf32_Ehdr *)header;
-    Elf32_Off e_phoff = ehdr->e_phoff;
     Elf32_Off e_shoff = ehdr->e_shoff;
-    printf("e_phoff:0x%x,e_shoff:0x%x\n",e_phoff, e_shoff);
+    Elf32_Half e_shentsize = ehdr->e_shentsize;
+    Elf32_Half e_shnum = ehdr->e_ehsize;
+    Elf32_Half e_shstrndx = ehdr->e_shentsize;
+    printf("%x, %x, %x, %x\n", e_shoff, e_shentsize,
+    e_shnum, e_shstrndx);
+    
   }
-  else {
-    Elf64_Ehdr *ehdr = (Elf64_Ehdr *)header;
-    Elf64_Off e_phoff = ehdr->e_phoff;
-    Elf64_Off e_shoff = ehdr->e_shoff;
-    Elf64_Half e_shnum = ehdr->e_shnum;
-    printf("e_phoff:0x%lx,e_shoff:0x%lx\n",e_phoff, e_shoff);
-    printf("e_shnum:0x%x\n",e_shnum);
-  }
+  // else {
+  //   Elf64_Ehdr *ehdr = (Elf64_Ehdr *)header;
+  //   Elf64_Off e_shoff = ehdr->e_shoff;
+  //   Elf64_Half e_shnum = ehdr->e_shnum;
+  // }
 }
 
 static int parse_args(int argc, char *argv[]) {
