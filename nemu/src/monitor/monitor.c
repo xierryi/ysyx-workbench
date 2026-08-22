@@ -80,7 +80,7 @@ static void load_elf() {
 
   /* ELF file header def */
   uint8_t header[EI_NIDENT + sizeof(Elf64_Ehdr)] = {0};
-  int ret = fread(header, 1, sizeof(header), fp);
+  int ret = fread(header, sizeof(header), 1, fp);
   assert(ret == 1);
   fclose(fp);
 
