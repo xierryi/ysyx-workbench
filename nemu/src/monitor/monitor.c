@@ -161,7 +161,7 @@ static void load_elf() {
         func_list[func_count].laddr    = symtbl->st_value; 
         printf("laddr:08%x\n", func_list[func_count].laddr);
         func_list[func_count].haddr    = (symtbl->st_value + symtbl->st_size); 
-        printf("haddr:08%x\n", func_list[func_count].laddr);
+        printf("haddr:08%x\n", func_list[func_count].haddr);
         func_count ++; 
       }
     }
