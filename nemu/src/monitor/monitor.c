@@ -85,18 +85,18 @@ static void load_elf() {
   FILE *fp = fopen(elf_file, "rb");
   Assert(fp, "Can not open '%s'", elf_file);
 
-  /* ELF file header def */
+  /* def ELF file header */
   uint8_t header[EI_NIDENT + sizeof(Elf64_Ehdr)] = {0};
   int ret = fread(header, sizeof(header), 1, fp);
   assert(ret == 1);
 
-  /* Magic number identify */
+  /* identify Magic number */
   bool magic_ident = header[0] == 0x7f && 
   header[1] == 'E' && header[2] == 'L' && header[3] == 'F';
 
   Assert(magic_ident == true, "Can't indentify elf file '%s'", elf_file);
 
-  /* ELF header parse */
+  /* parse ELF header */
   if(header[EI_CLASS] == ELFCLASS32) {
     Elf32_Ehdr *ehdr = (Elf32_Ehdr *)header;
     Elf32_Off e_shoff = ehdr->e_shoff;
@@ -107,7 +107,8 @@ static void load_elf() {
     printf("%x, %x, %x\n", e_shoff, e_shentsize,
     e_shnum);
 
-    /* section header table parse */
+    /* parse section header table */
+    assert(e_shentsize * e_shnum < 1024);
     uint8_t section_header_tbl[1024];
     int symtbl_offset = 0;
     int symtbl_size = 0;
@@ -140,7 +141,8 @@ static void load_elf() {
       }
     }
     
-    /* symbol table parse */
+    /* parse symbol table */
+    assert(symtbl_size < 4096);
     uint8_t sym_tbl[4096];
     assert(symtbl_offset != 0);
     fseek(fp, symtbl_offset, SEEK_SET);
@@ -159,16 +161,35 @@ static void load_elf() {
         func_list[func_count].name_idx = symtbl->st_name; 
         printf("name_idx:%d\n", func_list[func_count].name_idx);
         func_list[func_count].laddr    = symtbl->st_value; 
-        printf("laddr:08%x\n", func_list[func_count].laddr);
+        printf("laddr:0x%x\n", func_list[func_count].laddr);
         func_list[func_count].haddr    = (symtbl->st_value + symtbl->st_size); 
-        printf("haddr:08%x\n", func_list[func_count].haddr);
+        printf("haddr:0x%x\n", func_list[func_count].haddr);
         func_count ++; 
+        assert(func_count < 64);
       }
     }
-    
-    
 
+    /* get func name */
+    assert(strtbl_size < 4096);
+    uint8_t str_seq[4096];
+    assert(strtbl_offset != 0);
+    fseek(fp, strtbl_offset, SEEK_SET);
+    ret = fread(str_seq, strtbl_size, 1, fp);
+    assert(ret == 1);
     
+    int name_offset = 0;
+    uint8_t *dst_p, *src_p = NULL;
+    for (int i = 0; i < func_count; i++)
+    {
+      name_offset = func_list[i].name_idx;
+      for (src_p = str_seq + name_offset; *src_p != '.'; src_p ++)
+      {
+        dst_p = func_list[i].name_str;
+        *dst_p = *src_p;
+        dst_p ++;
+      }
+      printf("%d:\t%s\n",i, func_list[i].name_str);
+    }
   }
   // else { }
   fclose(fp);
