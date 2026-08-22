@@ -120,7 +120,7 @@ static void load_elf() {
       }
 
       /* locate string tbl */
-      else if(shdr->sh_type == SHT_STRTAB && shdr->sh_name != e_shstrndx) {
+      else if(shdr->sh_type == SHT_STRTAB && shdr->sh_name == e_shstrndx) {
         strtbl_offset = shdr->sh_offset;
         printf("strtbl_offset:0x%x\n", strtbl_offset);
       }
