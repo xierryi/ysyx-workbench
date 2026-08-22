@@ -109,6 +109,7 @@ static void load_elf() {
     Elf32_Shdr *shdr = NULL;
     for (int i = 0; i < e_shnum; i++)
     {
+      printf("111111111111\n");
       shdr = (Elf32_Shdr *)(section_header_tbl + i * e_shunitsize);
 
       /* locate symbol tbl  */
