@@ -111,7 +111,7 @@ static void load_elf() {
     {
       shdr = (Elf32_Shdr *)(section_header_tbl + e_shentsize);
 
-      printf("%d\n", i * e_shentsize);
+      // printf("%d\n", i * e_shentsize);
       /* locate symbol tbl  */
       if(shdr->sh_type == SHT_SYMTAB) {
         int symtbl_offset = shdr->sh_offset;
