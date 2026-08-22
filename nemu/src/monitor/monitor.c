@@ -96,22 +96,22 @@ static void load_elf() {
     Elf32_Half e_shentsize = ehdr->e_shentsize;
     Elf32_Half e_shnum = ehdr->e_shnum;
     Elf32_Half e_shstrndx = ehdr->e_shstrndx;
-    int e_shunitsize = e_shentsize / e_shnum;
+    // int e_shunitsize = e_shentsize / e_shnum;
     printf("%x, %x, %x\n", e_shoff, e_shentsize,
     e_shnum);
 
     /* section header table parse */
-    uint8_t section_header_tbl[128];
+    uint8_t section_header_tbl[512];
     fseek(fp, e_shoff, SEEK_SET);
-    int ret = fread(section_header_tbl, e_shentsize, 1, fp);
+    int ret = fread(section_header_tbl, e_shentsize * e_shnum, 1, fp);
     assert(ret == 1);
 
     Elf32_Shdr *shdr = NULL;
     for (int i = 0; i < e_shnum; i++)
     {
-      shdr = (Elf32_Shdr *)(section_header_tbl + i * e_shunitsize);
+      shdr = (Elf32_Shdr *)(section_header_tbl + e_shentsize);
 
-      printf("%d\n", i * e_shunitsize);
+      printf("%d\n", i * e_shentsize);
       /* locate symbol tbl  */
       if(shdr->sh_type == SHT_SYMTAB) {
         int symtbl_offset = shdr->sh_offset;
