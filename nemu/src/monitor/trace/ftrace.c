@@ -35,8 +35,8 @@ void load_elf(char * elf_file) {
     Elf32_Half e_shnum = ehdr->e_shnum;
     Elf32_Half e_shstrndx = ehdr->e_shstrndx;
     // int e_shunitsize = e_shentsize / e_shnum;
-    printf("%x, %x, %x\n", e_shoff, e_shentsize,
-    e_shnum);
+    printf("%x, %x, %x, %x\n", e_shoff, e_shentsize,
+    e_shnum, e_shstrndx);
 
     /* parse section header table */
     assert(e_shentsize * e_shnum < 1024);
