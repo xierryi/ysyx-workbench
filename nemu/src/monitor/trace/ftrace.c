@@ -89,10 +89,10 @@ void load_elf(char * elf_file) {
       symtbl = (Elf32_Sym *)(sym_tbl + i * symtbl_unitsize);
       if(ELF32_ST_TYPE(symtbl->st_info) == STT_FUNC) { // filter func type
         func_list[func_count].name_idx = symtbl->st_name; 
-        // printf("name_idx:%d\n", func_list[func_count].name_idx);
         func_list[func_count].start_addr    = symtbl->st_value; 
-        // printf("start_addr:0x%x\n", func_list[func_count].start_addr);
         func_list[func_count].end_addr    = (symtbl->st_value + symtbl->st_size); 
+        // printf("name_idx:%d\n", func_list[func_count].name_idx);
+        // printf("start_addr:0x%x\n", func_list[func_count].start_addr);
         // printf("end_addr:0x%x\n", func_list[func_count].end_addr);
         func_count ++; 
         assert(func_count < 64);
