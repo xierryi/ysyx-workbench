@@ -10,6 +10,6 @@ typedef struct{
 
 void load_elf(char * elf_file);
 
-void ftrace_get_addr(uint32_t inst_addr, int rd, uint32_t imm); 
+void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rd, uint32_t imm); 
 
 #endif

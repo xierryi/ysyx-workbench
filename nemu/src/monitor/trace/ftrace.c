@@ -118,21 +118,21 @@ void load_elf(char * elf_file) {
   fclose(fp);
 }
 
-static bool is_in_range(uint32_t inst_addr, int i) {
-    return (inst_addr >= func_list[i].start_addr && inst_addr < func_list[i].end_addr);
+static bool is_in_range(uint32_t func_addr, int i) {
+    return (func_addr >= func_list[i].start_addr && func_addr < func_list[i].end_addr);
 }
 
 static bool is_ret(int rd, uint32_t imm) {
     return (rd == 0) && (imm == 0);
 }
 
-void ftrace_get_addr(uint32_t inst_addr, int rd, uint32_t imm) {
+void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rd, uint32_t imm) {
     int idx = 0;
     bool in_range = false;
     static int func_depth = 0;
     for (int i = 0; i < func_count; i++)
     {
-        if(is_in_range(inst_addr, i)) {
+        if(is_in_range(func_addr, i)) {
             idx = i;               
             in_range = true;
             break;
