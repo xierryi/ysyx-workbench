@@ -52,6 +52,7 @@ static void decode_operand(Decode *s, char* name, int *rd, word_t *src1, word_t 
     case TYPE_N: break;
     default: panic("unsupported type = %d", type);
   }
+  printf("%s\n",name);
   if(strcmp(name, "jalr") || strcmp(name, "jal")) {
     ftrace_get_addr(s->pc, s->dnpc, rs1, *rd, *imm);
   }
