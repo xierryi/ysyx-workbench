@@ -37,7 +37,7 @@ enum {
 #define immJ() do { *imm = SEXT(BITS(i, 31, 31), 1) << 20 | BITS(i, 30, 21) << 1 | BITS(i, 20, 20) << 11 | BITS(i, 19, 12) << 12; } while(0)
 #define immB() do { *imm = (SEXT(BITS(i, 31, 31), 1) << 12) | BITS(i, 30, 25) << 5 | BITS(i, 11, 8) << 1 | BITS(i, 7, 7) << 11; } while(0)
 
-static void decode_operand(Decode *s, char* name, int *rd, word_t *src1, word_t *src2, word_t *imm, int type) {
+static void decode_operand(Decode *s, int *rd, word_t *src1, word_t *src2, word_t *imm, int type) {
   uint32_t i = s->isa.inst;
   int rs1 = BITS(i, 19, 15);
   int rs2 = BITS(i, 24, 20);
@@ -52,10 +52,10 @@ static void decode_operand(Decode *s, char* name, int *rd, word_t *src1, word_t 
     case TYPE_N: break;
     default: panic("unsupported type = %d", type);
   }
-  printf("%s\n",name);
-  if(strcmp(name, "jalr") || strcmp(name, "jal")) {
-    ftrace_get_addr(s->pc, s->dnpc, rs1, *rd, *imm);
-  }
+
+  bool is_jump = (BITS(i, 6, 0) == 0x67 && BITS(i, 14, 12) == 0) || // jalr
+                 (BITS(i, 6, 0) == 0x6F); // jal
+  if(is_jump) ftrace_get_addr(s->pc, s->dnpc, rs1, *rd, *imm);
 }
 
 static int decode_exec(Decode *s) {
@@ -65,7 +65,7 @@ static int decode_exec(Decode *s) {
 #define INSTPAT_MATCH(s, name, type, ... /* execute body */ ) { \
   int rd = 0; \
   word_t src1 = 0, src2 = 0, imm = 0; \
-  decode_operand(s, "name", &rd, &src1, &src2, &imm, concat(TYPE_, type)); \
+  decode_operand(s, &rd, &src1, &src2, &imm, concat(TYPE_, type)); \
   __VA_ARGS__ ; \
 }
 
