@@ -119,6 +119,7 @@ void load_elf(char * elf_file) {
   fclose(fp);
 }
 
+#ifdef CONFIG_FTRACE
 static bool is_in_range(uint32_t func_addr, int i) {
     return (func_addr >= func_list[i].start_addr && func_addr < func_list[i].end_addr);
 }
@@ -143,30 +144,33 @@ static bool get_func_idx(uint32_t addr, int *idx) {
     }
     return in_range;
 }
+#endif
 
 void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rs1, int rd, uint32_t imm) { 
-    int idx = 0;
-    static int func_depth = 0;
-    if(is_ret(rs1, rd, imm)) {
-        printf("0x%8x: ", inst_addr);
-        if(get_func_idx(inst_addr, &idx)) {
-            for (int i = 1; i < func_depth; i++) printf("  ");
-            printf("ret  [%s]\n", func_list[idx].name_str);
-            func_depth --;
-        }
-        else printf("???\n");
-    }
-    else if(is_call(rd)){
-        printf("0x%8x: ", inst_addr);
-            if(get_func_idx(func_addr, &idx)) {
-            for (int i = 0; i < func_depth; i++) printf("  ");
-            printf("call [%s@%8x]\n", func_list[idx].name_str,
-            func_list[idx].start_addr);
-            func_depth ++;
-        }
-        else printf("???\n");
-    }
-        // printf("call_nr: %d, ret_nr: %d\n",call_nr, ret_nr);
-    
-    // else printf("???");
+  #ifdef CONFIG_FTRACE
+  int idx = 0;
+  static int func_depth = 0;
+  if(is_ret(rs1, rd, imm)) {
+      printf("0x%8x: ", inst_addr);
+      if(get_func_idx(inst_addr, &idx)) {
+          for (int i = 1; i < func_depth; i++) printf("  ");
+          printf("ret  [%s]\n", func_list[idx].name_str);
+          func_depth --;
+      }
+      else printf("???\n");
+  }
+  else if(is_call(rd)){
+      printf("0x%8x: ", inst_addr);
+          if(get_func_idx(func_addr, &idx)) {
+          for (int i = 0; i < func_depth; i++) printf("  ");
+          printf("call [%s@%8x]\n", func_list[idx].name_str,
+          func_list[idx].start_addr);
+          func_depth ++;
+      }
+      else printf("???\n");
+  }
+      // printf("call_nr: %d, ret_nr: %d\n",call_nr, ret_nr);
+  
+  // else printf("???");
+  #endif
 }
