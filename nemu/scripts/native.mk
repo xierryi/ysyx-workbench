@@ -28,10 +28,13 @@ override ARGS ?= --log=$(BUILD_DIR)/nemu-log.txt
 override ARGS += $(ARGS_DIFF)
 
 # FTRACE
-$(info CONFIG_FTRACE = $(CONFIG_FTRACE))
+# $(info CONFIG_FTRACE = $(CONFIG_FTRACE))
+ifeq ($(CONFIG_FTRACE), y)
+	ARGS += -e $(IMAGE).elf
+endif
 
 # Command to execute NEMU
-IMG ?=
+IMG = $(IMAGE).bin
 NEMU_EXEC := $(BINARY) $(ARGS) $(IMG)
 
 run-env: $(BINARY) $(DIFF_REF_SO)
