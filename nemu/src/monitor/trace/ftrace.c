@@ -4,7 +4,10 @@
 #include <assert.h>
 #include <ftrace.h>
 #include <elf.h>
+// FEAT ME with ELF64 
 
+elf_func func_list[64];
+int func_count = 0;
 
 void load_elf(char * elf_file) {
   if(elf_file == NULL) {
@@ -78,8 +81,6 @@ void load_elf(char * elf_file) {
     assert(ret == 1);
 
     Elf32_Sym *symtbl = NULL;
-    elf_func func_list[64];
-    int func_count = 0;
     int symtbl_unitsize = sizeof(Elf32_Sym);
     int symtbl_count = symtbl_size / symtbl_unitsize; 
     for (int i = 0; i < symtbl_count; i++)
@@ -115,4 +116,40 @@ void load_elf(char * elf_file) {
   }
   // else { }
   fclose(fp);
+}
+
+static bool is_in_range(uint32_t inst_addr, int i) {
+    return (inst_addr >= func_list[i].start_addr && inst_addr < func_list[i].end_addr);
+}
+
+static bool is_ret(int rd, uint32_t imm) {
+    return (rd == 0) && (imm == 0);
+}
+
+void ftrace_get_addr(uint32_t inst_addr, int rd, uint32_t imm) {
+    int idx = 0;
+    int func_depth = 0;
+    bool in_range = false;
+    for (int i = 0; i < func_count; i++)
+    {
+        if(is_in_range(inst_addr, i)) {
+            idx = i;               
+            in_range = true;
+            break;
+        }
+    }
+    printf("0x%8x: ", inst_addr);
+    if(in_range) {
+        for (int i = 0; i < func_depth; i++) printf("  ");
+        if(is_ret(rd, imm)) {
+            printf("ret  [%s]", func_list[idx].name_str);
+            func_depth --;
+        }
+        else {
+            printf("call [%s@%8x]", func_list[idx].name_str,
+            func_list[idx].start_addr);
+            func_depth ++;
+        }
+    }
+    else printf("???");
 }
