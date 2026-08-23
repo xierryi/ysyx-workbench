@@ -36,17 +36,17 @@ override ARGS += $(ARGS_DIFF)
 
 # Command to execute NEMU
 IMG = $(IMAGE).bin
-NEMU_EXEC := $(BINARY) $(ARGS) -b $(IMG)
+NEMU_EXEC := $(BINARY) $(ARGS)
 
 run-env: $(BINARY) $(DIFF_REF_SO)
 
 run: run-env
 	$(call git_commit, "run NEMU")
-	$(NEMU_EXEC)
+	$(NEMU_EXEC) -b $(IMG)
 
 gdb: run-env
 	$(call git_commit, "gdb NEMU")
-	gdb -s $(BINARY) --args $(NEMU_EXEC)
+	gdb -s $(BINARY) --args $(NEMU_EXEC) $(IMG)
 
 clean-tools = $(dir $(shell find ./tools -maxdepth 2 -mindepth 2 -name "Makefile"))
 $(clean-tools):
