@@ -132,6 +132,7 @@ void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rs1, int rd, ui
     int idx = 0;
     bool in_range = false;
     static int func_depth = 0;
+    static int call_nr, ret_nr = 0;
     for (int i = 0; i < func_count; i++)
     {
         if(is_in_range(func_addr, i)) {
@@ -145,14 +146,17 @@ void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rs1, int rd, ui
         if(is_ret(idx, rs1, rd, imm)) {
             for (int i = 1; i < func_depth; i++) printf("  ");
             printf("ret  [%s]\n", func_list[idx].name_str);
+            ret_nr ++;
             func_depth --;
         }
         else {
             for (int i = 0; i < func_depth; i++) printf("  ");
             printf("call [%s@%8x]\n", func_list[idx].name_str,
             func_list[idx].start_addr);
+            call_nr ++;
             func_depth ++;
         }
+        printf("call_nr: %d, ret_nr: %d\n",call_nr, ret_nr);
     }
     else printf("???");
 }
