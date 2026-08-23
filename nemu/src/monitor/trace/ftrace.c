@@ -129,7 +129,7 @@ static bool is_ret(int rs1, int rd, uint32_t imm) {
 }
 
 static bool is_j(int rd, bool is_jal) {
-    return (rd == 0 && is_jal == true);
+    return (rd == 0);
 }
 
 void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rs1, int rd, uint32_t imm, bool is_jal) { 
