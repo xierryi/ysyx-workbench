@@ -178,7 +178,7 @@ config FTRACE
 
 config FTRACE_COND
   depends on FTRACE
-  string "Only function memories when the condition is true"
+  string "Only trace functions when the condition is true"
   default "true"
 
 config WATCHPOINT
