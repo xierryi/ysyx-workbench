@@ -33,10 +33,9 @@ void load_elf(char * elf_file) {
     Elf32_Off e_shoff = ehdr->e_shoff;
     Elf32_Half e_shentsize = ehdr->e_shentsize;
     Elf32_Half e_shnum = ehdr->e_shnum;
-    Elf32_Half e_shstrndx = ehdr->e_shstrndx;
     // int e_shunitsize = e_shentsize / e_shnum;
-    printf("%x, %x, %x, %x\n", e_shoff, e_shentsize,
-    e_shnum, e_shstrndx);
+    // printf("%x, %x, %x, %x\n", e_shoff, e_shentsize,
+    // e_shnum, e_shstrndx);
 
     /* parse section header table */
     assert(e_shentsize * e_shnum < 1024);
@@ -61,16 +60,16 @@ void load_elf(char * elf_file) {
         stridx = shdr->sh_link;
         symtbl_offset = shdr->sh_offset;
         symtbl_size   = shdr->sh_size;
-        printf("symbol_off:0x%x\n", symtbl_offset);
-        printf("symbol_size:0x%x\n", symtbl_size);
+        // printf("symbol_off:0x%x\n", symtbl_offset);
+        // printf("symbol_size:0x%x\n", symtbl_size);
       }
 
       /* locate string tbl */
       else if(stridx == i) {
         strtbl_offset = shdr->sh_offset;
         strtbl_size   = shdr->sh_size;
-        printf("strtbl_offset:0x%x\n", strtbl_offset);
-        printf("strtbl_size:0x%x\n", strtbl_size);
+        // printf("strtbl_offset:0x%x\n", strtbl_offset);
+        // printf("strtbl_size:0x%x\n", strtbl_size);
       }
     }
     
@@ -90,11 +89,11 @@ void load_elf(char * elf_file) {
       symtbl = (Elf32_Sym *)(sym_tbl + i * symtbl_unitsize);
       if(ELF32_ST_TYPE(symtbl->st_info) == STT_FUNC) { // filter func type
         func_list[func_count].name_idx = symtbl->st_name; 
-        printf("name_idx:%d\n", func_list[func_count].name_idx);
+        // printf("name_idx:%d\n", func_list[func_count].name_idx);
         func_list[func_count].start_addr    = symtbl->st_value; 
-        printf("start_addr:0x%x\n", func_list[func_count].start_addr);
+        // printf("start_addr:0x%x\n", func_list[func_count].start_addr);
         func_list[func_count].end_addr    = (symtbl->st_value + symtbl->st_size); 
-        printf("end_addr:0x%x\n", func_list[func_count].end_addr);
+        // printf("end_addr:0x%x\n", func_list[func_count].end_addr);
         func_count ++; 
         assert(func_count < 64);
       }
@@ -113,7 +112,7 @@ void load_elf(char * elf_file) {
     {
       name_offset = func_list[i].name_idx;
       strcpy((char *)func_list[i].name_str, (const char*)(str_seq + name_offset));
-      printf("%d:\t%s\n",i, func_list[i].name_str);
+    //   printf("%d:\t%s\n",i, func_list[i].name_str);
     }
   }
   // else { }
