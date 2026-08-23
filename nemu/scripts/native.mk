@@ -22,14 +22,12 @@ compile_git:
 	$(call git_commit, "compile NEMU")
 $(BINARY):: compile_git
 
-# nemuflags config
-NEMUFLAGS += -l $(shell dirname $(IMAGE).elf)/nemu-log.txt
+# ARGS config
+ARGS += -l $(shell dirname $(IMAGE).elf)/nemu-log.txt
 ifeq ($(CONFIG_FTRACE), y)
-  NEMUFLAGS += -e $(IMAGE).elf
+  ARGS += -e $(IMAGE).elf
   $(info ARGS=$(ARGS))
 endif
-
-ARGS = $(NEMUFLAGS)
 
 # Some convenient rules
 
