@@ -55,8 +55,10 @@ void load_elf(char * elf_file) {
       shdr = (Elf32_Shdr *)(section_header_tbl + i * e_shentsize);
       // printf("%d\n", i * e_shentsize);
       /* locate symbol tbl  */
-      printf("%d\n",shdr->sh_name);
+    //   printf("%d\n",shdr->sh_name);
       if(shdr->sh_type == SHT_SYMTAB) {
+
+      printf("sh_link:%d\n",shdr->sh_link);
         symtbl_offset = shdr->sh_offset;
         symtbl_size   = shdr->sh_size;
         printf("symbol_off:0x%x\n", symtbl_offset);
