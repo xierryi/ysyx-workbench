@@ -142,11 +142,11 @@ void ftrace_get_addr(uint32_t inst_addr, int rd, uint32_t imm) {
     if(in_range) {
         for (int i = 0; i < func_depth; i++) printf("  ");
         if(is_ret(rd, imm)) {
-            printf("ret  [%s]", func_list[idx].name_str);
+            printf("ret  [%s]\n", func_list[idx].name_str);
             func_depth --;
         }
         else {
-            printf("call [%s@%8x]", func_list[idx].name_str,
+            printf("call [%s@%8x]\n", func_list[idx].name_str,
             func_list[idx].start_addr);
             func_depth ++;
         }
