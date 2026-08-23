@@ -45,6 +45,7 @@ void load_elf(char * elf_file) {
     int symtbl_size = 0;
     int strtbl_offset = 0;
     int strtbl_size = 0;
+    int stridx = 0;
     fseek(fp, e_shoff, SEEK_SET);
     int ret = fread(section_header_tbl, e_shentsize * e_shnum, 1, fp);
     assert(ret == 1);
@@ -57,8 +58,7 @@ void load_elf(char * elf_file) {
       /* locate symbol tbl  */
     //   printf("%d\n",shdr->sh_name);
       if(shdr->sh_type == SHT_SYMTAB) {
-
-      printf("sh_link:%d\n",shdr->sh_link);
+        stridx = shdr->sh_link;
         symtbl_offset = shdr->sh_offset;
         symtbl_size   = shdr->sh_size;
         printf("symbol_off:0x%x\n", symtbl_offset);
@@ -67,7 +67,7 @@ void load_elf(char * elf_file) {
 
       /* locate string tbl */
       // else if(shdr->sh_type == SHT_STRTAB && shdr->sh_name == e_shstrndx) {
-      else if(shdr->sh_name == e_shstrndx) {
+      else if(stridx == i) {
         strtbl_offset = shdr->sh_offset;
         strtbl_size   = shdr->sh_size;
         printf("strtbl_offset:0x%x\n", strtbl_offset);
