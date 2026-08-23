@@ -124,11 +124,15 @@ static bool is_in_range(uint32_t func_addr, int i) {
     return (func_addr >= func_list[i].start_addr && func_addr < func_list[i].end_addr);
 }
 
-static bool is_ret(int idx, int rs1, int rd, uint32_t imm) {
+static bool is_ret(int rs1, int rd, uint32_t imm) {
     return (rs1 == 1 && rd == 0 && imm == 0);
 }
 
-void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rs1, int rd, uint32_t imm) {
+static bool is_j(int rd, bool is_jalr) {
+    return (rd == 0 && is_jalr == false);
+}
+
+void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rs1, int rd, uint32_t imm, bool is_jalr) { 
     int idx = 0;
     bool in_range = false;
     static int func_depth = 0;
@@ -143,13 +147,13 @@ void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rs1, int rd, ui
     }
     printf("0x%8x: ", inst_addr);
     if(in_range) {
-        if(is_ret(idx, rs1, rd, imm)) {
+        if(is_ret(rs1, rd, imm)) {
             for (int i = 1; i < func_depth; i++) printf("  ");
             printf("ret  [%s]\n", func_list[idx].name_str);
             ret_nr ++;
             func_depth --;
         }
-        else {
+        else if(!is_j(rd, is_jalr)){
             for (int i = 0; i < func_depth; i++) printf("  ");
             printf("call [%s@%8x]\n", func_list[idx].name_str,
             func_list[idx].start_addr);
