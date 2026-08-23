@@ -29,8 +29,10 @@ override ARGS += $(ARGS_DIFF)
 
 # FTRACE
 $(info CONFIG_FTRACE = $(CONFIG_FTRACE))
-ifdef CONFIG_FTRACE
-ARGS += -e $(IMAGE).elf
+ifeq ($(CONFIG_FTRACE), y)
+  MAKECMDGOALS  = image
+  ARGS += -e $(IMAGE).elf
+  .DEFAULT_GOAL = image
 endif
 
 # Command to execute NEMU
