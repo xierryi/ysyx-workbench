@@ -51,8 +51,8 @@ static int difftest_port = 1234;
 
 typedef struct{
   uint32_t name_idx;
-  uint32_t laddr;
-  uint32_t haddr;
+  uint32_t start_addr;
+  uint32_t end_addr;
   uint8_t name_str[20];
 } elf_func;
 
@@ -160,10 +160,10 @@ static void load_elf() {
       if(ELF32_ST_TYPE(symtbl->st_info) == STT_FUNC) { // filter func type
         func_list[func_count].name_idx = symtbl->st_name; 
         printf("name_idx:%d\n", func_list[func_count].name_idx);
-        func_list[func_count].laddr    = symtbl->st_value; 
-        printf("laddr:0x%x\n", func_list[func_count].laddr);
-        func_list[func_count].haddr    = (symtbl->st_value + symtbl->st_size); 
-        printf("haddr:0x%x\n", func_list[func_count].haddr);
+        func_list[func_count].start_addr    = symtbl->st_value; 
+        printf("start_addr:0x%x\n", func_list[func_count].start_addr);
+        func_list[func_count].end_addr    = (symtbl->st_value + symtbl->st_size); 
+        printf("end_addr:0x%x\n", func_list[func_count].end_addr);
         func_count ++; 
         assert(func_count < 64);
       }
