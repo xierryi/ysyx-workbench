@@ -128,11 +128,11 @@ static bool is_ret(int rs1, int rd, uint32_t imm) {
     return (rs1 == 1 && rd == 0 && imm == 0);
 }
 
-static bool is_j(int rd, bool is_jal) {
+static bool is_j(int rd) {
     return (rd == 0);
 }
 
-void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rs1, int rd, uint32_t imm, bool is_jal) { 
+void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rs1, int rd, uint32_t imm) { 
     int idx = 0;
     bool in_range = false;
     static int func_depth = 0;
@@ -153,7 +153,7 @@ void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rs1, int rd, ui
             ret_nr ++;
             func_depth --;
         }
-        else if(!is_j(rd, is_jal)){
+        else if(!is_j(rd)){
             for (int i = 0; i < func_depth; i++) printf("  ");
             printf("call [%s@%8x]\n", func_list[idx].name_str,
             func_list[idx].start_addr);
