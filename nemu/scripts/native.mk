@@ -22,17 +22,19 @@ compile_git:
 	$(call git_commit, "compile NEMU")
 $(BINARY):: compile_git
 
+# nemuflags config
+NEMUFLAGS += -l $(shell dirname $(IMAGE).elf)/nemu-log.txt
+ifeq ($(CONFIG_FTRACE), y)
+  NEMUFLAGS += -e $(IMAGE).elf
+  $(info ARGS=$(ARGS))
+endif
+
+ARGS = "$(NEMUFLAGS)"
+
 # Some convenient rules
 
 override ARGS ?= --log=$(BUILD_DIR)/nemu-log.txt
 override ARGS += $(ARGS_DIFF)
-
-# FTRACE
-$(info CONFIG_FTRACE = $(CONFIG_FTRACE))
-ifeq ($(CONFIG_FTRACE), y)
-  ARGS += "-e $(IMAGE).elf"
-  $(info ARGS=$(ARGS))
-endif
 
 # Command to execute NEMU
 IMG = $(IMAGE).bin
@@ -46,7 +48,7 @@ run: run-env
 
 gdb: run-env
 	$(call git_commit, "gdb NEMU")
-	gdb -s $(BINARY) --args $(NEMU_EXEC)
+	gdb -s $(BINARY) --args -b $(NEMU_EXEC)
 
 clean-tools = $(dir $(shell find ./tools -maxdepth 2 -mindepth 2 -name "Makefile"))
 $(clean-tools):
