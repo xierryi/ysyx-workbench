@@ -26,7 +26,6 @@ $(BINARY):: compile_git
 ARGS += -l $(shell dirname $(IMAGE).elf)/nemu-log.txt
 ifeq ($(CONFIG_FTRACE), y)
   ARGS += -e $(IMAGE).elf
-  $(info ARGS=$(ARGS))
 endif
 
 # Some convenient rules
