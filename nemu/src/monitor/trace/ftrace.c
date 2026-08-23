@@ -156,7 +156,7 @@ void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rs1, int rd, ui
             call_nr ++;
             func_depth ++;
         }
-        printf("call_nr: %d, ret_nr: %d\n",call_nr, ret_nr);
+        // printf("call_nr: %d, ret_nr: %d\n",call_nr, ret_nr);
     }
     else printf("???");
 }
