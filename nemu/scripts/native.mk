@@ -29,7 +29,7 @@ override ARGS += $(ARGS_DIFF)
 
 # FTRACE
 $(info CONFIG_FTRACE = $(CONFIG_FTRACE))
-ifeq ($(CONFIG_FTRACE), y)
+ifdef CONFIG_FTRACE
 	ARGS += -e $(IMAGE).elf
 endif
 
