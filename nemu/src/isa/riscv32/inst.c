@@ -52,9 +52,9 @@ static void decode_operand(Decode *s, char* name, int *rd, word_t *src1, word_t 
     case TYPE_N: break;
     default: panic("unsupported type = %d", type);
   }
-  // if(strcmp(name, "jalr") || strcmp(name, "jal")) {
-  //   ftrace_get_addr(s->pc, s->dnpc, rs1, *rd, *imm);
-  // }
+  if(strcmp(name, "jalr") || strcmp(name, "jal")) {
+    ftrace_get_addr(s->pc, s->dnpc, rs1, *rd, *imm);
+  }
 }
 
 static int decode_exec(Decode *s) {
