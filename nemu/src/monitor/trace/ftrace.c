@@ -143,6 +143,7 @@ void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rd, uint32_t im
     }
     printf("0x%8x: ", inst_addr);
     if(in_range) {
+        printf("%d\n",func_list[idx].is_called);
         if(is_ret(idx, rd, imm)) {
             for (int i = 1; i < func_depth; i++) printf("  ");
             printf("ret  [%s]\n", func_list[idx].name_str);
