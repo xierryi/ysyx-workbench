@@ -29,7 +29,7 @@ ifeq ($(CONFIG_FTRACE), y)
   $(info ARGS=$(ARGS))
 endif
 
-ARGS = "$(NEMUFLAGS)"
+ARGS = $(NEMUFLAGS)
 
 # Some convenient rules
 
