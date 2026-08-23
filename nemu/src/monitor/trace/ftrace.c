@@ -115,6 +115,8 @@ void load_elf(char * elf_file) {
       strcpy((char *)func_list[i].name_str, (const char*)(str_seq + name_offset));
       printf("%d:\t%s\n",i, func_list[i].name_str);
     }
+    /* init is_called */
+    for (int i = 0; i < func_count; i++) func_list[i].is_called = false;
   }
   // else { }
   fclose(fp);
@@ -132,7 +134,6 @@ void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rd, uint32_t im
     int idx = 0;
     bool in_range = false;
     static int func_depth = 0;
-    for (int i = 0; i < func_count; i++) func_list[idx].is_called = false;
     for (int i = 0; i < func_count; i++)
     {
         if(is_in_range(func_addr, i)) {
