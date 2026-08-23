@@ -52,10 +52,6 @@ static void decode_operand(Decode *s, int *rd, word_t *src1, word_t *src2, word_
     case TYPE_N: break;
     default: panic("unsupported type = %d", type);
   }
-
-  bool is_jump = (BITS(i, 6, 0) == 0x67 && BITS(i, 14, 12) == 0) || // jalr
-                 (BITS(i, 6, 0) == 0x6F); // jal
-  if(is_jump) ftrace_get_addr(s->pc, s->dnpc, rs1, *rd, *imm);
 }
 
 static int decode_exec(Decode *s) {
