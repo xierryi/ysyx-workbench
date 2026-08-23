@@ -30,8 +30,7 @@ override ARGS += $(ARGS_DIFF)
 # FTRACE
 $(info CONFIG_FTRACE = $(CONFIG_FTRACE))
 ifdef CONFIG_FTRACE
-$(info "abd")
-	ARGS += -e $(IMAGE).elf
+ARGS += -e $(IMAGE).elf
 endif
 
 # Command to execute NEMU
