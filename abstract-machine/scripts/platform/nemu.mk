@@ -13,7 +13,7 @@ LDSCRIPTS += $(AM_HOME)/scripts/linker.ld
 LDFLAGS   += --defsym=_pmem_start=0x80000000 --defsym=_entry_offset=0x0
 LDFLAGS   += --gc-sections -e _start
 NEMUFLAGS += -l $(shell dirname $(IMAGE).elf)/nemu-log.txt
-$(info $(CONFIG_FTRACE))
+$(info CONFIG_FTRACE = $(CONFIG_FTRACE))
 NEMUFLAGS += -e $(IMAGE).elf
 NEMUFLAGS_GDB = $(NEMUFLAGS)
 NEMUFLAGS_RUN = $(NEMUFLAGS) --batch
