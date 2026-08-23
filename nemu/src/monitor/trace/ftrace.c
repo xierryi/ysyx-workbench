@@ -115,6 +115,8 @@ void load_elf(char * elf_file) {
       strcpy((char *)func_list[i].name_str, (const char*)(str_seq + name_offset));
       printf("%d:\t%s\n",i, func_list[i].name_str);
     }
+    /* init */
+    for (int i = 0; i < func_count; i++) func_list[i].is_called = false;
   }
   // else { }
   fclose(fp);
@@ -125,7 +127,7 @@ static bool is_in_range(uint32_t func_addr, int i) {
 }
 
 static bool is_ret(int idx, int rd, uint32_t imm) {
-    return (rd == 0 && imm == 0);
+    return (func_list[idx].is_called == true && rd == 0 && imm == 0);
 }
 
 void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rd, uint32_t imm) {
@@ -142,16 +144,18 @@ void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rd, uint32_t im
     }
     printf("0x%8x: ", inst_addr);
     if(in_range) {
-        // printf("%d:%d\n",idx,func_list[idx].is_called);
+        printf("%d:%d\n",idx,func_list[idx].is_called);
         if(is_ret(idx, rd, imm)) {
             for (int i = 1; i < func_depth; i++) printf("  ");
             printf("ret  [%s]\n", func_list[idx].name_str);
+            func_list[idx].is_called = false;
             func_depth --;
         }
         else {
             for (int i = 0; i < func_depth; i++) printf("  ");
             printf("call [%s@%8x]\n", func_list[idx].name_str,
             func_list[idx].start_addr);
+            func_list[idx].is_called = true;
             func_depth ++;
         }
     }
