@@ -128,8 +128,8 @@ static bool is_ret(int rd, uint32_t imm) {
 
 void ftrace_get_addr(uint32_t inst_addr, int rd, uint32_t imm) {
     int idx = 0;
-    int func_depth = 0;
     bool in_range = false;
+    static int func_depth = 0;
     for (int i = 0; i < func_count; i++)
     {
         if(is_in_range(inst_addr, i)) {
