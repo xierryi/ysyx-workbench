@@ -1,5 +1,6 @@
 #include <isa.h>
 #include <stdio.h>
+#include <string.h>
 #include <assert.h>
 #include <ftrace.h>
 #include <elf.h>
@@ -105,16 +106,10 @@ void load_elf(char * elf_file) {
     assert(ret == 1);
     
     int name_offset = 0;
-    uint8_t *dst_p, *src_p = NULL;
     for (int i = 0; i < func_count; i++)
     {
       name_offset = func_list[i].name_idx;
-      dst_p = func_list[i].name_str;
-      for (src_p = str_seq + name_offset; *src_p; src_p ++)
-      {
-        *dst_p = *src_p;
-        dst_p ++;
-      }
+      strcpy(func_list[i].name_str, (const char*)(str_seq + name_offset));
       printf("%d:\t%s\n",i, func_list[i].name_str);
     }
   }
