@@ -30,7 +30,7 @@ override ARGS += $(ARGS_DIFF)
 # FTRACE
 $(info CONFIG_FTRACE = $(CONFIG_FTRACE))
 ifeq ($(CONFIG_FTRACE), y)
-  ARGS += -e $(IMAGE).elf
+  ARGS += "-e $(IMAGE).elf"
   $(info ARGS=$(ARGS))
 endif
 
