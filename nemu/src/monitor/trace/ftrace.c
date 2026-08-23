@@ -109,7 +109,7 @@ void load_elf(char * elf_file) {
     for (int i = 0; i < func_count; i++)
     {
       name_offset = func_list[i].name_idx;
-      strcpy(func_list[i].name_str, (const char*)(str_seq + name_offset));
+      strcpy((char *)func_list[i].name_str, (const char*)(str_seq + name_offset));
       printf("%d:\t%s\n",i, func_list[i].name_str);
     }
   }
