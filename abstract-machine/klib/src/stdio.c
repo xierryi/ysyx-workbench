@@ -5,6 +5,10 @@
 
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
 
+int my_abs(int input) {
+  return (input >= 0) ? input : -input;
+}
+
 static int fmt2str(char *str, const char *fmt, va_list ap) { 
   int str_len = 0;
   long long d = 0; // TO FIXME: long long 
@@ -56,14 +60,13 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                 fmt += placeholder_len + 1;
                 if(d < 0) {
                   *str++ = '-'; 
-                  d = -d;
                   str_len ++;
                 }
                 char buf_d[32] = {};
                 int i = 0;
                 do {
-                  buf_d[i] = d % 10 + 48;
-                  d /= 10;
+                  buf_d[i] = my_abs(d % 10) + 48;
+                  d = my_abs(d / 10);
                   i ++;
                 } while(d);
                 if(i < fmt_len) {
