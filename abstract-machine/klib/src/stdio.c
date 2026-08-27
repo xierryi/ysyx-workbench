@@ -81,7 +81,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                 x = va_arg(ap, int);
                 fmt += placeholder_len + 1;
                 if(x < 0) {
-                  x = 0xffffffff -x + 1;
+                  x = 0xffffffff -x ;
                 }
                 char buf_x[32] = {};  
                 i = 0;
