@@ -7,7 +7,7 @@
 
 static int fmt2str(char *str, const char *fmt, va_list ap) { 
   int str_len = 0;
-  int d = 0;
+  long int d = 0;
   int x = 0x0;
   char c;
   char *s;
