@@ -54,18 +54,20 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
               case 'd':
                 d = va_arg(ap, int);
                 fmt += placeholder_len + 1;
+                unsigned int d_u = 0;
                 if(d < 0) {
                   *str++ = '-'; 
-                  d = (unsigned int)d;
+                  d_u = (unsigned int)d;
                   str_len ++;
                 }
+                else d_u = d;
                 char buf_d[32] = {};
                 int i = 0;
                 do {
-                  buf_d[i] = d % 10 + 48;
-                  d /= 10;
+                  buf_d[i] = d_u % 10 + 48;
+                  d_u /= 10;
                   i ++;
-                } while(d);
+                } while(d_u);
                 if(i < fmt_len) {
                   for(; i < fmt_len; i ++){
                     buf_d[i] = place_type;
@@ -80,9 +82,6 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
               case 'x':
                 x = va_arg(ap, int);
                 fmt += placeholder_len + 1;
-                // if(x < 0) {
-                //   x = 0xffffffff -(x + 1);
-                // }
                 x = (unsigned int)x;
                 char buf_x[32] = {};  
                 i = 0;
