@@ -5,7 +5,7 @@
 
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
 
-int my_abs(int input) {
+static int my_abs(int input) {
   return (input >= 0) ? input : -input;
 }
 
