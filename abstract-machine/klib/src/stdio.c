@@ -56,7 +56,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                 fmt += placeholder_len + 1;
                 if(d < 0) {
                   *str++ = '-'; 
-                  // d = -d;
+                  d = -d;
                   str_len ++;
                 }
                 char buf_d[32] = {};
