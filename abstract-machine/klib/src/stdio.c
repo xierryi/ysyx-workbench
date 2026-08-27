@@ -8,7 +8,7 @@
 static int fmt2str(char *str, const char *fmt, va_list ap) { 
   int str_len = 0;
   long long d = 0; // TO FIXME: long long 
-  int x = 0x0;
+  long long x = 0x0;
   char c;
   char *s;
   #define LENGTH_TYPE 4
