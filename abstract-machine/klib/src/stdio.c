@@ -38,7 +38,10 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
               // collect the length of placeholder format 
               // support %02d
               // BUGFIX: illegal input figure
-              if(placeholder_len > 1) {fmt_len = *(placeholder_r - 1) - '0';}
+              if(placeholder_len > 1) {
+                const char *p_len = placeholder_r - 1;
+                fmt_len = *p_len - '0';
+              }
               if(placeholder_len > 2) {place_type = *(placeholder_r - 2);}
               switch (placeholder_type)
               {
@@ -58,27 +61,49 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
               case 'd':
                 d = va_arg(ap, int);
                 fmt += placeholder_len + 1;
-                if(d < 0) {
-                  *str++ = '-'; 
-                  str_len ++;
-                }
+                int is_neg = 0;
+                if(d < 0) is_neg = 1;
+
+                /* inverted seq */
                 char buf_d[32] = {};
                 int i = 0;
+
+                /* int2srt */
                 do {
                   buf_d[i] = my_abs(d % 10) + 48;
                   d = my_abs(d / 10);
                   i ++;
                 } while(d);
+
+                /* neg sign with ' '*/
+                if(is_neg && place_type == ' '){
+                  buf_d[i] = '-'; 
+                  is_neg = 0;
+                  i ++;
+                }
+
+                /* placeholder */
                 if(i < fmt_len) {
                   for(; i < fmt_len; i ++){
                     buf_d[i] = place_type;
                   }
                 }
+
+                /* neg sign without ' '*/
+                if(is_neg && place_type != ' '){
+                  if(buf_d[i - 1] == place_type) i --;
+                  buf_d[i] = '-'; 
+                  is_neg = 0;
+                  i ++;
+                }
+
+                /* buf2str */
                 for (; i > 0; i--)
                 {
                   *str++ = buf_d[i - 1];
                   str_len ++;
                 }
+                
                 break;
               case 'x':
                 x = va_arg(ap, int);
