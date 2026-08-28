@@ -36,13 +36,19 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
               int fmt_len = 0;
               char place_type = ' ';
               // collect the length of placeholder format 
-              // support %02d
+              // support %02d %2d
               // BUGFIX: illegal input figure
-              if(placeholder_len > 1) {
-                const char *p_len = placeholder_r - 1;
-                fmt_len = *p_len - '0';
+              if(placeholder_len == 2) {fmt_len = *(placeholder_r - 1) - '0';}
+              if(placeholder_len > 2) {
+                const char *p_len = placeholder_l; 
+                while(p_len != placeholder_r) {
+                  if(*placeholder_l == '0' && p_len == placeholder_l)
+                    place_type = '0';
+                  else if(*p_len <= '9' && *p_len >= '0')
+                    fmt_len = fmt_len * 10 + (int)(*p_len - '0');
+                  p_len ++;
+                }
               }
-              if(placeholder_len > 2) {place_type = *(placeholder_r - 2);}
               switch (placeholder_type)
               {
               case 'c':
