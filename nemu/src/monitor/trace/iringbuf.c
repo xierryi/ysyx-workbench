@@ -54,12 +54,12 @@ int IringBuf_write(Decode *data, int length) {
 void IringBuf_output() {
     Decode s[IRING_LENGTH];
     int ret = IringBuf_read(s, IRING_LENGTH);
-    printf("0x%08x\n", s[0].isa.inst);
     assert(ret > 0);
     char buf[128];
     char *p = buf;
 
     int ilen = s[iringbuf->start].snpc - s[iringbuf->start].pc;
+    printf("ilen: %d\n",ilen);
     int ilen_max = MUXDEF(CONFIG_ISA_x86, 8, 4);
     int space_len = ilen_max - ilen;
 
@@ -81,7 +81,6 @@ void IringBuf_output() {
         }
         memset(p, ' ', space_len);
         p += space_len;
-        printf("1111111111\n");
         disassemble(p, buf + sizeof(buf) - p,
             MUXDEF(CONFIG_ISA_x86, s[i].snpc, s[i].pc), (uint8_t *)&s[i].isa.inst, ilen);
         printf("%s\n",buf);
