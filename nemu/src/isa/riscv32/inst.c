@@ -139,7 +139,7 @@ int isa_exec_once(Decode *s) {
   s->isa.inst = inst_fetch(&s->snpc, 4);
 // #ifdef CONFIG_IRINGBUF
   IringBuf_write(s, 1);
-  printf("2222222222222\n");
+  printf("%d\n",s->isa.inst);
 // #endif
   return decode_exec(s);
 }
