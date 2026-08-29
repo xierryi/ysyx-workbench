@@ -124,7 +124,6 @@ void cpu_exec(uint64_t n) {
     IringBuf_output();
     free_IringBuf();
   }
-  printf("111111111111111111\n");
   switch (nemu_state.state) {
     case NEMU_RUNNING: nemu_state.state = NEMU_STOP; break;
 

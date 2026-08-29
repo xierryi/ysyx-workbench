@@ -3,7 +3,7 @@
 #include <iringbuf.h>
 #include <cpu/cpu.h>
 
-// void disassemble(char *str, int size, uint64_t pc, uint8_t *code, int nbyte);
+void disassemble(char *str, int size, uint64_t pc, uint8_t *code, int nbyte);
 
 RingBuffer *iringbuf = NULL;
 
@@ -80,8 +80,9 @@ void IringBuf_output() {
         }
         memset(p, ' ', space_len);
         p += space_len;
-        // disassemble(p, buf + sizeof(buf) - p,
-        //     MUXDEF(CONFIG_ISA_x86, s[i].snpc, s[i].pc), (uint8_t *)&s[i].isa.inst, ilen);
+        printf("1");
+        disassemble(p, buf + sizeof(buf) - p,
+            MUXDEF(CONFIG_ISA_x86, s[i].snpc, s[i].pc), (uint8_t *)&s[i].isa.inst, ilen);
         printf("%s\n",buf);
         memset(buf, 0, sizeof(buf));
         p = buf;
