@@ -31,6 +31,7 @@ bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
               true : false;
   if(ret_logic == false) {
     printf("[DiffTest] Errors at " FMT_WORD "\n", pc);
+    printf("0x%x, 0x%x\n", ref_r->pc, pc);
   }
   return ret_logic;
 }
