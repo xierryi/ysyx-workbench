@@ -54,6 +54,7 @@ int IringBuf_write(Decode *data, int length) {
 void IringBuf_output() {
     Decode s[IRING_LENGTH];
     int ret = IringBuf_read(s, IRING_LENGTH);
+    printf("0x%08x\n", s[0].isa.inst);
     assert(ret > 0);
     char buf[128];
     char *p = buf;
@@ -105,8 +106,6 @@ int IringBuf_read(Decode *target, int amount) {
     for (int i = 0; i < read_count; i++)
     {
         target[i] = iringbuf->buffer[iringbuf->start];
-
-        printf("0x%08x\n",target[i].isa.inst);
         iringbuf->start = (iringbuf->start + 1) % iringbuf->length;
     }
     return read_count;
