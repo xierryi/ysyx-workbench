@@ -20,13 +20,16 @@
 #define NR_GPR MUXDEF(CONFIG_RVE, 16, 32) 
 
 bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
+  bool ret_logic = true;
   for(int i = 0; i < NR_GPR; i ++) {
     if(gpr(i) != ref_r->gpr[check_reg_idx(i)]) {
-      printf("[DiffTest] errors at " FMT_WORD"\n" ,pc);
-      return false;
+      ret_logic = false;
+      break;
     }
   }
-  return (ref_r->pc == pc) ? true : false ;
+  ret_logic = (ref_r->pc == pc && ret_logic == true) ?
+              true : false;
+  return ret_logic;
 }
 
 void isa_difftest_attach() {
