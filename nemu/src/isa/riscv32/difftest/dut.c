@@ -23,6 +23,7 @@ bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
   for(int i = 0; i < NR_GPR; i ++) {
     if(gpr(i) != ref_r->gpr[check_reg_idx(i)]) {
 
+      printf("111111111111111");
       return false;
     }
   }
