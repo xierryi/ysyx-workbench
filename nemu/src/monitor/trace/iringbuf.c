@@ -1,4 +1,4 @@
-#include <assert.h>
+// #include <assert.h>
 #include <stdlib.h>
 #include <iringbuf.h>
 #include <cpu/cpu.h>
