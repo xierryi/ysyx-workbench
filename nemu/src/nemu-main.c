@@ -55,7 +55,6 @@ int main(int argc, char *argv[]) {
   /* Initialize the monitor. */
 #ifdef CONFIG_TARGET_AM
   am_init_monitor();
-  printf("11111\n");
 #else
   init_monitor(argc, argv);
 #endif
