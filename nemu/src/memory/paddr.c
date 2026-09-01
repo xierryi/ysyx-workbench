@@ -77,6 +77,7 @@ static void mtrace_log(paddr_t addr, word_t data, int len, int mode){
 
 void init_mem() {
 #if   defined(CONFIG_PMEM_MALLOC)
+printf("111\n");
   pmem = malloc(CONFIG_MSIZE);
   assert(pmem);
 #endif
