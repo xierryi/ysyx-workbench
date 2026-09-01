@@ -38,7 +38,6 @@ void *malloc(size_t size) {
     return NULL;
   }
   else {
-    printf("1111111111111111\n");
     static bool is_first_call = true;
     static char *hbrk = NULL; 
     if(is_first_call) { 
@@ -49,6 +48,7 @@ void *malloc(size_t size) {
     size = (size_t)ROUNDUP(size, 4);
     char *old = hbrk;
     hbrk += size;
+    printf("1111111111111111\n");
     assert((uintptr_t)heap.start <= (uintptr_t)hbrk && (uintptr_t)hbrk < (uintptr_t)heap.end);
     for (uintptr_t *p = (uintptr_t *)old; p != (uintptr_t *)hbrk; p ++) {
       *p = 0;
