@@ -49,11 +49,10 @@ void *malloc(size_t size) {
     char *old = hbrk;
     hbrk += size;
     assert((uintptr_t)heap.start <= (uintptr_t)hbrk && (uintptr_t)hbrk < (uintptr_t)heap.end);
-    printf("hbrk:%x\n",hbrk);
+    printf("start: %x, size: %d, hbrk: %x\n",heap.start, size,hbrk);
     for (uintptr_t *p = (uintptr_t *)old; p != (uintptr_t *)hbrk; p ++) {
       *p = 0;
     }
-    printf("1111111111111111\n");
     return old;
   }
 #endif
