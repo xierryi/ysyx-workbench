@@ -157,8 +157,8 @@ void am_init_monitor() {
   init_rand();
   init_mem();
   init_isa();
-  load_img();
   printf("11111111111\n");
+  load_img();
   IFDEF(CONFIG_DEVICE, init_device());
   welcome();
 
