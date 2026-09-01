@@ -55,7 +55,6 @@ void *malloc(size_t size) {
     return old;
   }
 #endif
-  printf("1111111111111111\n");
   return NULL;
 }
 
