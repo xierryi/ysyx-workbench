@@ -96,6 +96,5 @@ void map_write(paddr_t addr, int len, word_t data, IOMap *map) {
         printf("0x%08x: %d 0x%x\t[dtrace: write %d byte to '%s']\n", 
           addr, data, data, len, map->name);
     } 
-
   #endif
 }
