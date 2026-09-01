@@ -155,8 +155,8 @@ static long load_img() {
 
 void am_init_monitor() {
   init_rand();
-  printf("11111111111\n");
   init_mem();
+  printf("11111111111\n");
   init_isa();
   load_img();
   IFDEF(CONFIG_DEVICE, init_device());
