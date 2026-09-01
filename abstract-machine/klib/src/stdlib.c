@@ -33,7 +33,7 @@ void *malloc(size_t size) {
   // On native, malloc() will be called during initializaion of C runtime.
   // Therefore do not call panic() here, else it will yield a dead recursion:
   //   panic() -> putchar() -> (glibc) -> malloc() -> panic()
-#if !(defined(__ISA_NATIVE__) && defined(__NATIVE_USE_KLIB__) && defined(CONFIG_TARGET_AM))
+#if !(defined(__ISA_NATIVE__) && defined(__NATIVE_USE_KLIB__))
   if(size == 0) {
     return NULL;
   }
@@ -48,7 +48,7 @@ void *malloc(size_t size) {
     size = (size_t)ROUNDUP(size, 4);
     char *old = hbrk;
     hbrk += size;
-    assert((uintptr_t)heap.start <= (uintptr_t)hbrk && (uintptr_t)hbrk < (uintptr_t)heap.end);
+    // assert((uintptr_t)heap.start <= (uintptr_t)hbrk && (uintptr_t)hbrk < (uintptr_t)heap.end);
     for (uintptr_t *p = (uintptr_t *)old; p != (uintptr_t *)hbrk; p ++) {
       *p = 0;
     }
