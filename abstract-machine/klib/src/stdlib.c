@@ -54,8 +54,10 @@ void *malloc(size_t size) {
       *p = 0;
     }
     return old;
+    printf("1\n");
   }
 #endif
+printf("2\n");
   return NULL;
 }
 
