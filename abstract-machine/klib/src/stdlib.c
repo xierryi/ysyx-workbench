@@ -30,7 +30,6 @@ int atoi(const char* nptr) {
 }
 
 void *malloc(size_t size) {
-  printf("1111111111111\n");
   // On native, malloc() will be called during initializaion of C runtime.
   // Therefore do not call panic() here, else it will yield a dead recursion:
   //   panic() -> putchar() -> (glibc) -> malloc() -> panic()
