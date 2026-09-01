@@ -56,7 +56,6 @@ int main(int argc, char *argv[]) {
 #ifdef CONFIG_TARGET_AM
   am_init_monitor();
 #else
-printf("11111111111111111111111111\n");
   init_monitor(argc, argv);
 #endif
 
