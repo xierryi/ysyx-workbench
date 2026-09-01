@@ -78,9 +78,9 @@ static void mtrace_log(paddr_t addr, word_t data, int len, int mode){
 void init_mem() {
 #if   defined(CONFIG_PMEM_MALLOC)
   pmem = malloc(CONFIG_MSIZE);
+  printf("1111111111111\n");
   assert(pmem);
 #endif
-  printf("1111111111111\n");
   IFDEF(CONFIG_MEM_RANDOM, memset(pmem, rand(), CONFIG_MSIZE));
   Log("physical memory area [" FMT_PADDR ", " FMT_PADDR "]", PMEM_LEFT, PMEM_RIGHT);
 }
