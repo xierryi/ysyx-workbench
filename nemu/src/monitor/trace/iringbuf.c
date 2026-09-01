@@ -11,15 +11,21 @@ RingBuffer *iringbuf = NULL;
 RingBuffer *IringBuf_create();
 void IringBuf_destroy(RingBuffer *buffer);
 int IringBuf_read(Decode *target, int amount);
+#endif
 
 void init_IringBuf() {
+    #ifdef CONFIG_IRINGBUF
     iringbuf = IringBuf_create();
+    #endif
 }
 
 void free_IringBuf() {
+    #ifdef CONFIG_IRINGBUF
     IringBuf_destroy(iringbuf);
+    #endif
 }
 
+#ifdef CONFIG_IRINGBUF
 RingBuffer *IringBuf_create() {
     RingBuffer *buffer = calloc(1, sizeof(RingBuffer));
     buffer->length = IRING_LENGTH;
@@ -35,8 +41,10 @@ void IringBuf_destroy(RingBuffer *buffer) {
         free(buffer);
     }
 }
+#endif
 
 int IringBuf_write(Decode *data, int length) {
+    #ifdef CONFIG_IRINGBUF
     assert(data != NULL);
     assert(iringbuf != NULL);
     assert(length > 0);
@@ -50,9 +58,12 @@ int IringBuf_write(Decode *data, int length) {
         }
     }
     return length;
+    #endif
+    return 0;
 }
 
 void IringBuf_output() {
+    #ifdef CONFIG_IRINGBUF
     Decode s[IRING_LENGTH];
     int ret = IringBuf_read(s, IRING_LENGTH);
     assert(ret > 0);
@@ -88,8 +99,10 @@ void IringBuf_output() {
         memset(buf, 0, sizeof(buf));
         p = buf;
     }
+    #endif
 }
 
+#ifdef CONFIG_IRINGBUF
 int IringBuf_read(Decode *target, int amount) {
     assert(iringbuf != NULL);
     assert(iringbuf->buffer != NULL);
