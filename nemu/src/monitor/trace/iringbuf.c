@@ -3,6 +3,7 @@
 #include <iringbuf.h>
 #include <cpu/cpu.h>
 
+#ifdef CONFIG_IRINGBUF
 void disassemble(char *str, int size, uint64_t pc, uint8_t *code, int nbyte);
 
 RingBuffer *iringbuf = NULL;
@@ -109,3 +110,5 @@ int IringBuf_read(Decode *target, int amount) {
     }
     return read_count;
 }
+
+#endif
