@@ -129,7 +129,9 @@ void init_monitor(int argc, char *argv[]) {
   long img_size = load_img();
 
   /* Load the elf file to parse the function information*/
-  IFDEF(CONFIG_FTRACE, load_elf(elf_file));
+  #ifdef CONFIG_FTRACE
+  load_elf(elf_file);
+  #endif
 
   /* Initialize differential testing. */
   init_difftest(diff_so_file, img_size, difftest_port);
@@ -139,6 +141,7 @@ void init_monitor(int argc, char *argv[]) {
 
   IFDEF(CONFIG_ITRACE, init_disasm());
 
+  // IFDEF(CONFIG_IRINGBUF, init_IringBuf());
   init_IringBuf();
 
   /* Display welcome message. */
