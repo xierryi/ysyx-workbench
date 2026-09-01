@@ -141,7 +141,6 @@ void init_monitor(int argc, char *argv[]) {
 
   IFDEF(CONFIG_ITRACE, init_disasm());
 
-  // IFDEF(CONFIG_IRINGBUF, init_IringBuf());
   init_IringBuf();
 
   /* Display welcome message. */
