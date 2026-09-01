@@ -38,6 +38,7 @@ void *malloc(size_t size) {
     return NULL;
   }
   else {
+    printf("1111111111111111\n");
     static bool is_first_call = true;
     static char *hbrk = NULL; 
     if(is_first_call) { 
