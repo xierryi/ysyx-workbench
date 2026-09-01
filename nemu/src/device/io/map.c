@@ -69,8 +69,14 @@ word_t map_read(paddr_t addr, int len, IOMap *map) {
   invoke_callback(map->callback, offset, len, false); // prepare data to read
   word_t ret = host_read(map->space + offset, len);
   #ifdef CONFIG_DTRACE
-    if (map && map->name) Log("[dtrace] Read '%s' at [0x%08x, 0x%08x]", 
-      map->name, addr, addr + len );
+    if (map && map->name) {
+      if(len > 1)
+        printf("0x%08x: %d 0x%x\t[dtrace: read %d bytes from '%s']", 
+          addr, ret, ret, len, map->name);
+      else 
+        printf("0x%08x: %d 0x%x\t[dtrace: read %d byte from '%s']", 
+          addr, ret, ret, len, map->name);
+    }
   #endif
   return ret;
 }
@@ -82,7 +88,14 @@ void map_write(paddr_t addr, int len, word_t data, IOMap *map) {
   host_write(map->space + offset, len, data);
   invoke_callback(map->callback, offset, len, true);
   #ifdef CONFIG_DTRACE
-    if (map && map->name && strcmp(map->name, "serial")) Log("[dtrace] Write '%s' at [0x%08x, 0x%08x]", 
-      map->name, addr, addr + len );
+    if (map && map->name && strcmp(map->name, "serial")) {
+      if(len > 1) 
+        printf("0x%08x: %d 0x%x\t[dtrace: write %d bytes to '%s']", 
+          addr, data, data, len, map->name);
+      else 
+        printf("0x%08x: %d 0x%x\t[dtrace: write %d byte to '%s']", 
+          addr, data, data, len, map->name);
+    } 
+
   #endif
 }
