@@ -53,7 +53,6 @@ void *malloc(size_t size) {
     for (uintptr_t *p = (uintptr_t *)old; p != (uintptr_t *)hbrk; p ++) {
       *p = 0;
     }
-    printf("232334\n");
     return old;
   }
 #endif
