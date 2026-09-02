@@ -119,7 +119,6 @@ void init_monitor(int argc, char *argv[]) {
   /* Initialize memory. */
   init_mem();
 
-  printf("4\n");
   /* Initialize devices. */
   IFDEF(CONFIG_DEVICE, init_device());
 
@@ -142,6 +141,7 @@ void init_monitor(int argc, char *argv[]) {
 
   IFDEF(CONFIG_IRINGBUF, init_IringBuf());
 
+  printf("4\n");
   /* Display welcome message. */
   welcome();
 }
