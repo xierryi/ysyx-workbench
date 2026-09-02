@@ -92,7 +92,7 @@ static void statistic() {
   IFNDEF(CONFIG_TARGET_AM, setlocale(LC_NUMERIC, ""));
   printf("211\n");
 #define NUMBERIC_FMT MUXDEF(CONFIG_TARGET_AM, "%", "%'") PRIu64
-  printf("311\n");
+  printf("%s\n",NUMBERIC_FMT);
   Log("host time spent = " NUMBERIC_FMT " us", g_timer);
   printf("411\n");
   Log("total guest instructions = " NUMBERIC_FMT, g_nr_guest_inst);
