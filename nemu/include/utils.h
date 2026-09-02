@@ -69,10 +69,8 @@ uint64_t get_time();
 
 #define _Log(...) \
   do { \
-    printf("2111111\n"); \
     printf(__VA_ARGS__); \
-    printf("1111111\n"); \
-    /*log_write(__VA_ARGS__); */\
+    log_write(__VA_ARGS__); \
   } while (0)
 
 

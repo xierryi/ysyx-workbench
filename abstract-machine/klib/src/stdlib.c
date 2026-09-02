@@ -54,7 +54,6 @@ void *malloc(size_t size) {
       *p = 0;
       if((int)p % 0x800000 == 0) printf("p:0x%08x\n",p);
     }
-    printf("11111111111111111111111\n");
     return old;
   }
 #endif
