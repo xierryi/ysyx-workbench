@@ -252,7 +252,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
 // }
 
 int printf(const char *fmt, ...) {
-  char out[256];
+  char out[1024];
   int str_len = 0;
   va_list ap;
 
