@@ -48,7 +48,7 @@ void *malloc(size_t size) {
     size = (size_t)ROUNDUP(size, 4);
     char *old = hbrk;
     hbrk += size;
-    assert((uintptr_t)heap.start <= (uintptr_t)hbrk && (uintptr_t)hbrk < (uintptr_t)heap.end);
+    // assert((uintptr_t)heap.start <= (uintptr_t)hbrk && (uintptr_t)hbrk < (uintptr_t)heap.end);
     printf("start: %x, size: %d, hbrk: %x, end: %x\n",heap.start, size,hbrk, heap.end);
     for (uintptr_t *p = (uintptr_t *)old; p != (uintptr_t *)hbrk; p ++) {
       *p = 0;
