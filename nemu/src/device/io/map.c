@@ -86,9 +86,8 @@ void map_write(paddr_t addr, int len, word_t data, IOMap *map) {
   paddr_t offset = addr - map->low;
   host_write(map->space + offset, len, data);
   invoke_callback(map->callback, offset, len, true);
-  // #ifdef CONFIG_DTRACE
-    // if (map && map->name && strcmp(map->name, "serial")) {
-    if (map && map->name){
+  #ifdef CONFIG_DTRACE
+    if (map && map->name && strcmp(map->name, "serial")) {
       if(len > 1) 
         printf("0x%08x: %d 0x%x\t[dtrace: write %d bytes to '%s']\n", 
           addr, data, data, len, map->name);
@@ -96,5 +95,5 @@ void map_write(paddr_t addr, int len, word_t data, IOMap *map) {
         printf("0x%08x: %d 0x%x\t[dtrace: write %d byte to '%s']\n", 
           addr, data, data, len, map->name);
     } 
-  // #endif
+  #endif
 }
