@@ -52,7 +52,7 @@ void *malloc(size_t size) {
     printf("start: %x, size: %d, hbrk: %x, end: %x\n",heap.start, size,hbrk, heap.end);
     for (uintptr_t *p = (uintptr_t *)old; p != (uintptr_t *)hbrk; p ++) {
       *p = 0;
-      if((int)p % 0x100000 == 0) printf("p:0x%08x\n",p);
+      // if((int)p % 0x100000 == 0) printf("p:0x%08x\n",p);
     }
     printf("11111111111111111111111\n");
     return old;
