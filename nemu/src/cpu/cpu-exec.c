@@ -88,11 +88,15 @@ static void execute(uint64_t n) {
 }
 
 static void statistic() {
-  printf("1111111111111111\n");
+  printf("111\n");
   IFNDEF(CONFIG_TARGET_AM, setlocale(LC_NUMERIC, ""));
+  printf("211\n");
 #define NUMBERIC_FMT MUXDEF(CONFIG_TARGET_AM, "%", "%'") PRIu64
+  printf("311\n");
   Log("host time spent = " NUMBERIC_FMT " us", g_timer);
+  printf("411\n");
   Log("total guest instructions = " NUMBERIC_FMT, g_nr_guest_inst);
+  printf("511\n");
   if (g_timer > 0) Log("simulation frequency = " NUMBERIC_FMT " inst/s", g_nr_guest_inst * 1000000 / g_timer);
   else Log("Finish running in less than 1 us and can not calculate the simulation frequency");
 }
