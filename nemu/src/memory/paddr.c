@@ -84,7 +84,7 @@ void init_mem() {
   IFDEF(CONFIG_MEM_RANDOM, memset(pmem, rand(), CONFIG_MSIZE));
   printf("2\n");
   Log("physical memory area [" FMT_PADDR ", " FMT_PADDR "]", PMEM_LEFT, PMEM_RIGHT);
-  // printf("4\n");
+  printf("4\n");
 }
 
 word_t paddr_read(paddr_t addr, int len) {
