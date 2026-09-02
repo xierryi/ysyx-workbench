@@ -119,6 +119,7 @@ void init_monitor(int argc, char *argv[]) {
   /* Initialize memory. */
   init_mem();
 
+  printf("4\n");
   /* Initialize devices. */
   IFDEF(CONFIG_DEVICE, init_device());
 
