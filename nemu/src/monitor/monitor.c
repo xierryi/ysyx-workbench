@@ -139,9 +139,9 @@ void init_monitor(int argc, char *argv[]) {
 
   IFDEF(CONFIG_ITRACE, init_disasm());
 
+  printf("4\n");
   IFDEF(CONFIG_IRINGBUF, init_IringBuf());
 
-  printf("4\n");
   /* Display welcome message. */
   welcome();
 }
