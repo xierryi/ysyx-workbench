@@ -88,6 +88,7 @@ static void execute(uint64_t n) {
 }
 
 static void statistic() {
+  printf("1111111111111111\n");
   IFNDEF(CONFIG_TARGET_AM, setlocale(LC_NUMERIC, ""));
 #define NUMBERIC_FMT MUXDEF(CONFIG_TARGET_AM, "%", "%'") PRIu64
   Log("host time spent = " NUMBERIC_FMT " us", g_timer);
@@ -136,5 +137,4 @@ void cpu_exec(uint64_t n) {
       // fall through
     case NEMU_QUIT: statistic();
   }
-  printf("11111\n");
 }
