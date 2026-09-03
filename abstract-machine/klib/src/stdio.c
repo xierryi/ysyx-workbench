@@ -203,7 +203,6 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                 break;
               case FMT_LD:
                 ld = va_arg(ap, long int);
-                printf("Get LD");
                 fmt += placeholder_len + long_count + 1;
                 is_neg = 0;
                 if(ld < 0) is_neg = 1;
