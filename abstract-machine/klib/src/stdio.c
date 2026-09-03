@@ -265,7 +265,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
               //   }
               //   break;
               case FMT_LLU:
-                llu = va_arg(ap, unsigned long );
+                llu = va_arg(ap, unsigned long long);
                 // printf("%d\n",(unsigned int)(llu >> 32));
                 // printf("%d\n",(unsigned int)(llu));
                 fmt += placeholder_len + long_count + 1;
