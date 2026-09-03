@@ -16,7 +16,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
   int str_len = 0;
   int d = 0; 
   long int ld = 0;
-  unsigned long long llu = 0;
+  unsigned long long int llu = 0;
   unsigned int x = 0x0;
   char c;
   char *s;
@@ -266,7 +266,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                 }
                 break;
               case FMT_LLU:
-                llu = va_arg(ap, unsigned long long);
+                llu = va_arg(ap, unsigned long long int);
                 printf("%d\n",(int)llu);
                 fmt += placeholder_len + long_count + 1;
                 // if(x < 0) {
