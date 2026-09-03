@@ -276,7 +276,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                 i = 0;
                 do {
                   buf_llu[i] = llu % 10 + 48;
-                  // printf("%c\n",buf_llu[i]);
+                  printf("%d\n",llu);
                   llu /= 10;
                   i ++;
                 } while(llu);
