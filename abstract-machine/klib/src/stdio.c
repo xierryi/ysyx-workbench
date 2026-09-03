@@ -266,7 +266,6 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                 }
                 break;
               case FMT_LLU:
-              printf("get LLU\n");
                 llu = va_arg(ap, unsigned long long);
                 fmt += placeholder_len + long_count + 1;
                 // if(x < 0) {
@@ -277,6 +276,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                 i = 0;
                 do {
                   buf_llu[i] = llu % 10 + 48;
+                  printf("%c\n",buf_llu[i]);
                   llu /= 10;
                   i ++;
                 } while(llu);
