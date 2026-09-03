@@ -275,8 +275,8 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                 memset(buf_llu , 0, 32);
                 i = 0;
                 do {
-                  buf_llu[i] = (char)(llu % 10ULL) + 48;
-                  llu /= 10;
+                  buf_llu[i] = llu % 10ULL + 48;
+                  llu /= 10ULL;
                   i ++;
                 } while(llu);
 
