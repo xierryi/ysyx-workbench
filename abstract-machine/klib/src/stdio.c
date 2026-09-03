@@ -280,6 +280,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                   i ++;
                 } while(llu);
 
+                printf("%d\n",fmt_len);
                 memset(align_place, 0, 32);
                 if(i < fmt_len) {
                   /* left align */
@@ -297,10 +298,8 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                 for (; i > 0; i--)
                 {
                   *str++ = buf_llu[i - 1];
-                  printf("%c",*str);
                   str_len ++;
                 }
-                printf("\n");
                 if(is_left_align) {
                   for(int j = 0; j < strlen(align_place); j ++) {
                     *str ++ = align_place[j];
