@@ -279,6 +279,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                   llu /= 10ULL;
                   i ++;
                 } while(llu);
+                printf("%d\n",i);
 
                 memset(align_place, 0, 32);
                 if(i < fmt_len) {
