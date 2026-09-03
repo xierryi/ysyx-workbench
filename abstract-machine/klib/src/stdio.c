@@ -51,7 +51,6 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                 }
                 else if(strncmp(place_type_l, "ld", 2) == 0){
                   placeholder_type = FMT_LD;
-                  printf("1\n");
                 }
               }
               placeholder_len = place_type_l - placeholder_l + 1;
