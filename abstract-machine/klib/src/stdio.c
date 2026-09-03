@@ -275,12 +275,11 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                 memset(buf_llu , 0, 32);
                 i = 0;
                 do {
-                  buf_llu[i] = llu % 10 + 48;
+                  buf_llu[i] = (char)(llu % 10ULL) + 48;
                   llu /= 10;
                   i ++;
                 } while(llu);
 
-                printf("%d\n",fmt_len);
                 memset(align_place, 0, 32);
                 if(i < fmt_len) {
                   /* left align */
