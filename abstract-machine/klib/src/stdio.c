@@ -48,11 +48,9 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
               }
               else {
                 if(strncmp(placeholder_r, "llu", 3) == 0){
-                  printf("get llu\n");
                   placeholder_type = FMT_LLU;
                 }
                 else if(strncmp(placeholder_r, "ld", 2) == 0){
-                  printf("get ld\n");
                   placeholder_type = FMT_LD;
                 }
               }
@@ -326,64 +324,6 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
   *str= '\0';
   return str_len;
 }
-// static int fmt2str(char *str, const char *fmt, va_list ap) { 
-
-//   int str_len = 0;
-//   int d;
-//   char *s;
-
-//   while (*fmt) { 
-//     switch (*fmt)
-//     {
-//     case '%'://"%" prefix match
-//       switch (*(fmt + 1))
-//       {
-//       case '\0':
-//         return str_len;
-//         break;
-//       case 's':
-//         s = va_arg(ap, char *);
-//         fmt += 2;
-//         while(*s){
-//           str_len ++;
-//           *str ++ = *s ++;
-//         }
-//         break;
-//       case 'd':
-//         d = va_arg(ap, int);
-//         fmt += 2;
-//         if(d < 0) {
-//           *str++ = '-'; 
-//           d = -d;
-//           str_len ++;
-//         }
-//         char buf[20] = {};
-//         int i = 0;
-//         do {
-//           buf[i] = d % 10 + 48;
-//           d /= 10;
-//           i ++;
-//         } while(d);
-//         for (; i > 0; i--)
-//         {
-//             *str++ = buf[i - 1];
-//         }
-//         break;
-//       default:
-//         str_len ++;
-//         *str++ = *fmt ++;
-//         break;
-//       }
-//       break;
-//     default:
-//       str_len ++;
-//       *str++ = *fmt ++;
-//       break;
-//     }
-//   }
-//   *str= '\0';
-//   return str_len;
-// }
 
 int printf(const char *fmt, ...) {
   char out[5120];
