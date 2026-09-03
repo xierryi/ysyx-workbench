@@ -276,7 +276,6 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                 i = 0;
                 do {
                   buf_llu[i] = llu % 10 + 48;
-                  printf("%d\n",llu);
                   llu /= 10;
                   i ++;
                 } while(llu);
@@ -298,8 +297,10 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
                 for (; i > 0; i--)
                 {
                   *str++ = buf_llu[i - 1];
+                  printf("%c",*str);
                   str_len ++;
                 }
+                printf("\n");
                 if(is_left_align) {
                   for(int j = 0; j < strlen(align_place); j ++) {
                     *str ++ = align_place[j];
