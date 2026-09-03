@@ -16,7 +16,7 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
   int str_len = 0;
   int d = 0; 
   // long int ld = 0;
-  // unsigned long long llu = 0;
+  unsigned long long llu = 0;
   unsigned int x = 0x0;
   char c;
   char *s;
@@ -35,26 +35,25 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
         if(*placeholder_r){
           for(int j = 0; j < LENGTH_TYPE; j ++) {
             if(fmt_type[j] == *placeholder_r) {
-
               /* track the bound of long prefix, so move p_r to the bound*/
               int long_count = 0;
-              while(*(placeholder_r - 1) == 'l' && long_count < 2) {
-                placeholder_r --;
+              const char *place_type_l = placeholder_r;
+              while(*(place_type_l - 1) == 'l' && long_count < 2) {
+                place_type_l --;
                 long_count ++;
               }
-              if(long_count == 0){
-                /* no long prefix */
-                placeholder_type = *placeholder_r;
+              if(long_count == 0) {/* no long prefix */
+                placeholder_type = *place_type_l;
               }
               else {
-                if(strncmp(placeholder_r, "llu", 3) == 0){
+                if(strncmp(place_type_l, "llu", 3) == 0){
                   placeholder_type = FMT_LLU;
                 }
-                else if(strncmp(placeholder_r, "ld", 2) == 0){
+                else if(strncmp(place_type_l, "ld", 2) == 0){
                   placeholder_type = FMT_LD;
                 }
               }
-              placeholder_len = placeholder_r - placeholder_l + 1;
+              placeholder_len = place_type_l - placeholder_l + 1;
               // TODO: in order to implement %llu and %ld, char length of placeholder_type should inc
 
               int fmt_len = 0;
@@ -64,12 +63,12 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
               // support %02d %2d
               // BUGFIX: illegal input figure
               if(placeholder_len == 2) {
-                if(*(placeholder_r - 1) >= '0' && *(placeholder_r - 1))
-                fmt_len = *(placeholder_r - 1) - '0';
+                if(*(place_type_l - 1) >= '0' && *(place_type_l - 1))
+                fmt_len = *(place_type_l - 1) - '0';
               }
               if(placeholder_len > 2) {
                 const char *p_len = placeholder_l; 
-                while(p_len != placeholder_r) {
+                while(p_len != place_type_l) {
                   if(p_len == placeholder_l) {
                     if(*placeholder_l == '0') 
                       place_type = '0';
@@ -266,47 +265,46 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
               //   }
               //   break;
               case FMT_LLU:
-                printf("get LLU\n");
-                // llu = va_arg(ap, unsigned long long);
-                // fmt += placeholder_len + long_count + 1;
-                // // if(x < 0) {
-                // //   x = 0xffffffff -(x + 1);
-                // // }
-                // char buf_llu[32] = {0};  
-                // memset(buf_llu , 0, 32);
-                // i = 0;
-                // do {
-                //   buf_llu[i] = llu % 10 + 48;
-                //   llu /= 10;
-                //   i ++;
-                // } while(llu);
+                llu = va_arg(ap, unsigned long long);
+                fmt += placeholder_len + long_count + 1;
+                // if(x < 0) {
+                //   x = 0xffffffff -(x + 1);
+                // }
+                char buf_llu[32] = {0};  
+                memset(buf_llu , 0, 32);
+                i = 0;
+                do {
+                  buf_llu[i] = llu % 10 + 48;
+                  llu /= 10;
+                  i ++;
+                } while(llu);
 
-                // memset(align_place, 0, 32);
-                // if(i < fmt_len) {
-                //   /* left align */
-                //   if(is_left_align) {
-                //     for(int j = 0; j < fmt_len - i; j ++) {
-                //       align_place[j] = place_type;
-                //     }
-                //   }
-                //   else
-                //   for(; i < fmt_len; i ++){
-                //     buf_llu[i] = place_type;
-                //   }
-                // }
+                memset(align_place, 0, 32);
+                if(i < fmt_len) {
+                  /* left align */
+                  if(is_left_align) {
+                    for(int j = 0; j < fmt_len - i; j ++) {
+                      align_place[j] = place_type;
+                    }
+                  }
+                  else
+                  for(; i < fmt_len; i ++){
+                    buf_llu[i] = place_type;
+                  }
+                }
                 
-                // for (; i > 0; i--)
-                // {
-                //   *str++ = buf_llu[i - 1];
-                //   str_len ++;
-                // }
-                // if(is_left_align) {
-                //   for(int j = 0; j < strlen(align_place); j ++) {
-                //     *str ++ = align_place[j];
-                //     str_len ++;
-                //   }
-                //   is_left_align = false;
-                // }
+                for (; i > 0; i--)
+                {
+                  *str++ = buf_llu[i - 1];
+                  str_len ++;
+                }
+                if(is_left_align) {
+                  for(int j = 0; j < strlen(align_place); j ++) {
+                    *str ++ = align_place[j];
+                    str_len ++;
+                  }
+                  is_left_align = false;
+                }
                 break;
               default:
                 break;
@@ -316,7 +314,9 @@ static int fmt2str(char *str, const char *fmt, va_list ap) {
           } 
           if(placeholder_len > 0) break; // stop scope 's', 'd' ...
         }
+        else break;
       }
+      break;
     default:
       str_len ++;
       *str++ = *fmt ++;
