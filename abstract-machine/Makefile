@@ -117,10 +117,9 @@ $(DST_DIR)/%.o: %.S
 
 ifeq ($(MAKECMDGOALS),archive)
 ### Rule (archive): objects (`*.o`) -> `ARCHIVE.a` (ar)
-$(info $(MAKECMDGOALS))
 $(ARCHIVE): $(OBJS)
-	echo + AR "->" $(shell realpath $@ --relative-to .)
-	$(AR) rcs $@ $^
+	@echo + AR "->" $(shell realpath $@ --relative-to .)
+	@$(AR) rcs $@ $^
 else
 # $(1): library name
 define LIB_TEMPLATE =
@@ -134,6 +133,7 @@ $(foreach lib, $(LIBS), $(eval $(call LIB_TEMPLATE,$(lib))))
 endif
 
 ### Rule (link): objects (`*.o`) and libraries (`*.a`) -> `IMAGE.elf`, the final ELF binary to be packed into image (ld)
+$(info $(LINKAGE))
 $(IMAGE).elf: $(LINKAGE) $(LDSCRIPTS)
 	@echo \# Creating image [$(ARCH)]
 	@echo + LD "->" $(IMAGE_REL).elf
