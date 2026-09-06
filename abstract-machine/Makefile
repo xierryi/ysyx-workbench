@@ -120,7 +120,7 @@ ifeq ($(MAKECMDGOALS),archive)
 $(info $(MAKECMDGOALS))
 $(ARCHIVE): $(OBJS)
 	@echo + AR "->" $(shell realpath $@ --relative-to .)
-	@$(AR) rcs $@ $^
+	$(AR) rcs $@ $^
 else
 # $(1): library name
 define LIB_TEMPLATE =
