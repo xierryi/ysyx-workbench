@@ -40,6 +40,6 @@
 
 #define TODO() panic("please implement me")
 
-volatile static int dummy2;
+volatile static int dummy;
 
 #endif
