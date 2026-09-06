@@ -119,7 +119,7 @@ ifeq ($(MAKECMDGOALS),archive)
 ### Rule (archive): objects (`*.o`) -> `ARCHIVE.a` (ar)
 $(info $(MAKECMDGOALS))
 $(ARCHIVE): $(OBJS)
-	@echo + AR "->" $(shell realpath $@ --relative-to .)
+	echo + AR "->" $(shell realpath $@ --relative-to .)
 	$(AR) rcs $@ $^
 else
 # $(1): library name
