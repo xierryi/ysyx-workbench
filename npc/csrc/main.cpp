@@ -156,6 +156,7 @@ void exec_once(Vtop* top) {
 }
 
 bool g_print_step = false;
+#define MAX_INST_TO_PRINT 10
 
 void cpu_exec(int n, Vtop* top) {
   g_print_step = (n < MAX_INST_TO_PRINT);
