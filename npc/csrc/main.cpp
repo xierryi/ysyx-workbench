@@ -139,12 +139,12 @@ int main(int argc, char** argv) {
   system_init(top);
 
 
-  // while(!contextp->gotFinish())
-  // // for(int i=0; i < 40; i ++)
-  // {
-  //   top->clk = ~top->clk;
-  //   top->eval();
-  // }
+  while(!contextp->gotFinish())
+  // for(int i=0; i < 40; i ++)
+  {
+    top->clk = ~top->clk;
+    top->eval();
+  }
   delete top;
   delete contextp;
 
