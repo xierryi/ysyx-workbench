@@ -3,7 +3,7 @@
 
 #include "Vtop.h"
 
-Vtop *top;
+extern Vtop *top;
 
 void cpu_exec(int n);
 
