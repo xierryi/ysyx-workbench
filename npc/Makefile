@@ -15,6 +15,8 @@ VERILATOR_FLAGS += --build
 VERILATOR_FLAGS += -j 0   
 # Specify the top file
 VERILATOR_FLAGS += --top-module $(TOPNAME)
+# Support readline
+VERILATOR_FLAGS += --LDFLAGS "-lreadline"
 
 # Input files for Verilator
 VSRC_DIR := $(abspath ./vsrc)
