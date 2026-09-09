@@ -2,8 +2,10 @@
 
 #include <math.h>
 #include <sys/time.h>
-// #include "main.h"
-// #include "Vtop.h"
+#include "Vtop.h"
+#include "verilated.h"
+#include "svdpi.h"
+#include "Vtop__Dpi.h"
 #include "monitor/sdb.h"
 
 #define CONFIG_MBASE 0x80000000
@@ -12,7 +14,8 @@
 #define SERIAL_ADDR 0x10000000U
 #define RTC_ADDR    0x10000048U
 
-extern Vtop *top;
+VerilatedContext* contextp = new VerilatedContext;
+Vtop* top = new Vtop{contextp};
 
 uint32_t pmem[6553500];
 
