@@ -7,8 +7,6 @@
 // #include "sdb.h"
 // #include "Vtop.h"
 
-extern Vtop *top;
-
 static int is_batch_mode = false;
 
 /* We use the `readline' library to provide more flexibility to read from stdin. */
