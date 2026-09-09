@@ -15,8 +15,6 @@ VERILATOR_FLAGS += --build
 VERILATOR_FLAGS += -j 0   
 # Specify the top file
 VERILATOR_FLAGS += --top-module $(TOPNAME)
-# Support readline 
-VERILATOR_FLAGS += -lreadline
 
 # Input files for Verilator
 VSRC_DIR := $(abspath ./vsrc)
@@ -36,7 +34,7 @@ sim:
 
 	@echo 
 	@echo "--VERILATE-----------------"
-	$(VERILATOR) $(VERILATOR_FLAGS) $(VERILATOR_INPUT)
+	$(VERILATOR) $(VERILATOR_FLAGS) $(VERILATOR_INPUT) -lreadline
 
 	@echo	
 	@echo "--RUN----------------------"
