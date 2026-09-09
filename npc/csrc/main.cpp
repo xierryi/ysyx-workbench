@@ -16,6 +16,15 @@ uint32_t pmem[6553500];
 
 static char *img_file = NULL;
 
+enum {
+  NPC_RUNNING, NPC_STOP, NPC_END
+}
+
+int npc_state = NPC_RUNNING;
+int npc_halt_ret = 0;
+int npc_halt_pc = 0;
+
+
 void load_img(int argc, char** argv) {
   img_file = argv[1];
   if(img_file == NULL) {
@@ -45,14 +54,6 @@ void load_img(int argc, char** argv) {
 #define GREEN "\033[32m"
 #define BLUE  "\033[34m"
 #define RESET "\033[0m"
-
-enum {
-  NPC_RUNNING, NPC_STOP, NPC_END
-}
-
-int npc_state = NPC_RUNNING;
-int npc_halt_ret = 0;
-int npc_halt_pc = 0;
 
 void npc_trap(int pc, int halt_ret) { 
   printf("\n" BOLD BLUE "npc: " RESET);
