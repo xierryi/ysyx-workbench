@@ -52,11 +52,13 @@ enum {
 
 int npc_state = NPC_RUNNING;
 int npc_halt_ret = 0;
+int npc_halt_pc = 0;
 
 void npc_trap(int pc, int halt_ret) { 
   printf("\n" BOLD BLUE "npc: " RESET);
   npc_halt_ret = halt_ret;
   npc_state = NPC_END;
+  npc_halt_pc = pc;
   Verilated::gotFinish(true);
 }
 
@@ -178,6 +180,6 @@ void cpu_exec(int n) {
         case 0: printf(BOLD GREEN "HIT GOOD TRAP" RESET); break;
         case 1: printf(BOLD RED "HIT BAD TRAP" RESET); break;
       }
-      printf(" at pc = 0x%.8x\n", pc);
+      printf(" at pc = 0x%.8x\n", npc_halt_pc);
   }
 }
