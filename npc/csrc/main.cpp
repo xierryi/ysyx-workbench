@@ -150,14 +150,14 @@ int main(int argc, char** argv) {
   return 0;
 }
 
-void exec_once() {
+void exec_once(Vtop* top) {
   top->clk = ~top->clk;
   top->eval();
 }
 
 bool g_print_step = false;
 
-void cpu_exec(int n) {
+void cpu_exec(int n, Vtop* top) {
   g_print_step = (n < MAX_INST_TO_PRINT);
   switch (npc_state) {
     case NPC_END:
@@ -168,7 +168,7 @@ void cpu_exec(int n) {
 
   for (int i = 0; i < n; i++)
   {
-    exec_once();
+    exec_once(top);
     if(npc_state != NPC_RUNNING) break;
   }
 
