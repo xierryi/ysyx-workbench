@@ -158,7 +158,7 @@ void exec_once() {
 bool g_print_step = false;
 #define MAX_INST_TO_PRINT 10
 
-void cpu_exec(int n, Vtop* top) {
+void cpu_exec(int n) {
   g_print_step = (n < MAX_INST_TO_PRINT);
   switch (npc_state) {
     case NPC_END:
@@ -169,7 +169,7 @@ void cpu_exec(int n, Vtop* top) {
 
   for (int i = 0; i < n; i++)
   {
-    exec_once(top);
+    exec_once();
     if(npc_state != NPC_RUNNING) break;
   }
 
