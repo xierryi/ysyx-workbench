@@ -5,6 +5,7 @@
 #include "Vtop__Dpi.h"
 #include <math.h>
 #include <sys/time.h>
+#include <main.h>
 
 #define CONFIG_MBASE 0x80000000
 #define RESET_VECTOR 0x80000000
@@ -125,26 +126,27 @@ void system_init(Vtop* top){
   top->eval();
 }
 
+VerilatedContext* contextp = new VerilatedContext;
+Vtop* top = new Vtop{contextp};
+
 int main(int argc, char** argv) {
-  VerilatedContext* contextp = new VerilatedContext;
   contextp->commandArgs(argc, argv);
-  Vtop* top = new Vtop{contextp};
 
   printf("file_img:%s\n",argv[1]);
 
   load_img(argc, argv);
 
   system_init(top);
-  while(!contextp->gotFinish())
-  // for(int i=0; i < 40; i ++)
-  {
-    top->clk = ~top->clk;
-    top->eval();
-  }
+
+
+  // while(!contextp->gotFinish())
+  // // for(int i=0; i < 40; i ++)
+  // {
+  //   top->clk = ~top->clk;
+  //   top->eval();
+  // }
   delete top;
   delete contextp;
-
-
 
   return (npc_halt_ret == 0) ? 0 : 1;
 }
