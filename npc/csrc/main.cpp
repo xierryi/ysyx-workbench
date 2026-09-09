@@ -114,7 +114,7 @@ void pmem_write(int waddr, int wdata, char wmask) {
   
 }
 
-void system_init(Vtop* top){
+void system_init(){
   top->clk = 0;
   top->rst_pc = 0;
   top->d_init_pc = CONFIG_MBASE;
@@ -135,7 +135,7 @@ int main(int argc, char** argv) {
 
   load_img(argc, argv);
 
-  system_init(top);
+  system_init();
 
 
   while(!contextp->gotFinish())
