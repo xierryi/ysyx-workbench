@@ -19,7 +19,7 @@ VERILATOR_FLAGS += --top-module $(TOPNAME)
 # Input files for Verilator
 VSRC_DIR := $(abspath ./vsrc)
 VSRC := $(shell find $(VSRC_DIR) -name "*.v")
-CSRC := $(shell find $(abspath ./csrc) -name "main.cpp")
+CSRC := $(shell find $(abspath ./csrc) -name "*.cpp")
 
 VERILATOR_INPUT := $(VSRC) $(CSRC)
 
