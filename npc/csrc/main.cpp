@@ -158,7 +158,7 @@ bool g_print_step = false;
 
 void cpu_exec(int n) {
   g_print_step = (n < MAX_INST_TO_PRINT);
-  switch (nemu_state.state) {
+  switch (npc_state) {
     case NPC_END:
       printf("Program execution has ended. To restart the program, exit NEMU and run again.\n");
       return;
@@ -172,7 +172,7 @@ void cpu_exec(int n) {
   }
 
   switch (npc_state) {
-    case NPC_RUNNING: nemu_state.state = NPC_STOP; break;
+    case NPC_RUNNING: npc_state = NPC_STOP; break;
 
     case NPC_END: 
       switch (npc_halt_ret)
