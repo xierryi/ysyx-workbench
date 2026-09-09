@@ -45,14 +45,18 @@ void load_img(int argc, char** argv) {
 #define GREEN "\033[32m"
 #define BLUE  "\033[34m"
 #define RESET "\033[0m"
+
+enum {
+  NPC_RUNNING, NPC_STOP, NPC_END
+}
+
+int npc_state = NPC_RUNNING;
+int npc_halt_ret = 0;
+
 void npc_trap(int pc, int halt_ret) { 
   printf("\n" BOLD BLUE "npc: " RESET);
-  switch (halt_ret)
-  {
-    case 0: printf(BOLD GREEN "HIT GOOD TRAP" RESET); break;
-    case 1: printf(BOLD RED "HIT BAD TRAP" RESET); break;
-  }
-  printf(" at pc = 0x%.8x\n", pc);
+  npc_halt_ret = halt_ret;
+  npc_state = NPC_END;
   Verilated::gotFinish(true);
 }
 
@@ -141,4 +145,39 @@ int main(int argc, char** argv) {
 
 
   return 0;
+}
+
+void exec_once() {
+  top->clk = ~top->clk;
+  top->eval();
+}
+
+bool g_print_step = false;
+
+void cpu_exec(int n) {
+  g_print_step = (n < MAX_INST_TO_PRINT);
+  switch (nemu_state.state) {
+    case NPC_END:
+      printf("Program execution has ended. To restart the program, exit NEMU and run again.\n");
+      return;
+    default: npc_state = NPC_RUNNING;
+  }
+
+  for (int i = 0; i < n; i++)
+  {
+    exec_once();
+    if(npc_state != NPC_RUNNING) break;
+  }
+
+  switch (nemu_state.state) {
+    case NPC_RUNNING: nemu_state.state = NPC_STOP; break;
+
+    case NPC_END: 
+      switch (halt_ret)
+      {
+        case 0: printf(BOLD GREEN "HIT GOOD TRAP" RESET); break;
+        case 1: printf(BOLD RED "HIT BAD TRAP" RESET); break;
+      }
+      printf(" at pc = 0x%.8x\n", pc);
+  }
 }
