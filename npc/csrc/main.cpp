@@ -171,11 +171,11 @@ void cpu_exec(int n) {
     if(npc_state != NPC_RUNNING) break;
   }
 
-  switch (nemu_state.state) {
+  switch (npc_state) {
     case NPC_RUNNING: nemu_state.state = NPC_STOP; break;
 
     case NPC_END: 
-      switch (halt_ret)
+      switch (npc_halt_ret)
       {
         case 0: printf(BOLD GREEN "HIT GOOD TRAP" RESET); break;
         case 1: printf(BOLD RED "HIT BAD TRAP" RESET); break;
