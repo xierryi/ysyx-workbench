@@ -34,7 +34,7 @@ sim:
 
 	@echo 
 	@echo "--VERILATE-----------------"
-	$(VERILATOR) $(VERILATOR_FLAGS) $(VERILATOR_INPUT) -lreadline
+	$(VERILATOR) $(VERILATOR_FLAGS) $(VERILATOR_INPUT)
 
 	@echo	
 	@echo "--RUN----------------------"
