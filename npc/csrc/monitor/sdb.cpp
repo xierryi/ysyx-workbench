@@ -3,6 +3,10 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include "main.h"
+#include "Vtop.h"
+
+extern Vtop *top;
 
 static int is_batch_mode = false;
 
@@ -69,7 +73,7 @@ static int cmd_help(char *args) {
 }
 
 static int cmd_si(char *args) {
-    
+
 }
 
 
