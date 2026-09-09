@@ -72,10 +72,42 @@ static int cmd_help(char *args) {
   return 0;
 }
 
-static int cmd_si(char *args) {
+static int cmd_si(char* args) {
+  /* extract the first argument*/
+  char *arg = strtok(NULL, "\0");
+  char ch;
 
+  int i;
+  int len_arg;
+  int num_step = 0;
+
+  if(arg == NULL)
+    /* no argument given, default value*/
+    cpu_exec(1);
+  else {
+    len_arg = strlen(arg);
+    if(len_arg > 10) {
+      printf("Exceed maximum digit.\n");
+    }
+    else {
+      for(i = 0; i < len_arg; i ++) {
+        ch = arg[i];
+        if(ch >= '0' && ch <= '9') {
+          num_step = (ch - '0') + num_step * 10; 
+        }
+        else
+        {
+          printf("Unidentified argument.\n");
+          break;
+        }
+      }
+      if(i == len_arg) {
+        cpu_exec(num_step);
+      }
+    }
+  }
+  return 0;
 }
-
 
 void sdb_set_batch_mode() {
   is_batch_mode = true;
