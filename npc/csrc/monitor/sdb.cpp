@@ -9,43 +9,6 @@
 
 extern Vtop *top;
 
-void exec_once() {
-  top->clk = ~top->clk;
-  top->eval();
-}
-
-bool g_print_step = false;
-#define MAX_INST_TO_PRINT 10
-
-void cpu_exec(int n) {
-  g_print_step = (n < MAX_INST_TO_PRINT);
-  switch (npc_state) {
-    case NPC_END:
-      printf("Program execution has ended. To restart the program, exit NEMU and run again.\n");
-      return;
-    default: npc_state = NPC_RUNNING;
-  }
-
-  for (int i = 0; i < n; i++)
-  {
-    exec_once();
-    if(npc_state != NPC_RUNNING) break;
-  }
-
-  switch (npc_state) {
-    case NPC_RUNNING: npc_state = NPC_STOP; break;
-
-    case NPC_END: 
-      printf("\n" BOLD BLUE "npc: " RESET);
-      switch (npc_halt_ret)
-      {
-        case 0: printf(BOLD GREEN "HIT GOOD TRAP" RESET); break;
-        case 1: printf(BOLD RED "HIT BAD TRAP" RESET); break;
-      }
-      printf(" at pc = 0x%.8x\n", npc_halt_pc);
-  }
-}
-
 static int is_batch_mode = false;
 
 /* We use the `readline' library to provide more flexibility to read from stdin. */
