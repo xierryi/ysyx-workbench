@@ -150,7 +150,7 @@ int main(int argc, char** argv) {
   return (npc_halt_ret == 0) ? 0 : 1;
 }
 
-void exec_once(Vtop* top) {
+void exec_once() {
   top->clk = ~top->clk;
   top->eval();
 }
