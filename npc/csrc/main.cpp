@@ -5,7 +5,7 @@
 #include "Vtop__Dpi.h"
 #include <math.h>
 #include <sys/time.h>
-#include <main.h>
+// #include <main.h>
 
 #define CONFIG_MBASE 0x80000000
 #define RESET_VECTOR 0x80000000
