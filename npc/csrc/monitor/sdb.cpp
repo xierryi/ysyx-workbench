@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "main.h"
+#include "sdb.h"
 #include "Vtop.h"
 
 extern Vtop *top;
