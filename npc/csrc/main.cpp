@@ -18,7 +18,7 @@ static char *img_file = NULL;
 
 enum {
   NPC_RUNNING, NPC_STOP, NPC_END
-}
+};
 
 int npc_state = NPC_RUNNING;
 int npc_halt_ret = 0;
