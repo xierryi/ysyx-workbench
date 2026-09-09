@@ -1,17 +1,17 @@
 #include <stdio.h>
-#include "Vtop.h"
-#include "verilated.h"
-#include "svdpi.h"
-#include "Vtop__Dpi.h"
+
 #include <math.h>
 #include <sys/time.h>
-// #include <main.h>
+#include <main.h>
+#include "Vtop.h"
 
 #define CONFIG_MBASE 0x80000000
 #define RESET_VECTOR 0x80000000
 
 #define SERIAL_ADDR 0x10000000U
 #define RTC_ADDR    0x10000048U
+
+extern Vtop *top;
 
 uint32_t pmem[6553500];
 
@@ -126,8 +126,7 @@ void system_init(Vtop* top){
   top->eval();
 }
 
-VerilatedContext* contextp = new VerilatedContext;
-Vtop* top = new Vtop{contextp};
+
 
 int main(int argc, char** argv) {
   contextp->commandArgs(argc, argv);
