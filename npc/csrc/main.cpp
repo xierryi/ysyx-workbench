@@ -56,7 +56,6 @@ void load_img(int argc, char** argv) {
 #define RESET "\033[0m"
 
 void npc_trap(int pc, int halt_ret) { 
-  printf("\n" BOLD BLUE "npc: " RESET);
   npc_halt_ret = halt_ret;
   npc_state = NPC_END;
   npc_halt_pc = pc;
@@ -177,6 +176,7 @@ void cpu_exec(int n, Vtop* top) {
     case NPC_RUNNING: npc_state = NPC_STOP; break;
 
     case NPC_END: 
+      printf("\n" BOLD BLUE "npc: " RESET);
       switch (npc_halt_ret)
       {
         case 0: printf(BOLD GREEN "HIT GOOD TRAP" RESET); break;
