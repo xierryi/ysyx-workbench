@@ -9,4 +9,6 @@
 VerilatedContext* contextp = new VerilatedContext;
 Vtop* top = new Vtop{contextp};
 
+void cpu_exec(int n);
+
 #endif
