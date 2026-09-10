@@ -20,4 +20,9 @@ module ysyx_26060173_RegisterFile #(ADDR_WIDTH = 1, DATA_WIDTH = 1) (
   assign rdata1 = rf[raddr1]; // rdata1 = R[raddr1]
   assign rdata2 = rf[raddr2]; // rdata2 = R[raddr2]
 
+import "DPI-C" function int reg_get_val(input int idx);
+always @(*) begin
+  wire [31:0] val;
+  assign val = reg_get_val[idx];
+end
 endmodule
