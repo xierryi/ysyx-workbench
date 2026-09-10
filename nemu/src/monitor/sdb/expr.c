@@ -386,6 +386,7 @@ static unsigned int eval(Token *p, Token *q, bool *success) {
   }
 }
 
+
 word_t expr(char *e, bool *success) {
   if (!make_token(e)) {
     *success = false;

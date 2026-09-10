@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "../../cpu/cpu.h"
+#include "../../reg/reg.h"
 // #include "sdb.h"
 // #include "Vtop.h"
 
@@ -63,7 +64,7 @@ static int cmd_c(char *args) {
 static int cmd_q(char *args) {
     return -1;
 }
-// static int cmd_info(char *args);
+static int cmd_info(char *args);
 static int cmd_si(char *args);
 // static int cmd_x(char *args);
 
@@ -77,7 +78,7 @@ static struct {
   { "q", "Exit NPC", cmd_q },
   { "si", "Step into instruction, steps = N", cmd_si},
   // { "x", "Examine N 4-byte words in hexadecimal starting from address EXPR", cmd_x},
-//   { "info", "Display the state of reg or watch point info", cmd_info}
+  { "info", "Display the state of reg or watch point info", cmd_info}
 };
 #define ARRLEN(arr) (int)(sizeof(arr) / sizeof(arr[0]))
 #define NR_CMD ARRLEN(cmd_tbl) 
@@ -175,6 +176,36 @@ static int cmd_si(char* args) {
 //   printf("x N EXPR        (Example: x 1 0x80000000)\n");
 //   return 0;
 // }
+
+static int cmd_info(char* args) {
+  /* extract the first argument*/
+  char *arg = strtok(NULL, " ");
+
+  if(arg != NULL)
+  if(strlen(arg) == 1) {
+    switch (arg[0])
+    {
+    case 'r':
+      /* state of register */
+      isa_reg_display();
+      break;
+    // case 'w':
+    //   /* info of watch point*/
+    //   wp_all_display();
+    //   break;
+    default:
+      printf("Argument required\n");
+      printf("info r      display the state of regs\n");
+      printf("info w      display the info of watch point\n");
+      break;
+    }
+    return 0;
+  }
+  printf("Argument required\n");
+  printf("info r      display the state of regs\n");
+  printf("info w      display the info of watch point\n");
+  return 0;
+}
 
 void sdb_set_batch_mode() {
   is_batch_mode = true;
