@@ -175,6 +175,7 @@ void cpu_exec(int n) {
     default: npc_state = NPC_RUNNING;
   }
 
+  printf("%d\n",n);
   for (int i = 0; i < n; i++)
   {
     exec_once();
