@@ -33,7 +33,7 @@ static int str2int(char *arg, int max_len) {
   int num_step = 0;
   char ch = 0;
   int i = 0;
-  len_arg = strlen(arg); 
+  int len_arg = strlen(arg); 
   if(len_arg > max_len) {
     printf("Exceed maximum digit.\n");
     return -1;
