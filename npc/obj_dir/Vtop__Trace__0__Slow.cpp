@@ -323,9 +323,9 @@ VL_ATTR_COLD void Vtop___024root__trace_full_0_sub_0(Vtop___024root* vlSelf, Ver
     bufp->fullIData(oldp+54,(vlSelfRef.d_init_pc),32);
     bufp->fullIData(oldp+55,(vlSelfRef.top__DOT__pc),32);
     bufp->fullIData(oldp+56,((((vlSelfRef.top__DOT__u0__DOT__rf
-                                [(0x0000000fU & (IData)(vlSelfRef.top__DOT__u2__DOT__raddr1))] 
+                                [vlSelfRef.top__DOT__u2__DOT__raddr1] 
                                 + vlSelfRef.top__DOT__u0__DOT__rf
-                                [(0x0000000fU & (vlSelfRef.top__DOT__inst 
+                                [(0x0000001fU & (vlSelfRef.top__DOT__inst 
                                                  >> 0x00000014U))]) 
                                & (- (IData)((0U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
                               | ((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
@@ -352,13 +352,13 @@ VL_ATTR_COLD void Vtop___024root__trace_full_0_sub_0(Vtop___024root* vlSelf, Ver
                                                              (4U 
                                                               == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))))))))),32);
     bufp->fullIData(oldp+57,(vlSelfRef.top__DOT__u0__DOT__rf
-                             [(0x0000000fU & (IData)(vlSelfRef.top__DOT__u2__DOT__raddr1))]),32);
+                             [vlSelfRef.top__DOT__u2__DOT__raddr1]),32);
     bufp->fullIData(oldp+58,(vlSelfRef.top__DOT__u0__DOT__rf
-                             [(0x0000000fU & (vlSelfRef.top__DOT__inst 
+                             [(0x0000001fU & (vlSelfRef.top__DOT__inst 
                                               >> 0x00000014U))]),32);
     bufp->fullIData(oldp+59,(vlSelfRef.top__DOT__u3__DOT__M_waddr),32);
     bufp->fullIData(oldp+60,((vlSelfRef.top__DOT__u0__DOT__rf
-                              [(0x0000000fU & (vlSelfRef.top__DOT__inst 
+                              [(0x0000001fU & (vlSelfRef.top__DOT__inst 
                                                >> 0x00000014U))] 
                               & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_wen))))),32);
     bufp->fullCData(oldp+61,(((0x0fU & (- (IData)((5U 
