@@ -20,6 +20,7 @@ typedef struct
 {
     int pc;
 } CPU;
+extern CPU cpu;
 
 void cpu_exec(int n);
 extern "C" void npc_trap(int pc, int halt_ret);  
