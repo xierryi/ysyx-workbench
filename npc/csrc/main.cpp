@@ -175,7 +175,7 @@ void cpu_exec(int n) {
   }
 
 
-    printf("1111\n");
+    printf("%d\n",n);
   for (int i = 0; i < n; i++)
   {
     exec_once();
