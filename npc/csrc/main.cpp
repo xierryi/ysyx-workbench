@@ -6,7 +6,7 @@
 #include "verilated.h"
 #include "svdpi.h"
 #include "Vtop__Dpi.h"
-#include "sdb.h"
+#include "sdb/sdb.h"
 
 #define CONFIG_MBASE 0x80000000
 #define RESET_VECTOR 0x80000000
