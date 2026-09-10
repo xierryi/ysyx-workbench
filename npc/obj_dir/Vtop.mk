@@ -44,6 +44,7 @@ VM_USER_LDLIBS = \
 
 # User .cpp files (from .cpp's on Verilator command line)
 VM_USER_CLASSES = \
+  cpu \
   main \
   mem \
   sdb \
@@ -52,6 +53,7 @@ VM_USER_CLASSES = \
 VM_USER_DIR = \
   .. \
   ../csrc \
+  ../csrc/cpu \
   ../csrc/memory \
   ../csrc/monitor/sdb \
 
@@ -64,6 +66,8 @@ include $(VERILATOR_ROOT)/include/verilated.mk
 ### Executable rules... (from --exe)
 VPATH += $(VM_USER_DIR)
 
+cpu.o: /home/xierry/ysyx-workbench/npc/csrc/cpu/cpu.cpp 
+	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
 main.o: /home/xierry/ysyx-workbench/npc/csrc/main.cpp 
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
 mem.o: /home/xierry/ysyx-workbench/npc/csrc/memory/mem.cpp 
