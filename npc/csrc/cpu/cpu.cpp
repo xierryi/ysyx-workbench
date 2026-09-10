@@ -30,7 +30,7 @@ extern "C" void npc_trap(int pc, int halt_ret) {
   Verilated::gotFinish(true);
 }
 
-extern "C" int cpu_get_pc(input int pc) {
+extern "C" void cpu_get_pc(input int pc) {
   cpu.pc = pc;
 }
 
