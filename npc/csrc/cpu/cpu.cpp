@@ -4,7 +4,7 @@
 #include "svdpi.h"
 #include "Vtop__Dpi.h"
 #include "cpu.h"
-#include "mem.h"
+#include "../memory/mem.h"
 
 #define BOLD  "\033[1m"
 #define RED   "\033[31m"
