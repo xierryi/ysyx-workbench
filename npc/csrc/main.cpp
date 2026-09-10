@@ -174,8 +174,10 @@ void cpu_exec(int n) {
     default: npc_state = NPC_RUNNING;
   }
 
+
   for (int i = 0; i < n; i++)
   {
+    printf("%d\n",i);
     exec_once();
     if(npc_state != NPC_RUNNING) break;
   }
