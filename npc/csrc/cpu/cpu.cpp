@@ -16,9 +16,14 @@ enum {
   NPC_RUNNING, NPC_STOP, NPC_END
 };
 
-int npc_state = NPC_RUNNING;
-int npc_halt_ret = 0;
-int npc_halt_pc = 0;
+typedef struct
+{
+    int state;
+    int halt_ret;
+    int halt_pc;
+} NPCState;
+
+NPCState npc_state = {.state = NPC_STOP};
 
 VerilatedContext* contextp = new VerilatedContext;
 Vtop* top = new Vtop{contextp};
@@ -27,10 +32,10 @@ void system_init(int argc, char **argv) {
     contextp->commandArgs(argc, argv);
 }
 
-extern "C" void npc_trap(int pc, int halt_ret) { 
-  npc_halt_ret = halt_ret;
-  npc_state = NPC_END;
-  npc_halt_pc = pc;
+extern "C" void npc_state.trap(int pc, int halt_ret) { 
+  npc_state.halt_ret = halt_ret;
+  npc_state.state = NPC_END;
+  npc_state.halt_pc = pc;
   Verilated::gotFinish(true);
 }
 
@@ -58,29 +63,29 @@ bool g_print_step = false;
 void cpu_exec(int n) {
   unsigned int n_U = (unsigned int) n;
   g_print_step = (n < MAX_INST_TO_PRINT);
-  switch (npc_state) {
-    case NPC_END:
+  switch (npc_state.state) {
+    case npc_state.END:
       printf("Program execution has ended. To restart the program, exit NEMU and run again.\n");
       return;
-    default: npc_state = NPC_RUNNING;
+    default: npc_state.state = NPC_RUNNING;
   }
   for (int i = 0; i < n_U; i++)
   {
     exec_once();
-    if(npc_state != NPC_RUNNING) break;
+    if(npc_state.state != NPC_RUNNING) break;
   }
 
-  switch (npc_state) {
-    case NPC_RUNNING: npc_state = NPC_STOP; break;
+  switch (npc_state.state) {
+    case npc_state.RUNNING: npc_state = NPC_STOP; break;
 
-    case NPC_END: 
+    case npc_state.END: 
       printf("\n" BOLD BLUE "npc: " RESET);
-      switch (npc_halt_ret)
+      switch (npc_state.halt_ret)
       {
         case 0: printf(BOLD GREEN "HIT GOOD TRAP" RESET); break;
         case 1: printf(BOLD RED "HIT BAD TRAP" RESET); break;
       }
-      printf(" at pc = 0x%.8x\n", npc_halt_pc);
+      printf(" at pc = 0x%.8x\n", npc_state.halt_pc);
   }
 }
 
@@ -90,5 +95,5 @@ void system_free() {
 }
 
 int system_isGoodret() {
-  return (npc_halt_ret == 0) ? 0 : 1;
+  return (npc_state.halt_ret == 0) ? 0 : 1;
 }
