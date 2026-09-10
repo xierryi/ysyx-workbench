@@ -14,6 +14,8 @@ extern "C" void reg_get_val(int idx, int val) {
 }
 
 void isa_reg_display() {
-  for (int i = 0; i < 16; i++)
-      printf("%-4s = 0x%08x\n", regs[i], reg_vals[i]); 
+  for (int i = 0; i < size; i++)
+  {
+    printf("%s\t\t0x%-8x\t%-d\n",regs[i], gpr(i), gpr(i));
+  }
 }
