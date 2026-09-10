@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "../cpu.h"
+#include "../cpu/cpu.h"
 
 static int reg_vals[16];
 
