@@ -32,7 +32,7 @@ static char* rl_gets() {
 static int str2int(char *arg, int len_arg) {
   int num_step = 0;
   char ch = 0;
-  for(i = 0; i < len_arg; i ++) {
+  for(int i = 0; i < len_arg; i ++) {
     ch = arg[i];
     if(ch >= '0' && ch <= '9') {
       num_step = (ch - '0') + num_step * 10; 
