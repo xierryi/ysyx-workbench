@@ -51,7 +51,7 @@ VM_USER_CLASSES = \
 VM_USER_DIR = \
   .. \
   ../csrc \
-  ../csrc/monitor \
+  ../csrc/monitor/sdb \
 
 ### Default rules...
 # Include list of all generated classes
@@ -64,7 +64,7 @@ VPATH += $(VM_USER_DIR)
 
 main.o: /home/xierry/ysyx-workbench/npc/csrc/main.cpp 
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
-sdb.o: /home/xierry/ysyx-workbench/npc/csrc/monitor/sdb.cpp 
+sdb.o: /home/xierry/ysyx-workbench/npc/csrc/monitor/sdb/sdb.cpp 
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
 
 ### Link rules... (from --exe)
