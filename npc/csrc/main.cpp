@@ -8,9 +8,9 @@
 #include "memory/mem.h"
 
 
-int pmem_read(int raddr);
+extern int pmem_read(int raddr);
 
-void pmem_write(int waddr, int wdata, char wmask); 
+extern void pmem_write(int waddr, int wdata, char wmask); 
 
 VerilatedContext* contextp = new VerilatedContext;
 Vtop* top = new Vtop{contextp};
