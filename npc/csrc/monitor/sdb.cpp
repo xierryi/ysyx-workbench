@@ -36,6 +36,7 @@ static int str2int(char *arg, int len_arg) {
     ch = arg[i];
     if(ch >= '0' && ch <= '9') {
       num_step = (ch - '0') + num_step * 10; 
+      printf("%d\n", num_step);
     }
     else
     {
