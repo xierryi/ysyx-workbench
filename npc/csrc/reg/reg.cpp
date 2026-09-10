@@ -10,7 +10,7 @@ const char *regs[] = {
 int size = sizeof(regs) / sizeof(char *);
 
 extern "C" void reg_get_val(int idx, int val) {
-  if(idx >= 0 && idx < 16) return reg_vals[idx];
+  if(idx >= 0 && idx < 16) reg_vals[idx] = val;
 }
 
 void isa_reg_display() {

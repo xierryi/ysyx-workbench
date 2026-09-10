@@ -22,6 +22,8 @@ extern "C" {
     extern int pmem_read(int raddr);
     // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_LSU.v:12:30
     extern void pmem_write(int waddr, int wdata, char wmask);
+    // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_RegisterFile.v:23:30
+    extern void reg_get_val(int idx, int val);
 
 #ifdef __cplusplus
 }
