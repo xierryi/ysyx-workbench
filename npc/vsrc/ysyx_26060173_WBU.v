@@ -3,7 +3,9 @@ module ysyx_26060173_WBU(
     input [31:0] dnpc,
 
     // gpr write interfaces
+/* verilator lint_off UNUSEDSIGNAL */
     input [4:0] rd,
+/* verilator lint_on UNUSEDSIGNAL */
     input [31:0] result,
 
     // write into reg
@@ -13,9 +15,7 @@ module ysyx_26060173_WBU(
     // update pc
     output [31:0] d_pcreg
 );
-/* verilator lint_off UNUSEDSIGNAL */
 assign waddr = rd[3:0];
-/* verilator lint_on UNUSEDSIGNAL */
 assign wdata = result;
 assign d_pcreg = dnpc;
 
