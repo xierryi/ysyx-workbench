@@ -175,9 +175,9 @@ void cpu_exec(int n) {
   }
 
 
+    printf("1111\n");
   for (int i = 0; i < n; i++)
   {
-    printf("%d\n",i);
     exec_once();
     if(npc_state != NPC_RUNNING) break;
   }
