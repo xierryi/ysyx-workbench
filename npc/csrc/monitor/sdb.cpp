@@ -114,10 +114,7 @@ static int cmd_si(char* args) {
     }
     else {
       num_step = str2int(arg, len_arg);
-      printf("%d\n", num_step)
-      if(i == len_arg) {
-        cpu_exec(num_step);
-      }
+      cpu_exec(num_step);
     }
   }
   return 0;
