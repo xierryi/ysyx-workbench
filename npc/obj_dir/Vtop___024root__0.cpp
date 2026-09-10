@@ -362,10 +362,8 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                    >> 7U)))) {
             __VdlyVal__top__DOT__u0__DOT__rf__v0 = vlSelfRef.top__DOT__u3__DOT__result;
             __VdlyDim0__top__DOT__u0__DOT__rf__v0 = 
-                (0x0000001fU & (IData)((QData)((IData)(
-                                                       (0x0000000fU 
-                                                        & (vlSelfRef.top__DOT__inst 
-                                                           >> 7U))))));
+                (0x0000000fU & (vlSelfRef.top__DOT__inst 
+                                >> 7U));
             __VdlySet__top__DOT__u0__DOT__rf__v0 = 1U;
         }
     }
