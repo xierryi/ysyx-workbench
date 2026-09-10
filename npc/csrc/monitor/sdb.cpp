@@ -32,11 +32,11 @@ static char* rl_gets() {
 static int str2int(char *arg, int len_arg) {
   int num_step = 0;
   char ch = 0;
-  for(int i = 0; i < len_arg; i ++) {
+  int i = 0;
+  for(i = 0; i < len_arg; i ++) {
     ch = arg[i];
     if(ch >= '0' && ch <= '9') {
       num_step = (ch - '0') + num_step * 10; 
-      printf("%d\n", num_step);
     }
     else
     {
@@ -44,7 +44,7 @@ static int str2int(char *arg, int len_arg) {
       break;
     }
   }
-  return num_step;
+  return (i == len_arg) ? num_step : 0;
 }
 
 static int cmd_help(char *args);
@@ -109,12 +109,12 @@ static int cmd_si(char* args) {
     cpu_exec(1);
   else {
     len_arg = strlen(arg);
-    printf("%d\n",len_arg);
     if(len_arg > 10) {
       printf("Exceed maximum digit.\n");
     }
     else {
       num_step = str2int(arg, len_arg);
+      printf("%d\n", num_step)
       if(i == len_arg) {
         cpu_exec(num_step);
       }
