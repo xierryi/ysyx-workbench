@@ -19,13 +19,10 @@ int npc_state = NPC_RUNNING;
 int npc_halt_ret = 0;
 int npc_halt_pc = 0;
 
-/* DPI-C module */
-// ebreak implement
-
+VerilatedContext* contextp = new VerilatedContext;
 Vtop* top = new Vtop{contextp};
 
 void system_init(int argc, char **argv) {
-    VerilatedContext* contextp = new VerilatedContext;
     contextp->commandArgs(argc, argv);
 }
 
