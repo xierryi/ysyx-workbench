@@ -64,7 +64,7 @@ void cpu_exec(int n) {
   }
 
   switch (npc_state.state) {
-    case NPC_RUNNING: npc_state = NPC_STOP; break;
+    case NPC_RUNNING: npc_state.state = NPC_STOP; break;
 
     case NPC_END: 
       printf("\n" BOLD BLUE "npc: " RESET);
