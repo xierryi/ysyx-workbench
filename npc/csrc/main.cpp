@@ -158,6 +158,8 @@ int main(int argc, char** argv) {
 void exec_once() {
   top->clk = ~top->clk;
   top->eval();
+  top->clk = ~top->clk;
+  top->eval();
 }
 
 bool g_print_step = false;
