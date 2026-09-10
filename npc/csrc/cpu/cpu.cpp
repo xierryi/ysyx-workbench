@@ -17,6 +17,7 @@ VerilatedContext* contextp = new VerilatedContext;
 Vtop* top = new Vtop{contextp};
 
 NPCState npc_state = {.state = NPC_STOP};
+CPU cpu;
 
 void system_init(int argc, char **argv) {
     contextp->commandArgs(argc, argv);
@@ -27,6 +28,10 @@ extern "C" void npc_trap(int pc, int halt_ret) {
   npc_state.state = NPC_END;
   npc_state.halt_pc = pc;
   Verilated::gotFinish(true);
+}
+
+extern "C" int cpu_get_pc(input int pc) {
+  cpu.pc = pc;
 }
 
 void cpu_init(){

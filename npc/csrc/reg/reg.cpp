@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "../cpu.h"
 
 static int reg_vals[16];
 
@@ -10,10 +11,11 @@ const char *regs[] = {
 int size = sizeof(regs) / sizeof(char *);
 
 extern "C" void reg_get_val(int idx, int val) {
-  if(idx >= 0 && idx < 16) reg_vals[idx] = val;
+  if(idx >= 0 && idx < 16) reg_vals[idx] = val; // def
 }
 
 void isa_reg_display() {
+  printf("pc\t\t0x%-8x\t%-d\n", cpu.pc, cpu.pc);
   for (int i = 0; i < size; i++)
   {
     printf("%s\t\t0x%-8x\t%-d\n",regs[i], reg_vals[i], reg_vals[i]);

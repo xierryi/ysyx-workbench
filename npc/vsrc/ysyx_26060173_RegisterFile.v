@@ -22,6 +22,6 @@ module ysyx_26060173_RegisterFile #(ADDR_WIDTH = 1, DATA_WIDTH = 1) (
 
 import "DPI-C" function void reg_get_val(input int idx, input int val);
 always @(*) begin
-  for(int i = 0; i < 16; i ++) reg_get_val(i, rf[i]);
+  for(int i = 0; i < 16; i ++) reg_get_val(i, rf[i]); // call
 end
 endmodule
