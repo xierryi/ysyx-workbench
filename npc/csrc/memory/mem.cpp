@@ -87,6 +87,7 @@ uint32_t paddr_read(uint32_t addr, int len) {
       case 4: return (uint32_t)pmem_read(addr); break;
       case 2: return (uint16_t)pmem_read(addr); break;
       case 1: return (uint8_t)pmem_read(addr); break;
+      default: break;
     }
   }
 }
