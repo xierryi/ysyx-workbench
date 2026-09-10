@@ -120,6 +120,7 @@ void sdb_mainloop() {
     return;
   }
 
+  printf("\n");
   for (char *str; (str = rl_gets()) != NULL; ) {
     char *str_end = str + strlen(str);
 
