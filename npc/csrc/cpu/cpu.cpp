@@ -16,6 +16,8 @@
 VerilatedContext* contextp = new VerilatedContext;
 Vtop* top = new Vtop{contextp};
 
+NPCState npc_state = {.state = NPC_STOP};
+
 void system_init(int argc, char **argv) {
     contextp->commandArgs(argc, argv);
 }
