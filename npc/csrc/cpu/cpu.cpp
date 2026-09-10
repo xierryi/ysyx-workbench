@@ -20,7 +20,7 @@ void system_init(int argc, char **argv) {
     contextp->commandArgs(argc, argv);
 }
 
-extern "C" void npc_state.trap(int pc, int halt_ret) { 
+extern "C" void npc_trap(int pc, int halt_ret) { 
   npc_state.halt_ret = halt_ret;
   npc_state.state = NPC_END;
   npc_state.halt_pc = pc;
