@@ -17,7 +17,7 @@ module ysyx_26060173_RegisterFile #(ADDR_WIDTH = 1, DATA_WIDTH = 1) (
   end
 
   assign rf[0] = 0; // R[0] = 0
-  assign rdata1 = rf[raddr1]; // rdata1 = R[raddr1]
-  assign rdata2 = rf[raddr2]; // rdata2 = R[raddr2]
+  assign rdata1 = rf[raddr1[3:0]]; // rdata1 = R[raddr1]
+  assign rdata2 = rf[raddr2[3:0]]; // rdata2 = R[raddr2]
 
 endmodule
