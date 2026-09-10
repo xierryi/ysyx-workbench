@@ -16,7 +16,7 @@ module ysyx_26060173_IDU(
     output [3:0] op_encoded,
 
     // decode signal from inst
-    output [3:0] rd
+    output [4:0] rd
 );
 
 /* opcode encoded module */
