@@ -10,6 +10,7 @@ extern "C" void npc_trap(int pc, int halt_ret);
 void system_init(int argc, char **argv);
 void cpu_init();
 void system_free();
+int system_isGoodret(); 
 
 #ifdef __cplusplus
 extern "C" {

@@ -25,5 +25,5 @@ int main(int argc, char** argv) {
 
   system_free();
 
-  return (npc_halt_ret == 0) ? 0 : 1;
+  return system_isGoodret();
 }

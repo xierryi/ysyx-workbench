@@ -88,3 +88,7 @@ void system_free() {
   delete top;
   delete contextp;
 }
+
+int system_isGoodret() {
+  return (npc_halt_ret == 0) ? 0 : 1;
+}
