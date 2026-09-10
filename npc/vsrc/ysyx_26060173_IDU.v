@@ -63,6 +63,7 @@ assign op_type = R_type & {3{(op_encoded == add_encoded )}}
 
 
 /* field fetch module */
+/* verilator lint_off UNUSEDSIGNAL */
 wire [4:0] rs1;
 wire [4:0] rs2;
 wire [31:0] imm;
@@ -79,7 +80,6 @@ assign imm = {{20{inst[31]}}, inst[31:20]}             & {32{op_type == I_type}}
 ;
 
 /* interfaces for GPR and EXU */
-/* verilator lint_off UNUSEDSIGNAL */
 assign raddr1 = rs1[3:0];
 assign operand1 = rdata1;
 assign raddr2 = rs2[3:0];
