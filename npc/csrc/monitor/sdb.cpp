@@ -108,6 +108,7 @@ static int cmd_si(char* args) {
     cpu_exec(1);
   else {
     len_arg = strlen(arg);
+    printf("%d\n",len_arg);
     if(len_arg > 10) {
       printf("Exceed maximum digit.\n");
     }
