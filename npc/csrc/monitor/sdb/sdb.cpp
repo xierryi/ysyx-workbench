@@ -3,9 +3,11 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-#include "../main.h"
+#include "../../main.h"
 // #include "sdb.h"
 // #include "Vtop.h"
+
+#define MAX_LEN 10
 
 extern Vtop *top;
 
@@ -112,8 +114,9 @@ static int cmd_si(char* args) {
     /* no argument given, default value*/
     cpu_exec(1);
   else {
+    /* string to int */
     int ret = 0;
-    ret = str2int(arg, 10);
+    ret = str2int(arg, MAX_LEN);
     if(ret >= 0) {
       num_step = ret;
       cpu_exec(num_step);
@@ -128,64 +131,49 @@ static int cmd_si(char* args) {
 //   char *arg2 = strtok(NULL, "\0");
 
 //   int num_words = 0;
-//   int len_arg;
-//   int i;
-//   char ch;
 //   word_t inst;
 
 //   if(arg1 != NULL) {
 //     /* filter first argument*/
-//     else {
-//       str2int(char *arg, int len_arg)
-//       for (i = 0; i < len_arg; i++)
-//       {
-//         ch = arg1[i];
-//         if(ch >= '0' && ch <= '9') {
-//           /* get first argument*/
-//           num_words = (ch - '0') + num_words * 10;
+//     int ret = 0;
+//     ret = str2int(arg1, MAX_LEN);
+//     if(ret >= 0) {
+//       /* string to int */
+//       num_words = ret;
+
+//       /* filter second argument*/
+//       //printf("arg2 = %s\n", arg2);
+//       static int idx = 1;
+//       uint32_t buf = 0;
+//       uint32_t exp = 0;
+//       bool success;
+
+//       if(arg2 != NULL) {
+//         /*evaluate the expression*/
+//         buf = expr(arg2, &success);
+
+//         if(success == true) {
+//           exp = buf; 
+//           idx ++;
 //         }
-//         else
-//         {
-//           printf("Unidentified argument.\n");
-//           break;
+//         else {
+//           printf("A syntax error in expression!\n");
+//           return 0;
 //         }
 //       }
-//       if(i == len_arg) {
-//         /* filter second argument*/
-//         //printf("arg2 = %s\n", arg2);
-//         static int idx = 1;
-//         uint32_t buf = 0;
-//         uint32_t exp = 0;
-//         bool success;
-
-//         if(arg2 != NULL) {
-//           /*evaluate the expression*/
-//           buf = expr(arg2, &success);
-
-//           if(success == true) {
-//             exp = buf; 
-//             idx ++;
-//           }
-//           else {
-//             printf("A syntax error in expression!\n");
-//             return 0;
-//           }
-//         }
-//         word_t exp_index;
-//         for(i = 0; i < num_words; i ++) {
-//           exp_index = exp + 4 * i;
-//           inst = paddr_read(exp_index, 4);
-//           printf("0x%08x: 0x%02x 0x%02x 0x%02x 0x%02x\n", \
-//           exp_index, (inst>>24) & 0xFF, (inst>>16) & 0xFF, (inst>>8) & 0xFF, inst & 0xFF);
-//         }
-//         return 0;
+//       word_t exp_index;
+//       for(i = 0; i < num_words; i ++) {
+//         exp_index = exp + 4 * i;
+//         inst = paddr_read(exp_index, 4);
+//         printf("0x%08x: 0x%02x 0x%02x 0x%02x 0x%02x\n", \
+//         exp_index, (inst>>24) & 0xFF, (inst>>16) & 0xFF, (inst>>8) & 0xFF, inst & 0xFF);
 //       }
+//       return 0;
 //     }
 //   }
 //   printf("Argument required or unidentified.\n" );
 //   printf("x N EXPR        (Example: x 1 0x80000000)\n");
 //   return 0;
-
 // }
 
 void sdb_set_batch_mode() {
