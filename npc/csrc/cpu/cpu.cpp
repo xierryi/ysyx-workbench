@@ -12,18 +12,6 @@
 #define BLUE  "\033[34m"
 #define RESET "\033[0m"
 
-enum {
-  NPC_RUNNING, NPC_STOP, NPC_END
-};
-
-typedef struct
-{
-    int state;
-    int halt_ret;
-    int halt_pc;
-} NPCState;
-
-NPCState npc_state = {.state = NPC_STOP};
 
 VerilatedContext* contextp = new VerilatedContext;
 Vtop* top = new Vtop{contextp};
@@ -64,7 +52,7 @@ void cpu_exec(int n) {
   unsigned int n_U = (unsigned int) n;
   g_print_step = (n < MAX_INST_TO_PRINT);
   switch (npc_state.state) {
-    case npc_state.END:
+    case NPC_END:
       printf("Program execution has ended. To restart the program, exit NEMU and run again.\n");
       return;
     default: npc_state.state = NPC_RUNNING;
@@ -76,9 +64,9 @@ void cpu_exec(int n) {
   }
 
   switch (npc_state.state) {
-    case npc_state.RUNNING: npc_state = NPC_STOP; break;
+    case NPC_RUNNING: npc_state = NPC_STOP; break;
 
-    case npc_state.END: 
+    case NPC_END: 
       printf("\n" BOLD BLUE "npc: " RESET);
       switch (npc_state.halt_ret)
       {
