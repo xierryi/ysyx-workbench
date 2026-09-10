@@ -141,14 +141,14 @@ int main(int argc, char** argv) {
 
   system_init();
 
-  // sdb_mainloop();
+  sdb_mainloop();
 
-  while(!contextp->gotFinish())
-  // for(int i=0; i < 40; i ++)
-  {
-    top->clk = ~top->clk;
-    top->eval();
-  }
+  // while(!contextp->gotFinish())
+  // // for(int i=0; i < 40; i ++)
+  // {
+  //   top->clk = ~top->clk;
+  //   top->eval();
+  // }
   delete top;
   delete contextp;
 
