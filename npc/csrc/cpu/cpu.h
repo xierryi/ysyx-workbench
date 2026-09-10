@@ -16,7 +16,7 @@ typedef struct
     int halt_pc;
 } NPCState;
 
-static NPCState npc_state = {.state = NPC_STOP};
+NPCState npc_state = {.state = NPC_STOP};
 
 void cpu_exec(int n);
 extern "C" void npc_trap(int pc, int halt_ret);  
