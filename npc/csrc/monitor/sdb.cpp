@@ -63,7 +63,7 @@ static int cmd_q(char *args) {
 }
 // static int cmd_info(char *args);
 static int cmd_si(char *args);
-static int cmd_x(char *args);
+// static int cmd_x(char *args);
 
 static struct {
     const char* name;
@@ -74,7 +74,7 @@ static struct {
   { "c", "Continue the execution of the program", cmd_c },
   { "q", "Exit NPC", cmd_q },
   { "si", "Step into instruction, steps = N", cmd_si},
-  { "x", "Examine N 4-byte words in hexadecimal starting from address EXPR", cmd_x},
+  // { "x", "Examine N 4-byte words in hexadecimal starting from address EXPR", cmd_x},
 //   { "info", "Display the state of reg or watch point info", cmd_info}
 };
 #define ARRLEN(arr) (int)(sizeof(arr) / sizeof(arr[0]))
@@ -126,71 +126,71 @@ static int cmd_si(char* args) {
   return 0;
 }
 
-static int cmd_x(char* args) {
-  /* extract two arguments*/
-  char *arg1 = strtok(NULL, " ");
-  char *arg2 = strtok(NULL, "\0");
+// static int cmd_x(char* args) {
+//   /* extract two arguments*/
+//   char *arg1 = strtok(NULL, " ");
+//   char *arg2 = strtok(NULL, "\0");
 
-  int num_words = 0;
-  int len_arg;
-  int i;
-  char ch;
-  word_t inst;
+//   int num_words = 0;
+//   int len_arg;
+//   int i;
+//   char ch;
+//   word_t inst;
 
-  if(arg1 != NULL) {
-    /* filter first argument*/
-    else {
-      str2int(char *arg, int len_arg)
-      for (i = 0; i < len_arg; i++)
-      {
-        ch = arg1[i];
-        if(ch >= '0' && ch <= '9') {
-          /* get first argument*/
-          num_words = (ch - '0') + num_words * 10;
-        }
-        else
-        {
-          printf("Unidentified argument.\n");
-          break;
-        }
-      }
-      if(i == len_arg) {
-        /* filter second argument*/
-        //printf("arg2 = %s\n", arg2);
-        static int idx = 1;
-        uint32_t buf = 0;
-        uint32_t exp = 0;
-        bool success;
+//   if(arg1 != NULL) {
+//     /* filter first argument*/
+//     else {
+//       str2int(char *arg, int len_arg)
+//       for (i = 0; i < len_arg; i++)
+//       {
+//         ch = arg1[i];
+//         if(ch >= '0' && ch <= '9') {
+//           /* get first argument*/
+//           num_words = (ch - '0') + num_words * 10;
+//         }
+//         else
+//         {
+//           printf("Unidentified argument.\n");
+//           break;
+//         }
+//       }
+//       if(i == len_arg) {
+//         /* filter second argument*/
+//         //printf("arg2 = %s\n", arg2);
+//         static int idx = 1;
+//         uint32_t buf = 0;
+//         uint32_t exp = 0;
+//         bool success;
 
-        if(arg2 != NULL) {
-          /*evaluate the expression*/
-          buf = expr(arg2, &success);
+//         if(arg2 != NULL) {
+//           /*evaluate the expression*/
+//           buf = expr(arg2, &success);
 
-          if(success == true) {
-            exp = buf; 
-            idx ++;
-          }
-          else {
-            printf("A syntax error in expression!\n");
-            return 0;
-          }
-        }
-        word_t exp_index;
-        for(i = 0; i < num_words; i ++) {
-          exp_index = exp + 4 * i;
-          inst = paddr_read(exp_index, 4);
-          printf("0x%08x: 0x%02x 0x%02x 0x%02x 0x%02x\n", \
-          exp_index, (inst>>24) & 0xFF, (inst>>16) & 0xFF, (inst>>8) & 0xFF, inst & 0xFF);
-        }
-        return 0;
-      }
-    }
-  }
-  printf("Argument required or unidentified.\n" );
-  printf("x N EXPR        (Example: x 1 0x80000000)\n");
-  return 0;
+//           if(success == true) {
+//             exp = buf; 
+//             idx ++;
+//           }
+//           else {
+//             printf("A syntax error in expression!\n");
+//             return 0;
+//           }
+//         }
+//         word_t exp_index;
+//         for(i = 0; i < num_words; i ++) {
+//           exp_index = exp + 4 * i;
+//           inst = paddr_read(exp_index, 4);
+//           printf("0x%08x: 0x%02x 0x%02x 0x%02x 0x%02x\n", \
+//           exp_index, (inst>>24) & 0xFF, (inst>>16) & 0xFF, (inst>>8) & 0xFF, inst & 0xFF);
+//         }
+//         return 0;
+//       }
+//     }
+//   }
+//   printf("Argument required or unidentified.\n" );
+//   printf("x N EXPR        (Example: x 1 0x80000000)\n");
+//   return 0;
 
-}
+// }
 
 void sdb_set_batch_mode() {
   is_batch_mode = true;
