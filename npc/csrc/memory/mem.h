@@ -9,8 +9,13 @@
 
 void load_img(int argc, char** argv);
 
-int pmem_read(int raddr);
-
-void pmem_write(int waddr, int wdata, char wmask); 
+#ifdef __cplusplus
+extern "C" {
+#endif
+    int pmem_read(int raddr);
+    void pmem_write(int waddr, int wdata, char wmask); 
+#ifdef __cplusplus
+}
+#endif
 
 #endif
