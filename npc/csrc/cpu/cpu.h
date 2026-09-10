@@ -5,8 +5,6 @@
 
 #define MAX_INST_TO_PRINT 10
 
-extern Vtop *top;
-
 void cpu_exec(int n);
 extern "C" void npc_trap(int pc, int halt_ret);  
 void system_init(int argc, char **argv);
