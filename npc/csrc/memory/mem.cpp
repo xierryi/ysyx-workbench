@@ -79,3 +79,14 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask) {
   pmem[(waddr - CONFIG_MBASE) >> 2] = (pmem[(waddr - CONFIG_MBASE) >> 2] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
   
 }
+
+uint32_t paddr_read(uint32_t addr, int len) {
+  if(addr >= CONFIG_MBASE) { // in range figure
+    switch (len)
+    {
+      case 4: return (uint32_t)pmem_read(addr); break;
+      case 2: return (uint16_t)pmem_read(addr); break;
+      case 1: return (uint8_t)pmem_read(addr); break;
+    }
+  }
+}
