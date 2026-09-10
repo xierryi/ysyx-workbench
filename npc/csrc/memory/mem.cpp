@@ -2,12 +2,7 @@
 #include <stdint.h>
 #include <sys/time.h>
 #include <math.h>
-
-#define CONFIG_MBASE 0x80000000
-#define RESET_VECTOR 0x80000000
-
-#define SERIAL_ADDR 0x10000000U
-#define RTC_ADDR    0x10000048U
+#include "mem.h"
 
 char *img_file = NULL;
 uint32_t pmem[6553500];
