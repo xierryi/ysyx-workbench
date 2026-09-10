@@ -79,9 +79,9 @@ assign imm = {{20{inst[31]}}, inst[31:20]}             & {32{op_type == I_type}}
 ;
 
 /* interfaces for GPR and EXU */
-assign raddr1 = rs1 & 4'b1111;
+assign raddr1 = rs1[3:0];
 assign operand1 = rdata1;
-assign raddr2 = rs2 & 4'b1111;
+assign raddr2 = rs2[3:0];
 assign operand2 = rdata2;
 assign operand3 = imm;
 

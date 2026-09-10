@@ -48,6 +48,7 @@ VM_USER_CLASSES = \
   main \
   mem \
   sdb \
+  reg \
 
 # User .cpp directories (from .cpp's on Verilator command line)
 VM_USER_DIR = \
@@ -56,6 +57,7 @@ VM_USER_DIR = \
   ../csrc/cpu \
   ../csrc/memory \
   ../csrc/monitor/sdb \
+  ../csrc/reg \
 
 ### Default rules...
 # Include list of all generated classes
@@ -73,6 +75,8 @@ main.o: /home/xierry/ysyx-workbench/npc/csrc/main.cpp
 mem.o: /home/xierry/ysyx-workbench/npc/csrc/memory/mem.cpp 
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
 sdb.o: /home/xierry/ysyx-workbench/npc/csrc/monitor/sdb/sdb.cpp 
+	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
+reg.o: /home/xierry/ysyx-workbench/npc/csrc/reg/reg.cpp 
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
 
 ### Link rules... (from --exe)

@@ -14,7 +14,7 @@ module ysyx_26060173_WBU(
     output [31:0] d_pcreg
 );
 
-assign waddr = rd & 4'b1111;
+assign waddr = rd[3:0];
 assign wdata = result;
 assign d_pcreg = dnpc;
 
