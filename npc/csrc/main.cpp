@@ -166,7 +166,7 @@ bool g_print_step = false;
 #define MAX_INST_TO_PRINT 10
 
 void cpu_exec(int n) {
-  unsigned int n = (unsigned int) n;
+  n = (unsigned int) n;
   g_print_step = (n < MAX_INST_TO_PRINT);
   switch (npc_state) {
     case NPC_END:
