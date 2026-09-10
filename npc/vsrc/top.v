@@ -42,7 +42,7 @@ wire [31:0] d_pcreg;
 
 ysyx_26060173_RegisterFile #(
     4,
-    16
+   32 
 ) u0(
     .clk(clk),
     .wdata(wdata),
