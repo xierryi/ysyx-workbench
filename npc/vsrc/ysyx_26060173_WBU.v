@@ -13,8 +13,9 @@ module ysyx_26060173_WBU(
     // update pc
     output [31:0] d_pcreg
 );
-
+/* verilator lint_off UNUSEDSIGNAL */
 assign waddr = rd[3:0];
+/* verilator lint_on UNUSEDSIGNAL */
 assign wdata = result;
 assign d_pcreg = dnpc;
 

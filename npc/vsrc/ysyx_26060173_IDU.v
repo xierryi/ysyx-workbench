@@ -79,17 +79,13 @@ assign imm = {{20{inst[31]}}, inst[31:20]}             & {32{op_type == I_type}}
 ;
 
 /* interfaces for GPR and EXU */
-wire illegal_rs1 = rs1[4];
-wire illegal_rs2 = rs2[4];
-wire illegal_rd  = rd[4];
-wire illegal_reg = illegal_rs1 | illegal_rs2 | illegal_rd;
-
+/* verilator lint_off UNUSEDSIGNAL */
 assign raddr1 = rs1[3:0];
 assign operand1 = rdata1;
 assign raddr2 = rs2[3:0];
 assign operand2 = rdata2;
 assign operand3 = imm;
-
+/* verilator lint_on UNUSEDSIGNAL */
 /* interfaces for LSU */
 assign wen = (op_type == R_type) || (op_type == I_type) || (op_type == U_type);
 endmodule
