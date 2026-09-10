@@ -28,8 +28,26 @@ static char* rl_gets() {
 
   return line_read;
 }
+
+static int str2int(char *arg, int len_arg) {
+  int num_step = 0;
+  char ch = 0;
+  for(i = 0; i < len_arg; i ++) {
+    ch = arg[i];
+    if(ch >= '0' && ch <= '9') {
+      num_step = (ch - '0') + num_step * 10; 
+    }
+    else
+    {
+      printf("Unidentified argument.\n");
+      break;
+    }
+  }
+  return num_step;
+}
+
 static int cmd_help(char *args);
-// static int cmd_c(char *args);
+static int cmd_c(char *args);
 static int cmd_q(char *args) {
     return -1;
 }
@@ -42,7 +60,7 @@ static struct {
     int (*handler) (char *);
 } cmd_tbl[] = {
   { "help", "Display information about all supported commands", cmd_help },
-//   { "c", "Continue the execution of the program", cmd_c },
+  { "c", "Continue the execution of the program", cmd_c },
   { "q", "Exit NPC", cmd_q },
   { "si", "Step into instruction, steps = N", cmd_si},
 //   { "info", "Display the state of reg or watch point info", cmd_info}
@@ -91,17 +109,7 @@ static int cmd_si(char* args) {
       printf("Exceed maximum digit.\n");
     }
     else {
-      for(i = 0; i < len_arg; i ++) {
-        ch = arg[i];
-        if(ch >= '0' && ch <= '9') {
-          num_step = (ch - '0') + num_step * 10; 
-        }
-        else
-        {
-          printf("Unidentified argument.\n");
-          break;
-        }
-      }
+      num_step = str2int(arg, len_arg);
       if(i == len_arg) {
         cpu_exec(num_step);
       }
