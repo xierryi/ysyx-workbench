@@ -49,6 +49,7 @@ static int str2int(char *arg, int len_arg) {
 
 static int cmd_help(char *args);
 static int cmd_c(char *args) {
+  printf("111\n");
   cpu_exec(-1);
   return 0;
 }
