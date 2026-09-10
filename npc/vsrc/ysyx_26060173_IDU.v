@@ -66,6 +66,7 @@ assign op_type = R_type & {3{(op_encoded == add_encoded )}}
 /* verilator lint_off UNUSEDSIGNAL */
 wire [4:0] rs1;
 wire [4:0] rs2;
+/* verilator lint_on UNUSEDSIGNAL */
 wire [31:0] imm;
 
 assign rd = inst[11:7];
@@ -85,7 +86,6 @@ assign operand1 = rdata1;
 assign raddr2 = rs2[3:0];
 assign operand2 = rdata2;
 assign operand3 = imm;
-/* verilator lint_on UNUSEDSIGNAL */
 /* interfaces for LSU */
 assign wen = (op_type == R_type) || (op_type == I_type) || (op_type == U_type);
 endmodule
