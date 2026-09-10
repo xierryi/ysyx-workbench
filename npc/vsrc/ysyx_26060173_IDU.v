@@ -6,8 +6,8 @@ module ysyx_26060173_IDU(
     // read from reg 
     input [31:0] rdata1,
     input [31:0] rdata2,
-    output [4:0] raddr1,
-    output [4:0] raddr2,
+    output [3:0] raddr1,
+    output [3:0] raddr2,
 
     // output operand and ctrl signal to EXU
     output [31:0] operand1,
@@ -16,7 +16,7 @@ module ysyx_26060173_IDU(
     output [3:0] op_encoded,
 
     // decode signal from inst
-    output [4:0] rd
+    output [3:0] rd
 );
 
 /* opcode encoded module */
@@ -79,9 +79,14 @@ assign imm = {{20{inst[31]}}, inst[31:20]}             & {32{op_type == I_type}}
 ;
 
 /* interfaces for GPR and EXU */
-assign raddr1 = rs1;
+wire illegal_rs1 = rs1[4];
+wire illegal_rs2 = rs2[4];
+wire illegal_rd  = rd[4];
+wire illegal_reg = illegal_rs1 | illegal_rs2 | illegal_rd;
+
+assign raddr1 = rs1[3:0];
 assign operand1 = rdata1;
-assign raddr2 = rs2;
+assign raddr2 = rs2[3:0];
 assign operand2 = rdata2;
 assign operand3 = imm;
 
