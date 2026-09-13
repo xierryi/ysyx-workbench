@@ -17,6 +17,7 @@
 #include <string.h>
 #include <assert.h>
 #include <regex.h>
+#include "debug.h"
 
 #define LEN_TOKES 65535
 
