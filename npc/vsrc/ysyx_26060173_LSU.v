@@ -19,13 +19,13 @@ assign rlen_num = 'd1 & {32{(rlen == LEN_1)}} |
                   'd2 & {32{(rlen == LEN_2)}} |
                   'd4 & {32{(rlen == LEN_4)}}; 
 
-import "DPI-C" function int vaddr_read(input int raddr, input int rlen_num);
+import "DPI-C" function int vaddr_read(input int raddr, input int len);
 import "DPI-C" function void pmem_write(
   input int waddr, input int wdata, input byte wmask);
 
 always @(*) begin
     if(ren) begin
-        rdata = vaddr_read(raddr,rlen_num);
+        rdata = vaddr_read(raddr, rlen_num);
     end
     else begin
         rdata = 0;
