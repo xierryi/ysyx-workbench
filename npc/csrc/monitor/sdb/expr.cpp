@@ -165,6 +165,7 @@ static bool make_token(char *e) {
   int i;
   regmatch_t pmatch;
 
+  printf("11111111111\n");
 
   while (e[position] != '\0') {
     /* Try all rules one by one. */
@@ -399,7 +400,6 @@ uint32_t expr(char *e, bool *success) {
 
     return 0;
   }
-  printf("11111111111\n");
 
   unsigned int result;
 
