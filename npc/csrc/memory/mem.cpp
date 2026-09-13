@@ -82,6 +82,7 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask) {
   // `wmask`中每比特表示`wdata`中1个字节的掩码,
   // 如`wmask = 0x3`代表只写入最低2个字节, 内存中的其它字节保持不变
 
+  printf("C:wdata:%x\n",wdata);
   /* SERIAL PART */
   static int call_count_2 = 0; // call_count_2 is strange!! TO FIX ME
   if(waddr == SERIAL_ADDR) 
@@ -109,7 +110,6 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask) {
   // pmem[(waddr - CONFIG_MBASE) >> 2] = (pmem[(waddr - CONFIG_MBASE) >> 2] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
   pmem[(waddr - CONFIG_MBASE)] = (pmem[(waddr - CONFIG_MBASE)] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
   
-  printf("C:wdata:%x\n",wdata);
   printf("C:wmask:%x\n",wmask);
   printf("C:pmem(%x):%x\n",waddr, pmem[(waddr - CONFIG_MBASE)]);
 }
