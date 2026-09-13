@@ -61,8 +61,8 @@ parameter LEN_1 = 2'b00;
 parameter LEN_2 = 2'b01;
 parameter LEN_4 = 2'b11;
 
-assign M_rlen = RLEN_1 & {2{lbu}} | 
-                RLEN_4 & {2{lw}};
+assign M_rlen = LEN_1 & {2{lbu}} | 
+                LEN_4 & {2{lw}};
 // assign M_raddr_shiftbit = M_raddr[1:0] << 3;
 
 // M_wxxxx handle module
