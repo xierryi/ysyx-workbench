@@ -20,6 +20,7 @@
 #include "stdlib.h"
 #include "../../reg/reg.h"
 #include "expr.h"
+#include <stdbool.h>
 
 #define LEN_TOKES 65535
 
