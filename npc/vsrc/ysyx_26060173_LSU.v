@@ -15,9 +15,9 @@ parameter LEN_4 = 2'b11;
 
 wire [3:0] rlen_num;
 
-assign rlen_num = 4'd1 & (rlen == LEN_1) |
-                  4'd2 & (rlen == LEN_2) |
-                  4'd4 & (rlen == LEN_4); 
+assign rlen_num = 4'd1 & {4{(rlen == LEN_1)}} |
+                  4'd2 & {4{(rlen == LEN_2)}} |
+                  4'd4 & {4{(rlen == LEN_4)}}; 
 
 import "DPI-C" function int vaddr_read(input int raddr, input int rlen_num);
 import "DPI-C" function void pmem_write(
