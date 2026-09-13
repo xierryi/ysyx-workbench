@@ -122,8 +122,8 @@ ysyx_26060173_LSU u5(
 always @(posedge clk) begin
     $display("PC: %x", pc);
     $display("inst: %x", inst);
-    // $display("rdata1: %x", rdata1);
-    // $display("rdata2: %x", rdata2);
+    $display("rdata1: %x", rdata1);
+    $display("rdata2: %x", rdata2);
     // $display("raddr1: %x", raddr1);
     // $display("raddr2: %x", raddr2);
     // $display("operand3: %x", operand3);
