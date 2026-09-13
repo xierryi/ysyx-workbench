@@ -229,12 +229,30 @@ void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
         Vtop___024root____Vdpiimwrap_top__DOT__u5__DOT__vaddr_read_TOP(
                                                                        (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
                                                                         & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_ren)))), 
-                                                                       (0U 
-                                                                        == 
-                                                                        (3U 
+                                                                       ((1U 
                                                                          & (- (IData)(
+                                                                                (0U 
+                                                                                == 
                                                                                 (3U 
-                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))), vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__4__Vfuncout);
+                                                                                & (- (IData)(
+                                                                                (3U 
+                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))) 
+                                                                        | ((2U 
+                                                                            & (- (IData)(
+                                                                                (1U 
+                                                                                == 
+                                                                                (3U 
+                                                                                & (- (IData)(
+                                                                                (3U 
+                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))) 
+                                                                           | (4U 
+                                                                              & (- (IData)(
+                                                                                (3U 
+                                                                                == 
+                                                                                (3U 
+                                                                                & (- (IData)(
+                                                                                (3U 
+                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))))), vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__4__Vfuncout);
         vlSelfRef.top__DOT__M_rdata = vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__4__Vfuncout;
     } else {
         vlSelfRef.top__DOT__M_rdata = 0U;
@@ -559,12 +577,30 @@ void Vtop___024root___nba_comb__TOP__0(Vtop___024root* vlSelf) {
         Vtop___024root____Vdpiimwrap_top__DOT__u5__DOT__vaddr_read_TOP(
                                                                        (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
                                                                         & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_ren)))), 
-                                                                       (0U 
-                                                                        == 
-                                                                        (3U 
+                                                                       ((1U 
                                                                          & (- (IData)(
+                                                                                (0U 
+                                                                                == 
                                                                                 (3U 
-                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))), vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__4__Vfuncout);
+                                                                                & (- (IData)(
+                                                                                (3U 
+                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))) 
+                                                                        | ((2U 
+                                                                            & (- (IData)(
+                                                                                (1U 
+                                                                                == 
+                                                                                (3U 
+                                                                                & (- (IData)(
+                                                                                (3U 
+                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))) 
+                                                                           | (4U 
+                                                                              & (- (IData)(
+                                                                                (3U 
+                                                                                == 
+                                                                                (3U 
+                                                                                & (- (IData)(
+                                                                                (3U 
+                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))))), vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__4__Vfuncout);
         vlSelfRef.top__DOT__M_rdata = vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__4__Vfuncout;
     } else {
         vlSelfRef.top__DOT__M_rdata = 0U;

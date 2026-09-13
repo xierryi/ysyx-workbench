@@ -54,9 +54,26 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buf
         bufp->chgBit(oldp+20,((6U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))));
         bufp->chgBit(oldp+21,((7U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))));
         bufp->chgBit(oldp+22,((8U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))));
-        bufp->chgCData(oldp+23,((0U == (3U & (- (IData)(
+        bufp->chgCData(oldp+23,(((1U & (- (IData)((0U 
+                                                   == 
+                                                   (3U 
+                                                    & (- (IData)(
+                                                                 (3U 
+                                                                  == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))) 
+                                 | ((2U & (- (IData)(
+                                                     (1U 
+                                                      == 
+                                                      (3U 
+                                                       & (- (IData)(
+                                                                    (3U 
+                                                                     == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))) 
+                                    | (4U & (- (IData)(
+                                                       (3U 
+                                                        == 
                                                         (3U 
-                                                         == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))),4);
+                                                         & (- (IData)(
+                                                                      (3U 
+                                                                       == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))))))))),4);
     }
     if (VL_UNLIKELY((vlSelfRef.__Vm_traceActivity[2U]))) {
         bufp->chgIData(oldp+24,(vlSelfRef.top__DOT__u0__DOT__rf[15]),32);

@@ -25,7 +25,7 @@ import "DPI-C" function void pmem_write(
 
 always @(*) begin
     if(ren) begin
-        rdata = vaddr_read(raddr, rlen_num);
+        rdata = vaddr_read(raddr,{32{rlen_num}});
     end
     else begin
         rdata = 0;

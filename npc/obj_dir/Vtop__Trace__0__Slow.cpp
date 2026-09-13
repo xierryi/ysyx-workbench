@@ -304,9 +304,25 @@ VL_ATTR_COLD void Vtop___024root__trace_full_0_sub_0(Vtop___024root* vlSelf, Ver
     bufp->fullBit(oldp+20,((6U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))));
     bufp->fullBit(oldp+21,((7U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))));
     bufp->fullBit(oldp+22,((8U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))));
-    bufp->fullCData(oldp+23,((0U == (3U & (- (IData)(
+    bufp->fullCData(oldp+23,(((1U & (- (IData)((0U 
+                                                == 
+                                                (3U 
+                                                 & (- (IData)(
+                                                              (3U 
+                                                               == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))) 
+                              | ((2U & (- (IData)((1U 
+                                                   == 
+                                                   (3U 
+                                                    & (- (IData)(
+                                                                 (3U 
+                                                                  == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))) 
+                                 | (4U & (- (IData)(
+                                                    (3U 
+                                                     == 
                                                      (3U 
-                                                      == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))),4);
+                                                      & (- (IData)(
+                                                                   (3U 
+                                                                    == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))))))))),4);
     bufp->fullIData(oldp+24,(vlSelfRef.top__DOT__u0__DOT__rf[15]),32);
     bufp->fullIData(oldp+25,(vlSelfRef.top__DOT__u0__DOT__rf[14]),32);
     bufp->fullIData(oldp+26,(vlSelfRef.top__DOT__u0__DOT__rf[13]),32);
