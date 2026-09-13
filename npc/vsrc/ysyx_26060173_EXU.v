@@ -58,7 +58,7 @@ assign M_ren = lw_en | lbu_en ;
 assign M_raddr = (operand1 + operand3) & {32{lw_en | lbu_en}};
 
 parameter LEN_1 = 2'b00;
-parameter LEN_2 = 2'b01;
+// parameter LEN_2 = 2'b01;
 parameter LEN_4 = 2'b11;
 
 assign M_rlen = LEN_1 & {2{lbu_en}} | 
