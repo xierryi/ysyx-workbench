@@ -96,6 +96,8 @@ static struct rule {
   {reg_name_regex, TK_REGVAL}, //reg value
 };
 
+#define ARRLEN(arr) (int)(sizeof(arr) / sizeof(arr[0]))
+
 #define NR_REGEX ARRLEN(rules)
 
 static regex_t re[NR_REGEX] = {};
