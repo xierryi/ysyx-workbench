@@ -13,7 +13,7 @@
 * See the Mulan PSL v2 for more details.
 ***************************************************************************************/
 #include <stdint.h>
-#include <cstdint.h>
+#include <cstdint>
 #include <stdio.h>
 #include <string.h>
 #include <assert.h>
