@@ -25,6 +25,7 @@ wire [31:0] M_wdata;
 wire [7:0] M_wmask;
 wire [31:0] M_rdata;
 wire [31:0] M_raddr; 
+wire [1:0] M_rlen;
 
 // input operand of EXU
 wire [3:0] op_encoded;
@@ -90,6 +91,7 @@ ysyx_26060173_EXU u3(
     .M_ren(M_ren),
     .M_wen(M_wen),
     .M_raddr(M_raddr),
+    .M_rlen(M_rlen),
     .M_waddr(M_waddr),
     .M_wdata(M_wdata),
     .M_wmask(M_wmask),
@@ -112,6 +114,7 @@ ysyx_26060173_LSU u5(
     .wdata(M_wdata),
     .wmask(M_wmask),
     .raddr(M_raddr),
+    .rlen(M_rlen),
     .rdata(M_rdata)
 );
 

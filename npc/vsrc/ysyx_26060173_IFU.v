@@ -17,9 +17,9 @@ ysyx_26060173_PCRegister #(32) u0(
     .pc(pc)
 );
 
-import "DPI-C" function int pmem_read(input int raddr);
+import "DPI-C" function int vaddr_ifetch(input int raddr, input int len);
 always @(*) begin
-    inst = wen ? pmem_read(pc) : 0; 
+    inst = wen ? vaddr_ifetch(pc, 4'd4) : 0; 
 end    
 
 import "DPI-C" function void cpu_get_pc(input int pc);

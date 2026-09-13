@@ -3,9 +3,10 @@
 #include <sys/time.h>
 #include <math.h>
 #include "mem.h"
+#include <assert.h>
 
 char *img_file = NULL;
-uint32_t pmem[6553500];
+uint8_t pmem[6553500];
 
 void load_img(int argc, char** argv) {
   img_file = argv[1];
@@ -29,15 +30,27 @@ void load_img(int argc, char** argv) {
   fclose(fp);
 }
 
-// static uint8_t * 
-// load inst api
-extern "C" int pmem_read(int raddr) {
-  // Address alignment
-  // return pmem[raddr & ~0x3];
-  // printf("raddr:%x, (raddr - CONFIG_MBASE) >> 2:%x\n",raddr,(raddr - CONFIG_MBASE) >> 2);
+static uint8_t *gest_to_host(uint32_t paddr) {
+  return pmem + paddr - CONFIG_MBASE;
+} 
 
-  /* us Get */
-  if(raddr == RTC_ADDR || raddr == (RTC_ADDR + 4)) {
+static inline uint32_t host_read(void *addr, int len) {
+  switch (len)
+  {
+    case 1: return *(uint8_t *)addr; break;
+    case 2: return *(uint16_t *)addr; break;
+    case 4: return *(uint32_t *)addr; break;
+    default: assert(0); break;
+  }
+}
+
+static uint32_t pmem_read(uint32_t addr, int len) {
+  uint32_t ret = host_read(gest_to_host(addr), len);
+  return ret;
+}
+
+uint32_t paddr_read(int raddr, int len) {
+ if(raddr == RTC_ADDR || raddr == (RTC_ADDR + 4)) {
     struct timeval now;
     gettimeofday(&now, NULL); 
 
@@ -45,7 +58,20 @@ extern "C" int pmem_read(int raddr) {
     if(raddr == RTC_ADDR) return (uint32_t)us;
     if(raddr == RTC_ADDR + 4) return  (uint32_t)(us >> 32);
   }
-  return pmem[(raddr - CONFIG_MBASE) >> 2]; // avoid any shift in RTL
+  uint32_t data;
+  data = pmem_read(raddr, len);
+  return data;
+}
+// static uint32_t pmem_
+// load inst api
+extern "C" int vaddr_read(int raddr, int len) {
+  
+  return paddr_read(raddr, len); // avoid any shift in RTL
+}
+
+extern "C" int vaddr_ifetch(int raddr, int len) {
+  
+  return paddr_read(raddr, len); // avoid any shift in RTL
 }
 // store inst api
 extern "C" void pmem_write(int waddr, int wdata, char wmask) {
@@ -77,7 +103,8 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask) {
   int wmask_4byte = (wmask_byte[3] << 24) + (wmask_byte[2] << 16) + (wmask_byte[1] << 8) + wmask_byte[0]; 
   char one_pos = log2(wmask & -wmask);
   // printf("waddr:%x\twaddr - CONFIG_MBASE:%x\n", waddr, waddr - CONFIG_MBASE);
-  pmem[(waddr - CONFIG_MBASE) >> 2] = (pmem[(waddr - CONFIG_MBASE) >> 2] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
+  // pmem[(waddr - CONFIG_MBASE) >> 2] = (pmem[(waddr - CONFIG_MBASE) >> 2] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
+  pmem[(waddr - CONFIG_MBASE)] = (pmem[(waddr - CONFIG_MBASE)] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
   
 }
 
