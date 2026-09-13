@@ -154,7 +154,6 @@ static int cmd_x(char* args) {
       if(arg2 != NULL) {
         /*evaluate the expression*/
         buf = expr(arg2, &success);
-        printf("1111111111111");
         // buf = 0x80000000;
 
         if(success == true) {
