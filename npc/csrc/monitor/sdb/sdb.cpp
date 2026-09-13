@@ -165,7 +165,7 @@ static int cmd_x(char* args) {
         // }
       }
       uint32_t exp_index;
-      for(i = 0; i < num_words; i ++) {
+      for(int i = 0; i < num_words; i ++) {
         exp_index = exp + 4 * i;
         inst = pmem_read(exp_index);
         printf("0x%08x: 0x%02x 0x%02x 0x%02x 0x%02x\n", \
