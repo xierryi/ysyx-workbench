@@ -171,7 +171,7 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__0(Vtop___024root* vlSelf,
     VL_TRACE_DECL_BUS(tracep,c+70,0,"LEN_1",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 1,0);
     VL_TRACE_DECL_BUS(tracep,c+72,0,"LEN_2",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 1,0);
     VL_TRACE_DECL_BUS(tracep,c+71,0,"LEN_4",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 1,0);
-    VL_TRACE_DECL_BUS(tracep,c+23,0,"rlen_num",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, 3,0);
+    VL_TRACE_DECL_BUS(tracep,c+23,0,"rlen_num",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::WIRE, VerilatedTraceSigType::LOGIC, 31,0);
     VL_TRACE_POP_PREFIX(tracep);
     VL_TRACE_POP_PREFIX(tracep);
 }
@@ -304,7 +304,7 @@ VL_ATTR_COLD void Vtop___024root__trace_full_0_sub_0(Vtop___024root* vlSelf, Ver
     bufp->fullBit(oldp+20,((6U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))));
     bufp->fullBit(oldp+21,((7U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))));
     bufp->fullBit(oldp+22,((8U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))));
-    bufp->fullCData(oldp+23,(((1U & (- (IData)((0U 
+    bufp->fullIData(oldp+23,(((1U & (- (IData)((0U 
                                                 == 
                                                 (3U 
                                                  & (- (IData)(
@@ -322,7 +322,7 @@ VL_ATTR_COLD void Vtop___024root__trace_full_0_sub_0(Vtop___024root* vlSelf, Ver
                                                      (3U 
                                                       & (- (IData)(
                                                                    (3U 
-                                                                    == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))))))))),4);
+                                                                    == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))))))))),32);
     bufp->fullIData(oldp+24,(vlSelfRef.top__DOT__u0__DOT__rf[15]),32);
     bufp->fullIData(oldp+25,(vlSelfRef.top__DOT__u0__DOT__rf[14]),32);
     bufp->fullIData(oldp+26,(vlSelfRef.top__DOT__u0__DOT__rf[13]),32);

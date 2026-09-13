@@ -39,7 +39,7 @@ parameter jalr_encoded = 4'b0111;
 parameter ebreak_encoded = 4'b1000;
 
 wire add_en, addi_en, lui_en, lw_en, lbu_en, sw_en, sb_en, jalr_en, ebreak_en;
-wire [4:0] M_raddr_shiftbit;
+// wire [4:0] M_raddr_shiftbit;
 
 assign add_en  = (op_encoded == add_encoded);
 assign addi_en = (op_encoded == addi_encoded);
