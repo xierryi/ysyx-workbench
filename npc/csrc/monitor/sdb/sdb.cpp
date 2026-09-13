@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include "expr.h"
 #include "../../cpu/cpu.h"
 #include "../../reg/reg.h"
 #include "../../memory/mem.h"
