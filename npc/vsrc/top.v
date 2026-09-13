@@ -136,8 +136,8 @@ always @(posedge clk) begin
     $display("rlen: %x", M_rlen);
 
     // $display("dnpc: %x", dnpc);
-    // $display("M_waddr: %x", M_waddr);
-    // $display("M_wdata: %x", M_wdata);
+    $display("M_waddr: %x", M_waddr);
+    $display("M_wdata: %x", M_wdata);
     // $display("op_encoded: %d", op_encoded);
 
     // $display("   ");
