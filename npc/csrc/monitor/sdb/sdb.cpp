@@ -149,7 +149,7 @@ static int cmd_x(char* args) {
       static int idx = 1;
       uint32_t buf = 0;
       uint32_t exp = 0;
-      bool success = ture;
+      bool success = true;
 
       if(arg2 != NULL) {
         /*evaluate the expression*/
