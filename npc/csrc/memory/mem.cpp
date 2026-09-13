@@ -60,6 +60,7 @@ uint32_t paddr_read(int raddr, int len) {
   }
   uint32_t data;
   data = pmem_read(raddr, len);
+  printf("C:raddr=0x%x\n",raddr);
   return data;
 }
 // static uint32_t pmem_
