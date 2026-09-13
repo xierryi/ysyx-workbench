@@ -16,6 +16,9 @@ extern "C" {
     void pmem_write(int waddr, int wdata, char wmask); 
 #ifdef __cplusplus
 }
+
+uint32_t paddr_read(int raddr, int len);
+
 #endif
 
 #endif
