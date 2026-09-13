@@ -133,7 +133,7 @@ static int cmd_x(char* args) {
   char *arg2 = strtok(NULL, "\0");
 
   int num_words = 0;
-  word_t inst;
+  uint32_t inst;
 
   if(arg1 != NULL) {
     /* filter first argument*/
@@ -148,23 +148,23 @@ static int cmd_x(char* args) {
       static int idx = 1;
       uint32_t buf = 0;
       uint32_t exp = 0;
-      bool success = ture;
+      // bool success = ture;
 
       if(arg2 != NULL) {
         /*evaluate the expression*/
         // buf = expr(arg2, &success);
         buf = 0x80000000;
 
-        if(success == true) {
+        // if(success == true) {
           exp = buf; 
           idx ++;
-        }
-        else {
-          printf("A syntax error in expression!\n");
-          return 0;
-        }
+        // }
+        // else {
+        //   printf("A syntax error in expression!\n");
+        //   return 0;
+        // }
       }
-      word_t exp_index;
+      uint32_t exp_index;
       for(i = 0; i < num_words; i ++) {
         exp_index = exp + 4 * i;
         inst = pmem_read(exp_index);
