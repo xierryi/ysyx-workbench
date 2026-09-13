@@ -239,12 +239,12 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                & (- (IData)(
                                                             (7U 
                                                              == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))));
+    vlSelfRef.top__DOT__u3__DOT__M_raddr = (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
+                                            & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_ren))));
     vlSelfRef.top__DOT__u3__DOT__M_waddr = (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
                                             & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_wen))));
     if (vlSelfRef.top__DOT__u3__DOT__M_ren) {
-        Vtop___024root____Vdpiimwrap_top__DOT__u5__DOT__vaddr_read_TOP(
-                                                                       (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
-                                                                        & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_ren)))), 
+        Vtop___024root____Vdpiimwrap_top__DOT__u5__DOT__vaddr_read_TOP(vlSelfRef.top__DOT__u3__DOT__M_raddr, 
                                                                        ((1U 
                                                                          & (- (IData)(
                                                                                 (0U 
@@ -443,6 +443,7 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->top__DOT__u2__DOT__rs1 = VL_SCOPED_RAND_RESET_I(5, __VscopeHash, 15170932342451714088ull);
     vlSelf->top__DOT__u3__DOT__M_ren = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 17343333766933931917ull);
     vlSelf->top__DOT__u3__DOT__M_wen = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 5932320230445147276ull);
+    vlSelf->top__DOT__u3__DOT__M_raddr = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 11188281265537036746ull);
     vlSelf->top__DOT__u3__DOT__M_waddr = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 7724367165059228144ull);
     vlSelf->top__DOT__u3__DOT__result = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 18191861765634538509ull);
     vlSelf->top__DOT__u3__DOT__dnpc = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 6483488620404914423ull);
