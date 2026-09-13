@@ -6,7 +6,7 @@
 #include <assert.h>
 
 char *img_file = NULL;
-uint8_t pmem[6553500];
+uint8_t pmem[65535000];
 
 void load_img(int argc, char** argv) {
   img_file = argv[1];
@@ -109,6 +109,7 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask) {
   // pmem[(waddr - CONFIG_MBASE) >> 2] = (pmem[(waddr - CONFIG_MBASE) >> 2] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
   pmem[(waddr - CONFIG_MBASE)] = (pmem[(waddr - CONFIG_MBASE)] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
   
+  printf("C:pmem(%x):%x\n",waddr, pmem[(waddr - CONFIG_MBASE)]);
 }
 
 
