@@ -230,7 +230,7 @@ static bool make_token(char *e) {
             break;
             
 
-          default: Assert(0, "ERROR");//TODO();
+          default: Assert(0, "ERROR"); break;
         }
 
         break;
