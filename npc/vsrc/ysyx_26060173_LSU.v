@@ -13,8 +13,8 @@ parameter LEN_1 = 2'b00;
 parameter LEN_2 = 2'b01;
 parameter LEN_4 = 2'b11;
 
-wire [31:0] rlen_num;
 /* verilator lint_on UNUSEDSIGNAL */
+wire [31:0] rlen_num;
 assign rlen_num = 'd1 & {32{(rlen == LEN_1)}} |
                   'd2 & {32{(rlen == LEN_2)}} |
                   'd4 & {32{(rlen == LEN_4)}}; 
