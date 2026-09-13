@@ -6,7 +6,7 @@
 #include <assert.h>
 
 char *img_file = NULL;
-uint8_t pmem[655350000];
+uint8_t pmem[6553500];
 
 void load_img(int argc, char** argv) {
   img_file = argv[1];
@@ -61,6 +61,7 @@ uint32_t paddr_read(int raddr, int len) {
   uint32_t data;
   data = pmem_read(raddr, len);
   printf("C:raddr=0x%x\n",raddr);
+  printf("C:data=0x%x\n",data);
   return data;
 }
 // static uint32_t pmem_
