@@ -6,7 +6,7 @@
 #include <assert.h>
 
 char *img_file = NULL;
-uint8_t pmem[6553500];
+uint8_t pmem[655350000];
 
 void load_img(int argc, char** argv) {
   img_file = argv[1];
