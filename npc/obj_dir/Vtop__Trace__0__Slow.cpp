@@ -371,7 +371,10 @@ VL_ATTR_COLD void Vtop___024root__trace_full_0_sub_0(Vtop___024root* vlSelf, Ver
                              [(0x0000000fU & (vlSelfRef.top__DOT__inst 
                                               >> 0x00000014U))]),32);
     bufp->fullIData(oldp+48,(vlSelfRef.top__DOT__u3__DOT__M_waddr),32);
-    bufp->fullIData(oldp+49,(vlSelfRef.top__DOT__u3__DOT__M_wdata),32);
+    bufp->fullIData(oldp+49,((vlSelfRef.top__DOT__u0__DOT__rf
+                              [(0x0000000fU & (vlSelfRef.top__DOT__inst 
+                                               >> 0x00000014U))] 
+                              & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_wen))))),32);
     bufp->fullCData(oldp+50,(((0x0fU & (- (IData)((5U 
                                                    == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
                               | ((- (IData)((6U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))) 
@@ -396,7 +399,8 @@ VL_ATTR_COLD void Vtop___024root__trace_full_0_sub_0(Vtop___024root* vlSelf, Ver
                                                               (3U 
                                                                & vlSelfRef.top__DOT__u3__DOT__M_waddr))))))))))),8);
     bufp->fullIData(oldp+51,(vlSelfRef.top__DOT__M_rdata),32);
-    bufp->fullIData(oldp+52,(vlSelfRef.top__DOT__u3__DOT__M_raddr),32);
+    bufp->fullIData(oldp+52,((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
+                              & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_ren))))),32);
     bufp->fullIData(oldp+53,(((((IData)(4U) + vlSelfRef.top__DOT__pc) 
                                & (- (IData)((7U != (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
                               | (0xfffffffeU & (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
