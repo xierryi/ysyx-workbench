@@ -13,12 +13,12 @@ parameter LEN_1 = 2'b00;
 parameter LEN_2 = 2'b01;
 parameter LEN_4 = 2'b11;
 
-/* verilator lint_on UNUSEDSIGNAL */
+/* verilator lint_off UNUSEDSIGNAL */
 wire [31:0] rlen_num;
 assign rlen_num = 'd1 & {32{(rlen == LEN_1)}} |
                   'd2 & {32{(rlen == LEN_2)}} |
                   'd4 & {32{(rlen == LEN_4)}}; 
-/* verilator lint_off UNUSEDSIGNAL */
+/* verilator lint_on UNUSEDSIGNAL */
 
 import "DPI-C" function int vaddr_read(input int raddr, input int len);
 import "DPI-C" function void pmem_write(
