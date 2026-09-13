@@ -399,6 +399,7 @@ uint32_t expr(char *e, bool *success) {
 
     return 0;
   }
+  printf("11111111111\n");
 
   unsigned int result;
 
