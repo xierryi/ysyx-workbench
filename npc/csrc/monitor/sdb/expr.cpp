@@ -14,6 +14,7 @@
 ***************************************************************************************/
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 #include <assert.h>
 
 #define LEN_TOKES 65535
