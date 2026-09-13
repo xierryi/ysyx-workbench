@@ -110,7 +110,7 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask) {
 
 
 
-uint32_t paddr_read(uint32_t addr, int len) {
-  if(addr >= CONFIG_MBASE) { // in range figure
-  }
-}
+// uint32_t paddr_read(uint32_t addr, int len) {
+//   if(addr >= CONFIG_MBASE) { // in range figure
+//   }
+// }
