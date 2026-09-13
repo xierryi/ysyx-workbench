@@ -52,17 +52,17 @@ void Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(IData/*31:0*/ 
     npc_trap(pc__Vcvt, halt_ret__Vcvt);
 }
 
-extern "C" int vaddr_read(int raddr, int rlen_num);
+extern "C" int vaddr_read(int raddr, int len);
 
-void Vtop___024root____Vdpiimwrap_top__DOT__u5__DOT__vaddr_read_TOP(IData/*31:0*/ raddr, IData/*31:0*/ rlen_num, IData/*31:0*/ &vaddr_read__Vfuncrtn) {
+void Vtop___024root____Vdpiimwrap_top__DOT__u5__DOT__vaddr_read_TOP(IData/*31:0*/ raddr, IData/*31:0*/ len, IData/*31:0*/ &vaddr_read__Vfuncrtn) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root____Vdpiimwrap_top__DOT__u5__DOT__vaddr_read_TOP\n"); );
     // Body
     int raddr__Vcvt;
     raddr__Vcvt = raddr;
-    int rlen_num__Vcvt;
-    rlen_num__Vcvt = rlen_num;
+    int len__Vcvt;
+    len__Vcvt = len;
     int vaddr_read__Vfuncrtn__Vcvt;
-    vaddr_read__Vfuncrtn__Vcvt = vaddr_read(raddr__Vcvt, rlen_num__Vcvt);
+    vaddr_read__Vfuncrtn__Vcvt = vaddr_read(raddr__Vcvt, len__Vcvt);
     vaddr_read__Vfuncrtn = (vaddr_read__Vfuncrtn__Vcvt);
 }
 

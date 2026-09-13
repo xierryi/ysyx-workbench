@@ -27,7 +27,7 @@ extern "C" {
     // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_IFU.v:20:29
     extern int vaddr_ifetch(int raddr, int len);
     // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_LSU.v:22:29
-    extern int vaddr_read(int raddr, int rlen_num);
+    extern int vaddr_read(int raddr, int len);
 
 #ifdef __cplusplus
 }
