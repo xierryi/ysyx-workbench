@@ -12,8 +12,6 @@
 *
 * See the Mulan PSL v2 for more details.
 ***************************************************************************************/
-#include <stdint.h>
-#include <cstdint>
 #include <stdio.h>
 #include <string.h>
 #include <assert.h>
@@ -21,6 +19,7 @@
 #include "debug.h"
 #include "stdlib.h"
 #include "../../reg/reg.h"
+#include "expr.h"
 
 #define LEN_TOKES 65535
 
