@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "../cpu/cpu.h"
 
 static int reg_vals[16];
@@ -20,4 +21,20 @@ void isa_reg_display() {
   {
     printf("%s\t\t0x%-8x\t%-d\n",regs[i], reg_vals[i], reg_vals[i]);
   }
+}
+
+uint32_t isa_reg_str2val(const char *s, bool *success) {
+  for (int i = 0; i < size; i++)
+  {
+    if (strcmp(s, regs[i]) == 0) {
+      *success = true;
+      return reg_vals[i];
+    }
+    else if (strcmp(s, "pc") == 0) {
+      *success = true;
+      return cpu.pc;
+    }
+  }
+  *success = false;
+  return 0;
 }
