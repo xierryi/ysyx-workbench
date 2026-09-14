@@ -22,6 +22,6 @@ int load_img(int argc, char** argv);
 
 uint32_t paddr_read(int raddr, int len);
 
-#endif
+// #endif
 
 #endif
