@@ -50,6 +50,7 @@ void load_img(int argc, char** argv) {
   img_file = argv[1];
   if(img_file == NULL) {
     printf("Error loading img 1.\n");
+    return;
   }
   FILE *fp = fopen(img_file, "rb");
   if(fp == NULL) {
