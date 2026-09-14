@@ -16,6 +16,6 @@ $(info aaaaaaaaaaaaaa);
 CSRC += src/utils/disasm.c
 LIBCAPSTONE = tools/capstone/repo/libcapstone.so.5
 CFLAGS += -I tools/capstone/repo/include
-/home/xierry/ysyx-workbench/npc/csrc/monitor/utils/disasm.c: $(LIBCAPSTONE)
+$(NPC_HOME)/csrc/monitor/utils/disasm.c: $(LIBCAPSTONE)
 $(LIBCAPSTONE):
 	$(MAKE) -C tools/capstone
