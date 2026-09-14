@@ -27,7 +27,7 @@ CSRC := $(shell find $(abspath ./csrc) -name "*.cpp")
 
 VERILATOR_INPUT := $(VSRC) $(CSRC)
 
-VERILATOR_FLAGS += -I.csrc/tools/capstone/repo/include
+VERILATOR_FLAGS += -I$(NPC_HOME)/csrc/tools/capstone/repo/include
 
 default: sim
 
