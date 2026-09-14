@@ -233,7 +233,11 @@ void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
     if (vlSelfRef.top__DOT__u3__DOT__M_ren) {
         Vtop___024root____Vdpiimwrap_top__DOT__u5__DOT__vaddr_read_TOP(
                                                                        (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
-                                                                        & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_ren)))), 4U, vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__4__Vfuncout);
+                                                                        & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_ren)))), 
+                                                                       (3U 
+                                                                        & (- (IData)(
+                                                                                (3U 
+                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))), vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__4__Vfuncout);
         vlSelfRef.top__DOT__M_rdata = vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__4__Vfuncout;
     } else {
         vlSelfRef.top__DOT__M_rdata = 0U;
@@ -388,9 +392,8 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                      (0x0000000fU 
                                                                       & (IData)(vlSelfRef.top__DOT__u2__DOT__rs1))]);
     }
-    VL_WRITEF_NX("PC: %x\ninst: %x\nM_wen: %x\nM_wdata: %x\n",4
+    VL_WRITEF_NX("PC: %x\ninst: %x\nM_wdata: %x\n",3
                  , '#',32,vlSelfRef.top__DOT__pc, '#',32,vlSelfRef.top__DOT__inst
-                 , '#',1,(IData)(vlSelfRef.top__DOT__u3__DOT__M_wen)
                  , '#',32,vlSelfRef.top__DOT__u3__DOT__M_wdata);
     if (((1U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type)) 
          | ((4U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type)) 
@@ -558,7 +561,11 @@ void Vtop___024root___nba_comb__TOP__0(Vtop___024root* vlSelf) {
     if (vlSelfRef.top__DOT__u3__DOT__M_ren) {
         Vtop___024root____Vdpiimwrap_top__DOT__u5__DOT__vaddr_read_TOP(
                                                                        (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
-                                                                        & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_ren)))), 4U, vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__4__Vfuncout);
+                                                                        & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_ren)))), 
+                                                                       (3U 
+                                                                        & (- (IData)(
+                                                                                (3U 
+                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))), vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__4__Vfuncout);
         vlSelfRef.top__DOT__M_rdata = vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__4__Vfuncout;
     } else {
         vlSelfRef.top__DOT__M_rdata = 0U;
