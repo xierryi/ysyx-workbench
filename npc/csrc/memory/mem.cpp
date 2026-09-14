@@ -47,7 +47,7 @@ uint8_t pmem[] = {
 };
 
 int load_img(int argc, char** argv) {
-  if(pmem == NULL) return 0;
+  if(pmem != NULL) return 0;
   img_file = argv[1];
   if(img_file == NULL) {
     printf("Error loading img 1.\n");
