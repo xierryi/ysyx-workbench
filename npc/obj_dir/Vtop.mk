@@ -52,11 +52,6 @@ VM_USER_CLASSES = \
   itrace \
   disasm \
   reg \
-  vbCapstone \
-  libc \
-  fuzz_llvm \
-  strinforeduce \
-  test_winkernel \
 
 # User .cpp directories (from .cpp's on Verilator command line)
 VM_USER_DIR = \
@@ -68,11 +63,6 @@ VM_USER_DIR = \
   ../csrc/monitor/trace \
   ../csrc/monitor/utils \
   ../csrc/reg \
-  ../csrc/tools/capstone/repo/bindings/vb6 \
-  ../csrc/tools/capstone/repo/contrib/windows_kernel \
-  ../csrc/tools/capstone/repo/suite/fuzz \
-  ../csrc/tools/capstone/repo/suite/synctools/strinforeduce \
-  ../csrc/tools/capstone/repo/tests \
 
 ### Default rules...
 # Include list of all generated classes
@@ -98,16 +88,6 @@ itrace.o: /home/xierry/ysyx-workbench/npc/csrc/monitor/trace/itrace.cpp
 disasm.o: /home/xierry/ysyx-workbench/npc/csrc/monitor/utils/disasm.c 
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
 reg.o: /home/xierry/ysyx-workbench/npc/csrc/reg/reg.cpp 
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
-vbCapstone.o: /home/xierry/ysyx-workbench/npc/csrc/tools/capstone/repo/bindings/vb6/vbCapstone.cpp 
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
-libc.o: /home/xierry/ysyx-workbench/npc/csrc/tools/capstone/repo/contrib/windows_kernel/libc.cpp 
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
-fuzz_llvm.o: /home/xierry/ysyx-workbench/npc/csrc/tools/capstone/repo/suite/fuzz/fuzz_llvm.cpp 
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
-strinforeduce.o: /home/xierry/ysyx-workbench/npc/csrc/tools/capstone/repo/suite/synctools/strinforeduce/strinforeduce.cpp 
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
-test_winkernel.o: /home/xierry/ysyx-workbench/npc/csrc/tools/capstone/repo/tests/test_winkernel.cpp 
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
 
 ### Link rules... (from --exe)
