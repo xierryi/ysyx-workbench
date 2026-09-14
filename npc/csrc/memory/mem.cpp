@@ -121,11 +121,11 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask) {
   // pmem[(waddr - CONFIG_MBASE)] = (pmem[(waddr - CONFIG_MBASE)] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
   host_write(gest_to_host(waddr), 4, wdata);
   
-  printf("C:wmask:%x\n",wmask);
-  printf("C:pmem(%x):%x\n",waddr, pmem[(waddr - CONFIG_MBASE)]);
-  printf("C:pmem(%x):%x\n",waddr + 1, pmem[(waddr - CONFIG_MBASE + 1)]);
-  printf("C:pmem(%x):%x\n",waddr + 2, pmem[(waddr - CONFIG_MBASE + 2)]);
-  printf("C:pmem(%x):%x\n",waddr + 3, pmem[(waddr - CONFIG_MBASE + 3)]);
+  // printf("C:wmask:%x\n",wmask);
+  // printf("C:pmem(%x):%x\n",waddr, pmem[(waddr - CONFIG_MBASE)]);
+  // printf("C:pmem(%x):%x\n",waddr + 1, pmem[(waddr - CONFIG_MBASE + 1)]);
+  // printf("C:pmem(%x):%x\n",waddr + 2, pmem[(waddr - CONFIG_MBASE + 2)]);
+  // printf("C:pmem(%x):%x\n",waddr + 3, pmem[(waddr - CONFIG_MBASE + 3)]);
 }
 
 
