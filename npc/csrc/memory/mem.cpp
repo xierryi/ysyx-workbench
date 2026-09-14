@@ -5,6 +5,7 @@
 #include "mem.h"
 #include <assert.h>
 #include "../monitor/trace/itrace.h"
+#include "../monitor/trace/mtrace.h"
 #include "../cpu/cpu.h"
 
 extern bool g_print_step;
@@ -121,8 +122,11 @@ uint32_t paddr_read(int raddr, int len) {
 // static uint32_t pmem_
 // load inst api
 extern "C" int vaddr_read(int raddr, int len) {
-  
-  return paddr_read(raddr, len); // avoid any shift in RTL
+  uint32_t data = paddr_read(raddr, len);
+  if(g_print_step) {
+    mtrace_output(raddr, data, len, READ_MODE);
+  }
+  return data; // avoid any shift in RTL
   // return pmem[raddr - CONFIG_MBASE];
 }
 
@@ -132,7 +136,7 @@ extern "C" int vaddr_ifetch(int raddr, int len) {
   return inst; // avoid any shift in RTL
 }
 // store inst api
-extern "C" void pmem_write(int waddr, int wdata, char wmask) {
+extern "C" void pmem_write(int waddr, int wdata, int len, char wmask) {
   // 总是往地址为`waddr & ~0x3u`的4字节按写掩码`wmask`写入`wdata`
   // `wmask`中每比特表示`wdata`中1个字节的掩码,
   // 如`wmask = 0x3`代表只写入最低2个字节, 内存中的其它字节保持不变
@@ -164,8 +168,10 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask) {
   // printf("waddr:%x\twaddr - CONFIG_MBASE:%x\n", waddr, waddr - CONFIG_MBASE);
   // pmem[(waddr - CONFIG_MBASE) >> 2] = (pmem[(waddr - CONFIG_MBASE) >> 2] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
   // pmem[(waddr - CONFIG_MBASE)] = (pmem[(waddr - CONFIG_MBASE)] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
-  host_write(gest_to_host(waddr), 4, wdata);
-  
+  host_write(gest_to_host(waddr), len, wdata);
+  if(g_print_step) {
+    mtrace_output(waddr, wdata, len, WRITE_MODE);
+  }
   // printf("C:wmask:%x\n",wmask);
   // printf("C:pmem(%x):%x\n",waddr, pmem[(waddr - CONFIG_MBASE)]);
   // printf("C:pmem(%x):%x\n",waddr + 1, pmem[(waddr - CONFIG_MBASE + 1)]);
