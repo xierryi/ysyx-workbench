@@ -40,7 +40,6 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     IData/*31:0*/ top__DOT__u1__DOT____VlemCall_0__vaddr_ifetch;
     IData/*31:0*/ top__DOT__u2__DOT__operand3;
     IData/*31:0*/ top__DOT__u3__DOT__M_waddr;
-    IData/*31:0*/ top__DOT__u3__DOT__M_wdata;
     IData/*31:0*/ top__DOT__u3__DOT__result;
     IData/*31:0*/ top__DOT__u3__DOT__dnpc;
     IData/*31:0*/ __Vfunc_top__DOT__u5__DOT__vaddr_read__4__Vfuncout;
