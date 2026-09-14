@@ -13,7 +13,7 @@
 # See the Mulan PSL v2 for more details.
 #**************************************************************************************/
 $(info aaaaaaaaaaaaaa);
-SRCS-BLACKLIST-y += src/utils/disasm.c
+CSRC += src/utils/disasm.c
 LIBCAPSTONE = tools/capstone/repo/libcapstone.so.5
 CFLAGS += -I tools/capstone/repo/include
 src/utils/disasm.c: $(LIBCAPSTONE)
