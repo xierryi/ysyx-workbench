@@ -35,7 +35,7 @@ void init_disasm() {
   cs_open_dl = (cs_err (*)(cs_arch, cs_mode, csh*))dlsym(dl_handle, "cs_open");
   assert(cs_open_dl);
 
-  cs_disasm_dl = size_t (*)(csh, const uint8_t*, size_t, uint64_t, size_t, cs_insn**)dlsym(dl_handle, "cs_disasm");
+  cs_disasm_dl = dlsym(dl_handle, "cs_disasm");
   assert(cs_disasm_dl);
 
   cs_free_dl = dlsym(dl_handle, "cs_free");
