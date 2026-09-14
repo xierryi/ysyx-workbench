@@ -46,29 +46,29 @@ uint8_t pmem[6555300] = {
     0x78, 0x56, 0x34, 0x12,
 };
 
-int load_img(int argc, char** argv) {
-  img_file = argv[1];
-  if(img_file == NULL) {
-    printf("Error loading img 1.\n");
-    return 1;
-  }
-  FILE *fp = fopen(img_file, "rb");
-  if(fp == NULL) {
-    printf("Error: Cannot open file %s\n", img_file);
-    return 1;
-  }
-  fseek(fp, 0, SEEK_END);
-  long size = ftell(fp);
+// int load_img(int argc, char** argv) {
+//   img_file = argv[1];
+//   if(img_file == NULL) {
+//     printf("Error loading img 1.\n");
+//     return 1;
+//   }
+//   FILE *fp = fopen(img_file, "rb");
+//   if(fp == NULL) {
+//     printf("Error: Cannot open file %s\n", img_file);
+//     return 1;
+//   }
+//   fseek(fp, 0, SEEK_END);
+//   long size = ftell(fp);
   
-  if(fp) printf("The image is %s, size = %ld", img_file, size);
-  else printf("Error loading img.\n");
+//   if(fp) printf("The image is %s, size = %ld", img_file, size);
+//   else printf("Error loading img.\n");
 
-  fseek(fp, 0, SEEK_SET);
-  int ret = fread(pmem, size, 4, fp);
+//   fseek(fp, 0, SEEK_SET);
+//   int ret = fread(pmem, size, 4, fp);
 
-  fclose(fp);
-  return 0;
-}
+//   fclose(fp);
+//   return 0;
+// }
 
 static uint8_t *gest_to_host(uint32_t paddr) {
   return pmem + paddr - CONFIG_MBASE;
@@ -100,14 +100,14 @@ static uint32_t pmem_read(uint32_t addr, int len) {
 }
 
 uint32_t paddr_read(int raddr, int len) {
-//  if(raddr == RTC_ADDR || raddr == (RTC_ADDR + 4)) {
-//     struct timeval now;
-//     gettimeofday(&now, NULL); 
+ if(raddr == RTC_ADDR || raddr == (RTC_ADDR + 4)) {
+    struct timeval now;
+    gettimeofday(&now, NULL); 
 
-//     uint64_t us = now.tv_sec * 1000000 + now.tv_usec;
-//     if(raddr == RTC_ADDR) return (uint32_t)us;
-//     if(raddr == RTC_ADDR + 4) return  (uint32_t)(us >> 32);
-//   }
+    uint64_t us = now.tv_sec * 1000000 + now.tv_usec;
+    if(raddr == RTC_ADDR) return (uint32_t)us;
+    if(raddr == RTC_ADDR + 4) return  (uint32_t)(us >> 32);
+  }
   uint32_t data;
   data = pmem_read(raddr, len);
   // printf("C:raddr=0x%x\n",raddr);
