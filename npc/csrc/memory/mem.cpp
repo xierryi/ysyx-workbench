@@ -52,7 +52,7 @@ static inline void host_write(void *addr, int len, uint32_t data) {
     case 4: printf("11111111data:%x\t addr=%lx\n", data, (uint8_t *)addr - (uint8_t *)pmem);*(uint32_t *)addr = data; break;
     default: assert(0); break;
   }
-  printf("222222222222:%x\n", pmem[*(uint32_t *)addr - CONFIG_MBASE]);
+  printf("222222222222:%x\n", pmem[*(uint8_t *)addr - CONFIG_MBASE]);
 }
 
 static uint32_t pmem_read(uint32_t addr, int len) {
