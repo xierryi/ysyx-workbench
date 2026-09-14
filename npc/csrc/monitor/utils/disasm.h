@@ -3,14 +3,14 @@
 
 #include <stdint.h>
 
-// #ifdef __cplusplus
-// extern "C" {
-// #endif
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 void disassemble(char *str, int size, uint64_t pc, uint8_t *code, int nbyte);
 
-// #ifdef __cplusplus
-// }
-// #endif
+#ifdef __cplusplus
+}
+#endif
 
 #endif
