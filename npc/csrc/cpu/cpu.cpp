@@ -37,7 +37,7 @@ extern "C" void cpu_get_pc(int pc) {
 void cpu_init(){
   top->clk = 0;
   top->rst_pc = 0;
-  top->d_init_pc = CONFIG_MBASE;
+  top->d_init_pc = 0;
   top->eval();
   top->rst_pc = 1;
   top->eval();

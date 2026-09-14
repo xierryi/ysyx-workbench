@@ -71,7 +71,7 @@ uint8_t pmem[6555300] = {
 // }
 
 static uint8_t *gest_to_host(uint32_t paddr) {
-  return pmem + paddr - CONFIG_MBASE;
+  return pmem + paddr - 0;
 } 
 
 static inline uint32_t host_read(void *addr, int len) {
@@ -109,7 +109,7 @@ uint32_t paddr_read(int raddr, int len) {
     if(raddr == RTC_ADDR + 4) return  (uint32_t)(us >> 32);
   }
   uint32_t data;
-  // data = pmem_read(raddr, len);
+  data = pmem_read(raddr, len);
   // printf("C:raddr=0x%x\n",raddr);
   // printf("C:data=0x%x\n",data);
   return data;
