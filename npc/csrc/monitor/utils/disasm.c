@@ -14,7 +14,7 @@
 ***************************************************************************************/
 
 #include <dlfcn.h>
-#include </capstone/capstone.h>
+#include <capstone/capstone.h>
 #include <assert.h>
 #include <stdlib.h>
 #include <stdint.h>
