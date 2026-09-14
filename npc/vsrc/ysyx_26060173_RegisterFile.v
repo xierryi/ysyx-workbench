@@ -9,10 +9,10 @@ module ysyx_26060173_RegisterFile #(ADDR_WIDTH = 1, DATA_WIDTH = 1) (
   output reg [DATA_WIDTH-1:0] rdata2
 );
   reg [DATA_WIDTH-1:0] rf [2**ADDR_WIDTH-1:0];
-  always @(*) begin
+  always @(posedge clk) begin
     if (wen) 
       begin
-        if(waddr != 0) rf[waddr] = wdata;
+        if(waddr != 0) rf[waddr] <= wdata;
       end
   end
 
