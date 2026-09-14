@@ -13,8 +13,8 @@
 # See the Mulan PSL v2 for more details.
 #**************************************************************************************/
 
-CSRC += src/utils/disasm.c
-LIBCAPSTONE = tools/capstone/repo/libcapstone.so.5
-monitor/utils/disasm.c: $(LIBCAPSTONE)
+CSRC += $(NPC_HOME)/csrc/monitor/utils/disasm.c
+LIBCAPSTONE = $(NPC_HOME)/csrc/tools/capstone/repo/libcapstone.so.5
+$(NPC_HOME)/csrc/monitor/utils/disasm.c: $(LIBCAPSTONE)
 $(LIBCAPSTONE):
 	$(MAKE) -C $(NPC_HOME)/csrc/tools/capstone
