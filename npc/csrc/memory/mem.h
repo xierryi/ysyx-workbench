@@ -21,7 +21,7 @@ extern "C" {
 }
 #endif
 
-// uint32_t paddr_read(int raddr, int len);
+uint32_t paddr_read(int raddr, int len);
 
 // #endif
 

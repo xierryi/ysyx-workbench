@@ -49,6 +49,7 @@ VM_USER_CLASSES = \
   mem \
   expr \
   sdb \
+  ftrace \
   itrace \
   mtrace \
   disasm \
@@ -83,6 +84,8 @@ mem.o: /home/xierry/ysyx-workbench/npc/csrc/memory/mem.cpp
 expr.o: /home/xierry/ysyx-workbench/npc/csrc/monitor/sdb/expr.cpp 
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
 sdb.o: /home/xierry/ysyx-workbench/npc/csrc/monitor/sdb/sdb.cpp 
+	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
+ftrace.o: /home/xierry/ysyx-workbench/npc/csrc/monitor/trace/ftrace.cpp 
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
 itrace.o: /home/xierry/ysyx-workbench/npc/csrc/monitor/trace/itrace.cpp 
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
