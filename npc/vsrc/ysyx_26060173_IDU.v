@@ -94,9 +94,9 @@ assign operand3 = imm;
 assign wen = (op_type == R_type) || (op_type == I_type) || (op_type == U_type);
 
 import "DPI-C" function void ftrace_get_addr(input int inst_addr, input int func_addr, 
-    input char rs1, input char rd, input int imm);
+    input byte rs1, input byte rd, input int imm);
 always @(*) begin
-    if(jalr_en) begin
+    if(op_encoded == jalr_encoded) begin
        ftrace_get_addr(pc, dnpc, {3'b0, rs1}, {3'b0, rd}, imm);
     end
 end
