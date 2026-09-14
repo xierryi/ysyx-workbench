@@ -21,6 +21,7 @@ wire [31:0] rdata2;
 wire M_ren;
 wire M_wen;
 wire [31:0] M_waddr;
+wire [1:0] M_wlen;
 wire [31:0] M_wdata;
 wire [7:0] M_wmask;
 wire [31:0] M_rdata;
@@ -93,6 +94,7 @@ ysyx_26060173_EXU u3(
     .M_raddr(M_raddr),
     .M_rlen(M_rlen),
     .M_waddr(M_waddr),
+    .M_wlen(M_wlen),
     .M_wdata(M_wdata),
     .M_wmask(M_wmask),
     .dnpc(dnpc)
@@ -111,6 +113,7 @@ ysyx_26060173_LSU u5(
     .ren(M_ren),
     .wen(M_wen),
     .waddr(M_waddr),
+    .wlen(M_wlen),
     .wdata(M_wdata),
     .wmask(M_wmask),
     .raddr(M_raddr),

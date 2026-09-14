@@ -17,6 +17,7 @@ module ysyx_26060173_EXU(
     output [31:0] M_raddr,
     output [1:0] M_rlen,
     output [31:0] M_waddr,
+    output [1:0] M_wlen,
     output [31:0] M_wdata,
     output [7:0] M_wmask,
 
@@ -74,7 +75,8 @@ assign M_wmask = 8'b1111 & {8{sw_en}}
                 | 8'b0010 & {8{(M_waddr[1:0] == 2'b01)}} 
                 | 8'b0100 & {8{(M_waddr[1:0] == 2'b10)}} 
                 | 8'b1000 & {8{(M_waddr[1:0] == 2'b11)}}) & {8{sb_en}};
-
+assign M_wlen = LEN_1 & {2{sb_en}} | 
+                LEN_4 & {2{sw_en}};
 
 /* result and dnpc handle module */
 assign result = (operand1 + operand2)                  & {32{add_en}}
