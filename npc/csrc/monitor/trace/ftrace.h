@@ -8,7 +8,7 @@ typedef struct{
   char name_str[20];
 } elf_func;
 
-void load_elf(char * elf_file);
+void load_elf(char *elf_file);
 
 #ifdef __cplusplus
 extern "C" {

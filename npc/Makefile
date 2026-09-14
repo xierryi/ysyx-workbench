@@ -44,7 +44,7 @@ sim:
 
 	@echo	
 	@echo "--RUN----------------------"
-	obj_dir/Vtop $(IMG)
+	obj_dir/Vtop $(IMG) $(IMG).elf
 
 clean:
 	rm -rf obj_dir/
