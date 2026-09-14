@@ -23,10 +23,11 @@ VSRC_DIR := $(abspath ./vsrc)
 VSRC := $(shell find $(VSRC_DIR) -name "*.v")
 CSRC := $(shell find $(abspath ./csrc) -name "*.cpp")
 
-VERILATOR_INPUT := $(VSRC) $(CSRC)
 
 $(info 2222);
 -include $(NPC_HOME)/csrc/monitor/utils/filelist.mk
+
+VERILATOR_INPUT := $(VSRC) $(CSRC)
 
 VERILATOR_FLAGS += -I.csrc/tools/capstone/repo/include
 
