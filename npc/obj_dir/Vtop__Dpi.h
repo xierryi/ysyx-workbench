@@ -20,14 +20,14 @@ extern "C" {
     extern void cpu_get_pc(int pc);
     // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_EXU.v:96:30
     extern void npc_trap(int pc, int halt_ret);
-    // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_LSU.v:25:30
-    extern void pmem_write(int waddr, int wdata, int len, char wmask);
     // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_RegisterFile.v:23:30
     extern void reg_get_val(int idx, int val);
     // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_IFU.v:20:29
     extern int vaddr_ifetch(int raddr, int len);
     // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_LSU.v:24:29
     extern int vaddr_read(int raddr, int len);
+    // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_LSU.v:25:30
+    extern void vaddr_write(int waddr, int wdata, int len, char wmask);
 
 #ifdef __cplusplus
 }
