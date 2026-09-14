@@ -412,9 +412,10 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                      (0x0000000fU 
                                                                       & (IData)(vlSelfRef.top__DOT__u2__DOT__rs1))]);
     }
-    VL_WRITEF_NX("PC: %x\ninst: %x\nM_rdata: %x\nM_wdata: %x\n",4
+    VL_WRITEF_NX("PC: %x\ninst: %x\nM_rdata: %x\nM_waddr: %x\nM_wdata: %x\n",5
                  , '#',32,vlSelfRef.top__DOT__pc, '#',32,vlSelfRef.top__DOT__inst
                  , '#',32,vlSelfRef.top__DOT__M_rdata
+                 , '#',32,vlSelfRef.top__DOT__u3__DOT__M_waddr
                  , '#',32,vlSelfRef.top__DOT__u3__DOT__M_wdata);
     if (((1U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type)) 
          | ((4U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type)) 
