@@ -148,7 +148,7 @@ static bool get_func_idx(uint32_t addr, int *idx) {
     return in_range;
 }
 
-void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rs1, int rd, uint32_t imm) { 
+extern "C" void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rs1, int rd, uint32_t imm) { 
   int idx = 0;
   static int func_depth = 0;
   if(is_ret(rs1, rd, imm)) {
