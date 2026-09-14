@@ -16,7 +16,6 @@ void itrace_output(int inst, int pc) {
     }
     memset(p, ' ', space_len);
     p += space_len;
-    printf("11111111111\n");
     disassemble(p, buf + sizeof(buf) - p, pc, (uint8_t *)&inst, ilen);
 
     printf("%s\n",buf);
