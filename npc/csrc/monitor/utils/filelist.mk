@@ -18,5 +18,6 @@ LIBCAPSTONE = tools/capstone/repo/libcapstone.so.5
 CFLAGS += -I tools/capstone/repo/include
 $(info aaaaaaaaaaaaaa);
 $(NPC_HOME)/csrc/monitor/utils/disasm.c: $(LIBCAPSTONE)
+$(info aaaaaaaaaaaaaa);
 $(LIBCAPSTONE):
 	$(MAKE) -C tools/capstone
