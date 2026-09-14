@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <string.h>
-// #include "../utils/disasm.h"
-#include "/home/xierry/ysyx-workbench/npc/csrc/monitor/utils/disasm.h"
+#include "../utils/disasm.h"
+// #include "/home/xierry/ysyx-workbench/npc/csrc/monitor/utils/disasm.h"
 
 void itrace_output(int inst, int pc) {
     char buf[128];
