@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <string.h>
 #include <assert.h>
-#include <ftrace.h>
 #include <elf.h>
+#include "ftrace.h"
 // FEAT ME with ELF64 
 
 elf_func func_list[64];
