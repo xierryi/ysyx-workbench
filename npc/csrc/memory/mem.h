@@ -16,7 +16,7 @@ int load_img(int argc, char** argv);
 extern "C" {
 #endif
     int pmem_read(int raddr);
-    void pmem_write(int waddr, int wdata, char wmask); 
+    void pmem_write(int waddr, int wdata,int len, char wmask); 
 #ifdef __cplusplus
 }
 
