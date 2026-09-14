@@ -7,7 +7,7 @@
 
 char *img_file = NULL;
 // uint8_t pmem[65535000];
-uint8_t pmem[] = {
+uint8_t pmem[6555300] = {
     // 0x04402083: lw x1, 0x44(x0)
     0x83, 0x20, 0x40, 0x04,
     // 0x04404103: lbu x2, 0x44(x0)
