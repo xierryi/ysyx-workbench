@@ -35,10 +35,10 @@ void init_disasm() {
   cs_open_dl = (cs_err (*)(cs_arch, cs_mode, csh*))dlsym(dl_handle, "cs_open");
   assert(cs_open_dl);
 
-  cs_disasm_dl = (cs_err (*)(cs_arch, cs_mode, csh*))dlsym(dl_handle, "cs_disasm");
+  cs_disasm_dl = dlsym(dl_handle, "cs_disasm");
   assert(cs_disasm_dl);
 
-  cs_free_dl = (cs_err (*)(cs_arch, cs_mode, csh*))dlsym(dl_handle, "cs_free");
+  cs_free_dl = dlsym(dl_handle, "cs_free");
   assert(cs_free_dl);
 
   cs_arch arch = CS_ARCH_RISCV;
