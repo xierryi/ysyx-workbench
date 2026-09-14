@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include <string.h>
 
-// void disassemble(char *str, int size, uint64_t pc, uint8_t *code, int nbyte);
+void disassemble(char *str, int size, uint64_t pc, uint8_t *code, int nbyte);
 
 void itrace_output(int inst, int pc) {
     char buf[128];
