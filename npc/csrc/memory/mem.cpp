@@ -165,7 +165,10 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask) {
   // printf("C:pmem(%x):%x\n",waddr, pmem[(waddr - CONFIG_MBASE)]);
   // printf("C:pmem(%x):%x\n",waddr + 1, pmem[(waddr - CONFIG_MBASE + 1)]);
   // printf("C:pmem(%x):%x\n",waddr + 2, pmem[(waddr - CONFIG_MBASE + 2)]);
-  // printf("C:pmem(%x):%x\n",waddr + 3, pmem[(waddr - CONFIG_MBASE + 3)]);
+  printf("C:pmem(%x):%x\n",0, pmem[0]);
+  printf("C:pmem(%x):%x\n",0 + 1, pmem[1]);
+  printf("C:pmem(%x):%x\n",0 + 2, pmem[2]);
+  printf("C:pmem(%x):%x\n",0 + 3, pmem[3]);
   printf("C:pmem(%x):%x\n",4, pmem[4]);
   printf("C:pmem(%x):%x\n",4 + 1, pmem[5]);
   printf("C:pmem(%x):%x\n",4 + 2, pmem[6]);
