@@ -18,7 +18,7 @@ ysyx_26060173_PCRegister #(32) u0(
 );
 
 import "DPI-C" function int vaddr_ifetch(input int raddr, input int len);
-always @(*) begin
+always @(posedge clk) begin
     inst = wen ? vaddr_ifetch(pc, 4) : 0; 
 end    
 
