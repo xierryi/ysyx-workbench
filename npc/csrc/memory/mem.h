@@ -12,13 +12,13 @@
 
 int load_img(int argc, char** argv);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-    int pmem_read(int raddr);
-    void pmem_write(int waddr, int wdata,int len, char wmask); 
-#ifdef __cplusplus
-}
+// #ifdef __cplusplus
+// extern "C" {
+// #endif
+//     int pmem_read(int raddr);
+//     void pmem_write(int waddr, int wdata,int len, char wmask); 
+// #ifdef __cplusplus
+// }
 
 uint32_t paddr_read(int raddr, int len);
 
