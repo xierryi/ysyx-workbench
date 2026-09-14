@@ -51,10 +51,12 @@ VM_USER_CLASSES = \
   sdb \
   itrace \
   reg \
+  disasm \
 
 # User .cpp directories (from .cpp's on Verilator command line)
 VM_USER_DIR = \
   .. \
+  ../../../../../../src/utils \
   ../csrc \
   ../csrc/cpu \
   ../csrc/memory \
@@ -84,6 +86,8 @@ sdb.o: /home/xierry/ysyx-workbench/npc/csrc/monitor/sdb/sdb.cpp
 itrace.o: /home/xierry/ysyx-workbench/npc/csrc/monitor/trace/itrace.cpp 
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
 reg.o: /home/xierry/ysyx-workbench/npc/csrc/reg/reg.cpp 
+	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
+disasm.o: src/utils/disasm.c 
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
 
 ### Link rules... (from --exe)
