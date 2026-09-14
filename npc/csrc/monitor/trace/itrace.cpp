@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <string.h>
-#include "../utils/disasm.h"
-
+// #include "../utils/disasm.h"
+#include "/home/xierry/ysyx-workbench/npc/csrc/monitor/utils/disasm.h"
 void itrace_output(int inst, int pc) {
     char buf[128];
     char *p = buf;
@@ -14,10 +14,8 @@ void itrace_output(int inst, int pc) {
     }
     // memset(p, ' ', space_len);
     // p += space_len;
-  printf("1111111111111111\n");
     disassemble(p, buf + sizeof(buf) - p, pc, (uint8_t *)&inst, ilen);
 
-  printf("1111111111111111\n");
     printf("%s\n",buf);
     memset(buf, 0, sizeof(buf));
     p = buf;
