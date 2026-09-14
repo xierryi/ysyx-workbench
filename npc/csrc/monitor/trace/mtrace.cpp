@@ -8,7 +8,7 @@ extern bool g_print_step;
 void mtrace_output(uint32_t addr, uint32_t data, int len, int mode){
     char buf[128] = {0};
     char *p = buf;
-    p += snprintf(p, sizeof(buf), "0x%8x: ", addr);
+    p += snprintf(p, sizeof(buf), "0x%08x: ", addr);
     p += snprintf(p, buf + sizeof(buf) - p, "%d 0x%x", data, data);
     switch (mode)
     {

@@ -10,7 +10,7 @@ void itrace_output(int inst, int pc) {
 
     int ilen = 4;
     int space_len = 2;
-    p += snprintf(p, sizeof(buf), "0x%8x: ", pc);
+    p += snprintf(p, sizeof(buf), "0x%08x: ", pc);
     for (int j = ilen - 1; j >= 0; j --) {
         p += snprintf(p, 4, " %02x", (inst >> (j * 8)) & 0xFF);
     }
