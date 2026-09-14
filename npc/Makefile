@@ -22,12 +22,12 @@ VERILATOR_FLAGS += --LDFLAGS "-lreadline -fsanitize=address"
 VSRC_DIR := $(abspath ./vsrc)
 VSRC := $(shell find $(VSRC_DIR) -name "*.v")
 CSRC := $(shell find $(abspath ./csrc) -name "*.cpp")
-CFLAGS :=
+
 VERILATOR_INPUT := $(VSRC) $(CSRC)
 
 -include $(NPC_HOME)/monitor/utils/filelist.mk
 
-VERILATOR_FLAGS += CFLAGS;
+VERILATOR_FLAGS += -I.csrc/tools/capstone/repo/include;
 
 default: sim
 
