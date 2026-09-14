@@ -25,6 +25,8 @@ CSRC := $(shell find $(abspath ./csrc) -name "*.cpp")
 
 VERILATOR_INPUT := $(VSRC) $(CSRC)
 
+-include $(NPC_HOME)/monitor/utils/filelist.mk
+
 default: sim
 
 all:

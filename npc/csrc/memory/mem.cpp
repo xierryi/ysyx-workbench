@@ -4,6 +4,7 @@
 #include <math.h>
 #include "mem.h"
 #include <assert.h>
+#include "../monitor/trace/itrace.h"
 
 char *img_file = NULL;
 uint8_t pmem[65535000];
@@ -123,8 +124,9 @@ extern "C" int vaddr_read(int raddr, int len) {
 }
 
 extern "C" int vaddr_ifetch(int raddr, int len) {
-  
-  return paddr_read(raddr, len); // avoid any shift in RTL
+  int inst = paddr_read(raddr, len);
+  itrace_output(inst, raddr);
+  return inst; // avoid any shift in RTL
 }
 // store inst api
 extern "C" void pmem_write(int waddr, int wdata, char wmask) {
