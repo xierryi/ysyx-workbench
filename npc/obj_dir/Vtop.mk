@@ -50,6 +50,7 @@ VM_USER_CLASSES = \
   expr \
   sdb \
   itrace \
+  disasm \
   reg \
   vbCapstone \
   libc \
@@ -65,6 +66,7 @@ VM_USER_DIR = \
   ../csrc/memory \
   ../csrc/monitor/sdb \
   ../csrc/monitor/trace \
+  ../csrc/monitor/utils \
   ../csrc/reg \
   ../csrc/tools/capstone/repo/bindings/vb6 \
   ../csrc/tools/capstone/repo/contrib/windows_kernel \
@@ -92,6 +94,8 @@ expr.o: /home/xierry/ysyx-workbench/npc/csrc/monitor/sdb/expr.cpp
 sdb.o: /home/xierry/ysyx-workbench/npc/csrc/monitor/sdb/sdb.cpp 
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
 itrace.o: /home/xierry/ysyx-workbench/npc/csrc/monitor/trace/itrace.cpp 
+	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
+disasm.o: /home/xierry/ysyx-workbench/npc/csrc/monitor/utils/disasm.c 
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
 reg.o: /home/xierry/ysyx-workbench/npc/csrc/reg/reg.cpp 
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
