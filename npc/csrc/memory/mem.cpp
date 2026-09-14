@@ -92,7 +92,7 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask) {
   // `wmask`中每比特表示`wdata`中1个字节的掩码,
   // 如`wmask = 0x3`代表只写入最低2个字节, 内存中的其它字节保持不变
 
-  printf("C:wdata:%x\n",wdata);
+  // printf("C:wdata:%x\n",wdata);
   /* SERIAL PART */
   static int call_count_2 = 0; // call_count_2 is strange!! TO FIX ME
   if(waddr == SERIAL_ADDR) 
