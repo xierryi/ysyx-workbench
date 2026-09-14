@@ -9,7 +9,7 @@
 
 #include <stdint.h>
 
-void load_img(int argc, char** argv);
+int load_img(int argc, char** argv);
 
 #ifdef __cplusplus
 extern "C" {

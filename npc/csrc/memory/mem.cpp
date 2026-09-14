@@ -46,16 +46,16 @@ uint8_t pmem[] = {
     0x78, 0x56, 0x34, 0x12,
 };
 
-void load_img(int argc, char** argv) {
+int load_img(int argc, char** argv) {
   img_file = argv[1];
   if(img_file == NULL) {
     printf("Error loading img 1.\n");
-    return;
+    return 0;
   }
   FILE *fp = fopen(img_file, "rb");
   if(fp == NULL) {
     printf("Error: Cannot open file %s\n", img_file);
-    return;
+    return 1;
   }
   fseek(fp, 0, SEEK_END);
   long size = ftell(fp);
@@ -67,6 +67,7 @@ void load_img(int argc, char** argv) {
   int ret = fread(pmem, size, 4, fp);
 
   fclose(fp);
+  return 0;
 }
 
 static uint8_t *gest_to_host(uint32_t paddr) {
