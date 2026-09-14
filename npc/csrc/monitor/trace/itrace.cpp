@@ -14,7 +14,7 @@ void itrace_output(int inst, int pc) {
     }
     // memset(p, ' ', space_len);
     // p += space_len;
-    disassemble(p, buf + sizeof(buf) - p, pc, (uint8_t *)&inst, ilen);
+    // disassemble(p, buf + sizeof(buf) - p, pc, (uint8_t *)&inst, ilen);
     printf("%s\n",buf);
     memset(buf, 0, sizeof(buf));
     p = buf;
