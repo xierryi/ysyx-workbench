@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include <string.h>
 
-void disassemble(char *str, int size, uint64_t pc, uint8_t *code, int nbyte);
+// void disassemble(char *str, int size, uint64_t pc, uint8_t *code, int nbyte);
 
 void itrace_output(int inst, int pc) {
     char buf[128];
@@ -15,7 +15,7 @@ void itrace_output(int inst, int pc) {
     }
     // memset(p, ' ', space_len);
     // p += space_len;
-    disassemble(p, buf + sizeof(buf) - p, pc, (uint8_t *)&inst, ilen);
+    // disassemble(p, buf + sizeof(buf) - p, pc, (uint8_t *)&inst, ilen);
     printf("%s\n",buf);
     memset(buf, 0, sizeof(buf));
     p = buf;
