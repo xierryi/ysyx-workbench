@@ -273,10 +273,30 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                           & (vlSelfRef.top__DOT__inst 
                                                                              >> 0x00000014U))] 
                                                                          & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_wen)))), 
-                                                                        (3U 
-                                                                         & (- (IData)(
+                                                                        ((1U 
+                                                                          & (- (IData)(
+                                                                                (0U 
+                                                                                == 
+                                                                                (3U 
+                                                                                & (- (IData)(
                                                                                 (5U 
-                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))), 
+                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))) 
+                                                                         | ((2U 
+                                                                             & (- (IData)(
+                                                                                (1U 
+                                                                                == 
+                                                                                (3U 
+                                                                                & (- (IData)(
+                                                                                (5U 
+                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))) 
+                                                                            | (4U 
+                                                                               & (- (IData)(
+                                                                                (3U 
+                                                                                == 
+                                                                                (3U 
+                                                                                & (- (IData)(
+                                                                                (5U 
+                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))))), 
                                                                         ((0x0fU 
                                                                           & (- (IData)(
                                                                                 (5U 
