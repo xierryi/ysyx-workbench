@@ -9,7 +9,7 @@ int main(int argc, char** argv) {
 
   system_init(argc, argv);
 
-  printf("file_img:%s\n",argv[1]);
+  // printf("file_img:%s\n",argv[1]);
 
   load_img(argc, argv);
 
