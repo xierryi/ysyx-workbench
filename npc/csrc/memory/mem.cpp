@@ -109,7 +109,7 @@ uint32_t paddr_read(int raddr, int len) {
     if(raddr == RTC_ADDR + 4) return  (uint32_t)(us >> 32);
   }
   uint32_t data;
-  data = pmem_read(raddr, len);
+  // data = pmem_read(raddr, len);
   // printf("C:raddr=0x%x\n",raddr);
   // printf("C:data=0x%x\n",data);
   return data;
