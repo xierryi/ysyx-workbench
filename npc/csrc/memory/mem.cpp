@@ -136,7 +136,7 @@ extern "C" int vaddr_ifetch(int raddr, int len) {
   return inst; // avoid any shift in RTL
 }
 // store inst api
-extern "C" void pmem_write(int waddr, int wdata, int len, char wmask) {
+extern "C" void vaddr_write(int waddr, int wdata, int len, char wmask) {
   // 总是往地址为`waddr & ~0x3u`的4字节按写掩码`wmask`写入`wdata`
   // `wmask`中每比特表示`wdata`中1个字节的掩码,
   // 如`wmask = 0x3`代表只写入最低2个字节, 内存中的其它字节保持不变

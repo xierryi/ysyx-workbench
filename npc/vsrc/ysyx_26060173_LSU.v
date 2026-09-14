@@ -22,7 +22,7 @@ assign rlen_num = 'd1 & {32{(rlen == LEN_1)}} |
 /* verilator lint_on UNUSEDSIGNAL */
 
 import "DPI-C" function int vaddr_read(input int raddr, input int len);
-import "DPI-C" function void pmem_write(
+import "DPI-C" function void vaddr_write(
   input int waddr, input int wdata, input int len, input byte wmask);
 
 always @(*) begin
@@ -33,7 +33,7 @@ always @(*) begin
         rdata = 0;
     end
     if(wen) begin
-        pmem_write(waddr, wdata, wlen, wmask);
+        vaddr_write(waddr, wdata, wlen, wmask);
     end
 end
 

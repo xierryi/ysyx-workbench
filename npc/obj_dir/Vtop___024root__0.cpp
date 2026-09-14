@@ -66,18 +66,20 @@ void Vtop___024root____Vdpiimwrap_top__DOT__u5__DOT__vaddr_read_TOP(IData/*31:0*
     vaddr_read__Vfuncrtn = (vaddr_read__Vfuncrtn__Vcvt);
 }
 
-extern "C" void pmem_write(int waddr, int wdata, char wmask);
+extern "C" void pmem_write(int waddr, int wdata, int len, char wmask);
 
-void Vtop___024root____Vdpiimwrap_top__DOT__u5__DOT__pmem_write_TOP(IData/*31:0*/ waddr, IData/*31:0*/ wdata, CData/*7:0*/ wmask) {
+void Vtop___024root____Vdpiimwrap_top__DOT__u5__DOT__pmem_write_TOP(IData/*31:0*/ waddr, IData/*31:0*/ wdata, IData/*31:0*/ len, CData/*7:0*/ wmask) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root____Vdpiimwrap_top__DOT__u5__DOT__pmem_write_TOP\n"); );
     // Body
     int waddr__Vcvt;
     waddr__Vcvt = waddr;
     int wdata__Vcvt;
     wdata__Vcvt = wdata;
+    int len__Vcvt;
+    len__Vcvt = len;
     char wmask__Vcvt;
     wmask__Vcvt = wmask;
-    pmem_write(waddr__Vcvt, wdata__Vcvt, wmask__Vcvt);
+    pmem_write(waddr__Vcvt, wdata__Vcvt, len__Vcvt, wmask__Vcvt);
 }
 
 void Vtop___024root___eval_triggers_vec__act(Vtop___024root* vlSelf) {
@@ -299,6 +301,10 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                          & (vlSelfRef.top__DOT__inst 
                                                                             >> 0x00000014U))] 
                                                                         & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_wen)))), 
+                                                                       (3U 
+                                                                        & (- (IData)(
+                                                                                (5U 
+                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))), 
                                                                        ((0x0fU 
                                                                          & (- (IData)(
                                                                                 (5U 
