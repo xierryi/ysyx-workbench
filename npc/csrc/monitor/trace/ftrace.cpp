@@ -127,11 +127,11 @@ static bool is_in_range(uint32_t func_addr, int i) {
     return (func_addr >= func_list[i].start_addr && func_addr < func_list[i].end_addr);
 }
 
-static bool is_ret(int rs1, int rd, uint32_t imm) {
+static bool is_ret(char rs1, char rd, uint32_t imm) {
     return (rs1 == 1 && rd == 0 && imm == 0);
 }
 
-static bool is_call(int rd) {
+static bool is_call(char rd) {
     return (rd != 0);
 }
 
@@ -148,7 +148,7 @@ static bool get_func_idx(uint32_t addr, int *idx) {
     return in_range;
 }
 
-extern "C" void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rs1, int rd, uint32_t imm) { 
+extern "C" void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, char rs1, char rd, uint32_t imm) { 
   int idx = 0;
   static int func_depth = 0;
   if(is_ret(rs1, rd, imm)) {

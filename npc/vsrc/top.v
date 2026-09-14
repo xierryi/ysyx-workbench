@@ -77,7 +77,9 @@ ysyx_26060173_IDU u2(
     .operand2(operand2),
     .operand3(operand3),
     .op_encoded(op_encoded),
-    .rd(rd)
+    .rd(rd),
+    .pc(pc),
+    .dnpc(dnpc),
 );
 
 ysyx_26060173_EXU u3(

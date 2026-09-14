@@ -13,7 +13,7 @@ void load_elf(char *elf_file);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, int rs1, int rd, uint32_t imm);
+void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, char rs1, char rd, uint32_t imm);
 #ifdef __cplusplus
 }
 #endif
