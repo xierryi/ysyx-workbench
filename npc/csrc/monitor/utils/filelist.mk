@@ -12,12 +12,9 @@
 #
 # See the Mulan PSL v2 for more details.
 #**************************************************************************************/
-$(info aaaaaaaaaaaaaa);
 CSRC += $(NPC_HOME)/csrc/monitor/utils/disasm.cpp
 LIBCAPSTONE = tools/capstone/repo/libcapstone.so.5
 # CFLAGS += -I tools/capstone/repo/include
-$(info aaaaaaaaaaaaaa);
 $(NPC_HOME)/csrc/monitor/utils/disasm.cpp: $(LIBCAPSTONE)
-$(info aaaaaaaaaaaaaa);
 $(LIBCAPSTONE):
 	$(MAKE) -C tools/capstone
