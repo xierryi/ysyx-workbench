@@ -4,6 +4,7 @@
 #include "memory/mem.h"
 #include "cpu/cpu.h"
 #include "monitor/sdb/expr.h"
+#include "monitor/utils/disasm.h"
 
 int main(int argc, char** argv) {
 
@@ -14,6 +15,8 @@ int main(int argc, char** argv) {
   load_img(argc, argv);
 
   init_regex();
+
+  init_disasm(); 
 
   cpu_init();
 
