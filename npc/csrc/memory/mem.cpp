@@ -125,9 +125,7 @@ extern "C" int vaddr_read(int raddr, int len) {
 
 extern "C" int vaddr_ifetch(int raddr, int len) {
   int inst = paddr_read(raddr, len);
-  static bool call_once = false;
   itrace_output(inst, raddr);
-  call_once = true;
   return inst; // avoid any shift in RTL
 }
 // store inst api
