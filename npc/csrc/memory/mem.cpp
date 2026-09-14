@@ -100,14 +100,14 @@ static uint32_t pmem_read(uint32_t addr, int len) {
 }
 
 uint32_t paddr_read(int raddr, int len) {
- if(raddr == RTC_ADDR || raddr == (RTC_ADDR + 4)) {
-    struct timeval now;
-    gettimeofday(&now, NULL); 
+//  if(raddr == RTC_ADDR || raddr == (RTC_ADDR + 4)) {
+//     struct timeval now;
+//     gettimeofday(&now, NULL); 
 
-    uint64_t us = now.tv_sec * 1000000 + now.tv_usec;
-    if(raddr == RTC_ADDR) return (uint32_t)us;
-    if(raddr == RTC_ADDR + 4) return  (uint32_t)(us >> 32);
-  }
+//     uint64_t us = now.tv_sec * 1000000 + now.tv_usec;
+//     if(raddr == RTC_ADDR) return (uint32_t)us;
+//     if(raddr == RTC_ADDR + 4) return  (uint32_t)(us >> 32);
+//   }
   uint32_t data;
   data = pmem_read(raddr, len);
   // printf("C:raddr=0x%x\n",raddr);
