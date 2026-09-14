@@ -44,6 +44,16 @@ static inline uint32_t host_read(void *addr, int len) {
   }
 }
 
+static inline void host_write(void *addr, int len, uint32_t data) {
+  switch (len)
+  {
+    case 1: *(uint8_t *)addr = data; break;
+    case 2: *(uint16_t *)addr = data; break;
+    case 4: *(uint32_t *)addr = data; break;
+    default: assert(0); break;
+  }
+}
+
 static uint32_t pmem_read(uint32_t addr, int len) {
   uint32_t ret = host_read(gest_to_host(addr), len);
   return ret;
@@ -108,7 +118,8 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask) {
   char one_pos = log2(wmask & -wmask);
   // printf("waddr:%x\twaddr - CONFIG_MBASE:%x\n", waddr, waddr - CONFIG_MBASE);
   // pmem[(waddr - CONFIG_MBASE) >> 2] = (pmem[(waddr - CONFIG_MBASE) >> 2] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
-  pmem[(waddr - CONFIG_MBASE)] = (pmem[(waddr - CONFIG_MBASE)] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
+  // pmem[(waddr - CONFIG_MBASE)] = (pmem[(waddr - CONFIG_MBASE)] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
+  host_write(gest_to_host(waddr), 4, wdata);
   
   printf("C:wmask:%x\n",wmask);
   printf("C:pmem(%x):%x\n",waddr, pmem[(waddr - CONFIG_MBASE)]);
