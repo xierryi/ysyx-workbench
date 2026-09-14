@@ -46,29 +46,29 @@ uint8_t pmem[65535000];
 //     0x78, 0x56, 0x34, 0x12,
 // };
 
-// int load_img(int argc, char** argv) {
-//   img_file = argv[1];
-//   if(img_file == NULL) {
-//     printf("Error loading img 1.\n");
-//     return 1;
-//   }
-//   FILE *fp = fopen(img_file, "rb");
-//   if(fp == NULL) {
-//     printf("Error: Cannot open file %s\n", img_file);
-//     return 1;
-//   }
-//   fseek(fp, 0, SEEK_END);
-//   long size = ftell(fp);
+int load_img(int argc, char** argv) {
+  img_file = argv[1];
+  if(img_file == NULL) {
+    printf("Error loading img 1.\n");
+    return 1;
+  }
+  FILE *fp = fopen(img_file, "rb");
+  if(fp == NULL) {
+    printf("Error: Cannot open file %s\n", img_file);
+    return 1;
+  }
+  fseek(fp, 0, SEEK_END);
+  long size = ftell(fp);
   
-//   if(fp) printf("The image is %s, size = %ld", img_file, size);
-//   else printf("Error loading img.\n");
+  if(fp) printf("The image is %s, size = %ld", img_file, size);
+  else printf("Error loading img.\n");
 
-//   fseek(fp, 0, SEEK_SET);
-//   int ret = fread(pmem, size, 4, fp);
+  fseek(fp, 0, SEEK_SET);
+  int ret = fread(pmem, size, 4, fp);
 
-//   fclose(fp);
-//   return 0;
-// }
+  fclose(fp);
+  return 0;
+}
 
 static uint8_t *gest_to_host(uint32_t paddr) {
   return pmem + paddr - 0;
