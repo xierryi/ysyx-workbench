@@ -14,7 +14,7 @@
 ***************************************************************************************/
 
 #include <dlfcn.h>
-#include "~/ysyx_workbench/npc/csrc/tools/capstone/repo/include/capstone.h"
+#include "~/ysyx_workbench/npc/csrc/tools/capstone/repo/include/capstone/capstone.h"
 #include <common.h>
 
 static size_t (*cs_disasm_dl)(csh handle, const uint8_t *code,
