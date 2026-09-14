@@ -78,8 +78,8 @@ uint32_t paddr_read(int raddr, int len) {
 // load inst api
 extern "C" int vaddr_read(int raddr, int len) {
   
-  // return paddr_read(raddr, len); // avoid any shift in RTL
-  return pmem[raddr - CONFIG_MBASE];
+  return paddr_read(raddr, len); // avoid any shift in RTL
+  // return pmem[raddr - CONFIG_MBASE];
 }
 
 extern "C" int vaddr_ifetch(int raddr, int len) {
