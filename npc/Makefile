@@ -27,6 +27,8 @@ VERILATOR_INPUT := $(VSRC) $(CSRC)
 
 -include $(NPC_HOME)/monitor/utils/filelist.mk
 
+VERILATOR_FLAGS += CFLAGS;
+
 default: sim
 
 all:

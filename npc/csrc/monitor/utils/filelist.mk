@@ -15,7 +15,7 @@
 
 CSRC += src/utils/disasm.c
 LIBCAPSTONE = tools/capstone/repo/libcapstone.so.5
-CFLAGS += -I tools/capstone/repo/include
+CFLAGS += -I./tools/capstone/repo/include
 monitor/utils/disasm.c: $(LIBCAPSTONE)
 $(LIBCAPSTONE):
 	$(MAKE) -C tools/capstone
