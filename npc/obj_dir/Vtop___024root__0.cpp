@@ -40,6 +40,24 @@ void Vtop___024root____Vdpiimwrap_top__DOT__u1__DOT__cpu_get_pc_TOP(IData/*31:0*
     cpu_get_pc(pc__Vcvt);
 }
 
+extern "C" void ftrace_get_addr(int inst_addr, int func_addr, char rs1, char rd, int imm);
+
+void Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__ftrace_get_addr_TOP(IData/*31:0*/ inst_addr, IData/*31:0*/ func_addr, CData/*7:0*/ rs1, CData/*7:0*/ rd, IData/*31:0*/ imm) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__ftrace_get_addr_TOP\n"); );
+    // Body
+    int inst_addr__Vcvt;
+    inst_addr__Vcvt = inst_addr;
+    int func_addr__Vcvt;
+    func_addr__Vcvt = func_addr;
+    char rs1__Vcvt;
+    rs1__Vcvt = rs1;
+    char rd__Vcvt;
+    rd__Vcvt = rd;
+    int imm__Vcvt;
+    imm__Vcvt = imm;
+    ftrace_get_addr(inst_addr__Vcvt, func_addr__Vcvt, rs1__Vcvt, rd__Vcvt, imm__Vcvt);
+}
+
 extern "C" void npc_trap(int pc, int halt_ret);
 
 void Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(IData/*31:0*/ pc, IData/*31:0*/ halt_ret) {
@@ -288,8 +306,8 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                                 (3U 
                                                                                 & (- (IData)(
                                                                                 (3U 
-                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))))), vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__4__Vfuncout);
-        vlSelfRef.top__DOT__M_rdata = vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__4__Vfuncout;
+                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))))), vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__5__Vfuncout);
+        vlSelfRef.top__DOT__M_rdata = vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__5__Vfuncout;
     } else {
         vlSelfRef.top__DOT__M_rdata = 0U;
     }
@@ -367,7 +385,7 @@ void Vtop___024root___nba_sequent__TOP__1(Vtop___024root* vlSelf) {
     if (vlSelfRef.rst_pc) {
         vlSelfRef.top__DOT__pc = vlSelfRef.d_init_pc;
     } else if (vlSelfRef.wen_pc) {
-        vlSelfRef.top__DOT__pc = vlSelfRef.top__DOT__u3__DOT__dnpc;
+        vlSelfRef.top__DOT__pc = vlSelfRef.top__DOT__u2__DOT__dnpc;
     }
     Vtop___024root____Vdpiimwrap_top__DOT__u1__DOT__cpu_get_pc_TOP(vlSelfRef.top__DOT__pc);
 }
@@ -377,7 +395,7 @@ void Vtop___024root___nba_comb__TOP__0(Vtop___024root* vlSelf) {
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
-    vlSelfRef.top__DOT__u3__DOT__dnpc = ((((IData)(4U) 
+    vlSelfRef.top__DOT__u2__DOT__dnpc = ((((IData)(4U) 
                                            + vlSelfRef.top__DOT__pc) 
                                           & (- (IData)(
                                                        (7U 
@@ -417,6 +435,12 @@ void Vtop___024root___nba_comb__TOP__0(Vtop___024root* vlSelf) {
                                                                   (2U 
                                                                    == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))) 
                                                        & vlSelfRef.top__DOT__u2__DOT__operand3)))));
+    if ((7U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))) {
+        Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__ftrace_get_addr_TOP(vlSelfRef.top__DOT__pc, vlSelfRef.top__DOT__u2__DOT__dnpc, (IData)(vlSelfRef.top__DOT__u2__DOT__rs1), 
+                                                                            (0x0000001fU 
+                                                                             & (vlSelfRef.top__DOT__inst 
+                                                                                >> 7U)), vlSelfRef.top__DOT__u2__DOT__operand3);
+    }
 }
 
 void Vtop___024root___eval_nba(Vtop___024root* vlSelf) {
