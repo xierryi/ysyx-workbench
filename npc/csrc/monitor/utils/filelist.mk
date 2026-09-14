@@ -13,7 +13,7 @@
 # See the Mulan PSL v2 for more details.
 #**************************************************************************************/
 
-$info(11111)
+$(info 11111)
 CSRC += $(NPC_HOME)/csrc/monitor/utils/disasm.c
 LIBCAPSTONE = $(NPC_HOME)/csrc/tools/capstone/repo/libcapstone.so.5
 $(NPC_HOME)/csrc/monitor/utils/disasm.c: $(LIBCAPSTONE)
