@@ -49,7 +49,7 @@ static inline void host_write(void *addr, int len, uint32_t data) {
   {
     case 1: *(uint8_t *)addr = data; break;
     case 2: *(uint16_t *)addr = data; break;
-    case 4: printf("11111111data:%x\t addr=%x\n", data, (uint8_t *)addr - (uint8_t *)pmem);*(uint32_t *)addr = data; break;
+    case 4: printf("11111111data:%lx\t addr=%lx\n", data, (uint8_t *)addr - (uint8_t *)pmem);*(uint32_t *)addr = data; break;
     default: assert(0); break;
   }
 }
