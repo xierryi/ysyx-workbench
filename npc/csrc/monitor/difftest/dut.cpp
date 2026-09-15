@@ -89,8 +89,8 @@ bool isa_difftest_checkregs(CPU_state *ref_r, int pc) {
 
 static void checkregs(CPU_state *ref, int pc) {
   if (!isa_difftest_checkregs(ref, pc)) {
-    NPCState.state = NPC_END;
-    NPCState.halt_pc = pc;
+    npc_state.state = NPC_END;
+    npc_state.halt_pc = pc;
     // isa_reg_display();
   }
 }
