@@ -127,7 +127,7 @@ extern "C" int vaddr_read(int raddr, int len) {
   if(g_print_step) {
     if(call_count_2 > 1) call_count_2 = 0; 
     else call_count_2 ++;
-    if(call_count_2 == 1) mtrace_output(raddr, data, len, READ_MODE);
+    if(call_count_2 == 0) mtrace_output(raddr, data, len, READ_MODE);
   }
   return data; // avoid any shift in RTL
   // return pmem[raddr - CONFIG_MBASE];
