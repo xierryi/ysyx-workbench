@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <assert.h>
 #include "../../memory/mem.h" 
+#include "../../cpu/cpu.h"
 
 enum { DIFFTEST_TO_DUT, DIFFTEST_TO_REF };
 
