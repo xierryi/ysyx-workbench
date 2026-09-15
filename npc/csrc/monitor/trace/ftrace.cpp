@@ -149,8 +149,13 @@ static bool get_func_idx(uint32_t addr, int *idx) {
 }
 
 extern "C" void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, char rs1, char rd, uint32_t imm) { 
+  static int call_count_2 = 0; // call_count_2 is strange!! TO FIX ME
   int idx = 0;
   static int func_depth = 0;
+  
+  if(call_count_2 > 1) call_count_2 = 0; 
+  else call_count_2 ++;
+  if(call_count_2 == 1)
   if(is_ret(rs1, rd, imm)) {
       printf("0x%8x: ", inst_addr);
       if(get_func_idx(inst_addr, &idx)) {
