@@ -78,8 +78,8 @@ void load_elf(char * elf_file) {
     }
     
     /* parse symbol table */
-    assert(symtbl_size < 4096);
-    uint8_t sym_tbl[4096];
+    assert(symtbl_size < 10000);
+    uint8_t sym_tbl[10000];
     assert(symtbl_offset != 0);
     fseek(fp, symtbl_offset, SEEK_SET);
     ret = fread(sym_tbl, symtbl_size, 1, fp);
