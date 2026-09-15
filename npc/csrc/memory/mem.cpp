@@ -55,7 +55,7 @@ int load_img(int argc, char** argv) {
   img_file = argv[1];
   if(img_file == NULL) {
     printf("Error loading img 1.\n");
-    return 1;
+    return 4096;
   }
   FILE *fp = fopen(img_file, "rb");
   if(fp == NULL) {
@@ -72,7 +72,7 @@ int load_img(int argc, char** argv) {
   int ret = fread(pmem, size, 4, fp);
 
   fclose(fp);
-  return 0;
+  return size;
 }
 
 uint8_t *guest_to_host(uint32_t paddr) {
