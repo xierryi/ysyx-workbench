@@ -155,7 +155,7 @@ extern "C" void ftrace_get_addr(uint32_t inst_addr, uint32_t func_addr, char rs1
   
   if(call_count_2 > 1) call_count_2 = 0; 
   else call_count_2 ++;
-  if(call_count_2 == 2)
+  if(call_count_2 == 0)
   if(is_ret(rs1, rd, imm)) {
       printf("0x%8x: ", inst_addr);
       if(get_func_idx(inst_addr, &idx)) {
