@@ -180,6 +180,6 @@ extern "C" void vaddr_write(int waddr, int wdata, int len, char wmask) {
   if(g_print_step) {
     if(call_count_2 > 1) call_count_2 = 0; 
     else call_count_2 ++;
-    if(call_count_2 == 1) mtrace_output(waddr, wdata, len, WRITE_MODE);
+    if(call_count_2 == 0) mtrace_output(waddr, wdata, len, WRITE_MODE);
   }
 }
