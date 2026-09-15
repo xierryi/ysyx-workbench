@@ -140,7 +140,7 @@ always @(posedge clk) begin
     // $display("M_raddr: %x", M_raddr);
     // $display("rlen: %x", M_rlen);
 
-    // $display("dnpc: %x", dnpc);
+    $display("dnpc: %x", dnpc);
     // $display("M_waddr: %x", M_waddr);
     // $display("M_wen: %x", M_wen);
     // $display("M_wdata: %x", M_wdata);
