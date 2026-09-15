@@ -6,7 +6,7 @@
 #include "monitor/sdb/expr.h"
 #include "monitor/utils/disasm.h"
 #include "monitor/trace/ftrace.h"
-#include "monitor/difftest/dut.cpp"
+#include "monitor/difftest/dut.h"
 
 static int difftest_port = 1234;
 
