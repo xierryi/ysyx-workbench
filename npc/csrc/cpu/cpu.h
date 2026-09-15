@@ -19,9 +19,11 @@ typedef struct
 typedef struct
 {
     int pc;
-} CPU;
+    int gpr[16];
 
-extern CPU cpu;
+} CPU_state;
+
+extern CPU_state cpu;
 
 void cpu_exec(int n);
 extern "C" void npc_trap(int pc, int halt_ret);  

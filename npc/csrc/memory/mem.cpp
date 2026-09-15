@@ -75,7 +75,7 @@ int load_img(int argc, char** argv) {
   return 0;
 }
 
-static uint8_t *gest_to_host(uint32_t paddr) {
+uint8_t *gest_to_host(uint32_t paddr) {
   return pmem + paddr - CONFIG_MBASE;
 } 
 
