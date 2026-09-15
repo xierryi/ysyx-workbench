@@ -27,4 +27,9 @@ always @(*) begin
     cpu_get_pc(pc);
 end    
 
+import "DPI-C" function void difftest_step(input int pc, input int npc); 
+always @(*) begin
+    difftest_step(pc, d_pcreg);
+end    
+
 endmodule
