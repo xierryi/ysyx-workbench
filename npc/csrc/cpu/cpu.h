@@ -16,6 +16,8 @@ typedef struct
     int halt_pc;
 } NPCState;
 
+extern NPCState npc_state;
+
 typedef struct
 {
     int pc;
