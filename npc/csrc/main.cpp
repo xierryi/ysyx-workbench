@@ -27,6 +27,8 @@ int main(int argc, char** argv) {
 
   char *diff_so_file = argv[3];
 
+  printf("so:%s\n",argv[3]);
+
   init_difftest(diff_so_file, img_size, difftest_port);
 
   /* init the regex for sdb */
