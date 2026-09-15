@@ -24,6 +24,9 @@ int main(int argc, char** argv) {
   load_elf(argv[2]);
 
   /* differential test init */
+
+  char *diff_so_file = argv[3];
+
   init_difftest(diff_so_file, img_size, difftest_port);
 
   /* init the regex for sdb */
