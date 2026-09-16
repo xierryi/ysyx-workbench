@@ -6,7 +6,7 @@
 #define MAX_INST_TO_PRINT 10
 
 enum {
-  NPC_RUNNING, NPC_STOP, NPC_END
+  NPC_RUNNING, NPC_STOP, NPC_END, NPC_ABORT
 };
 
 typedef struct
