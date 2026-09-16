@@ -29,7 +29,7 @@ end
 
 import "DPI-C" function void difftest_step(input int pc, input int npc); 
 always @(*) begin
-    // $display(".v:pc:%x",pc);
+    $display(".v:pc:%x",pc);
     difftest_step(pc, d_pcreg);
 end
 
