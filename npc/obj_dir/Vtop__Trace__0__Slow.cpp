@@ -380,17 +380,19 @@ VL_ATTR_COLD void Vtop___024root__trace_full_0_sub_0(Vtop___024root* vlSelf, Ver
                                  | ((((IData)(4U) + vlSelfRef.top__DOT__pc) 
                                      & (- (IData)((7U 
                                                    == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
-                                    | ((vlSelfRef.top__DOT__M_rdata 
-                                        & ((- (IData)(
-                                                      (3U 
-                                                       == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))) 
-                                           | (- (IData)(
-                                                        (4U 
-                                                         == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))) 
-                                       | ((- (IData)(
-                                                     (2U 
-                                                      == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))) 
-                                          & vlSelfRef.top__DOT__u2__DOT__operand3)))))),32);
+                                    | (((- (IData)(
+                                                   (2U 
+                                                    == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))) 
+                                        & vlSelfRef.top__DOT__u2__DOT__operand3) 
+                                       | ((((IData)(1U) 
+                                            + vlSelfRef.top__DOT__M_rdata) 
+                                           & (- (IData)(
+                                                        (3U 
+                                                         == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
+                                          | (vlSelfRef.top__DOT__M_rdata 
+                                             & (- (IData)(
+                                                          (4U 
+                                                           == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))))),32);
     bufp->fullIData(oldp+48,(vlSelfRef.top__DOT__u0__DOT__rf
                              [(0x0000000fU & (IData)(vlSelfRef.top__DOT__u2__DOT__rs1))]),32);
     bufp->fullIData(oldp+49,(vlSelfRef.top__DOT__u0__DOT__rf
