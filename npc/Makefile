@@ -30,7 +30,8 @@ VERILATOR_INPUT := $(VSRC) $(CSRC)
 VERILATOR_FLAGS += -I$(NPC_HOME)/csrc/tools/capstone/repo/include
 
 # NEMU_DIFF = $(NEMU_HOME)/build/riscv32-nemu-interpreter-so
-NEMU_DIFF = /home/xierry/ysyx-workbench/npc/csrc/tools/nemu-diff/riscv32-nemu-interpreter-so
+NEMU_DIFF = $(NPC_HOME)/csrc/tools/nemu-diff/riscv32-nemu-interpreter-so
+
 default: sim
 
 all:
