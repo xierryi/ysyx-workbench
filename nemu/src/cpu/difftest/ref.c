@@ -25,10 +25,10 @@ typedef struct
     int pc;
     int gpr[NR_GPR];
 
-} CPU_state;
+} diff_cpu_state;
 
 void diff_get_regs(void* diff_context) {
-  CPU_state *ctx = (CPU_state *)diff_context;
+  diff_cpu_state *ctx = (diff_cpu_state *)diff_context;
   for (int i = 0; i < NR_GPR; i++)
   {
     ctx->gpr[i] = cpu.gpr[i];
@@ -37,7 +37,7 @@ void diff_get_regs(void* diff_context) {
 }
 
 void diff_set_regs(void* diff_context) {
-  CPU_state *ctx = (CPU_state *)diff_context;
+  diff_cpu_state *ctx = (diff_cpu_state *)diff_context;
   printf("(nemu):ctx->pc:0x%08x\n",ctx->pc);
   for (int i = 0; i < NR_GPR; i++)
   {
