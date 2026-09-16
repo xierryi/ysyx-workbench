@@ -36,6 +36,7 @@ void diff_set_regs(void* diff_context) {
     cpu.gpr[i] = ctx->gpr[i];
   }
   cpu.pc = ctx->pc;
+  printf("(nemu):0x%08x\n",cpu.pc);
 }
 
 
