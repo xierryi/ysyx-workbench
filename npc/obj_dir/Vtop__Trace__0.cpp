@@ -131,18 +131,17 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buf
                                 | ((((IData)(4U) + vlSelfRef.top__DOT__pc) 
                                     & (- (IData)((7U 
                                                   == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
-                                   | (((- (IData)((2U 
-                                                   == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))) 
-                                       & vlSelfRef.top__DOT__u2__DOT__operand3) 
-                                      | ((((IData)(1U) 
-                                           + vlSelfRef.top__DOT__M_rdata) 
-                                          & (- (IData)(
-                                                       (3U 
-                                                        == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
-                                         | (vlSelfRef.top__DOT__M_rdata 
-                                            & (- (IData)(
-                                                         (4U 
-                                                          == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))))),32);
+                                   | ((vlSelfRef.top__DOT__M_rdata 
+                                       & ((- (IData)(
+                                                     (3U 
+                                                      == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))) 
+                                          | (- (IData)(
+                                                       (4U 
+                                                        == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))) 
+                                      | ((- (IData)(
+                                                    (2U 
+                                                     == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))) 
+                                         & vlSelfRef.top__DOT__u2__DOT__operand3)))))),32);
     bufp->chgIData(oldp+48,(vlSelfRef.top__DOT__u0__DOT__rf
                             [(0x0000000fU & (IData)(vlSelfRef.top__DOT__u2__DOT__rs1))]),32);
     bufp->chgIData(oldp+49,(vlSelfRef.top__DOT__u0__DOT__rf

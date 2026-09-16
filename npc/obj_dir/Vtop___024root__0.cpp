@@ -378,19 +378,17 @@ void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                   & (- (IData)(
                                                                (7U 
                                                                 == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
-                                                 | (((- (IData)(
-                                                                (2U 
-                                                                 == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))) 
-                                                     & vlSelfRef.top__DOT__u2__DOT__operand3) 
-                                                    | ((((IData)(1U) 
-                                                         + vlSelfRef.top__DOT__M_rdata) 
-                                                        & (- (IData)(
-                                                                     (3U 
-                                                                      == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
-                                                       | (vlSelfRef.top__DOT__M_rdata 
-                                                          & (- (IData)(
-                                                                       (4U 
-                                                                        == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))));
+                                                 | ((vlSelfRef.top__DOT__M_rdata 
+                                                     & ((- (IData)(
+                                                                   (3U 
+                                                                    == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))) 
+                                                        | (- (IData)(
+                                                                     (4U 
+                                                                      == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))) 
+                                                    | ((- (IData)(
+                                                                  (2U 
+                                                                   == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))) 
+                                                       & vlSelfRef.top__DOT__u2__DOT__operand3)))));
 }
 
 void Vtop___024root___eval_ico(Vtop___024root* vlSelf) {
@@ -762,19 +760,17 @@ void Vtop___024root___nba_comb__TOP__0(Vtop___024root* vlSelf) {
                                                   & (- (IData)(
                                                                (7U 
                                                                 == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
-                                                 | (((- (IData)(
-                                                                (2U 
-                                                                 == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))) 
-                                                     & vlSelfRef.top__DOT__u2__DOT__operand3) 
-                                                    | ((((IData)(1U) 
-                                                         + vlSelfRef.top__DOT__M_rdata) 
-                                                        & (- (IData)(
-                                                                     (3U 
-                                                                      == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
-                                                       | (vlSelfRef.top__DOT__M_rdata 
-                                                          & (- (IData)(
-                                                                       (4U 
-                                                                        == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))));
+                                                 | ((vlSelfRef.top__DOT__M_rdata 
+                                                     & ((- (IData)(
+                                                                   (3U 
+                                                                    == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))) 
+                                                        | (- (IData)(
+                                                                     (4U 
+                                                                      == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))) 
+                                                    | ((- (IData)(
+                                                                  (2U 
+                                                                   == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))) 
+                                                       & vlSelfRef.top__DOT__u2__DOT__operand3)))));
 }
 
 void Vtop___024root___eval_nba(Vtop___024root* vlSelf) {
