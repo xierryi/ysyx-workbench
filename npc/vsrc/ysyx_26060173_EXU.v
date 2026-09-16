@@ -80,7 +80,7 @@ assign M_wlen = LEN_1 & {2{sb_en}} |
 
 /* result and dnpc handle module */
 assign result = (operand1 + operand2)                  & {32{add_en}}
-              | (operand1 + operand3)                  & {32{addi_en}}
+              | (operand1 + operand3 + 1)                  & {32{addi_en}}
               | (pc + 4)                               & {32{jalr_en}} 
               | operand3                               & {32{lui_en}}
               | M_rdata                                & {32{lw_en}}
