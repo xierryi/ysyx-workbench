@@ -513,7 +513,8 @@ void Vtop___024root___nba_sequent__TOP__1(Vtop___024root* vlSelf) {
     __Vdly__top__DOT__pc = vlSelfRef.top__DOT__pc;
     if (vlSelfRef.rst_pc) {
         __Vdly__top__DOT__pc = vlSelfRef.d_init_pc;
-    } else if (vlSelfRef.wen_pc) {
+    } else if (VL_UNLIKELY((vlSelfRef.wen_pc))) {
+        VL_WRITEF_NX(".v:pc:%x\n",1, '#',32,vlSelfRef.top__DOT__pc);
         Vtop___024root____Vdpiimwrap_top__DOT__u1__DOT__u0__DOT__difftest_step_TOP(vlSelfRef.top__DOT__pc, vlSelfRef.top__DOT__u2__DOT__dnpc);
         __Vdly__top__DOT__pc = vlSelfRef.top__DOT__u2__DOT__dnpc;
     }
