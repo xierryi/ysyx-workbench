@@ -81,6 +81,7 @@ void cpu_exec(int n) {
         case 1: printf(BOLD RED "HIT BAD TRAP" RESET); break;
       }
       printf(" at pc = 0x%.8x\n", npc_state.halt_pc);
+      break;
     case NPC_ABORT:
       printf(BOLD RED "HIT BAD TRAP" RESET); break;
   }
