@@ -40,18 +40,6 @@ void Vtop___024root____Vdpiimwrap_top__DOT__u1__DOT__cpu_get_pc_TOP(IData/*31:0*
     cpu_get_pc(pc__Vcvt);
 }
 
-extern "C" void difftest_step(int pc, int npc);
-
-void Vtop___024root____Vdpiimwrap_top__DOT__u1__DOT__difftest_step_TOP(IData/*31:0*/ pc, IData/*31:0*/ npc) {
-    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root____Vdpiimwrap_top__DOT__u1__DOT__difftest_step_TOP\n"); );
-    // Body
-    int pc__Vcvt;
-    pc__Vcvt = pc;
-    int npc__Vcvt;
-    npc__Vcvt = npc;
-    difftest_step(pc__Vcvt, npc__Vcvt);
-}
-
 extern "C" void ftrace_get_addr(int inst_addr, int func_addr, char rs1, char rd, int imm);
 
 void Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__ftrace_get_addr_TOP(IData/*31:0*/ inst_addr, IData/*31:0*/ func_addr, CData/*7:0*/ rs1, CData/*7:0*/ rd, IData/*31:0*/ imm) {
@@ -257,8 +245,6 @@ void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                              == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))));
     vlSelfRef.top__DOT__u3__DOT__M_waddr = (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
                                             & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_wen))));
-    VL_WRITEF_NX(".v:pc:%x\n",1, '#',32,vlSelfRef.top__DOT__pc);
-    Vtop___024root____Vdpiimwrap_top__DOT__u1__DOT__difftest_step_TOP(vlSelfRef.top__DOT__pc, vlSelfRef.top__DOT__u2__DOT__dnpc);
     if ((7U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))) {
         Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__ftrace_get_addr_TOP(vlSelfRef.top__DOT__pc, vlSelfRef.top__DOT__u2__DOT__dnpc, (IData)(vlSelfRef.top__DOT__u2__DOT__rs1), 
                                                                             (0x0000001fU 
@@ -292,8 +278,8 @@ void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                                 (3U 
                                                                                 & (- (IData)(
                                                                                 (3U 
-                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))))), vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__6__Vfuncout);
-        vlSelfRef.top__DOT__M_rdata = vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__6__Vfuncout;
+                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))))), vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__5__Vfuncout);
+        vlSelfRef.top__DOT__M_rdata = vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__5__Vfuncout;
     } else {
         vlSelfRef.top__DOT__M_rdata = 0U;
     }
@@ -635,8 +621,6 @@ void Vtop___024root___nba_comb__TOP__0(Vtop___024root* vlSelf) {
                                                              == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded)))))));
     vlSelfRef.top__DOT__u3__DOT__M_waddr = (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
                                             & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_wen))));
-    VL_WRITEF_NX(".v:pc:%x\n",1, '#',32,vlSelfRef.top__DOT__pc);
-    Vtop___024root____Vdpiimwrap_top__DOT__u1__DOT__difftest_step_TOP(vlSelfRef.top__DOT__pc, vlSelfRef.top__DOT__u2__DOT__dnpc);
     if ((7U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))) {
         Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__ftrace_get_addr_TOP(vlSelfRef.top__DOT__pc, vlSelfRef.top__DOT__u2__DOT__dnpc, (IData)(vlSelfRef.top__DOT__u2__DOT__rs1), 
                                                                             (0x0000001fU 
@@ -670,8 +654,8 @@ void Vtop___024root___nba_comb__TOP__0(Vtop___024root* vlSelf) {
                                                                                 (3U 
                                                                                 & (- (IData)(
                                                                                 (3U 
-                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))))), vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__6__Vfuncout);
-        vlSelfRef.top__DOT__M_rdata = vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__6__Vfuncout;
+                                                                                == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))))))))), vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__5__Vfuncout);
+        vlSelfRef.top__DOT__M_rdata = vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__5__Vfuncout;
     } else {
         vlSelfRef.top__DOT__M_rdata = 0U;
     }
