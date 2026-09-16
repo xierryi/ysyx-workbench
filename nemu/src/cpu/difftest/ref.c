@@ -38,7 +38,6 @@ void diff_get_regs(void* diff_context) {
 
 void diff_set_regs(void* diff_context) {
   diff_cpu_state *ctx = (diff_cpu_state *)diff_context;
-  printf("(nemu):ctx->pc:0x%08x\n",ctx->pc);
   for (int i = 0; i < NR_GPR; i++)
   {
     cpu.gpr[i] = ctx->gpr[i];
