@@ -50,10 +50,10 @@ void diff_set_regs(void* diff_context) {
 
 
 void diff_memcpy(paddr_t addr, void *buf, size_t n) {
-  uint8_t* inst = 0;
+  uint8_t* pinst ;
   for(size_t i = 0; i < n; i ++) {
-    inst = guest_to_host(addr);
-    inst = (uint8_t *)buf;
+    pinst = guest_to_host(addr + i);
+    *pinst = *((uint8_t *)buf + i);
   }
 }
 
