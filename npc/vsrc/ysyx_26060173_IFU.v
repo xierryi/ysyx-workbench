@@ -28,7 +28,7 @@ always @(*) begin
 end    
 
 import "DPI-C" function void difftest_step(input int pc, input int npc); 
-always @(*) begin
+always @(wen)begin
     difftest_step(pc, d_pcreg);
 end    
 
