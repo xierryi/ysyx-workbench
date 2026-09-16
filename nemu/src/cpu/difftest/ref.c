@@ -42,7 +42,7 @@ void diff_set_regs(void* diff_context) {
 
 
 void diff_memcpy(paddr_t addr, void *buf, size_t n) {
-  printf("%lx: %02x\n",(addr), *((uint8_t *)buf));
+  printf("%x: %02x\n",(addr), *((uint8_t *)buf));
   for(size_t i = 0; i < n; i ++) {
     paddr_write(addr, 1, *((uint8_t *)buf + i));
   }
