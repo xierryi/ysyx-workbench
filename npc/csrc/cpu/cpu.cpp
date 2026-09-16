@@ -32,6 +32,7 @@ extern "C" void npc_trap(int pc, int halt_ret) {
 
 extern "C" void cpu_get_pc(int pc) {
   cpu.pc = pc;
+  printf("pc(extern): 0x%08x\n",pc);
 }
 
 void cpu_init(){
