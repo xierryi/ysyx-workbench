@@ -374,7 +374,7 @@ VL_ATTR_COLD void Vtop___024root__trace_full_0_sub_0(Vtop___024root* vlSelf, Ver
                                 [(0x0000000fU & (vlSelfRef.top__DOT__inst 
                                                  >> 0x00000014U))]) 
                                & (- (IData)((0U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
-                              | ((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
+                              | ((((IData)(1U) + vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0) 
                                   & (- (IData)((1U 
                                                 == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
                                  | ((((IData)(4U) + vlSelfRef.top__DOT__pc) 

@@ -369,7 +369,8 @@ void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
                                             & (- (IData)(
                                                          (0U 
                                                           == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
-                                           | ((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
+                                           | ((((IData)(1U) 
+                                                + vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0) 
                                                & (- (IData)(
                                                             (1U 
                                                              == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
@@ -751,7 +752,8 @@ void Vtop___024root___nba_comb__TOP__0(Vtop___024root* vlSelf) {
                                             & (- (IData)(
                                                          (0U 
                                                           == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
-                                           | ((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
+                                           | ((((IData)(1U) 
+                                                + vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0) 
                                                & (- (IData)(
                                                             (1U 
                                                              == (IData)(vlSelfRef.top__DOT__u2__DOT__op_encoded))))) 
