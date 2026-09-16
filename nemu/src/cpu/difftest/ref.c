@@ -18,7 +18,14 @@
 #include <difftest-def.h>
 #include <memory/paddr.h>
 
-#define NR_GPR MUXDEF(CONFIG_RVE, 16, 32)
+#define NR_GPR 16
+
+typedef struct
+{
+    int pc;
+    int gpr[NR_GPR];
+
+} CPU_state;
 
 void diff_get_regs(void* diff_context) {
   CPU_state *ctx = (CPU_state *)diff_context;
