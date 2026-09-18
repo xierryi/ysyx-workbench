@@ -1,4 +1,4 @@
-`include "ysyx_26060173_OPDODE_DEFS.vh"
+`include "ysyx_26060173_opcoded_defs.vh"
 
 module ysyx_26060173_OPENCODED #(ENCODED_LEN = 4)(
     input [31:0] inst,

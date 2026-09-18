@@ -1,4 +1,5 @@
-`include "ysyx_26060173_OPDODE_DEFS.vh"
+`include "ysyx_26060173_opcode_defs.vh"
+`include "ysyx_26060173_optype_defs.vh"
 module ysyx_26060173_IDU(
     input [31:0] inst,
 
@@ -34,11 +35,6 @@ ysyx_26060173_OPENCODED #(4) u0(
 /* opcode type module */
 wire [2:0] op_type;
 
-parameter R_type = 3'b000;
-parameter I_type = 3'b001;
-parameter S_type = 3'b010;
-// parameter B_type = 3'b011;
-parameter U_type = 3'b100;
 
 assign op_type = R_type & {3{(op_encoded == add_encoded )}} 
                | I_type & {3{(op_encoded == addi_encoded) 

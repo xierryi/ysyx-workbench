@@ -1,4 +1,5 @@
-`include "ysyx_26060173_OPDODE_DEFS.vh"
+
+`include "ysyx_26060173_opcode_defs.vh"
 module ysyx_26060173_EXU(
     input clk,
     
