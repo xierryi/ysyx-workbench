@@ -31,7 +31,6 @@ module ysyx_26060173_EXU(
 /* opcode decoded module */
 
 wire add_en, addi_en, lui_en, lw_en, lbu_en, sw_en, sb_en, jalr_en, ebreak_en;
-// wire [4:0] M_raddr_shiftbit;
 
 assign add_en  = (op_encoded == add_encoded);
 assign addi_en = (op_encoded == addi_encoded);
@@ -65,13 +64,16 @@ assign M_wlen = M_LEN_1 & {2{sb_en}} |
                 M_LEN_4 & {2{sw_en}};
 
 /* wdata and dnpc handle module */
-assign dst = (src1 + src2)                  & {32{add_en}}
-              | (src1 + imm)                  & {32{addi_en}}
-              | (pc + 4)                               & {32{jalr_en}} 
-              | imm                               & {32{lui_en}}
-              | M_rdata                                & {32{lw_en}}
-              | M_rdata                                & {32{lbu_en}};
-            //   | (M_rdata >> M_raddr_shiftbit) & 32'hFF & {32{lbu_en}};
+ysyx_26060173_MuxKey #(6, 1, 32) u0(
+    .key(1'b1), .out(dst), .lut({
+        add_en      ,(src1 + src2)  ,
+        addi_en     ,(src1 + imm)   ,
+        jalr_en     ,(pc + 4)       ,
+        lui_en      ,imm            ,
+        lw_en       ,M_rdata        ,
+        lbu_en      ,M_rdata        
+    })
+);
 
 assign dnpc = (pc + 4) & {32{~jalr_en}}
             | ((src1 + imm) & 32'hFFFFFFFE) & {32{jalr_en}};
