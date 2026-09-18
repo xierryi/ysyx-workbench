@@ -46,7 +46,7 @@ wire [4:0] rs1;
 wire [4:0] rs2;
 /* verilator lint_on UNUSEDSIGNAL */
 
-ysyx_26060173_OPERAND_DECODE u2(
+ysyx_26060173_OPERAND_DECODE #(4) u2(
     .inst(inst),
     .op_type(op_type),
     .rs1(rs1),

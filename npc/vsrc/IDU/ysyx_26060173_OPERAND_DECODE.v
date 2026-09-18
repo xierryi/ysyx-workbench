@@ -1,5 +1,6 @@
-module ysyx_26060173_OPERAND_DECODE(
+module ysyx_26060173_OPERAND_DECODE #(ENCODED_LEN = 4)(
     input [31:0] inst,
+    input [ENCODED_LEN-1:0] op_encoded,
     input [2:0] op_type,
     output [4:0] rs1,
     output [4:0] rs2,
