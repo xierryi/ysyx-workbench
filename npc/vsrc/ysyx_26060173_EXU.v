@@ -3,9 +3,9 @@ module ysyx_26060173_EXU(
     
     // opcode encoded and operand from IDU
     input [3:0] op_encoded,
-    input [31:0] operand1,
-    input [31:0] operand2,
-    input [31:0] operand3,
+    input [31:0] src1,
+    input [31:0] src2,
+    input [31:0] imm,
 
     // input of execute for jalr and ebreak 
     input [31:0] pc,
@@ -56,7 +56,7 @@ assign ebreak_en = (op_encoded == ebreak_encoded);
 /* M interfaces */
 // M_rxx handle module 
 assign M_ren = lw_en | lbu_en ;
-assign M_raddr = (operand1 + operand3) & {32{lw_en | lbu_en}};
+assign M_raddr = (src1 + imm) & {32{lw_en | lbu_en}};
 
 parameter LEN_1 = 2'b00;
 // parameter LEN_2 = 2'b01;
@@ -68,8 +68,8 @@ assign M_rlen = LEN_1 & {2{lbu_en}} |
 
 // M_wxxxx handle module
 assign M_wen = sw_en | sb_en;
-assign M_waddr = (operand1 + operand3) & {32{sw_en | sb_en}};
-assign M_wdata = operand2 & {32{sw_en | sb_en}};
+assign M_waddr = (src1 + imm) & {32{sw_en | sb_en}};
+assign M_wdata = src2 & {32{sw_en | sb_en}};
 assign M_wmask = 8'b1111 & {8{sw_en}}
                | (8'b0001 & {8{(M_waddr[1:0] == 2'b00)}} 
                 | 8'b0010 & {8{(M_waddr[1:0] == 2'b01)}} 
@@ -79,16 +79,16 @@ assign M_wlen = LEN_1 & {2{sb_en}} |
                 LEN_4 & {2{sw_en}};
 
 /* result and dnpc handle module */
-assign result = (operand1 + operand2)                  & {32{add_en}}
-              | (operand1 + operand3)                  & {32{addi_en}}
+assign result = (src1 + src2)                  & {32{add_en}}
+              | (src1 + imm)                  & {32{addi_en}}
               | (pc + 4)                               & {32{jalr_en}} 
-              | operand3                               & {32{lui_en}}
+              | imm                               & {32{lui_en}}
               | M_rdata                                & {32{lw_en}}
               | M_rdata                                & {32{lbu_en}};
             //   | (M_rdata >> M_raddr_shiftbit) & 32'hFF & {32{lbu_en}};
 
 assign dnpc = (pc + 4) & {32{~jalr_en}}
-            | ((operand1 + operand3) & 32'hFFFFFFFE) & {32{jalr_en}};
+            | ((src1 + imm) & 32'hFFFFFFFE) & {32{jalr_en}};
 
 
 
@@ -97,7 +97,7 @@ import "DPI-C" function void npc_trap (input int pc, input int halt_ret);
 always @(posedge clk) begin
     if(ebreak_en) begin
         // npc trap supported by DPI-C
-        npc_trap(pc, operand1);
+        npc_trap(pc, src1);
     end
 end
 

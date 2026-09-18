@@ -10,9 +10,9 @@ module ysyx_26060173_IDU(
     output [3:0] raddr2,
 
     // output operand and ctrl signal to EXU
-    output [31:0] operand1,
-    output [31:0] operand2,
-    output [31:0] operand3,
+    output [31:0] src1,
+    output [31:0] src2,
+    output [31:0] imm,
     output [3:0] op_encoded,
 
     // decode signal from inst
@@ -33,16 +33,6 @@ parameter sw_encoded   = 4'b0101;
 parameter sb_encoded   = 4'b0110;
 parameter jalr_encoded = 4'b0111;
 parameter ebreak_encoded = 4'b1000;
-
-// assign op_encoded = {4{(inst[31:25] == 7'b0000000) && (inst[14:12] == 3'b000) && (inst[6:0] == 7'b0110011)}}  & add_encoded
-//                   | {4{                               (inst[14:12] == 3'b000) && (inst[6:0] == 7'b0010011)}}  & addi_encoded
-//                   | {4{                                                          (inst[6:0] == 7'b0110111)}}  & lui_encoded
-//                   | {4{                               (inst[14:12] == 3'b010) && (inst[6:0] == 7'b0000011)}}  & lw_encoded
-//                   | {4{                               (inst[14:12] == 3'b100) && (inst[6:0] == 7'b0000011)}}  & lbu_encoded
-//                   | {4{                               (inst[14:12] == 3'b010) && (inst[6:0] == 7'b0100011)}}  & sw_encoded
-//                   | {4{                               (inst[14:12] == 3'b000) && (inst[6:0] == 7'b0100011)}}  & sb_encoded
-//                   | {4{                               (inst[14:12] == 3'b000) && (inst[6:0] == 7'b1100111)}}  & jalr_encoded
-//                   | {4{(inst == 32'b100000000000001110011)}}                                                  & ebreak_encoded;
 
 ysyx_26060173_OPENCODED #(4) u0(
     .inst(inst),
@@ -91,10 +81,10 @@ assign imm = {{20{inst[31]}}, inst[31:20]}             & {32{op_type == I_type}}
 
 /* interfaces for GPR and EXU */
 assign raddr1 = rs1[3:0];
-assign operand1 = rdata1;
+assign src1 = rdata1;
 assign raddr2 = rs2[3:0];
-assign operand2 = rdata2;
-assign operand3 = imm;
+assign src2 = rdata2;
+
 /* interfaces for LSU */
 assign wen = (op_type == R_type) || (op_type == I_type) || (op_type == U_type);
 

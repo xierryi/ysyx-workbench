@@ -30,9 +30,9 @@ wire [1:0] M_rlen;
 
 // input operand of EXU
 wire [3:0] op_encoded;
-wire [31:0] operand1;
-wire [31:0] operand2;
-wire [31:0] operand3;
+wire [31:0] src1;
+wire [31:0] src2;
+wire [31:0] imm;
 
 // input of WBU
 wire [4:0] rd;
@@ -73,9 +73,9 @@ ysyx_26060173_IDU u2(
     .rdata2(rdata2),
     .raddr1(raddr1),
     .raddr2(raddr2),
-    .operand1(operand1),
-    .operand2(operand2),
-    .operand3(operand3),
+    .src1(src1),
+    .src2(src2),
+    .imm(imm),
     .op_encoded(op_encoded),
     .rd(rd),
     .pc(pc),
@@ -85,9 +85,9 @@ ysyx_26060173_IDU u2(
 ysyx_26060173_EXU u3(
     .clk(clk),
     .op_encoded(op_encoded),
-    .operand1(operand1),
-    .operand2(operand2),
-    .operand3(operand3),
+    .src1(src1),
+    .src2(src2),
+    .imm(imm),
     .pc(pc),
     .M_rdata(M_rdata),
     .result(result),
