@@ -27,7 +27,7 @@ module ysyx_26060173_IDU(
 
 /* opcode encoded module */
 
-ysyx_26060173_OPENCODED #(4, 9) u0(
+ysyx_26060173_OPENCODED #(8, 9) u0(
     .inst(inst),
     .op_encoded(op_encoded)
 );
@@ -35,7 +35,7 @@ ysyx_26060173_OPENCODED #(4, 9) u0(
 /* opcode type module */
 wire [2:0] op_type;
 
-ysyx_26060173_OPENTYPE_ENCODED #(4, 8) u1(
+ysyx_26060173_OPENTYPE_ENCODED #(8, 8) u1(
     .op_encoded(op_encoded),
     .op_type(op_type)
 );
@@ -46,7 +46,7 @@ wire [4:0] rs1;
 wire [4:0] rs2;
 /* verilator lint_on UNUSEDSIGNAL */
 
-ysyx_26060173_FILED_FETCH #(4) u2(
+ysyx_26060173_FILED_FETCH #(8) u2(
     .inst(inst),
     .op_type(op_type),
     .op_encoded(op_encoded),
