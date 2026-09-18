@@ -32,29 +32,16 @@ module ysyx_26060173_EXU(
 
 wire add_en, addi_en, lui_en, lw_en, lbu_en, sw_en, sb_en, jalr_en, ebreak_en;
 
-ysyx_26060173_MuxKey #(9, 4, 1) u0(
-    .key(op_encoded), .out(1'b1), .lut({
-        add_encoded, add_en,
-        addi_encoded, addi_en,
-        lui_encoded, lui_en,
-        lw_encoded, lw_en,
-        lbu_encoded, lbu_en,
-        sw_encoded, sw_en,
-        sb_encoded, sb_en,
-        jalr_encoded, jalr_en,
-        ebreak_encoded, ebreak_en
-    })
-);
-// assign add_en  = (op_encoded == add_encoded);
-// assign addi_en = (op_encoded == addi_encoded);
-// assign lui_en  = (op_encoded == lui_encoded);
-// assign lw_en   = (op_encoded == lw_encoded);
-// assign lbu_en  = (op_encoded == lbu_encoded);
-// assign sw_en   = (op_encoded == sw_encoded);
-// assign sb_en   = (op_encoded == sb_encoded);
-// assign jalr_en = (op_encoded == jalr_encoded);
+assign add_en  = (op_encoded == add_encoded);
+assign addi_en = (op_encoded == addi_encoded);
+assign lui_en  = (op_encoded == lui_encoded);
+assign lw_en   = (op_encoded == lw_encoded);
+assign lbu_en  = (op_encoded == lbu_encoded);
+assign sw_en   = (op_encoded == sw_encoded);
+assign sb_en   = (op_encoded == sb_encoded);
+assign jalr_en = (op_encoded == jalr_encoded);
 
-// assign ebreak_en = (op_encoded == ebreak_encoded);
+assign ebreak_en = (op_encoded == ebreak_encoded);
 
 /* M interfaces */
 parameter M_LEN_1 = 2'b00;
@@ -75,7 +62,7 @@ assign M_wlen = M_LEN_1 & {2{sb_en}} |
                 M_LEN_4 & {2{sw_en}};
 
 /* dst and dnpc handle module */
-ysyx_26060173_MuxKey #(6, 1, 32) u1(
+ysyx_26060173_MuxKey #(6, 1, 32) u0(
     .key(1'b1), .out(dst), .lut({
         add_en      ,(src1 + src2)  ,
         addi_en     ,(src1 + imm)   ,
