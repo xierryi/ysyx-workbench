@@ -23,7 +23,7 @@ ysyx_26060173_MuxKey #(3, 2, 32) u0(
     })
 );
 wire [31:0] wlen_num;
-ysyx_26060173_MuxKey #(3, 2, 32) u0(
+ysyx_26060173_MuxKey #(3, 2, 32) u1(
     .key(wlen), .out(wlen_num), .lut({
         LEN_1, 32'd1,
         LEN_2, 32'd2,
