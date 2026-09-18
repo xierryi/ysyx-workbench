@@ -21,7 +21,6 @@ module ysyx_26060173_EXU(
     output [31:0] M_waddr,
     output [1:0] M_wlen,
     output [31:0] M_wdata,
-    output [7:0] M_wmask,
 
     // input of WBU
     output [31:0] dst, // dst -> wdata
@@ -62,11 +61,6 @@ assign M_rlen = M_LEN_1 & {2{lbu_en}} |
 assign M_wen = sw_en | sb_en;
 assign M_waddr = (src1 + imm) & {32{sw_en | sb_en}};
 assign M_wdata = src2 & {32{sw_en | sb_en}};
-assign M_wmask = 8'b1111 & {8{sw_en}}
-               | (8'b0001 & {8{(M_waddr[1:0] == 2'b00)}} 
-                | 8'b0010 & {8{(M_waddr[1:0] == 2'b01)}} 
-                | 8'b0100 & {8{(M_waddr[1:0] == 2'b10)}} 
-                | 8'b1000 & {8{(M_waddr[1:0] == 2'b11)}}) & {8{sb_en}};
 assign M_wlen = M_LEN_1 & {2{sb_en}} | 
                 M_LEN_4 & {2{sw_en}};
 

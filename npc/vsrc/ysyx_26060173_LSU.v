@@ -4,7 +4,6 @@ module ysyx_26060173_LSU(
     input [31:0] waddr,
     input [1:0] wlen,
     input [31:0] wdata,
-    input [7:0] wmask,
     input [31:0] raddr,
     input [1:0] rlen,
     output reg [31:0] rdata
@@ -27,7 +26,7 @@ assign wlen_num = 'd1 & {32{(wlen == LEN_1)}} |
 
 import "DPI-C" function int vaddr_read(input int raddr, input int len);
 import "DPI-C" function void vaddr_write(
-  input int waddr, input int wdata, input int len, input byte wmask);
+  input int waddr, input int wdata, input int len);
 
 always @(*) begin
     if(ren) begin
@@ -37,7 +36,7 @@ always @(*) begin
         rdata = 0;
     end
     if(wen) begin
-        vaddr_write(waddr, wdata, wlen_num, wmask);
+        vaddr_write(waddr, wdata, wlen_num);
     end
 end
 

@@ -667,8 +667,7 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
             | (4U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type))))) {
         if ((0U != (0x0000000fU & (vlSelfRef.top__DOT__inst 
                                    >> 7U)))) {
-            __VdlyVal__top__DOT__u0__DOT__rf__v0 = 
-                (1U & vlSelfRef.top__DOT__u3__DOT__dst);
+            __VdlyVal__top__DOT__u0__DOT__rf__v0 = vlSelfRef.top__DOT__u3__DOT__dst;
             __VdlyDim0__top__DOT__u0__DOT__rf__v0 = 
                 (0x0000000fU & (vlSelfRef.top__DOT__inst 
                                 >> 7U));
