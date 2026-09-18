@@ -50,12 +50,12 @@ assign ebreak_en = (op_encoded == ebreak_encoded);
 assign M_ren = lw_en | lbu_en ;
 assign M_raddr = (src1 + imm) & {32{lw_en | lbu_en}};
 
-parameter LEN_1 = 2'b00;
-// parameter LEN_2 = 2'b01;
-parameter LEN_4 = 2'b11;
+parameter M_LEN_1 = 2'b00;
+// parameter M_LEN_2 = 2'b01;
+parameter M_LEN_4 = 2'b11;
 
-assign M_rlen = LEN_1 & {2{lbu_en}} | 
-                LEN_4 & {2{lw_en}};
+assign M_rlen = M_LEN_1 & {2{lbu_en}} | 
+                M_LEN_4 & {2{lw_en}};
 // assign M_raddr_shiftbit = M_raddr[1:0] << 3;
 
 // M_wxxxx handle module
@@ -67,8 +67,8 @@ assign M_wmask = 8'b1111 & {8{sw_en}}
                 | 8'b0010 & {8{(M_waddr[1:0] == 2'b01)}} 
                 | 8'b0100 & {8{(M_waddr[1:0] == 2'b10)}} 
                 | 8'b1000 & {8{(M_waddr[1:0] == 2'b11)}}) & {8{sb_en}};
-assign M_wlen = LEN_1 & {2{sb_en}} | 
-                LEN_4 & {2{sw_en}};
+assign M_wlen = M_LEN_1 & {2{sb_en}} | 
+                M_LEN_4 & {2{sw_en}};
 
 /* result and dnpc handle module */
 assign result = (src1 + src2)                  & {32{add_en}}
