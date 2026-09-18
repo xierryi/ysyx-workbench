@@ -1,6 +1,5 @@
 `include "ysyx_26060173_opcode_defs.vh"
 
-
 module ysyx_26060173_OPENCODED #(ENCODED_LEN = 4, NR_OPCODE = 9)(
     input [31:0] inst,
     output [ENCODED_LEN-1:0] op_encoded
