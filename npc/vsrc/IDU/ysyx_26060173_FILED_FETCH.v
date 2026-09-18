@@ -10,9 +10,13 @@ module ysyx_26060173_FILED_FETCH #(ENCODED_LEN = 4)(
     output [31:0] imm
 );
 
-assign rd = inst[11:7];
-assign rs1 = inst[19:15] & {5{op_encoded != ebreak_encoded}} 
-           | 5'ha & {5{op_encoded == ebreak_encoded}}; // To monitor a0
+assign rd  = inst[11:7];
+
+ysyx_26060173_MuxKeyWithDefault #(1, 4, 5) u0(
+    .key(op_encoded), .out(rs1), .default_out(inst[19:15]), .lut({
+        ebreak_encoded, 5'ha // To monitor a0
+    })
+);
 assign rs2 = inst[24:20];
 
 assign imm = {{20{inst[31]}}, inst[31:20]}             & {32{op_type == I_type}}

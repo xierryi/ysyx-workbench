@@ -42,6 +42,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         CData/*1:0*/ top__DOT__u3__DOT__u6__DOT__i0__DOT__lut_out;
         CData/*0:0*/ top__DOT__u3__DOT__u6__DOT__i0__DOT__hit;
         CData/*0:0*/ top__DOT__u3__DOT__u7__DOT__i0__DOT__hit;
+        CData/*1:0*/ top__DOT__u3__DOT__u8__DOT__i0__DOT__lut_out;
         CData/*0:0*/ top__DOT__u3__DOT__u8__DOT__i0__DOT__hit;
         CData/*0:0*/ top__DOT__u3__DOT__u9__DOT__i0__DOT__hit;
         CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_1;
@@ -72,17 +73,15 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         IData/*31:0*/ top__DOT__u1__DOT____VlemCond_1;
         IData/*31:0*/ top__DOT__u1__DOT____VlemCall_0__vaddr_ifetch;
         IData/*31:0*/ top__DOT__u2__DOT__imm;
-        IData/*31:0*/ top__DOT__u3__DOT____Vcellout__u8__out;
         IData/*31:0*/ top__DOT__u3__DOT__u1__DOT__i0__DOT__lut_out;
         IData/*31:0*/ top__DOT__u3__DOT__u4__DOT__i0__DOT__lut_out;
         IData/*31:0*/ top__DOT__u3__DOT__u5__DOT__i0__DOT__lut_out;
         VlWide<7>/*215:0*/ top__DOT__u3__DOT__u7__DOT__i0__DOT__lut;
         IData/*31:0*/ top__DOT__u3__DOT__u7__DOT__i0__DOT__lut_out;
-        IData/*31:0*/ top__DOT__u3__DOT__u8__DOT__i0__DOT__lut_out;
         IData/*31:0*/ top__DOT__u3__DOT__u9__DOT__i0__DOT__lut_out;
+        IData/*31:0*/ __Vfunc_top__DOT__u5__DOT__vaddr_read__6__Vfuncout;
     };
     struct {
-        IData/*31:0*/ __Vfunc_top__DOT__u5__DOT__vaddr_read__6__Vfuncout;
         IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_0;
         IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_8;
         IData/*31:0*/ __VactIterCount;
@@ -119,9 +118,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         VlUnpacked<QData/*35:0*/, 6> top__DOT__u3__DOT__u7__DOT__i0__DOT__pair_list;
         VlUnpacked<CData/*3:0*/, 6> top__DOT__u3__DOT__u7__DOT__i0__DOT__key_list;
         VlUnpacked<IData/*31:0*/, 6> top__DOT__u3__DOT__u7__DOT__i0__DOT__data_list;
-        VlUnpacked<QData/*35:0*/, 2> top__DOT__u3__DOT__u8__DOT__i0__DOT__pair_list;
+        VlUnpacked<CData/*5:0*/, 2> top__DOT__u3__DOT__u8__DOT__i0__DOT__pair_list;
         VlUnpacked<CData/*3:0*/, 2> top__DOT__u3__DOT__u8__DOT__i0__DOT__key_list;
-        VlUnpacked<IData/*31:0*/, 2> top__DOT__u3__DOT__u8__DOT__i0__DOT__data_list;
+        VlUnpacked<CData/*1:0*/, 2> top__DOT__u3__DOT__u8__DOT__i0__DOT__data_list;
         VlUnpacked<QData/*35:0*/, 1> top__DOT__u3__DOT__u9__DOT__i0__DOT__pair_list;
         VlUnpacked<CData/*3:0*/, 1> top__DOT__u3__DOT__u9__DOT__i0__DOT__key_list;
         VlUnpacked<IData/*31:0*/, 1> top__DOT__u3__DOT__u9__DOT__i0__DOT__data_list;

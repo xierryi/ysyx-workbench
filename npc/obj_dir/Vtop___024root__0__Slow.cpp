@@ -101,12 +101,12 @@ VL_ATTR_COLD void Vtop___024root___eval_initial__TOP(Vtop___024root* vlSelf) {
     vlSelfRef.top__DOT__u3__DOT__u6__DOT__i0__DOT__data_list[1U] = 3U;
     vlSelfRef.top__DOT__u3__DOT__u6__DOT__i0__DOT__key_list[0U] = 6U;
     vlSelfRef.top__DOT__u3__DOT__u6__DOT__i0__DOT__key_list[1U] = 5U;
-    vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__pair_list[0U] = 0x00000000000005d8ULL;
-    vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__pair_list[1U] = 0ULL;
-    vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__data_list[0U] = 0x000005d8U;
-    vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__data_list[1U] = 0U;
-    vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__key_list[0U] = 0U;
-    vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__key_list[1U] = 0U;
+    vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__pair_list[0U] = 0x18U;
+    vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__pair_list[1U] = 0x17U;
+    vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__data_list[0U] = 0U;
+    vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__data_list[1U] = 3U;
+    vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__key_list[0U] = 6U;
+    vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__key_list[1U] = 5U;
 }
 
 VL_ATTR_COLD void Vtop___024root___eval_final(Vtop___024root* vlSelf) {
@@ -521,7 +521,7 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
         = ((IData)(vlSelfRef.top__DOT__op_encoded) 
            == vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__key_list[0U]);
     vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__lut_out 
-        = (vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__lut_out 
+        = ((IData)(vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__lut_out) 
            | ((- (IData)(((IData)(vlSelfRef.top__DOT__op_encoded) 
                           == vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__key_list[1U]))) 
               & vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__data_list[1U]));
@@ -529,10 +529,9 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
         = ((IData)(vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__hit) 
            | ((IData)(vlSelfRef.top__DOT__op_encoded) 
               == vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__key_list[1U]));
-    vlSelfRef.top__DOT__u3__DOT____Vcellout__u8__out 
-        = ((IData)(vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__hit)
-            ? vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__lut_out
-            : 0U);
+    vlSelfRef.top__DOT__M_wlen = ((IData)(vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__hit)
+                                   ? (IData)(vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__lut_out)
+                                   : 0U);
     vlSelfRef.top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__lut_out 
         = ((- (IData)(((IData)(vlSelfRef.top__DOT__op_encoded) 
                        == vlSelfRef.top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__key_list[0U]))) 
@@ -616,7 +615,6 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
                                               & (- (IData)(
                                                            (8U 
                                                             == (IData)(vlSelfRef.top__DOT__op_encoded)))))));
-    vlSelfRef.top__DOT__M_wlen = (3U & vlSelfRef.top__DOT__u3__DOT____Vcellout__u8__out);
     vlSelfRef.top__DOT__u2__DOT__imm = (((((- (IData)(
                                                       (vlSelfRef.top__DOT__inst 
                                                        >> 0x0000001fU))) 
@@ -1015,7 +1013,6 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     }
     vlSelf->top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__lut_out = VL_SCOPED_RAND_RESET_I(3, __VscopeHash, 16839287766874287190ull);
     vlSelf->top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__hit = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 12472488714578010533ull);
-    vlSelf->top__DOT__u3__DOT____Vcellout__u8__out = 0;
     for (int __Vi0 = 0; __Vi0 < 2; ++__Vi0) {
         vlSelf->top__DOT__u3__DOT__u0__DOT__i0__DOT__pair_list[__Vi0] = VL_SCOPED_RAND_RESET_I(5, __VscopeHash, 18060484163952649523ull);
     }
@@ -1106,15 +1103,15 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->top__DOT__u3__DOT__u7__DOT__i0__DOT__lut_out = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 10900187685425005518ull);
     vlSelf->top__DOT__u3__DOT__u7__DOT__i0__DOT__hit = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 5910819180141249958ull);
     for (int __Vi0 = 0; __Vi0 < 2; ++__Vi0) {
-        vlSelf->top__DOT__u3__DOT__u8__DOT__i0__DOT__pair_list[__Vi0] = VL_SCOPED_RAND_RESET_Q(36, __VscopeHash, 6743239832952973365ull);
+        vlSelf->top__DOT__u3__DOT__u8__DOT__i0__DOT__pair_list[__Vi0] = VL_SCOPED_RAND_RESET_I(6, __VscopeHash, 6743239832952973365ull);
     }
     for (int __Vi0 = 0; __Vi0 < 2; ++__Vi0) {
         vlSelf->top__DOT__u3__DOT__u8__DOT__i0__DOT__key_list[__Vi0] = VL_SCOPED_RAND_RESET_I(4, __VscopeHash, 17588477054425081803ull);
     }
     for (int __Vi0 = 0; __Vi0 < 2; ++__Vi0) {
-        vlSelf->top__DOT__u3__DOT__u8__DOT__i0__DOT__data_list[__Vi0] = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 8479083386852376268ull);
+        vlSelf->top__DOT__u3__DOT__u8__DOT__i0__DOT__data_list[__Vi0] = VL_SCOPED_RAND_RESET_I(2, __VscopeHash, 8479083386852376268ull);
     }
-    vlSelf->top__DOT__u3__DOT__u8__DOT__i0__DOT__lut_out = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 6262128515335691540ull);
+    vlSelf->top__DOT__u3__DOT__u8__DOT__i0__DOT__lut_out = VL_SCOPED_RAND_RESET_I(2, __VscopeHash, 6262128515335691540ull);
     vlSelf->top__DOT__u3__DOT__u8__DOT__i0__DOT__hit = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 755550794489626441ull);
     for (int __Vi0 = 0; __Vi0 < 1; ++__Vi0) {
         vlSelf->top__DOT__u3__DOT__u9__DOT__i0__DOT__pair_list[__Vi0] = VL_SCOPED_RAND_RESET_Q(36, __VscopeHash, 15346087379992735857ull);
