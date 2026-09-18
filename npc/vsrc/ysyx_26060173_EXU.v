@@ -62,14 +62,14 @@ assign M_wlen = M_LEN_1 & {2{sb_en}} |
                 M_LEN_4 & {2{sw_en}};
 
 /* dst and dnpc handle module */
-ysyx_26060173_MuxKey #(6, 1, 32) u0(
-    .key(1'b1), .out(dst), .lut({
-        add_en      ,(src1 + src2)  ,
-        addi_en     ,(src1 + imm)   ,
-        jalr_en     ,(pc + 4)       ,
-        lui_en      ,imm            ,
-        lw_en       ,M_rdata        ,
-        lbu_en      ,M_rdata        
+ysyx_26060173_MuxKey #(6, 4, 32) u0(
+    .key(op_encoded), .out(dst), .lut({
+        add_encoded ,(src1 + src2)  ,
+        addi_encoded,(src1 + imm)   ,
+        jalr_encoded,(pc + 4)       ,
+        lui_encoded ,imm            ,
+        lw_encoded  ,M_rdata        ,
+        lbu_encoded ,M_rdata        
     })
 );
 
