@@ -30,9 +30,6 @@ module ysyx_26060173_EXU(
 
 /* opcode decoded module */
 
-wire jalr_en, ebreak_en;
-
-assign jalr_en = (op_encoded == jalr_encoded);
 
 assign ebreak_en = (op_encoded == ebreak_encoded);
 
@@ -120,7 +117,7 @@ ysyx_26060173_MuxKeyWithDefault #(1, 4, 32) u9(
 /* ebreak match and execute module */
 import "DPI-C" function void npc_trap (input int pc, input int halt_ret);
 always @(posedge clk) begin
-    if(ebreak_en) begin
+    if(op_encoded == ebreak_encoded) begin
         // npc trap supported by DPI-C
         npc_trap(pc, src1);
     end
