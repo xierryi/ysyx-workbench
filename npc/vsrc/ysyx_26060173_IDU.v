@@ -35,19 +35,10 @@ ysyx_26060173_OPENCODED #(4) u0(
 /* opcode type module */
 wire [2:0] op_type;
 
-
-assign op_type = R_type & {3{(op_encoded == add_encoded )}} 
-               | I_type & {3{(op_encoded == addi_encoded) 
-                           | (op_encoded == jalr_encoded) 
-                           | (op_encoded == lw_encoded) 
-                           | (op_encoded == lbu_encoded) 
-                          }}
-               | S_type & {3{(op_encoded == sw_encoded) 
-                           | (op_encoded == sb_encoded)
-                          }}
-               | U_type & {3{(op_encoded == lui_encoded)}} 
-               ;
-
+ysyx_26060173_OPENTYPE_ENCODED #(4) u1(
+    .op_encoded(op_encoded),
+    .op_type(op_type)
+);
 
 /* field fetch module */
 /* verilator lint_off UNUSEDSIGNAL */
