@@ -20,10 +20,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     CData/*3:0*/ top__DOT__u2__DOT__op_encoded;
     CData/*2:0*/ top__DOT__u2__DOT__op_type;
     CData/*4:0*/ top__DOT__u2__DOT__rs1;
-    CData/*2:0*/ top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__lut_out;
-    CData/*0:0*/ top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__hit;
     CData/*0:0*/ top__DOT__u3__DOT__M_ren;
     CData/*0:0*/ top__DOT__u3__DOT__M_wen;
+    CData/*3:0*/ __Vtableidx1;
     CData/*0:0*/ __VstlFirstIteration;
     CData/*0:0*/ __VstlPhaseResult;
     CData/*0:0*/ __VicoFirstIteration;
@@ -47,9 +46,6 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_0;
     IData/*31:0*/ __VactIterCount;
     VlUnpacked<IData/*31:0*/, 16> top__DOT__u0__DOT__rf;
-    VlUnpacked<CData/*6:0*/, 8> top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__pair_list;
-    VlUnpacked<CData/*3:0*/, 8> top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__key_list;
-    VlUnpacked<CData/*2:0*/, 8> top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__data_list;
     VlUnpacked<QData/*63:0*/, 1> __VstlTriggered;
     VlUnpacked<QData/*63:0*/, 1> __VicoTriggered;
     VlUnpacked<QData/*63:0*/, 1> __VactTriggered;
