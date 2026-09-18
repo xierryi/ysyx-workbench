@@ -30,8 +30,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_3;
     CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_4;
     CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_5;
-    CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_10;
+    CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_6;
     CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_11;
+    CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_12;
     CData/*0:0*/ __VstlFirstIteration;
     CData/*0:0*/ __VstlPhaseResult;
     CData/*0:0*/ __VicoFirstIteration;

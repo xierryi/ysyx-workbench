@@ -10,6 +10,7 @@ ysyx_26060173_MuxKeyWithDefault #(NR_OP_HASTYPE,ENCODED_LEN, 3) u0 (
     .out(op_type), .key(op_encoded), .default_out(3'b111),
     .lut({
         add_encoded,  R_type,
+
         addi_encoded, I_type,
         jalr_encoded, I_type,
         lw_encoded,   I_type,
