@@ -21,16 +21,5 @@ ysyx_26060173_MuxKeyWithDefault #(NR_OP_HASTYPE,ENCODED_LEN, 3) u0 (
         lui_encoded,  U_type
     })
 );
-    // assign op_type = R_type & {3{(op_encoded == add_encoded )}} 
-    //             | I_type & {3{(op_encoded == addi_encoded) 
-    //                         | (op_encoded == jalr_encoded) 
-    //                         | (op_encoded == lw_encoded) 
-    //                         | (op_encoded == lbu_encoded) 
-    //                         }}
-    //             | S_type & {3{(op_encoded == sw_encoded) 
-    //                         | (op_encoded == sb_encoded)
-    //                         }}
-    //             | U_type & {3{(op_encoded == lui_encoded)}} 
-    //             ;
 
 endmodule
