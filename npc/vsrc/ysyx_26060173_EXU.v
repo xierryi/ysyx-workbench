@@ -86,11 +86,16 @@ ysyx_26060173_MuxKeyWithDefault #(2, 4, 32) u5(
         sb_encoded  , src2 
     })
 );
-assign M_wlen = M_LEN_1 & {2{sb_en}} | 
-                M_LEN_4 & {2{sw_en}};
+
+ysyx_26060173_MuxKeyWithDefault #(2, 4, 2) u6(
+    .key(op_encoded), .out(M_wlen), .default_out(2'b0), .lut({
+        sw_encoded  , M_LEN_4,
+        sb_encoded  , M_LEN_1
+    })
+);
 
 /* dst and dnpc handle module */
-ysyx_26060173_MuxKey #(6, 4, 32) u8(
+ysyx_26060173_MuxKey #(6, 4, 32) u7(
     .key(op_encoded), .out(dst), .lut({
         add_encoded ,(src1 + src2)  ,
         addi_encoded,(src1 + imm)   ,
