@@ -12,7 +12,7 @@ module ysyx_26060173_FILED_FETCH #(ENCODED_LEN = 4)(
 
 assign rd  = inst[11:7];
 
-ysyx_26060173_MuxKeyWithDefault #(1, 4, 5) u0(
+ysyx_26060173_MuxKeyWithDefault #(1, 8, 5) u0(
     .key(op_encoded), .out(rs1), .default_out(inst[19:15]), .lut({
         ebreak_encoded, 5'ha // To monitor a0
     })
