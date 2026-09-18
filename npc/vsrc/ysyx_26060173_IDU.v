@@ -66,7 +66,6 @@ assign op_type = R_type & {3{(op_encoded == add_encoded )}}
 wire [4:0] rs1;
 wire [4:0] rs2;
 /* verilator lint_on UNUSEDSIGNAL */
-wire [31:0] imm;
 
 assign rd = inst[11:7];
 assign rs1 = inst[19:15] & {5{op_encoded != ebreak_encoded}} 
