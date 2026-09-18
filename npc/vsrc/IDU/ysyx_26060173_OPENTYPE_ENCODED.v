@@ -1,5 +1,4 @@
 `include "ysyx_26060173_optype_defs.vh"
-`include "ysyx_26060173_opcode_defs.vh"
 
 module ysyx_26060173_OPENTYPE_ENCODED #(ENCODED_LEN = 4)(
     input [ENCODED_LEN-1:0] op_encoded,
