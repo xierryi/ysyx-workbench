@@ -1457,12 +1457,12 @@ VL_ATTR_COLD void Vtop___024root__trace_const_0_sub_0(Vtop___024root* vlSelf, Ve
     bufp->fullIData(oldp+292,(3U),32);
     bufp->fullCData(oldp+293,(7U),3);
     __Vtemp_1[0U] = 0x0a819011U;
-    __Vtemp_1[1U] = 0x1c018100U;
-    __Vtemp_1[2U] = 0x0008a020U;
+    __Vtemp_1[1U] = 0x1c018010U;
+    __Vtemp_1[2U] = 0x0008a240U;
     bufp->fullWData(oldp+294,(__Vtemp_1),88);
     __Vtemp_2[0U] = 0x0a819011U;
-    __Vtemp_2[1U] = 0x1c018100U;
-    __Vtemp_2[2U] = 0x0008a020U;
+    __Vtemp_2[1U] = 0x1c018010U;
+    __Vtemp_2[2U] = 0x0008a240U;
     bufp->fullWData(oldp+297,(__Vtemp_2),88);
     bufp->fullIData(oldp+300,(0x0000000bU),32);
     bufp->fullIData(oldp+301,(8U),32);
@@ -1478,14 +1478,14 @@ VL_ATTR_COLD void Vtop___024root__trace_const_0_sub_0(Vtop___024root* vlSelf, Ve
     bufp->fullCData(oldp+311,(3U),2);
     bufp->fullIData(oldp+312,(2U),32);
     bufp->fullBit(oldp+313,(0U));
-    bufp->fullIData(oldp+314,(0x00000e21U),18);
-    bufp->fullIData(oldp+315,(0x00000e21U),18);
+    bufp->fullIData(oldp+314,(0x00000e03U),18);
+    bufp->fullIData(oldp+315,(0x00000e03U),18);
     bufp->fullIData(oldp+316,(2U),32);
     bufp->fullIData(oldp+317,(0U),32);
     bufp->fullIData(oldp+318,(0x00000028U),32);
     bufp->fullCData(oldp+319,(0U),2);
-    bufp->fullIData(oldp+320,(0x00003c40U),20);
-    bufp->fullIData(oldp+321,(0x00003c40U),20);
+    bufp->fullIData(oldp+320,(0x00003c04U),20);
+    bufp->fullIData(oldp+321,(0x00003c04U),20);
     bufp->fullIData(oldp+322,(0x0000000aU),32);
     bufp->fullIData(oldp+323,(0x0000160dU),18);
     bufp->fullIData(oldp+324,(0x0000160dU),18);
@@ -1505,8 +1505,8 @@ VL_ATTR_COLD void Vtop___024root__trace_const_0_sub_0(Vtop___024root* vlSelf, Ve
     __Vtemp_4[3U] = 0U;
     bufp->fullWData(oldp+334,(__Vtemp_4),102);
     bufp->fullIData(oldp+338,(0x00000022U),32);
-    bufp->fullCData(oldp+339,(0x10U),8);
-    bufp->fullCData(oldp+340,(1U),8);
+    bufp->fullCData(oldp+339,(1U),8);
+    bufp->fullCData(oldp+340,(0x12U),8);
     bufp->fullCData(oldp+341,(7U),8);
     bufp->fullCData(oldp+342,(3U),8);
     bufp->fullCData(oldp+343,(2U),8);
@@ -1682,10 +1682,10 @@ VL_ATTR_COLD void Vtop___024root__trace_full_0_sub_0(Vtop___024root* vlSelf, Ver
     bufp->fullIData(oldp+189,(vlSelfRef.top__DOT__M_rdata),32);
     bufp->fullIData(oldp+190,(vlSelfRef.top__DOT__M_raddr),32);
     bufp->fullIData(oldp+191,(vlSelfRef.top__DOT__dnpc),32);
-    __Vtemp_2[0U] = (IData)((0x0000001000000000ULL 
+    __Vtemp_2[0U] = (IData)((0x0000000100000000ULL 
                              | (QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0))));
     __Vtemp_2[1U] = ((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
-                      << 8U) | (IData)(((0x0000001000000000ULL 
+                      << 8U) | (IData)(((0x0000000100000000ULL 
                                          | (QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0))) 
                                         >> 0x00000020U)));
     __Vtemp_2[2U] = (0x00000300U | (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
