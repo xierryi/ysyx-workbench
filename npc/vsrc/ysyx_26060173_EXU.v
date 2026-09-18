@@ -72,7 +72,13 @@ ysyx_26060173_MuxKeyWithDefault #(2, 4, 1) u3(
         sb_encoded  , 1'b1
     })
 );
-assign M_waddr = (src1 + imm) & {32{sw_en | sb_en}};
+
+ysyx_26060173_MuxKeyWithDefault #(2, 4, 32) u1(
+    .key(op_encoded), .out(M_waddr), .default_out(32'b0), .lut({
+        sw_encoded  , (src1 + imm),
+        sb_encoded ,  (src1 + imm)
+    })
+);
 assign M_wdata = src2 & {32{sw_en | sb_en}};
 assign M_wlen = M_LEN_1 & {2{sb_en}} | 
                 M_LEN_4 & {2{sw_en}};
