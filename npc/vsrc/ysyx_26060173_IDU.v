@@ -27,7 +27,7 @@ module ysyx_26060173_IDU(
 
 /* opcode encoded module */
 
-ysyx_26060173_OPENCODED #(4) u0(
+ysyx_26060173_OPENCODED #(4, 9) u0(
     .inst(inst),
     .op_encoded(op_encoded)
 );
@@ -35,7 +35,7 @@ ysyx_26060173_OPENCODED #(4) u0(
 /* opcode type module */
 wire [2:0] op_type;
 
-ysyx_26060173_OPENTYPE_ENCODED #(4) u1(
+ysyx_26060173_OPENTYPE_ENCODED #(4, 8) u1(
     .op_encoded(op_encoded),
     .op_type(op_type)
 );
