@@ -17,9 +17,11 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     VL_IN8(clk,0,0);
     VL_IN8(rst_pc,0,0);
     VL_IN8(wen_pc,0,0);
-    CData/*3:0*/ top__DOT__u2__DOT__op_encoded;
+    CData/*3:0*/ top__DOT__op_encoded;
     CData/*2:0*/ top__DOT__u2__DOT__op_type;
     CData/*4:0*/ top__DOT__u2__DOT__rs1;
+    CData/*3:0*/ top__DOT__u2__DOT__u0__DOT__u0__DOT__i0__DOT__lut_out;
+    CData/*0:0*/ top__DOT__u2__DOT__u0__DOT__u0__DOT__i0__DOT__hit;
     CData/*2:0*/ top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__lut_out;
     CData/*0:0*/ top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__hit;
     CData/*0:0*/ top__DOT__u3__DOT__M_ren;
@@ -47,6 +49,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_0;
     IData/*31:0*/ __VactIterCount;
     VlUnpacked<IData/*31:0*/, 16> top__DOT__u0__DOT__rf;
+    VlUnpacked<CData/*4:0*/, 9> top__DOT__u2__DOT__u0__DOT__u0__DOT__i0__DOT__pair_list;
+    VlUnpacked<CData/*0:0*/, 9> top__DOT__u2__DOT__u0__DOT__u0__DOT__i0__DOT__key_list;
+    VlUnpacked<CData/*3:0*/, 9> top__DOT__u2__DOT__u0__DOT__u0__DOT__i0__DOT__data_list;
     VlUnpacked<CData/*6:0*/, 8> top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__pair_list;
     VlUnpacked<CData/*3:0*/, 8> top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__key_list;
     VlUnpacked<CData/*2:0*/, 8> top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__data_list;

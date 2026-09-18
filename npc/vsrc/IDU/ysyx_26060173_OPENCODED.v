@@ -6,6 +6,10 @@ module ysyx_26060173_OPENCODED #(ENCODED_LEN = 4, NR_OPCODE = 9)(
     output [ENCODED_LEN-1:0] op_encoded
 );
 
+wire [6:0] funct7;
+wire [2:0] funct3;
+wire [6:0] opcode;
+
 assign funct7 = inst[31:25];
 assign funct3 = inst[14:12];
 assign opcode = inst[6:0];
