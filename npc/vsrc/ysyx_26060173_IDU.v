@@ -46,16 +46,14 @@ wire [4:0] rs1;
 wire [4:0] rs2;
 /* verilator lint_on UNUSEDSIGNAL */
 
-assign rd = inst[11:7];
-assign rs1 = inst[19:15] & {5{op_encoded != ebreak_encoded}} 
-           | 5'ha & {5{op_encoded == ebreak_encoded}}; // To monitor a0
-assign rs2 = inst[24:20];
-
-assign imm = {{20{inst[31]}}, inst[31:20]}             & {32{op_type == I_type}}
-
-           | {{20{inst[31]}}, inst[31:25], inst[11:7]} & {32{op_type == S_type}}
-           | {inst[31:12], 12'b0}                      & {32{op_type == U_type}}
-;
+ysyx_26060173_OPERAND_DECODE u2(
+    .inst(inst),
+    .op_type(op_type),
+    .rs1(rs1),
+    .rs2(rs2),
+    .rd(rd),
+    .imm(imm)
+);
 
 /* interfaces for GPR and EXU */
 assign raddr1 = rs1[3:0];
