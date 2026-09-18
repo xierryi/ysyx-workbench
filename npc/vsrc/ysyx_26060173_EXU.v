@@ -60,8 +60,12 @@ ysyx_26060173_MuxKeyWithDefault #(2, 4, 32) u1(
     })
 );
 
-assign M_rlen = M_LEN_1 & {2{lbu_en}} | 
-                M_LEN_4 & {2{lw_en}};
+ysyx_26060173_MuxKeyWithDefault #(2, 4, 2) u1(
+    .key(op_encoded), .out(M_rlen), .default_out(2'b0), .lut({
+        lw_encoded  , M_LEN_4,
+        lbu_encoded , M_LEN_1
+    })
+);
 
 // M_wxxxx handle module
 assign M_wen = sw_en | sb_en;

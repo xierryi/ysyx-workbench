@@ -28,7 +28,6 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         CData/*2:0*/ top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__lut_out;
         CData/*0:0*/ top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__hit;
         CData/*0:0*/ top__DOT__u3__DOT__M_wen;
-        CData/*0:0*/ top__DOT__u3__DOT__m_ren;
         CData/*0:0*/ top__DOT__u3__DOT__u0__DOT__i0__DOT__lut_out;
         CData/*0:0*/ top__DOT__u3__DOT__u0__DOT__i0__DOT__hit;
         CData/*0:0*/ top__DOT__u3__DOT__u1__DOT__i0__DOT__hit;
@@ -59,7 +58,6 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         IData/*31:0*/ top__DOT__u1__DOT____VlemCall_0__vaddr_ifetch;
         IData/*31:0*/ top__DOT__u2__DOT__imm;
         IData/*31:0*/ top__DOT__u2__DOT__dnpc;
-        IData/*31:0*/ top__DOT__u3__DOT____Vcellout__u1__out;
         IData/*31:0*/ top__DOT__u3__DOT__u1__DOT__i0__DOT__lut_out;
         VlWide<7>/*215:0*/ top__DOT__u3__DOT__u5__DOT__i0__DOT__lut;
         IData/*31:0*/ top__DOT__u3__DOT__u5__DOT__i0__DOT__lut_out;
@@ -80,10 +78,10 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         VlUnpacked<CData/*0:0*/, 2> top__DOT__u3__DOT__u0__DOT__i0__DOT__data_list;
         VlUnpacked<QData/*35:0*/, 2> top__DOT__u3__DOT__u1__DOT__i0__DOT__pair_list;
         VlUnpacked<CData/*3:0*/, 2> top__DOT__u3__DOT__u1__DOT__i0__DOT__key_list;
-    };
-    struct {
         VlUnpacked<IData/*31:0*/, 2> top__DOT__u3__DOT__u1__DOT__i0__DOT__data_list;
         VlUnpacked<QData/*35:0*/, 6> top__DOT__u3__DOT__u5__DOT__i0__DOT__pair_list;
+    };
+    struct {
         VlUnpacked<CData/*3:0*/, 6> top__DOT__u3__DOT__u5__DOT__i0__DOT__key_list;
         VlUnpacked<IData/*31:0*/, 6> top__DOT__u3__DOT__u5__DOT__i0__DOT__data_list;
         VlUnpacked<QData/*63:0*/, 1> __VstlTriggered;
