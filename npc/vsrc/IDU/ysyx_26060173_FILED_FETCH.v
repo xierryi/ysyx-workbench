@@ -1,4 +1,4 @@
-module ysyx_26060173_OPERAND_DECODE #(ENCODED_LEN = 4)(
+module ysyx_26060173_FILED_FETCH #(ENCODED_LEN = 4)(
     /* verilator lint_off UNUSEDSIGNAL */
     input [31:0] inst,
     /* verilator lint_on UNUSEDSIGNAL */
