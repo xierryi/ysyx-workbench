@@ -20,6 +20,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         VL_IN8(rst_pc,0,0);
         VL_IN8(wen_pc,0,0);
         CData/*0:0*/ top__DOT__M_ren;
+        CData/*1:0*/ top__DOT__M_rlen;
         CData/*3:0*/ top__DOT__op_encoded;
         CData/*2:0*/ top__DOT__u2__DOT__op_type;
         CData/*4:0*/ top__DOT__u2__DOT__rs1;
@@ -31,6 +32,8 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         CData/*0:0*/ top__DOT__u3__DOT__u0__DOT__i0__DOT__lut_out;
         CData/*0:0*/ top__DOT__u3__DOT__u0__DOT__i0__DOT__hit;
         CData/*0:0*/ top__DOT__u3__DOT__u1__DOT__i0__DOT__hit;
+        CData/*1:0*/ top__DOT__u3__DOT__u2__DOT__i0__DOT__lut_out;
+        CData/*0:0*/ top__DOT__u3__DOT__u2__DOT__i0__DOT__hit;
         CData/*0:0*/ top__DOT__u3__DOT__u5__DOT__i0__DOT__hit;
         CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_2;
         CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_3;
@@ -77,11 +80,14 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         VlUnpacked<CData/*3:0*/, 2> top__DOT__u3__DOT__u0__DOT__i0__DOT__key_list;
         VlUnpacked<CData/*0:0*/, 2> top__DOT__u3__DOT__u0__DOT__i0__DOT__data_list;
         VlUnpacked<QData/*35:0*/, 2> top__DOT__u3__DOT__u1__DOT__i0__DOT__pair_list;
-        VlUnpacked<CData/*3:0*/, 2> top__DOT__u3__DOT__u1__DOT__i0__DOT__key_list;
-        VlUnpacked<IData/*31:0*/, 2> top__DOT__u3__DOT__u1__DOT__i0__DOT__data_list;
-        VlUnpacked<QData/*35:0*/, 6> top__DOT__u3__DOT__u5__DOT__i0__DOT__pair_list;
     };
     struct {
+        VlUnpacked<CData/*3:0*/, 2> top__DOT__u3__DOT__u1__DOT__i0__DOT__key_list;
+        VlUnpacked<IData/*31:0*/, 2> top__DOT__u3__DOT__u1__DOT__i0__DOT__data_list;
+        VlUnpacked<CData/*5:0*/, 2> top__DOT__u3__DOT__u2__DOT__i0__DOT__pair_list;
+        VlUnpacked<CData/*3:0*/, 2> top__DOT__u3__DOT__u2__DOT__i0__DOT__key_list;
+        VlUnpacked<CData/*1:0*/, 2> top__DOT__u3__DOT__u2__DOT__i0__DOT__data_list;
+        VlUnpacked<QData/*35:0*/, 6> top__DOT__u3__DOT__u5__DOT__i0__DOT__pair_list;
         VlUnpacked<CData/*3:0*/, 6> top__DOT__u3__DOT__u5__DOT__i0__DOT__key_list;
         VlUnpacked<IData/*31:0*/, 6> top__DOT__u3__DOT__u5__DOT__i0__DOT__data_list;
         VlUnpacked<QData/*63:0*/, 1> __VstlTriggered;

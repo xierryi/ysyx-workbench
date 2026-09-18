@@ -30,10 +30,8 @@ module ysyx_26060173_EXU(
 
 /* opcode decoded module */
 
-wire lw_en, lbu_en, sw_en, sb_en, jalr_en, ebreak_en;
+wire sw_en, sb_en, jalr_en, ebreak_en;
 
-assign lw_en   = (op_encoded == lw_encoded);
-assign lbu_en  = (op_encoded == lbu_encoded);
 assign sw_en   = (op_encoded == sw_encoded);
 assign sb_en   = (op_encoded == sb_encoded);
 assign jalr_en = (op_encoded == jalr_encoded);
