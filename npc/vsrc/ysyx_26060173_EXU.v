@@ -32,29 +32,40 @@ module ysyx_26060173_EXU(
 
 wire add_en, addi_en, lui_en, lw_en, lbu_en, sw_en, sb_en, jalr_en, ebreak_en;
 
-assign add_en  = (op_encoded == add_encoded);
-assign addi_en = (op_encoded == addi_encoded);
-assign lui_en  = (op_encoded == lui_encoded);
-assign lw_en   = (op_encoded == lw_encoded);
-assign lbu_en  = (op_encoded == lbu_encoded);
-assign sw_en   = (op_encoded == sw_encoded);
-assign sb_en   = (op_encoded == sb_encoded);
-assign jalr_en = (op_encoded == jalr_encoded);
+ysyx_26060173_MuxKey #(9, 4, 1) u0(
+    .key(op_encoded), .out(1'b1), .lut({
+        add_encoded, add_en,
+        addi_encoded, addi_en,
+        lui_encoded, lui_en,
+        lw_encoded, lw_en,
+        lbu_encoded, lbu_en,
+        sw_encoded, sw_en,
+        sb_encoded, sb_en,
+        jalr_encoded, jalr_en,
+        ebreak_encoded, ebreak_en
+    })
+);
+// assign add_en  = (op_encoded == add_encoded);
+// assign addi_en = (op_encoded == addi_encoded);
+// assign lui_en  = (op_encoded == lui_encoded);
+// assign lw_en   = (op_encoded == lw_encoded);
+// assign lbu_en  = (op_encoded == lbu_encoded);
+// assign sw_en   = (op_encoded == sw_encoded);
+// assign sb_en   = (op_encoded == sb_encoded);
+// assign jalr_en = (op_encoded == jalr_encoded);
 
-assign ebreak_en = (op_encoded == ebreak_encoded);
+// assign ebreak_en = (op_encoded == ebreak_encoded);
 
 /* M interfaces */
-// M_rxx handle module 
-assign M_ren = lw_en | lbu_en ;
-assign M_raddr = (src1 + imm) & {32{lw_en | lbu_en}};
-
 parameter M_LEN_1 = 2'b00;
 // parameter M_LEN_2 = 2'b01;
 parameter M_LEN_4 = 2'b11;
 
+// M_rxx handle module 
+assign M_ren = lw_en | lbu_en ;
+assign M_raddr = (src1 + imm) & {32{lw_en | lbu_en}};
 assign M_rlen = M_LEN_1 & {2{lbu_en}} | 
                 M_LEN_4 & {2{lw_en}};
-// assign M_raddr_shiftbit = M_raddr[1:0] << 3;
 
 // M_wxxxx handle module
 assign M_wen = sw_en | sb_en;
@@ -63,7 +74,7 @@ assign M_wdata = src2 & {32{sw_en | sb_en}};
 assign M_wlen = M_LEN_1 & {2{sb_en}} | 
                 M_LEN_4 & {2{sw_en}};
 
-/* wdata and dnpc handle module */
+/* dst and dnpc handle module */
 ysyx_26060173_MuxKey #(6, 1, 32) u0(
     .key(1'b1), .out(dst), .lut({
         add_en      ,(src1 + src2)  ,
