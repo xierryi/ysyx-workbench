@@ -8,7 +8,7 @@ module ysyx_26060173_OPENTYPE_ENCODED #(ENCODED_LEN = 4, NR_OP_HASTYPE = 8)(
 
 ysyx_26060173_MuxKeyWithDefault #(NR_OP_HASTYPE,ENCODED_LEN, 3) u0 (
     .out(op_type), .key(op_encoded), .default_out(3'b111),
-    {
+    .lut({
         R_type, add_encoded,
         I_type, addi_encoded,
         I_type, jalr_encoded,
@@ -19,7 +19,7 @@ ysyx_26060173_MuxKeyWithDefault #(NR_OP_HASTYPE,ENCODED_LEN, 3) u0 (
         S_type, sb_encoded,
 
         U_type, lui_encoded
-    }
+    })
 );
 
 endmodule
