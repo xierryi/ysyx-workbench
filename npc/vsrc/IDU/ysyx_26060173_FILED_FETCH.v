@@ -20,10 +20,17 @@ ysyx_26060173_MuxKeyWithDefault #(1, 4, 5) u0(
 
 assign rs2 = inst[24:20];
 
-assign imm = {{20{inst[31]}}, inst[31:20]}             & {32{op_type == I_type}}
+ysyx_26060173_MuxKey #(3, 3, 32) u1(
+    .key(op_type), .out(imm), .lut({
+        I_type, {{20{inst[31]}}, inst[31:20]},
+        S_type, {{20{inst[31]}}, inst[31:25], inst[11:7]},  
+        U_type, {inst[31:12], 12'b0}
+    })
+);
+// assign imm = {{20{inst[31]}}, inst[31:20]}             & {32{op_type == I_type}}
 
-           | {{20{inst[31]}}, inst[31:25], inst[11:7]} & {32{op_type == S_type}}
-           | {inst[31:12], 12'b0}                      & {32{op_type == U_type}}
+//            | {{20{inst[31]}}, inst[31:25], inst[11:7]} & {32{op_type == S_type}}
+//            | {inst[31:12], 12'b0}                      & {32{op_type == U_type}}
 ;
     
 endmodule
