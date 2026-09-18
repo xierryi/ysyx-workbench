@@ -33,6 +33,7 @@ VM_CLASSES_SLOW += \
   Vtop__ConstPool__0__Slow \
   Vtop___024root__Slow \
   Vtop___024root__0__Slow \
+  Vtop___024unit__Slow \
 
 # Generated support classes, fast-path, compile with highest optimization
 VM_SUPPORT_FAST += \
