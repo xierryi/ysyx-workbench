@@ -73,7 +73,7 @@ ysyx_26060173_MuxKeyWithDefault #(2, 4, 1) u3(
     })
 );
 
-ysyx_26060173_MuxKeyWithDefault #(2, 4, 32) u1(
+ysyx_26060173_MuxKeyWithDefault #(2, 4, 32) u4(
     .key(op_encoded), .out(M_waddr), .default_out(32'b0), .lut({
         sw_encoded  , (src1 + imm),
         sb_encoded ,  (src1 + imm)
