@@ -76,17 +76,16 @@ ysyx_26060173_MuxKeyWithDefault #(2, 4, 1) u3(
 ysyx_26060173_MuxKeyWithDefault #(2, 4, 32) u4(
     .key(op_encoded), .out(M_waddr), .default_out(32'b0), .lut({
         sw_encoded  , (src1 + imm),
-        sb_encoded ,  (src1 + imm)
+        sb_encoded  , (src1 + imm)
     })
 );
 
-ysyx_26060173_MuxKeyWithDefault #(2, 4, 32) u4(
-    .key(op_encoded), .out(M_waddr), .default_out(32'b0), .lut({
-        sw_encoded  , (src1 + imm),
-        sb_encoded ,  (src1 + imm)
+ysyx_26060173_MuxKeyWithDefault #(2, 4, 32) u5(
+    .key(op_encoded), .out(M_wdata), .default_out(32'b0), .lut({
+        sw_encoded  , src2,
+        sb_encoded  , src2 
     })
 );
-assign M_wdata = src2 & {32{sw_en | sb_en}};
 assign M_wlen = M_LEN_1 & {2{sb_en}} | 
                 M_LEN_4 & {2{sw_en}};
 
