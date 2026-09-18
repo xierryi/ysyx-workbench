@@ -49,6 +49,7 @@ wire [4:0] rs2;
 ysyx_26060173_OPERAND_DECODE #(4) u2(
     .inst(inst),
     .op_type(op_type),
+    .op_encoded(op_encoded),
     .rs1(rs1),
     .rs2(rs2),
     .rd(rd),
