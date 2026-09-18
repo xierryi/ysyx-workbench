@@ -39,8 +39,8 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buf
         bufp->chgCData(oldp+34,((0x0000000fU & (vlSelfRef.top__DOT__inst 
                                                 >> 7U))),4);
         bufp->chgBit(oldp+35,(((1U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type)) 
-                               | ((4U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type)) 
-                                  | (0U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type))))));
+                               | ((0U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type)) 
+                                  | (4U == (IData)(vlSelfRef.top__DOT__u2__DOT__op_type))))));
         bufp->chgCData(oldp+36,((0x0000000fU & (IData)(vlSelfRef.top__DOT__u2__DOT__rs1))),4);
         bufp->chgCData(oldp+37,((0x0000000fU & (vlSelfRef.top__DOT__inst 
                                                 >> 0x00000014U))),4);
