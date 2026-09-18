@@ -90,7 +90,7 @@ ysyx_26060173_EXU u3(
     .imm(imm),
     .pc(pc),
     .M_rdata(M_rdata),
-    .result(result),
+    .dst(dst),
     .M_ren(M_ren),
     .M_wen(M_wen),
     .M_raddr(M_raddr),
@@ -105,9 +105,7 @@ ysyx_26060173_EXU u3(
 ysyx_26060173_WBU u4(
     .dnpc(dnpc),
     .rd(rd),
-    .result(result),
     .waddr(waddr),
-    .wdata(wdata),
     .d_pcreg(d_pcreg)
 );
 

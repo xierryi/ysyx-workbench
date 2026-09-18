@@ -24,7 +24,7 @@ module ysyx_26060173_EXU(
     output [7:0] M_wmask,
 
     // input of WBU
-    output [31:0] result, // result -> wdata
+    output [31:0] dst, // dst -> wdata
     output [31:0] dnpc
 
 );
@@ -70,8 +70,8 @@ assign M_wmask = 8'b1111 & {8{sw_en}}
 assign M_wlen = M_LEN_1 & {2{sb_en}} | 
                 M_LEN_4 & {2{sw_en}};
 
-/* result and dnpc handle module */
-assign result = (src1 + src2)                  & {32{add_en}}
+/* wdata and dnpc handle module */
+assign dst = (src1 + src2)                  & {32{add_en}}
               | (src1 + imm)                  & {32{addi_en}}
               | (pc + 4)                               & {32{jalr_en}} 
               | imm                               & {32{lui_en}}
