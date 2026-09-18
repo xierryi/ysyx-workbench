@@ -46,21 +46,20 @@ parameter M_LEN_1 = 2'b00;
 parameter M_LEN_4 = 2'b11;
 
 // M_rxx handle module 
-ysyx_26060173_muxkeywithdefault #(2, 4, 1) u0(
+ysyx_26060173_MuxKeyWithDefault #(2, 4, 1) u0(
     .key(op_encoded), .out(m_ren), .default_out(1'b0), .lut({
         lw_encoded  , 1'b1,
         lbu_encoded , 1'b1
     })
 );
 
-ysyx_26060173_muxkeywithdefault #(2, 4, 32) u1(
+ysyx_26060173_MuxKeyWithDefault #(2, 4, 32) u1(
     .key(op_encoded), .out(m_ren), .default_out(32'b0), .lut({
         lw_encoded  , (src1 + imm),
         lbu_encoded , (src1 + imm)
     })
 );
 
-assign M_raddr = (src1 + imm) & {32{lw_en | lbu_en}};
 assign M_rlen = M_LEN_1 & {2{lbu_en}} | 
                 M_LEN_4 & {2{lw_en}};
 
