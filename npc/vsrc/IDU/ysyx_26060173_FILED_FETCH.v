@@ -17,6 +17,7 @@ ysyx_26060173_MuxKeyWithDefault #(1, 4, 5) u0(
         ebreak_encoded, 5'ha // To monitor a0
     })
 );
+
 assign rs2 = inst[24:20];
 
 assign imm = {{20{inst[31]}}, inst[31:20]}             & {32{op_type == I_type}}
