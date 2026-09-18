@@ -15,13 +15,21 @@ parameter LEN_4 = 2'b11;
 
 /* verilator lint_off UNUSEDSIGNAL */
 wire [31:0] rlen_num;
-assign rlen_num = 'd1 & {32{(rlen == LEN_1)}} |
-                  'd2 & {32{(rlen == LEN_2)}} |
-                  'd4 & {32{(rlen == LEN_4)}}; 
+ysyx_26060173_MuxKey #(3, 2, 32) u0(
+    .key(rlen), .out(rlen_num), .lut({
+        LEN_1, 32'd1,
+        LEN_2, 32'd2,
+        LEN_4, 32'd4
+    })
+);
 wire [31:0] wlen_num;
-assign wlen_num = 'd1 & {32{(wlen == LEN_1)}} |
-                  'd2 & {32{(wlen == LEN_2)}} |
-                  'd4 & {32{(wlen == LEN_4)}}; 
+ysyx_26060173_MuxKey #(3, 2, 32) u0(
+    .key(wlen), .out(wlen_num), .lut({
+        LEN_1, 32'd1,
+        LEN_2, 32'd2,
+        LEN_4, 32'd4
+    })
+);
 /* verilator lint_on UNUSEDSIGNAL */
 
 import "DPI-C" function int vaddr_read(input int raddr, input int len);
