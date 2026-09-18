@@ -28,7 +28,7 @@ wire [31:0] M_raddr;
 wire [1:0] M_rlen;
 
 // input operand of EXU
-wire [3:0] op_encoded;
+wire [7:0] op_encoded;
 wire [31:0] src1;
 wire [31:0] src2;
 wire [31:0] imm;

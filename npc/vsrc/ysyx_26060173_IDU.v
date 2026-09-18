@@ -15,7 +15,7 @@ module ysyx_26060173_IDU(
     output [31:0] src1,
     output [31:0] src2,
     output [31:0] imm,
-    output [3:0] op_encoded,
+    output [7:0] op_encoded,
 
     // decode signal from inst
     output [4:0] rd,

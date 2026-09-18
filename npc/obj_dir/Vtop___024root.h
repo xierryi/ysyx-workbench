@@ -105,8 +105,8 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         VlUnpacked<SData/*10:0*/, 8> top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__pair_list;
         VlUnpacked<CData/*7:0*/, 8> top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__key_list;
         VlUnpacked<CData/*2:0*/, 8> top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__data_list;
-        VlUnpacked<SData/*8:0*/, 1> top__DOT__u2__DOT__u2__DOT__u0__DOT__i0__DOT__pair_list;
-        VlUnpacked<CData/*3:0*/, 1> top__DOT__u2__DOT__u2__DOT__u0__DOT__i0__DOT__key_list;
+        VlUnpacked<SData/*12:0*/, 1> top__DOT__u2__DOT__u2__DOT__u0__DOT__i0__DOT__pair_list;
+        VlUnpacked<CData/*7:0*/, 1> top__DOT__u2__DOT__u2__DOT__u0__DOT__i0__DOT__key_list;
         VlUnpacked<CData/*4:0*/, 1> top__DOT__u2__DOT__u2__DOT__u0__DOT__i0__DOT__data_list;
         VlUnpacked<QData/*34:0*/, 3> top__DOT__u2__DOT__u2__DOT__u1__DOT__i0__DOT__pair_list;
         VlUnpacked<CData/*2:0*/, 3> top__DOT__u2__DOT__u2__DOT__u1__DOT__i0__DOT__key_list;

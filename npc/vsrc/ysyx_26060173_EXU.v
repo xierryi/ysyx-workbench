@@ -4,7 +4,7 @@ module ysyx_26060173_EXU(
     input clk,
     
     // opcode encoded and operand from IDU
-    input [3:0] op_encoded,
+    input [7:0] op_encoded,
     input [31:0] src1,
     input [31:0] src2,
     input [31:0] imm,
