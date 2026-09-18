@@ -1397,9 +1397,7 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP____024unit__0(Vtop___024ro
     VL_TRACE_DECL_BUS(tracep,c+347,0,"R_type",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 2,0);
     VL_TRACE_DECL_BUS(tracep,c+348,0,"I_type",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 2,0);
     VL_TRACE_DECL_BUS(tracep,c+349,0,"S_type",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 2,0);
-    VL_TRACE_DECL_BUS(tracep,c+350,0,"B_type",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 2,0);
-    VL_TRACE_DECL_BUS(tracep,c+351,0,"J_type",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 2,0);
-    VL_TRACE_DECL_BUS(tracep,c+352,0,"U_type",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 2,0);
+    VL_TRACE_DECL_BUS(tracep,c+350,0,"U_type",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 2,0);
 }
 
 VL_ATTR_COLD void Vtop___024root__trace_init_top(Vtop___024root* vlSelf, VerilatedVcd* tracep) {
@@ -1469,8 +1467,8 @@ VL_ATTR_COLD void Vtop___024root__trace_const_0_sub_0(Vtop___024root* vlSelf, Ve
     bufp->fullIData(oldp+300,(0x0000000bU),32);
     bufp->fullIData(oldp+301,(8U),32);
     bufp->fullIData(oldp+302,(5U),32);
-    bufp->fullSData(oldp+303,(0x010aU),13);
-    bufp->fullSData(oldp+304,(0x010aU),13);
+    bufp->fullSData(oldp+303,(0x1feaU),13);
+    bufp->fullSData(oldp+304,(0x1feaU),13);
     bufp->fullIData(oldp+305,(0x0000000dU),32);
     bufp->fullIData(oldp+306,(1U),32);
     bufp->fullIData(oldp+307,(0U),32);
@@ -1514,13 +1512,11 @@ VL_ATTR_COLD void Vtop___024root__trace_const_0_sub_0(Vtop___024root* vlSelf, Ve
     bufp->fullCData(oldp+343,(5U),8);
     bufp->fullCData(oldp+344,(6U),8);
     bufp->fullCData(oldp+345,(7U),8);
-    bufp->fullCData(oldp+346,(8U),8);
+    bufp->fullCData(oldp+346,(0xffU),8);
     bufp->fullCData(oldp+347,(0U),3);
     bufp->fullCData(oldp+348,(1U),3);
     bufp->fullCData(oldp+349,(2U),3);
-    bufp->fullCData(oldp+350,(3U),3);
-    bufp->fullCData(oldp+351,(4U),3);
-    bufp->fullCData(oldp+352,(5U),3);
+    bufp->fullCData(oldp+350,(5U),3);
 }
 
 VL_ATTR_COLD void Vtop___024root__trace_full_0_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buffer* bufp);
