@@ -55,8 +55,8 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_3;
         CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_4;
         CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_5;
-        CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_16;
         CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_17;
+        CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_18;
         CData/*0:0*/ __VstlFirstIteration;
         CData/*0:0*/ __VstlPhaseResult;
         CData/*0:0*/ __VicoFirstIteration;
@@ -96,8 +96,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         IData/*31:0*/ __Vfunc_top__DOT__u5__DOT__vaddr_read__6__Vfuncout;
         IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_0;
         IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_7;
+        IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_8;
         IData/*31:0*/ __VactIterCount;
-        QData/*39:0*/ __VdfgRegularize_h6e95ff9d_0_14;
+        QData/*39:0*/ __VdfgRegularize_h6e95ff9d_0_15;
         VlUnpacked<IData/*31:0*/, 16> top__DOT__u0__DOT__rf;
         VlUnpacked<SData/*8:0*/, 9> top__DOT__u2__DOT__u0__DOT__u0__DOT__i0__DOT__pair_list;
         VlUnpacked<CData/*0:0*/, 9> top__DOT__u2__DOT__u0__DOT__u0__DOT__i0__DOT__key_list;
@@ -145,9 +146,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         VlUnpacked<CData/*1:0*/, 3> top__DOT__u5__DOT__u0__DOT__i0__DOT__key_list;
         VlUnpacked<IData/*31:0*/, 3> top__DOT__u5__DOT__u0__DOT__i0__DOT__data_list;
         VlUnpacked<QData/*33:0*/, 3> top__DOT__u5__DOT__u1__DOT__i0__DOT__pair_list;
-        VlUnpacked<CData/*1:0*/, 3> top__DOT__u5__DOT__u1__DOT__i0__DOT__key_list;
     };
     struct {
+        VlUnpacked<CData/*1:0*/, 3> top__DOT__u5__DOT__u1__DOT__i0__DOT__key_list;
         VlUnpacked<IData/*31:0*/, 3> top__DOT__u5__DOT__u1__DOT__i0__DOT__data_list;
         VlUnpacked<QData/*63:0*/, 1> __VstlTriggered;
         VlUnpacked<QData/*63:0*/, 1> __VicoTriggered;
