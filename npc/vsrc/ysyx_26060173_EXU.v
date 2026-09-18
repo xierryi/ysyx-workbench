@@ -28,11 +28,6 @@ module ysyx_26060173_EXU(
 
 );
 
-/* opcode decoded module */
-
-
-assign ebreak_en = (op_encoded == ebreak_encoded);
-
 /* M interfaces */
 parameter M_LEN_1 = 2'b00;
 // parameter M_LEN_2 = 2'b01;
