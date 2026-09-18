@@ -66,7 +66,12 @@ ysyx_26060173_MuxKeyWithDefault #(2, 4, 2) u2(
 );
 
 // M_wxxxx handle module
-assign M_wen = sw_en | sb_en;
+ysyx_26060173_MuxKeyWithDefault #(2, 4, 1) u2(
+    .key(op_encoded), .out(M_wen), .default_out(1'b0), .lut({
+        sw_encoded  , 1'b1,
+        sb_encoded  , 1'b1
+    })
+);
 assign M_waddr = (src1 + imm) & {32{sw_en | sb_en}};
 assign M_wdata = src2 & {32{sw_en | sb_en}};
 assign M_wlen = M_LEN_1 & {2{sb_en}} | 
