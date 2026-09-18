@@ -187,38 +187,16 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buf
     bufp->chgIData(oldp+109,(vlSelfRef.top__DOT__u0__DOT__rf
                              [(0x0000000fU & (vlSelfRef.top__DOT__inst 
                                               >> 0x00000014U))]),32);
-    bufp->chgIData(oldp+110,(vlSelfRef.top__DOT__u3__DOT__M_waddr),32);
+    bufp->chgIData(oldp+110,((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
+                              & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_wen))))),32);
     bufp->chgIData(oldp+111,((vlSelfRef.top__DOT__u0__DOT__rf
                               [(0x0000000fU & (vlSelfRef.top__DOT__inst 
                                                >> 0x00000014U))] 
                               & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_wen))))),32);
-    bufp->chgCData(oldp+112,(((0x0fU & (- (IData)((5U 
-                                                   == (IData)(vlSelfRef.top__DOT__op_encoded))))) 
-                              | ((- (IData)((6U == (IData)(vlSelfRef.top__DOT__op_encoded)))) 
-                                 & ((1U & (- (IData)(
-                                                     (0U 
-                                                      == 
-                                                      (3U 
-                                                       & vlSelfRef.top__DOT__u3__DOT__M_waddr))))) 
-                                    | ((2U & (- (IData)(
-                                                        (1U 
-                                                         == 
-                                                         (3U 
-                                                          & vlSelfRef.top__DOT__u3__DOT__M_waddr))))) 
-                                       | ((4U & (- (IData)(
-                                                           (2U 
-                                                            == 
-                                                            (3U 
-                                                             & vlSelfRef.top__DOT__u3__DOT__M_waddr))))) 
-                                          | (8U & (- (IData)(
-                                                             (3U 
-                                                              == 
-                                                              (3U 
-                                                               & vlSelfRef.top__DOT__u3__DOT__M_waddr))))))))))),8);
-    bufp->chgIData(oldp+113,(vlSelfRef.top__DOT__M_rdata),32);
-    bufp->chgIData(oldp+114,((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
+    bufp->chgIData(oldp+112,(vlSelfRef.top__DOT__M_rdata),32);
+    bufp->chgIData(oldp+113,((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
                               & (- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__M_ren))))),32);
-    bufp->chgIData(oldp+115,(vlSelfRef.top__DOT__u2__DOT__dnpc),32);
+    bufp->chgIData(oldp+114,(vlSelfRef.top__DOT__u2__DOT__dnpc),32);
 }
 
 void Vtop___024root__trace_chg_dtype____0(Vtop___024root* vlSelf, VerilatedVcd::Buffer* bufp, uint32_t offset, const VlUnpacked<CData/*3:0*/, 9>& __VdtypeVar) {
