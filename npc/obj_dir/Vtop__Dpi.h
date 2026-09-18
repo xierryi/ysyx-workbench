@@ -28,9 +28,9 @@ extern "C" {
     extern void reg_get_val(int idx, int val);
     // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_IFU.v:20:29
     extern int vaddr_ifetch(int raddr, int len);
-    // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_LSU.v:35:29
+    // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_LSU.v:36:29
     extern int vaddr_read(int raddr, int len);
-    // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_LSU.v:36:30
+    // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_LSU.v:37:30
     extern void vaddr_write(int waddr, int wdata, int len);
 
 #ifdef __cplusplus
