@@ -1385,14 +1385,14 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP____024unit__0(Vtop___024ro
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
     const int c = vlSymsp->__Vm_baseCode;
-    VL_TRACE_DECL_BUS(tracep,c+290,0,"lbu_encoded",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 7,0);
-    VL_TRACE_DECL_BUS(tracep,c+339,0,"addi_encoded",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 7,0);
-    VL_TRACE_DECL_BUS(tracep,c+340,0,"jalr_encoded",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 7,0);
-    VL_TRACE_DECL_BUS(tracep,c+341,0,"lw_encoded",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 7,0);
-    VL_TRACE_DECL_BUS(tracep,c+342,0,"lui_encoded",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 7,0);
-    VL_TRACE_DECL_BUS(tracep,c+343,0,"sb_encoded",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 7,0);
-    VL_TRACE_DECL_BUS(tracep,c+344,0,"sw_encoded",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 7,0);
-    VL_TRACE_DECL_BUS(tracep,c+345,0,"add_encoded",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 7,0);
+    VL_TRACE_DECL_BUS(tracep,c+339,0,"lbu_encoded",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 7,0);
+    VL_TRACE_DECL_BUS(tracep,c+340,0,"addi_encoded",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 7,0);
+    VL_TRACE_DECL_BUS(tracep,c+341,0,"jalr_encoded",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 7,0);
+    VL_TRACE_DECL_BUS(tracep,c+342,0,"lw_encoded",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 7,0);
+    VL_TRACE_DECL_BUS(tracep,c+343,0,"lui_encoded",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 7,0);
+    VL_TRACE_DECL_BUS(tracep,c+344,0,"sb_encoded",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 7,0);
+    VL_TRACE_DECL_BUS(tracep,c+345,0,"sw_encoded",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 7,0);
+    VL_TRACE_DECL_BUS(tracep,c+290,0,"add_encoded",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 7,0);
     VL_TRACE_DECL_BUS(tracep,c+346,0,"ebreak_encoded",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 7,0);
     VL_TRACE_DECL_BUS(tracep,c+347,0,"I_type",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 2,0);
     VL_TRACE_DECL_BUS(tracep,c+348,0,"U_type",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, 2,0);
@@ -1457,12 +1457,12 @@ VL_ATTR_COLD void Vtop___024root__trace_const_0_sub_0(Vtop___024root* vlSelf, Ve
     bufp->fullIData(oldp+292,(3U),32);
     bufp->fullCData(oldp+293,(7U),3);
     __Vtemp_1[0U] = 0x0a819011U;
-    __Vtemp_1[1U] = 0x1c018000U;
-    __Vtemp_1[2U] = 0x0004a020U;
+    __Vtemp_1[1U] = 0x1c018040U;
+    __Vtemp_1[2U] = 0x0000a020U;
     bufp->fullWData(oldp+294,(__Vtemp_1),88);
     __Vtemp_2[0U] = 0x0a819011U;
-    __Vtemp_2[1U] = 0x1c018000U;
-    __Vtemp_2[2U] = 0x0004a020U;
+    __Vtemp_2[1U] = 0x1c018040U;
+    __Vtemp_2[2U] = 0x0000a020U;
     bufp->fullWData(oldp+297,(__Vtemp_2),88);
     bufp->fullIData(oldp+300,(0x0000000bU),32);
     bufp->fullIData(oldp+301,(8U),32);
@@ -1478,14 +1478,14 @@ VL_ATTR_COLD void Vtop___024root__trace_const_0_sub_0(Vtop___024root* vlSelf, Ve
     bufp->fullCData(oldp+311,(3U),2);
     bufp->fullIData(oldp+312,(2U),32);
     bufp->fullBit(oldp+313,(0U));
-    bufp->fullIData(oldp+314,(0x00000e01U),18);
-    bufp->fullIData(oldp+315,(0x00000e01U),18);
+    bufp->fullIData(oldp+314,(0x00000e09U),18);
+    bufp->fullIData(oldp+315,(0x00000e09U),18);
     bufp->fullIData(oldp+316,(2U),32);
     bufp->fullIData(oldp+317,(0U),32);
     bufp->fullIData(oldp+318,(0x00000028U),32);
     bufp->fullCData(oldp+319,(0U),2);
-    bufp->fullIData(oldp+320,(0x00003c00U),20);
-    bufp->fullIData(oldp+321,(0x00003c00U),20);
+    bufp->fullIData(oldp+320,(0x00003c10U),20);
+    bufp->fullIData(oldp+321,(0x00003c10U),20);
     bufp->fullIData(oldp+322,(0x0000000aU),32);
     bufp->fullIData(oldp+323,(0x0000160dU),18);
     bufp->fullIData(oldp+324,(0x0000160dU),18);
@@ -1505,13 +1505,13 @@ VL_ATTR_COLD void Vtop___024root__trace_const_0_sub_0(Vtop___024root* vlSelf, Ve
     __Vtemp_4[3U] = 0U;
     bufp->fullWData(oldp+334,(__Vtemp_4),102);
     bufp->fullIData(oldp+338,(0x00000022U),32);
-    bufp->fullCData(oldp+339,(1U),8);
-    bufp->fullCData(oldp+340,(7U),8);
-    bufp->fullCData(oldp+341,(3U),8);
-    bufp->fullCData(oldp+342,(2U),8);
-    bufp->fullCData(oldp+343,(6U),8);
-    bufp->fullCData(oldp+344,(5U),8);
-    bufp->fullCData(oldp+345,(4U),8);
+    bufp->fullCData(oldp+339,(4U),8);
+    bufp->fullCData(oldp+340,(1U),8);
+    bufp->fullCData(oldp+341,(7U),8);
+    bufp->fullCData(oldp+342,(3U),8);
+    bufp->fullCData(oldp+343,(2U),8);
+    bufp->fullCData(oldp+344,(6U),8);
+    bufp->fullCData(oldp+345,(5U),8);
     bufp->fullCData(oldp+346,(8U),8);
     bufp->fullCData(oldp+347,(0U),3);
     bufp->fullCData(oldp+348,(1U),3);
@@ -1681,9 +1681,11 @@ VL_ATTR_COLD void Vtop___024root__trace_full_0_sub_0(Vtop___024root* vlSelf, Ver
     bufp->fullIData(oldp+189,(vlSelfRef.top__DOT__M_rdata),32);
     bufp->fullIData(oldp+190,(vlSelfRef.top__DOT__M_raddr),32);
     bufp->fullIData(oldp+191,(vlSelfRef.top__DOT__dnpc),32);
-    __Vtemp_2[0U] = (IData)((QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0)));
+    __Vtemp_2[0U] = (IData)((0x0000000400000000ULL 
+                             | (QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0))));
     __Vtemp_2[1U] = ((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
-                      << 8U) | (IData)(((QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0)) 
+                      << 8U) | (IData)(((0x0000000400000000ULL 
+                                         | (QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0))) 
                                         >> 0x00000020U)));
     __Vtemp_2[2U] = (0x00000300U | (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
                                     >> 0x00000018U));
@@ -1756,11 +1758,11 @@ VL_ATTR_COLD void Vtop___024root__trace_full_0_sub_0(Vtop___024root* vlSelf, Ver
     bufp->fullIData(oldp+272,(vlSelfRef.top__DOT__u0__DOT__rf
                               [(0x0000000fU & (vlSelfRef.top__DOT__inst 
                                                >> 0x00000014U))]),32);
-    __Vtemp_6[0U] = (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_14);
+    __Vtemp_6[0U] = (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_15);
     __Vtemp_6[1U] = ((vlSelfRef.top__DOT__u0__DOT__rf
                       [(0x0000000fU & (vlSelfRef.top__DOT__inst 
                                        >> 0x00000014U))] 
-                      << 8U) | (IData)((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_14 
+                      << 8U) | (IData)((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_15 
                                         >> 0x00000020U)));
     __Vtemp_6[2U] = (0x00000500U | (vlSelfRef.top__DOT__u0__DOT__rf
                                     [(0x0000000fU & 
