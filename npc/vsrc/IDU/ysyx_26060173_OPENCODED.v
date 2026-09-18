@@ -15,7 +15,7 @@ assign funct3 = inst[14:12];
 assign opcode = inst[6:0];
 
 // assign op_encoded = {ENCODED_LEN{(inst[31:25] == 7'b0000000) && (inst[14:12] == 3'b000) && (inst[6:0] == 7'b0110011)}}  & add_encoded
-//                   | {ENCODED_LEN{                               (inst[14:12] == 3'b000) && (inst[6:0] == 7'b0010011)}}  & addi_encoded
+                //   | {ENCODED_LEN{                               (inst[14:12] == 3'b000) && (inst[6:0] == 7'b0010011)}}  & addi_encoded
 //                   | {ENCODED_LEN{                                                          (inst[6:0] == 7'b0110111)}}  & lui_encoded
 //                   | {ENCODED_LEN{                               (inst[14:12] == 3'b010) && (inst[6:0] == 7'b0000011)}}  & lw_encoded
 //                   | {ENCODED_LEN{                               (inst[14:12] == 3'b100) && (inst[6:0] == 7'b0000011)}}  & lbu_encoded
@@ -27,6 +27,8 @@ assign opcode = inst[6:0];
 ysyx_26060173_MuxKey #(NR_OPCODE, 1, ENCODED_LEN) u0 (
    .key(1'b1), .out(op_encoded), .lut({
         (funct7 == 7'b0000000) && (funct3 == 3'b000) && (opcode == 7'b0110011), add_encoded     ,
+
+                                  (funct3 == 3'b000) && (opcode == 7'b0010011), addi_encoded    ,
                                   (funct3 == 3'b010) && (opcode == 7'b0000011), lw_encoded      ,
                                   (funct3 == 3'b100) && (opcode == 7'b0000011), lbu_encoded     ,
                                   (funct3 == 3'b010) && (opcode == 7'b0100011), sw_encoded      ,
