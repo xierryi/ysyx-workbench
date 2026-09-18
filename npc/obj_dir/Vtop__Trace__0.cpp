@@ -175,9 +175,11 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buf
         bufp->chgIData(oldp+189,(vlSelfRef.top__DOT__M_rdata),32);
         bufp->chgIData(oldp+190,(vlSelfRef.top__DOT__M_raddr),32);
         bufp->chgIData(oldp+191,(vlSelfRef.top__DOT__dnpc),32);
-        __Vtemp_2[0U] = (IData)((QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0)));
+        __Vtemp_2[0U] = (IData)((0x0000001000000000ULL 
+                                 | (QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0))));
         __Vtemp_2[1U] = ((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
-                          << 8U) | (IData)(((QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0)) 
+                          << 8U) | (IData)(((0x0000001000000000ULL 
+                                             | (QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0))) 
                                             >> 0x00000020U)));
         __Vtemp_2[2U] = (0x00000300U | (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
                                         >> 0x00000018U));
@@ -254,11 +256,11 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buf
     bufp->chgIData(oldp+272,(vlSelfRef.top__DOT__u0__DOT__rf
                              [(0x0000000fU & (vlSelfRef.top__DOT__inst 
                                               >> 0x00000014U))]),32);
-    __Vtemp_6[0U] = (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_14);
+    __Vtemp_6[0U] = (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_15);
     __Vtemp_6[1U] = ((vlSelfRef.top__DOT__u0__DOT__rf
                       [(0x0000000fU & (vlSelfRef.top__DOT__inst 
                                        >> 0x00000014U))] 
-                      << 8U) | (IData)((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_14 
+                      << 8U) | (IData)((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_15 
                                         >> 0x00000020U)));
     __Vtemp_6[2U] = (0x00000500U | (vlSelfRef.top__DOT__u0__DOT__rf
                                     [(0x0000000fU & 
