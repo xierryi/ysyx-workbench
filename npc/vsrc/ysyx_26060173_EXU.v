@@ -66,7 +66,7 @@ ysyx_26060173_MuxKeyWithDefault #(2, 4, 2) u2(
 );
 
 // M_wxxxx handle module
-ysyx_26060173_MuxKeyWithDefault #(2, 4, 1) u2(
+ysyx_26060173_MuxKeyWithDefault #(2, 4, 1) u3(
     .key(op_encoded), .out(M_wen), .default_out(1'b0), .lut({
         sw_encoded  , 1'b1,
         sb_encoded  , 1'b1
