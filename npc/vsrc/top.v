@@ -105,7 +105,9 @@ ysyx_26060173_EXU u3(
 ysyx_26060173_WBU u4(
     .dnpc(dnpc),
     .rd(rd),
+    .dst(dst),
     .waddr(waddr),
+    .wdata(wdata),
     .d_pcreg(d_pcreg)
 );
 
