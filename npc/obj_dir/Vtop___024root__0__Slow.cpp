@@ -565,6 +565,36 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                                 (3U 
                                                                                 & vlSelfRef.top__DOT__u3__DOT__M_waddr)))))))))));
     }
+    vlSelfRef.top__DOT__u3__DOT__dst = (((vlSelfRef.top__DOT__u0__DOT__rf
+                                          [(0x0000000fU 
+                                            & (IData)(vlSelfRef.top__DOT__u2__DOT__rs1))] 
+                                          + vlSelfRef.top__DOT__u0__DOT__rf
+                                          [(0x0000000fU 
+                                            & (vlSelfRef.top__DOT__inst 
+                                               >> 0x00000014U))]) 
+                                         & (- (IData)(
+                                                      (0U 
+                                                       == (IData)(vlSelfRef.top__DOT__op_encoded))))) 
+                                        | ((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
+                                            & (- (IData)(
+                                                         (1U 
+                                                          == (IData)(vlSelfRef.top__DOT__op_encoded))))) 
+                                           | ((((IData)(4U) 
+                                                + vlSelfRef.top__DOT__pc) 
+                                               & (- (IData)(
+                                                            (7U 
+                                                             == (IData)(vlSelfRef.top__DOT__op_encoded))))) 
+                                              | ((vlSelfRef.top__DOT__M_rdata 
+                                                  & ((- (IData)(
+                                                                (3U 
+                                                                 == (IData)(vlSelfRef.top__DOT__op_encoded)))) 
+                                                     | (- (IData)(
+                                                                  (4U 
+                                                                   == (IData)(vlSelfRef.top__DOT__op_encoded)))))) 
+                                                 | ((- (IData)(
+                                                               (2U 
+                                                                == (IData)(vlSelfRef.top__DOT__op_encoded)))) 
+                                                    & vlSelfRef.top__DOT__u2__DOT__imm)))));
 }
 
 VL_ATTR_COLD void Vtop___024root___eval_stl(Vtop___024root* vlSelf) {
@@ -654,7 +684,6 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->d_init_pc = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 8706697234175321084ull);
     vlSelf->top__DOT__inst = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 4033626345969658743ull);
     vlSelf->top__DOT__pc = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 8764853023528993103ull);
-    vlSelf->top__DOT__wdata = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 11938134829075462375ull);
     vlSelf->top__DOT__M_rdata = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 2089852432179026286ull);
     vlSelf->top__DOT__op_encoded = VL_SCOPED_RAND_RESET_I(4, __VscopeHash, 9548398446668340063ull);
     vlSelf->top__DOT__result = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 708734222896241553ull);
@@ -692,7 +721,7 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->top__DOT__u3__DOT__M_ren = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 17343333766933931917ull);
     vlSelf->top__DOT__u3__DOT__M_wen = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 5932320230445147276ull);
     vlSelf->top__DOT__u3__DOT__M_waddr = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 7724367165059228144ull);
-    vlSelf->top__DOT__u4__DOT__dst = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 10690193228147079535ull);
+    vlSelf->top__DOT__u3__DOT__dst = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 17793689390674992129ull);
     vlSelf->__Vfunc_top__DOT__u5__DOT__vaddr_read__6__Vfuncout = 0;
     vlSelf->__VdfgRegularize_h6e95ff9d_0_0 = 0;
     vlSelf->__VdfgRegularize_h6e95ff9d_0_1 = 0;

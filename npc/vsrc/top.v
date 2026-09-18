@@ -36,7 +36,7 @@ wire [31:0] imm;
 
 // input of WBU
 wire [4:0] rd;
-wire [31:0] result;
+wire [31:0] dst;
 wire [31:0] dnpc;
 
 // output of WBU 
