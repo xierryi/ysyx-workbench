@@ -1,5 +1,7 @@
 module ysyx_26060173_OPERAND_DECODE #(ENCODED_LEN = 4)(
+    /* verilator lint_off UNUSEDSIGNAL */
     input [31:0] inst,
+    /* verilator lint_on UNUSEDSIGNAL */
     input [ENCODED_LEN-1:0] op_encoded,
     input [2:0] op_type,
     output [4:0] rs1,
