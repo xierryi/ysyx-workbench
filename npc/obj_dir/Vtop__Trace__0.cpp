@@ -175,11 +175,9 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buf
         bufp->chgIData(oldp+189,(vlSelfRef.top__DOT__M_rdata),32);
         bufp->chgIData(oldp+190,(vlSelfRef.top__DOT__M_raddr),32);
         bufp->chgIData(oldp+191,(vlSelfRef.top__DOT__dnpc),32);
-        __Vtemp_2[0U] = (IData)((0x0000000400000000ULL 
-                                 | (QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0))));
+        __Vtemp_2[0U] = (IData)((QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0)));
         __Vtemp_2[1U] = ((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
-                          << 8U) | (IData)(((0x0000000400000000ULL 
-                                             | (QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0))) 
+                          << 8U) | (IData)(((QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0)) 
                                             >> 0x00000020U)));
         __Vtemp_2[2U] = (0x00000300U | (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
                                         >> 0x00000018U));
@@ -190,13 +188,13 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buf
         bufp->chgIData(oldp+200,(vlSelfRef.top__DOT__u3__DOT__u1__DOT__i0__DOT__data_list[0]),32);
         bufp->chgIData(oldp+201,(vlSelfRef.top__DOT__u3__DOT__u1__DOT__i0__DOT__lut_out),32);
         bufp->chgBit(oldp+202,(vlSelfRef.top__DOT__u3__DOT__u1__DOT__i0__DOT__hit));
-        __Vtemp_4[0U] = (IData)((0x0000000600000000ULL 
+        __Vtemp_4[0U] = (IData)((0x0000000500000000ULL 
                                  | (QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0))));
         __Vtemp_4[1U] = ((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
-                          << 8U) | (IData)(((0x0000000600000000ULL 
+                          << 8U) | (IData)(((0x0000000500000000ULL 
                                              | (QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0))) 
                                             >> 0x00000020U)));
-        __Vtemp_4[2U] = (0x00000500U | (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
+        __Vtemp_4[2U] = (0x00000600U | (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
                                         >> 0x00000018U));
         bufp->chgWData(oldp+203,(__Vtemp_4),80);
         bufp->chgQData(oldp+206,(vlSelfRef.top__DOT__u3__DOT__u4__DOT__i0__DOT__pair_list[1]),40);
@@ -219,7 +217,7 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buf
         bufp->chgQData(oldp+238,(vlSelfRef.top__DOT__u3__DOT__u7__DOT__i0__DOT__pair_list[1]),40);
         bufp->chgQData(oldp+240,(vlSelfRef.top__DOT__u3__DOT__u7__DOT__i0__DOT__pair_list[0]),40);
         bufp->chgIData(oldp+242,(vlSelfRef.top__DOT__u3__DOT__u7__DOT__i0__DOT__lut_out),32);
-        bufp->chgQData(oldp+243,((0x0000000700000000ULL 
+        bufp->chgQData(oldp+243,((0x0000000200000000ULL 
                                   | (QData)((IData)(
                                                     (0xfffffffeU 
                                                      & vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0))))),40);
@@ -256,13 +254,13 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buf
     bufp->chgIData(oldp+272,(vlSelfRef.top__DOT__u0__DOT__rf
                              [(0x0000000fU & (vlSelfRef.top__DOT__inst 
                                               >> 0x00000014U))]),32);
-    __Vtemp_6[0U] = (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_14);
+    __Vtemp_6[0U] = (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_13);
     __Vtemp_6[1U] = ((vlSelfRef.top__DOT__u0__DOT__rf
                       [(0x0000000fU & (vlSelfRef.top__DOT__inst 
                                        >> 0x00000014U))] 
-                      << 8U) | (IData)((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_14 
+                      << 8U) | (IData)((vlSelfRef.__VdfgRegularize_h6e95ff9d_0_13 
                                         >> 0x00000020U)));
-    __Vtemp_6[2U] = (0x00000500U | (vlSelfRef.top__DOT__u0__DOT__rf
+    __Vtemp_6[2U] = (0x00000600U | (vlSelfRef.top__DOT__u0__DOT__rf
                                     [(0x0000000fU & 
                                       (vlSelfRef.top__DOT__inst 
                                        >> 0x00000014U))] 
