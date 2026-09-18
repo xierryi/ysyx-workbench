@@ -1,3 +1,4 @@
+`include "ysyx_26060173_OPDODE_DEFS.vh"
 module ysyx_26060173_IDU(
     input [31:0] inst,
 
@@ -24,15 +25,15 @@ module ysyx_26060173_IDU(
 );
 
 /* opcode encoded module */
-parameter add_encoded  = 4'b0000;
-parameter addi_encoded = 4'b0001;
-parameter lui_encoded  = 4'b0010;
-parameter lw_encoded   = 4'b0011;
-parameter lbu_encoded  = 4'b0100;
-parameter sw_encoded   = 4'b0101;
-parameter sb_encoded   = 4'b0110;
-parameter jalr_encoded = 4'b0111;
-parameter ebreak_encoded = 4'b1000;
+// parameter add_encoded  = 4'b0000;
+// parameter addi_encoded = 4'b0001;
+// parameter lui_encoded  = 4'b0010;
+// parameter lw_encoded   = 4'b0011;
+// parameter lbu_encoded  = 4'b0100;
+// parameter sw_encoded   = 4'b0101;
+// parameter sb_encoded   = 4'b0110;
+// parameter jalr_encoded = 4'b0111;
+// parameter ebreak_encoded = 4'b1000;
 
 ysyx_26060173_OPENCODED #(4) u0(
     .inst(inst),
