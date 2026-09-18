@@ -95,19 +95,27 @@ ysyx_26060173_MuxKeyWithDefault #(2, 4, 2) u6(
 /* dst and dnpc handle module */
 ysyx_26060173_MuxKey #(6, 4, 32) u7(
     .key(op_encoded), .out(dst), .lut({
-        add_encoded ,(src1 + src2)  ,
-        addi_encoded,(src1 + imm)   ,
-        jalr_encoded,(pc + 4)       ,
-        lui_encoded ,imm            ,
-        lw_encoded  ,M_rdata        ,
-        lbu_encoded ,M_rdata        
+        add_encoded , (src1 + src2)  ,
+        addi_encoded, (src1 + imm)   ,
+        jalr_encoded, (pc + 4)       ,
+        lui_encoded , imm            ,
+        lw_encoded  , M_rdata        ,
+        lbu_encoded , M_rdata        
     })
 );
 
-assign dnpc = (pc + 4) & {32{~jalr_en}}
-            | ((src1 + imm) & 32'hFFFFFFFE) & {32{jalr_en}};
+ysyx_26060173_MuxKeyWithDefault #(2, 4, 32) u8(
+    .key(op_encoded), .out(M_wlen), .default_out(2'b0), .lut({
+        sw_encoded  , M_LEN_4,
+        sb_encoded  , M_LEN_1
+    })
+);
 
-
+ysyx_26060173_MuxKeyWithDefault #(1, 4, 32) u9(
+    .key(op_encoded), .out(dnpc), .default_out(pc + 4), .lut({
+        jalr_encoded  , (src1 + imm) & 32'hFFFFFFFE
+    })
+);
 
 /* ebreak match and execute module */
 import "DPI-C" function void npc_trap (input int pc, input int halt_ret);
