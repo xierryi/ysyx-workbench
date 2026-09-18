@@ -96,7 +96,7 @@ ysyx_26060173_MuxKey #(6, 4, 32) u7(
     })
 );
 
-ysyx_26060173_MuxKeyWithDefault #(2, 4, 32) u8(
+ysyx_26060173_MuxKeyWithDefault #(2, 4, 2) u8(
     .key(op_encoded), .out(M_wlen), .default_out(2'b0), .lut({
         sw_encoded  , M_LEN_4,
         sb_encoded  , M_LEN_1
