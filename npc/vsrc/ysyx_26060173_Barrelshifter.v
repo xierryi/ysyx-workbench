@@ -17,7 +17,7 @@ wire shift_fillbit;
 ysyx_26060173_MuxKey #(2, 1, 1) u0 (
     .key(L_A), .out(shift_fillbit), .lut({
         shift_logic, 1'b0,       
-        shift_arith, shift[31]
+        shift_arith, load[31]
     })
 );
 
