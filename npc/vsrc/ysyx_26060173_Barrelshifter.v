@@ -23,7 +23,7 @@ ysyx_26060173_MuxKey #(4, 2, 32) u1 (
         {shift_left , 1'b0}, load,
         {shift_right, 1'b0}, load,
         {shift_left , 1'b1}, {load[30:0], 1'b0},
-        {shift_right, 1'b1}, {A_fill_bit, load[31:1] }
+        {shift_right, 1'b1}, {A_fillbit, load[31:1] }
     })
 );
 
@@ -34,7 +34,7 @@ ysyx_26060173_MuxKey #(4, 2, 32) u2 (
         {shift_left , 1'b0}, lvl1,
         {shift_right, 1'b0}, lvl1,
         {shift_left , 1'b1}, {lvl1[29:0], 2'b0},
-        {shift_right, 1'b1}, {{2{A_fill_bit}}, lvl1[31:2]}
+        {shift_right, 1'b1}, {{2{A_fillbit}}, lvl1[31:2]}
     })
 );
 
@@ -45,7 +45,7 @@ ysyx_26060173_MuxKey #(4, 2, 32) u3 (
         {shift_left , 1'b0}, lvl2,
         {shift_right, 1'b0}, lvl2,
         {shift_left , 1'b1}, {lvl2[27:0], 4'b0},
-        {shift_right, 1'b1}, {{4{A_fill_bit}}, lvl2[31:4] }
+        {shift_right, 1'b1}, {{4{A_fillbit}}, lvl2[31:4] }
     })
 );
 
@@ -56,7 +56,7 @@ ysyx_26060173_MuxKey #(4, 2, 32) u4 (
         {shift_left , 1'b0}, lvl3,
         {shift_right, 1'b0}, lvl3,
         {shift_left , 1'b1}, {lvl3[23:0], 8'b0},
-        {shift_right, 1'b1}, {{8{A_fill_bit}}, lvl3[31:8] }
+        {shift_right, 1'b1}, {{8{A_fillbit}}, lvl3[31:8] }
     })
 );
 
@@ -65,7 +65,7 @@ ysyx_26060173_MuxKey #(4, 2, 32) u5 (
         {shift_left , 1'b0}, lvl4,
         {shift_right, 1'b0}, lvl4,
         {shift_left , 1'b1}, {lvl4[15:0], 16'b0},
-        {shift_right, 1'b1}, {{16{A_fill_bit}}, lvl4[31:16] }
+        {shift_right, 1'b1}, {{16{A_fillbit}}, lvl4[31:16] }
     })
 );
 endmodule
