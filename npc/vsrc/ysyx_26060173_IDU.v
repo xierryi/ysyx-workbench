@@ -27,7 +27,7 @@ module ysyx_26060173_IDU(
 
 /* opcode encoded module */
 
-ysyx_26060173_OPENCODED #(8, 9) u0(
+ysyx_26060173_OPENCODED #(8, 38) u0(
     .inst(inst),
     .op_encoded(op_encoded)
 );
@@ -35,7 +35,7 @@ ysyx_26060173_OPENCODED #(8, 9) u0(
 /* opcode type module */
 wire [2:0] op_type;
 
-ysyx_26060173_OPENTYPE_ENCODED #(8, 8) u1(
+ysyx_26060173_OPENTYPE_ENCODED #(8, 37) u1(
     .op_encoded(op_encoded),
     .op_type(op_type)
 );
@@ -63,12 +63,12 @@ assign raddr2 = rs2[3:0];
 assign src2 = rdata2;
 
 /* interfaces for LSU */
-assign wen = (op_type == R_type) || (op_type == I_type) || (op_type == U_type);
+assign wen = (op_type == R_type) || (op_type == I_type) || (op_type == U_type) || (op_type == J_type);
 
 import "DPI-C" function void ftrace_get_addr(input int inst_addr, input int func_addr, 
     input byte rs1, input byte rd, input int imm);
 always @(*) begin
-    if(op_encoded == jalr_encoded) begin
+    if(op_encoded == jalr_encoded || op_encoded == jal_encoded) begin
        ftrace_get_addr(pc, dnpc, {3'b0, rs1}, {3'b0, rd}, imm);
     end
 end
