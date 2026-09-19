@@ -124,7 +124,7 @@ ysyx_26060173_MuxKey #(27,8, 32) u7(
         add_encoded     , (src1 + src2)                         ,
         sub_encoded     , (src1 - src2)                         ,
         sll_encoded     , (src1 << src2)                        ,
-        slt_encoded     , (((src1[31] ^ src2[31]) ? (src1[31] > src2[31]) : (src1 < src2)) ? 1 : 0),
+        slt_encoded     , (((src1[31] ^ src2[31]) ? (src1[31] > src2[31]) : (src1 < src2)) ? 32'b1 : 32'b0),
         sltu_encoded    , ((src1 < src2) ? 32'b1 : 32'b0)       ,
         xor_encoded     , (src1 ^ src2)                         ,
         srl_encoded     , (src1 >> src2[4:0])                   ,
