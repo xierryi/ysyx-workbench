@@ -24,8 +24,8 @@ ysyx_26060173_Barrelshifter u0(
 );
 
 
-ysyx_26060173_MuxKey #(6, 8, 2) u1(
-    .key(op_encoded), .out(shift_mode), .lut({
+ysyx_26060173_MuxKeyWithDefault #(6, 8, 2) u1(
+    .key(op_encoded), .out(shift_mode), .default_out(2'b00), .lut({
         slli_encoded, logic_left, 
         srli_encoded, logic_right,
         srai_encoded, arith_right,
@@ -37,8 +37,8 @@ ysyx_26060173_MuxKey #(6, 8, 2) u1(
 
 assign load = src1;
 
-ysyx_26060173_MuxKey #(6, 8, 5) u2(
-    .key(op_encoded), .out(shift), .lut({
+ysyx_26060173_MuxKeyWithDefault #(6, 8, 5) u2(
+    .key(op_encoded), .out(shift), .default_out(5'b0), .lut({
         slli_encoded, imm_4_0, 
         srli_encoded, imm_4_0,
         srai_encoded, imm_4_0,
