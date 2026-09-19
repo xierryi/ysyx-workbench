@@ -139,10 +139,10 @@ ysyx_26060173_MuxKeyWithDefault #(8, 8, 32) u8(
 
         jal_encoded   , (pc + imm)                              ,
 
-        beq_encoded   , (src1 == src2) ? (pc + imm) : (pc + 4)  ,
-        bne_encoded   , (src1 != src2) ? (pc + imm) : (pc + 4)  ,
-        blt_encoded   , (src1 < src2) ? (pc + imm) : (pc + 4)  ?? ,
-        bge_encoded   , (src1 >= src2) ? (pc + imm) : (pc + 4) ?? ,
+        beq_encoded   , ((src1 == src2) ? (pc + imm) : (pc + 4))  ,
+        bne_encoded   , ((src1 != src2) ? (pc + imm) : (pc + 4))  ,
+        blt_encoded   , (((src1[31] ^ src2[31]) ? (src1[31] > src2[31]) : (src1 < src2)) ? (pc + imm) : (pc + 4)) ,
+        bge_encoded   , (((src1[31] ^ src2[31]) ? (src1[31] <= src2[31]) : (src1 >= src2)) ? (pc + imm) : (pc + 4)),
         bltu_encoded  , (src1 < src2) ? (pc + imm) : (pc + 4)   ,
         bgeu_encoded  , (src1 >= src2) ? (pc + imm) : (pc + 4)  
     })
