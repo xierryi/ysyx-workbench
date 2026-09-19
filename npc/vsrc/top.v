@@ -121,7 +121,7 @@ ysyx_26060173_LSU u5(
 );
 
 /* test module */
-always @(posedge clk) begin
+// always @(posedge clk) begin
     // $display("PC: %x", pc);
     // $display("inst: %x", inst);
     // $display("rdata1: %x", rdata1);
@@ -132,7 +132,7 @@ always @(posedge clk) begin
     // $display("operand1: %x", operand1);
     // $display("operand2: %x", operand2);
     // $display("waddr: %x", waddr);
-    $display("wdata: %x", wdata);
+    // $display("wdata: %x", wdata);
     // $display("M_rdata: %x", M_rdata);
     // $display("M_raddr: %x", M_raddr);
     // $display("rlen: %x", M_rlen);
