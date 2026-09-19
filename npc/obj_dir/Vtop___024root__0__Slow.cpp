@@ -85,6 +85,10 @@ VL_ATTR_COLD void Vtop___024root___eval_initial__TOP(Vtop___024root* vlSelf) {
     vlSelfRef.top__DOT__u3__DOT__u5__DOT__i0__DOT__key_list[0U] = 0x13U;
     vlSelfRef.top__DOT__u3__DOT__u5__DOT__i0__DOT__key_list[1U] = 0x14U;
     vlSelfRef.top__DOT__u3__DOT__u5__DOT__i0__DOT__key_list[2U] = 0x12U;
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__pair_list[1U] = 0U;
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__data_list[1U] = 0U;
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__key_list[0U] = 1U;
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__key_list[1U] = 0U;
     vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__key_list[0U] = 3U;
     vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__key_list[1U] = 1U;
     vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__key_list[2U] = 2U;
@@ -140,12 +144,6 @@ VL_ATTR_COLD void Vtop___024root___eval_initial__TOP(Vtop___024root* vlSelf) {
     vlSelfRef.top__DOT__u3__DOT__u9__DOT__i0__DOT__key_list[5U] = 0x17U;
     vlSelfRef.top__DOT__u3__DOT__u9__DOT__i0__DOT__key_list[6U] = 0x15U;
     vlSelfRef.top__DOT__u3__DOT__u9__DOT__i0__DOT__key_list[7U] = 3U;
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__pair_list[0U] = 2U;
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__pair_list[1U] = 0U;
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__data_list[0U] = 0U;
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__data_list[1U] = 0U;
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__key_list[0U] = 1U;
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__key_list[1U] = 0U;
     vlSelfRef.top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__data_list[0U] = 5U;
     vlSelfRef.top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__data_list[1U] = 5U;
     vlSelfRef.top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__data_list[2U] = 5U;
@@ -2098,17 +2096,6 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
         = ((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__hit) 
            | ((1U & ((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__shift_mode) 
                      >> 1U)) == vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__key_list[1U]));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__lut_out 
-        = (((1U & ((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__shift_mode) 
-                   >> 1U)) == vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__key_list[0U]) 
-           & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__data_list[0U]);
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__lut_out 
-        = ((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__lut_out) 
-           | (((1U & ((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__shift_mode) 
-                      >> 1U)) == vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__key_list[1U]) 
-              & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__data_list[1U]));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__shift_fillbit 
-        = vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__lut_out;
     vlSelfRef.top__DOT__u2__DOT__u2__DOT__u1__DOT__i0__DOT__hit 
         = ((IData)(vlSelfRef.top__DOT__u2__DOT__op_type) 
            == vlSelfRef.top__DOT__u2__DOT__u2__DOT__u1__DOT__i0__DOT__key_list[0U]);
@@ -2287,16 +2274,18 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                  ((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_3) 
                                                   > (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_26))
                                                   : (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_4));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__pair_list[0U] 
+        = (2U | (vlSelfRef.top__DOT__u3__DOT__u7__DOT__load 
+                 >> 0x0000001fU));
     vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__pair_list[3U] 
         = (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__load));
     vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__data_list[2U] 
         = vlSelfRef.top__DOT__u3__DOT__u7__DOT__load;
     vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__data_list[3U] 
         = vlSelfRef.top__DOT__u3__DOT__u7__DOT__load;
-    vlSelfRef.__VdfgRegularize_h6e95ff9d_0_41 = (((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__shift_fillbit) 
-                                                  << 0x0000001fU) 
-                                                 | (vlSelfRef.top__DOT__u3__DOT__u7__DOT__load 
-                                                    >> 1U));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__data_list[0U] 
+        = (vlSelfRef.top__DOT__u3__DOT__u7__DOT__load 
+           >> 0x0000001fU);
     vlSelfRef.top__DOT__u3__DOT__u7__DOT__u3__DOT__i0__DOT__pair_list[1U] 
         = (0x00001fffU & (vlSelfRef.top__DOT__u3__DOT__u7__DOT__u3__DOT__i0__DOT__lut[0U] 
                           >> 0x0000000dU));
@@ -2512,40 +2501,17 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                   : 
                                                  ((IData)(4U) 
                                                   + vlSelfRef.top__DOT__pc));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__data_list[0U] 
-        = vlSelfRef.__VdfgRegularize_h6e95ff9d_0_41;
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[0U] 
-        = (IData)((0x0000000300000000ULL | (QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_41))));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[1U] 
-        = ((vlSelfRef.top__DOT__u3__DOT__u7__DOT__load 
-            << 3U) | (IData)(((0x0000000300000000ULL 
-                               | (QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_41))) 
-                              >> 0x00000020U)));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[2U] 
-        = (4U | ((0xfffffff0U & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[2U]) 
-                 | (3U & (vlSelfRef.top__DOT__u3__DOT__u7__DOT__load 
-                          >> 0x0000001dU))));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[2U] 
-        = ((0x0000000fU & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[2U]) 
-           | ((IData)((0x0000000200000000ULL | (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__load)))) 
-              << 4U));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[3U] 
-        = (((IData)((0x0000000200000000ULL | (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__load)))) 
-            >> 0x0000001cU) | ((vlSelfRef.top__DOT__u3__DOT__u7__DOT__load 
-                                << 6U) | ((IData)((
-                                                   (0x0000000200000000ULL 
-                                                    | (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__load))) 
-                                                   >> 0x00000020U)) 
-                                          << 4U)));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[4U] 
-        = (0x000000ffU & (((0x0000000fU & (vlSelfRef.top__DOT__u3__DOT__u7__DOT__load 
-                                           >> 0x0000001aU)) 
-                           | ((IData)(((0x0000000200000000ULL 
-                                        | (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__load))) 
-                                       >> 0x00000020U)) 
-                              >> 0x0000001cU)) | (0x00000030U 
-                                                  & (vlSelfRef.top__DOT__u3__DOT__u7__DOT__load 
-                                                     >> 0x0000001aU))));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__lut_out 
+        = (((1U & ((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__shift_mode) 
+                   >> 1U)) == vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__key_list[0U]) 
+           & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__data_list[0U]);
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__lut_out 
+        = ((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__lut_out) 
+           | (((1U & ((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__shift_mode) 
+                      >> 1U)) == vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__key_list[1U]) 
+              & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__data_list[1U]));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__shift_fillbit 
+        = vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__lut_out;
     vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__data_list[14U] 
         = vlSelfRef.__VdfgRegularize_h6e95ff9d_0_55;
     vlSelfRef.top__DOT__u3__DOT__u9__DOT__i0__DOT__data_list[5U] 
@@ -2747,24 +2713,10 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
                            >> 0x00000010U) | (0x00ff0000U 
                                               & (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 
                                                  >> 8U))));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__pair_list[0U] 
-        = (0x00000003ffffffffULL & (((QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[1U])) 
-                                     << 0x00000020U) 
-                                    | (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[0U]))));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__pair_list[1U] 
-        = (0x00000003ffffffffULL & (((QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[2U])) 
-                                     << 0x0000001eU) 
-                                    | ((QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[1U])) 
-                                       >> 2U)));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__pair_list[2U] 
-        = (0x00000003ffffffffULL & (((QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[3U])) 
-                                     << 0x0000001cU) 
-                                    | ((QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[2U])) 
-                                       >> 4U)));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__data_list[1U] 
-        = ((vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[2U] 
-            << 0x0000001eU) | (vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[1U] 
-                               >> 2U));
+    vlSelfRef.__VdfgRegularize_h6e95ff9d_0_41 = (((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__shift_fillbit) 
+                                                  << 0x0000001fU) 
+                                                 | (vlSelfRef.top__DOT__u3__DOT__u7__DOT__load 
+                                                    >> 1U));
     if (vlSelfRef.top__DOT__M_ren) {
         Vtop___024root____Vdpiimwrap_top__DOT__u5__DOT__vaddr_read_TOP(vlSelfRef.top__DOT__M_raddr, vlSelfRef.top__DOT__u5__DOT__rlen_num, vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__6__Vfuncout);
         vlSelfRef.top__DOT__M_rdata = vlSelfRef.__Vfunc_top__DOT__u5__DOT__vaddr_read__6__Vfuncout;
@@ -2954,27 +2906,40 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
         = (0x000000ffffffffffULL & (((QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u9__DOT__i0__DOT__lut[9U])) 
                                      << 8U) | ((QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u9__DOT__i0__DOT__lut[8U])) 
                                                >> 0x00000018U)));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut_out 
-        = ((- (IData)(((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__key) 
-                       == vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__key_list[0U]))) 
-           & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__data_list[0U]);
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut_out 
-        = (vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut_out 
-           | ((- (IData)(((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__key) 
-                          == vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__key_list[1U]))) 
-              & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__data_list[1U]));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut_out 
-        = (vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut_out 
-           | ((- (IData)(((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__key) 
-                          == vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__key_list[2U]))) 
-              & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__data_list[2U]));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut_out 
-        = (vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut_out 
-           | ((- (IData)(((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__key) 
-                          == vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__key_list[3U]))) 
-              & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__data_list[3U]));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1 
-        = vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut_out;
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__data_list[0U] 
+        = vlSelfRef.__VdfgRegularize_h6e95ff9d_0_41;
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[0U] 
+        = (IData)((0x0000000300000000ULL | (QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_41))));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[1U] 
+        = ((vlSelfRef.top__DOT__u3__DOT__u7__DOT__load 
+            << 3U) | (IData)(((0x0000000300000000ULL 
+                               | (QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_41))) 
+                              >> 0x00000020U)));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[2U] 
+        = (4U | ((0xfffffff0U & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[2U]) 
+                 | (3U & (vlSelfRef.top__DOT__u3__DOT__u7__DOT__load 
+                          >> 0x0000001dU))));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[2U] 
+        = ((0x0000000fU & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[2U]) 
+           | ((IData)((0x0000000200000000ULL | (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__load)))) 
+              << 4U));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[3U] 
+        = (((IData)((0x0000000200000000ULL | (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__load)))) 
+            >> 0x0000001cU) | ((vlSelfRef.top__DOT__u3__DOT__u7__DOT__load 
+                                << 6U) | ((IData)((
+                                                   (0x0000000200000000ULL 
+                                                    | (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__load))) 
+                                                   >> 0x00000020U)) 
+                                          << 4U)));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[4U] 
+        = (0x000000ffU & (((0x0000000fU & (vlSelfRef.top__DOT__u3__DOT__u7__DOT__load 
+                                           >> 0x0000001aU)) 
+                           | ((IData)(((0x0000000200000000ULL 
+                                        | (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__load))) 
+                                       >> 0x00000020U)) 
+                              >> 0x0000001cU)) | (0x00000030U 
+                                                  & (vlSelfRef.top__DOT__u3__DOT__u7__DOT__load 
+                                                     >> 0x0000001aU))));
     vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__data_list[16U] 
         = vlSelfRef.top__DOT__M_rdata;
     vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__data_list[17U] 
@@ -3221,16 +3186,24 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                              & (vlSelfRef.top__DOT__inst 
                                                                                 >> 7U)), vlSelfRef.top__DOT__imm);
     }
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__pair_list[3U] 
-        = (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__data_list[2U] 
-        = vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1;
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__data_list[3U] 
-        = vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1;
-    vlSelfRef.__VdfgRegularize_h6e95ff9d_0_42 = (((- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__shift_fillbit))) 
-                                                  << 0x0000001eU) 
-                                                 | (vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1 
-                                                    >> 2U));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__pair_list[0U] 
+        = (0x00000003ffffffffULL & (((QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[1U])) 
+                                     << 0x00000020U) 
+                                    | (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[0U]))));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__pair_list[1U] 
+        = (0x00000003ffffffffULL & (((QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[2U])) 
+                                     << 0x0000001eU) 
+                                    | ((QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[1U])) 
+                                       >> 2U)));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__pair_list[2U] 
+        = (0x00000003ffffffffULL & (((QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[3U])) 
+                                     << 0x0000001cU) 
+                                    | ((QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[2U])) 
+                                       >> 4U)));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__data_list[1U] 
+        = ((vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[2U] 
+            << 0x0000001eU) | (vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut[1U] 
+                               >> 2U));
     vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__pair_list[1U] 
         = (0x000000ffffffffffULL & (((QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__lut[2U])) 
                                      << 0x00000018U) 
@@ -3327,40 +3300,27 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
                                >> 0x00000010U));
     vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__data_list[20U] 
         = vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__lut[25U];
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__data_list[0U] 
-        = vlSelfRef.__VdfgRegularize_h6e95ff9d_0_42;
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__lut[0U] 
-        = (IData)((0x0000000300000000ULL | (QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_42))));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__lut[1U] 
-        = ((vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1 
-            << 4U) | (IData)(((0x0000000300000000ULL 
-                               | (QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_42))) 
-                              >> 0x00000020U)));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__lut[2U] 
-        = ((0xfffffff0U & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__lut[2U]) 
-           | (0x0000000fU & (4U | (3U & (vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1 
-                                         >> 0x0000001cU)))));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__lut[2U] 
-        = ((0x0000000fU & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__lut[2U]) 
-           | ((IData)((0x0000000200000000ULL | (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1)))) 
-              << 4U));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__lut[3U] 
-        = (((IData)((0x0000000200000000ULL | (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1)))) 
-            >> 0x0000001cU) | ((vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1 
-                                << 6U) | ((IData)((
-                                                   (0x0000000200000000ULL 
-                                                    | (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1))) 
-                                                   >> 0x00000020U)) 
-                                          << 4U)));
-    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__lut[4U] 
-        = (0x000000ffU & (((0x0000000fU & (vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1 
-                                           >> 0x0000001aU)) 
-                           | ((IData)(((0x0000000200000000ULL 
-                                        | (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1))) 
-                                       >> 0x00000020U)) 
-                              >> 0x0000001cU)) | (0x00000030U 
-                                                  & (vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1 
-                                                     >> 0x0000001aU))));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut_out 
+        = ((- (IData)(((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__key) 
+                       == vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__key_list[0U]))) 
+           & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__data_list[0U]);
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut_out 
+        = (vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut_out 
+           | ((- (IData)(((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__key) 
+                          == vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__key_list[1U]))) 
+              & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__data_list[1U]));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut_out 
+        = (vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut_out 
+           | ((- (IData)(((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__key) 
+                          == vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__key_list[2U]))) 
+              & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__data_list[2U]));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut_out 
+        = (vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut_out 
+           | ((- (IData)(((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__key) 
+                          == vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__key_list[3U]))) 
+              & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__data_list[3U]));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1 
+        = vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__lut_out;
     vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__lut_out 
         = ((- (IData)(((IData)(vlSelfRef.top__DOT__op_encoded) 
                        == vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__key_list[0U]))) 
@@ -3466,6 +3426,50 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
                           == vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__key_list[20U]))) 
               & vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__data_list[20U]));
     vlSelfRef.top__DOT__u3__DOT__dst_common = vlSelfRef.top__DOT__u3__DOT__u8__DOT__i0__DOT__lut_out;
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__pair_list[3U] 
+        = (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__data_list[2U] 
+        = vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1;
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__data_list[3U] 
+        = vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1;
+    vlSelfRef.__VdfgRegularize_h6e95ff9d_0_42 = (((- (IData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__shift_fillbit))) 
+                                                  << 0x0000001eU) 
+                                                 | (vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1 
+                                                    >> 2U));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__data_list[0U] 
+        = vlSelfRef.__VdfgRegularize_h6e95ff9d_0_42;
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__lut[0U] 
+        = (IData)((0x0000000300000000ULL | (QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_42))));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__lut[1U] 
+        = ((vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1 
+            << 4U) | (IData)(((0x0000000300000000ULL 
+                               | (QData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_42))) 
+                              >> 0x00000020U)));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__lut[2U] 
+        = ((0xfffffff0U & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__lut[2U]) 
+           | (0x0000000fU & (4U | (3U & (vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1 
+                                         >> 0x0000001cU)))));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__lut[2U] 
+        = ((0x0000000fU & vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__lut[2U]) 
+           | ((IData)((0x0000000200000000ULL | (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1)))) 
+              << 4U));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__lut[3U] 
+        = (((IData)((0x0000000200000000ULL | (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1)))) 
+            >> 0x0000001cU) | ((vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1 
+                                << 6U) | ((IData)((
+                                                   (0x0000000200000000ULL 
+                                                    | (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1))) 
+                                                   >> 0x00000020U)) 
+                                          << 4U)));
+    vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__lut[4U] 
+        = (0x000000ffU & (((0x0000000fU & (vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1 
+                                           >> 0x0000001aU)) 
+                           | ((IData)(((0x0000000200000000ULL 
+                                        | (QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1))) 
+                                       >> 0x00000020U)) 
+                              >> 0x0000001cU)) | (0x00000030U 
+                                                  & (vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__lvl1 
+                                                     >> 0x0000001aU))));
     vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__pair_list[0U] 
         = (0x00000003ffffffffULL & (((QData)((IData)(vlSelfRef.top__DOT__u3__DOT__u7__DOT__u0__DOT__u2__DOT__i0__DOT__lut[1U])) 
                                      << 0x00000020U) 

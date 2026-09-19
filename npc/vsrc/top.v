@@ -132,7 +132,7 @@ always @(posedge clk) begin
     // $display("operand1: %x", operand1);
     // $display("operand2: %x", operand2);
     // $display("waddr: %x", waddr);
-    $display("wdata: %x", wdata);
+    // $display("wdata: %x", wdata);
     // $display("M_rdata: %x", M_rdata);
     // $display("M_raddr: %x", M_raddr);
     // $display("rlen: %x", M_rlen);
