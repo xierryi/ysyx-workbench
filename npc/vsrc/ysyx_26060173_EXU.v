@@ -98,21 +98,21 @@ ysyx_26060173_MuxKeyWithDefault #(3, 8, 2) u6(
 );
 
 /* dst and dnpc handle module */
-// wire [31:0] dst_shift;
-// wire [31:0] dst_common;
+wire [31:0] dst_shift;
+wire [31:0] dst_common;
 
-// assign dst = dst_shift | dst_common;
+assign dst = dst_shift | dst_common;
 
 ysyx_26060173_Shifter u7(
     .op_encoded(op_encoded),
     .src1(src1),
     .src2_4_0(src2[4:0]),
     .imm_4_0(imm[4:0]),
-    .dst(dst)
+    .dst(dst_shift)
 );
 
 ysyx_26060173_MuxKey #(21,8, 32) u8(
-    .key(op_encoded), .out(dst), .lut({
+    .key(op_encoded), .out(dst_common), .lut({
         lb_encoded      , {{24{M_rdata[7]}}, M_rdata[7:0]}      ,
         lbu_encoded     , M_rdata                               ,
         lh_encoded      , {{16{M_rdata[15]}}, M_rdata[15:0]}    ,
