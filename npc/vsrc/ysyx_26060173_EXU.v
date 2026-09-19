@@ -103,13 +103,13 @@ ysyx_26060173_MuxKeyWithDefault #(3, 8, 2) u6(
 
 // assign dst = dst_shift | dst_common;
 
-// ysyx_26060173_Shifter u7(
-//     .op_encoded(op_encoded),
-//     .src1(src1),
-//     .src2_4_0(src2[4:0]),
-//     .imm_4_0(imm[4:0]),
-//     .dst(dst_shift)
-// );
+ysyx_26060173_Shifter u7(
+    .op_encoded(op_encoded),
+    .src1(src1),
+    .src2_4_0(src2[4:0]),
+    .imm_4_0(imm[4:0]),
+    .dst(dst)
+);
 
 ysyx_26060173_MuxKey #(21,8, 32) u8(
     .key(op_encoded), .out(dst), .lut({
