@@ -13,7 +13,7 @@ parameter logic_right = 2'b01;
 parameter arith_right = 2'b11;
 
 wire [31:0] load;
-wire [31:0] shift;
+wire [4:0] shift;
 
 ysyx_26060173_Barrelshifter u0(
     .L_A(shift_mode[1]),
