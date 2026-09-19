@@ -111,7 +111,7 @@ ysyx_26060173_MuxKey #(27,8, 32) u7(
         sltiu_encoded   , ((src1 < imm) ? 32'b1 : 32'b0)        ,
         xori_encoded    , (src1 ^ imm)                          ,
         srli_encoded    , (src1 >> imm[4:0])                    ,
-        srai_encoded    , {{imm[4:0]{src1[31]}}, src1[31:imm[4:0]]}, 
+        srai_encoded    , (src1 >> imm[4:0])                    ,
         ori_encoded     , (src1 | imm)                          ,
         andi_encoded    , (src1 & imm)                          ,
         jalr_encoded    , (pc + 4)                              ,
@@ -128,7 +128,7 @@ ysyx_26060173_MuxKey #(27,8, 32) u7(
         sltu_encoded    , ((src1 < src2) ? 32'b1 : 32'b0)       ,
         xor_encoded     , (src1 ^ src2)                         ,
         srl_encoded     , (src1 >> src2[4:0])                   ,
-        sra_encoded     , {{src2[4:0]{src1[31]}}, src1[31:src2[4:0]]}, 
+        sra_encoded     , (src1 >> src2[4:0])                   ,
         or_encoded      , (src1 | src2)                                                 
     })
 );
