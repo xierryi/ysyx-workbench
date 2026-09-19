@@ -111,7 +111,7 @@ ysyx_26060173_Shifter u7(
     .dst(dst_shift)
 );
 
-ysyx_26060173_MuxKey #(21,8, 32) u8(
+ysyx_26060173_MuxKey #(22,8, 32) u8(
     .key(op_encoded), .out(dst_common), .lut({
         lb_encoded      , {{24{M_rdata[7]}}, M_rdata[7:0]}      ,
         lbu_encoded     , M_rdata                               ,
@@ -136,7 +136,8 @@ ysyx_26060173_MuxKey #(21,8, 32) u8(
         slt_encoded     , (((src1[31] ^ src2[31]) ? (src1[31] > src2[31]) : (src1 < src2)) ? 32'b1 : 32'b0),
         sltu_encoded    , ((src1 < src2) ? 32'b1 : 32'b0)       ,
         xor_encoded     , (src1 ^ src2)                         ,
-        or_encoded      , (src1 | src2)                                                 
+        or_encoded      , (src1 | src2)                         ,                        
+        and_encoded     , (src1 & src2)                                                                          
     })
 );
 
