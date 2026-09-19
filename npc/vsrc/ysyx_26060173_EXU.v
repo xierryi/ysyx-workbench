@@ -102,7 +102,7 @@ ysyx_26060173_Shifter u7(
     .src1(src1),
     .src2_4_0(src2[4:0]),
     .imm_4_0(imm[4:0]),
-    .dst(dst_1)
+    .dst(dst)
 );
 
 /* dst and dnpc handle module */
