@@ -33,6 +33,11 @@ parameter M_LEN_1 = 2'b00;
 parameter M_LEN_2 = 2'b01;
 parameter M_LEN_4 = 2'b11;
 
+wire [31:0] dst_shift;
+wire [31:0] dst_default;
+
+assign dst = dst_shift | dst_default;
+
 // M_rxx handle module 
 ysyx_26060173_MuxKeyWithDefault #(5, 8, 1) u0(
     .key(op_encoded), .out(M_ren), .default_out(1'b0), .lut({
@@ -99,15 +104,15 @@ ysyx_26060173_MuxKeyWithDefault #(3, 8, 2) u6(
 
 ysyx_26060173_Shifter u7(
     .op_encoded(op_encoded),
-    .dst(dst),
+    .dst(dst_shift),
     .src1(src1),
     .src2_4_0(src2[4:0]),
     .imm_4_0(imm[4:0]),
 );
 
 /* dst and dnpc handle module */
-ysyx_26060173_MuxKey #(27,8, 32) u8(
-    .key(op_encoded), .out(dst), .lut({
+ysyx_26060173_MuxKey #(21,8, 32) u8(
+    .key(op_encoded), .out(dst_default), .lut({
         lb_encoded      , {{24{M_rdata[7]}}, M_rdata[7:0]}      ,
         lbu_encoded     , M_rdata                               ,
         lh_encoded      , {{16{M_rdata[15]}}, M_rdata[15:0]}    ,
