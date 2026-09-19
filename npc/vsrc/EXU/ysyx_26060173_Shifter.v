@@ -6,6 +6,7 @@ module ysyx_26060173_Shifter(
     output [31:0] dst
 );
 
+wire shift_en;
 wire [1:0] shift_mode;
 
 parameter logic_left  = 2'b00;
@@ -35,7 +36,10 @@ ysyx_26060173_MuxKeyWithDefault #(6, 8, 2) u1(
     })
 );
 
-assign load = src1;
+
+assign shift_en = slli_encoded | srli_encoded | srai_encoded | 
+                  sll_encoded  | srl_encoded  | sra_encoded  ;
+assign load = src1 & {32{shift_en}};
 
 ysyx_26060173_MuxKeyWithDefault #(6, 8, 5) u2(
     .key(op_encoded), .out(shift), .default_out(5'b0), .lut({
