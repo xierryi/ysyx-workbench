@@ -30,7 +30,7 @@ module ysyx_26060173_EXU(
 
 /* M interfaces */
 parameter M_LEN_1 = 2'b00;
-// parameter M_LEN_2 = 2'b01;
+parameter M_LEN_2 = 2'b01;
 parameter M_LEN_4 = 2'b11;
 
 // M_rxx handle module 
