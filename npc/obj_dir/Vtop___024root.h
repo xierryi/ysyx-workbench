@@ -45,7 +45,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         CData/*1:0*/ top__DOT__u3__DOT__u6__DOT__i0__DOT__lut_out;
         CData/*0:0*/ top__DOT__u3__DOT__u6__DOT__i0__DOT__hit;
         CData/*1:0*/ top__DOT__u3__DOT__u7__DOT__shift_mode;
-        CData/*4:0*/ top__DOT__u3__DOT__u7__DOT____Vcellout__u2__out;
+        CData/*4:0*/ top__DOT__u3__DOT__u7__DOT__shift;
         CData/*1:0*/ top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__key;
         CData/*0:0*/ top__DOT__u3__DOT__u7__DOT__u0__DOT__u0__DOT__i0__DOT__hit;
         CData/*0:0*/ top__DOT__u3__DOT__u7__DOT__u0__DOT__u1__DOT__i0__DOT__hit;
