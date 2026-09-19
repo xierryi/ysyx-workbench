@@ -20,7 +20,7 @@ ysyx_26060173_Barrelshifter u0(
     .R_L(shift_mode[0]),
     .load(load),
     .shift(shift),
-    .out(dst),
+    .out(dst)
 );
 
 
