@@ -26,7 +26,7 @@ ysyx_26060173_MuxKey #(4, 2, 32) u0 (
 wire [31:0] lvl2;
 
 ysyx_26060173_MuxKey #(4, 2, 32) u1 (
-    .key({R_L, shift[0]}), .out(lvl2), .lut({
+    .key({R_L, shift[1]}), .out(lvl2), .lut({
         {shift_left , 1'b0}, lvl1,
         {shift_right, 1'b0}, lvl1,
         {shift_left , 1'b1}, {lvl1[29:0], 2'b0},
@@ -37,7 +37,7 @@ ysyx_26060173_MuxKey #(4, 2, 32) u1 (
 wire [31:0] lvl3;
 
 ysyx_26060173_MuxKey #(4, 2, 32) u2 (
-    .key({R_L, shift[0]}), .out(lvl3), .lut({
+    .key({R_L, shift[2]}), .out(lvl3), .lut({
         {shift_left , 1'b0}, lvl2,
         {shift_right, 1'b0}, lvl2,
         {shift_left , 1'b1}, {lvl2[27:0], 4'b0},
@@ -48,7 +48,7 @@ ysyx_26060173_MuxKey #(4, 2, 32) u2 (
 wire [31:0] lvl4;
 
 ysyx_26060173_MuxKey #(4, 2, 32) u3 (
-    .key({R_L, shift[0]}), .out(lvl4), .lut({
+    .key({R_L, shift[3]}), .out(lvl4), .lut({
         {shift_left , 1'b0}, lvl3,
         {shift_right, 1'b0}, lvl3,
         {shift_left , 1'b1}, {lvl3[23:0], 8'b0},
@@ -57,7 +57,7 @@ ysyx_26060173_MuxKey #(4, 2, 32) u3 (
 );
 
 ysyx_26060173_MuxKey #(4, 2, 32) u4 (
-    .key({R_L, shift[0]}), .out(out), .lut({
+    .key({R_L, shift[4]}), .out(out), .lut({
         {shift_left , 1'b0}, lvl4,
         {shift_right, 1'b0}, lvl4,
         {shift_left , 1'b1}, {lvl4[15:0], 16'b0},
