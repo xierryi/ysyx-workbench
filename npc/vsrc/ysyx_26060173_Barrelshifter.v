@@ -9,8 +9,8 @@ module ysyx_26060173_Barrelshifter(
 parameter shift_left  = 1'b0;
 parameter shift_right = 1'b1;
 
-parameter shift_logic = 1'b0;
-parameter shift_arith = 1'b1;
+// parameter shift_logic = 1'b0;
+// parameter shift_arith = 1'b1;
 
 wire [31:0] lvl1;
 
