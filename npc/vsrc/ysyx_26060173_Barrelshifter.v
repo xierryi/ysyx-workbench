@@ -9,59 +9,63 @@ module ysyx_26060173_Barrelshifter(
 parameter shift_left  = 1'b0;
 parameter shift_right = 1'b1;
 
-// parameter shift_logic = 1'b0;
-// parameter shift_arith = 1'b1;
+parameter shift_logic = 1'b0;
+parameter shift_arith = 1'b1;
+
+wire A_fillbit;
+
+assign A_fillbit = shift[31];
 
 wire [31:0] lvl1;
 
-ysyx_26060173_MuxKey #(4, 2, 32) u0 (
+ysyx_26060173_MuxKey #(4, 2, 32) u1 (
     .key({R_L, shift[0]}), .out(lvl1), .lut({
         {shift_left , 1'b0}, load,
         {shift_right, 1'b0}, load,
         {shift_left , 1'b1}, {load[30:0], 1'b0},
-        {shift_right, 1'b1}, {L_A, load[31:1] }
+        {shift_right, 1'b1}, {A_fill_bit, load[31:1] }
     })
 );
 
 wire [31:0] lvl2;
 
-ysyx_26060173_MuxKey #(4, 2, 32) u1 (
+ysyx_26060173_MuxKey #(4, 2, 32) u2 (
     .key({R_L, shift[1]}), .out(lvl2), .lut({
         {shift_left , 1'b0}, lvl1,
         {shift_right, 1'b0}, lvl1,
         {shift_left , 1'b1}, {lvl1[29:0], 2'b0},
-        {shift_right, 1'b1}, {{2{L_A}}, lvl1[31:2]}
+        {shift_right, 1'b1}, {{2{A_fill_bit}}, lvl1[31:2]}
     })
 );
 
 wire [31:0] lvl3;
 
-ysyx_26060173_MuxKey #(4, 2, 32) u2 (
+ysyx_26060173_MuxKey #(4, 2, 32) u3 (
     .key({R_L, shift[2]}), .out(lvl3), .lut({
         {shift_left , 1'b0}, lvl2,
         {shift_right, 1'b0}, lvl2,
         {shift_left , 1'b1}, {lvl2[27:0], 4'b0},
-        {shift_right, 1'b1}, {{4{L_A}}, lvl2[31:4] }
+        {shift_right, 1'b1}, {{4{A_fill_bit}}, lvl2[31:4] }
     })
 );
 
 wire [31:0] lvl4;
 
-ysyx_26060173_MuxKey #(4, 2, 32) u3 (
+ysyx_26060173_MuxKey #(4, 2, 32) u4 (
     .key({R_L, shift[3]}), .out(lvl4), .lut({
         {shift_left , 1'b0}, lvl3,
         {shift_right, 1'b0}, lvl3,
         {shift_left , 1'b1}, {lvl3[23:0], 8'b0},
-        {shift_right, 1'b1}, {{8{L_A}}, lvl3[31:8] }
+        {shift_right, 1'b1}, {{8{A_fill_bit}}, lvl3[31:8] }
     })
 );
 
-ysyx_26060173_MuxKey #(4, 2, 32) u4 (
+ysyx_26060173_MuxKey #(4, 2, 32) u5 (
     .key({R_L, shift[4]}), .out(out), .lut({
         {shift_left , 1'b0}, lvl4,
         {shift_right, 1'b0}, lvl4,
         {shift_left , 1'b1}, {lvl4[15:0], 16'b0},
-        {shift_right, 1'b1}, {{16{L_A}}, lvl4[31:16] }
+        {shift_right, 1'b1}, {{16{A_fill_bit}}, lvl4[31:16] }
     })
 );
 endmodule

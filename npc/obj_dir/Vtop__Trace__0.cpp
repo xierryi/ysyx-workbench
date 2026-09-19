@@ -216,8 +216,7 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedVcd::Buf
     }
     if (VL_UNLIKELY(((vlSelfRef.__Vm_traceActivity[1U] 
                       | vlSelfRef.__Vm_traceActivity[4U])))) {
-        bufp->chgIData(oldp+303,((vlSelfRef.top__DOT__u3__DOT__dst_shift 
-                                  | vlSelfRef.top__DOT__u3__DOT__dst_common)),32);
+        bufp->chgIData(oldp+303,(vlSelfRef.top__DOT__u3__DOT__dst),32);
         bufp->chgIData(oldp+304,(vlSelfRef.top__DOT__M_waddr),32);
         bufp->chgIData(oldp+305,(vlSelfRef.top__DOT__M_wdata),32);
         bufp->chgIData(oldp+306,(vlSelfRef.top__DOT__M_rdata),32);
