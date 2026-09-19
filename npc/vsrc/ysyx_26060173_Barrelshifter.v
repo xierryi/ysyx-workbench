@@ -27,10 +27,10 @@ wire [31:0] lvl2;
 
 ysyx_26060173_MuxKey #(4, 2, 32) u1 (
     .key({R_L, shift[0]}), .out(lvl2), .lut({
-        {shift_left , 1'b0}, lv1,
-        {shift_right, 1'b0}, lv1,
-        {shift_left , 1'b1}, {lv1[29:0], 2'b0},
-        {shift_right, 1'b1}, {{2{L_A}}, lv1[31:2]}
+        {shift_left , 1'b0}, lvl1,
+        {shift_right, 1'b0}, lvl1,
+        {shift_left , 1'b1}, {lvl1[29:0], 2'b0},
+        {shift_right, 1'b1}, {{2{L_A}}, lvl1[31:2]}
     })
 );
 
@@ -38,10 +38,10 @@ wire [31:0] lvl3;
 
 ysyx_26060173_MuxKey #(4, 2, 32) u2 (
     .key({R_L, shift[0]}), .out(lvl3), .lut({
-        {shift_left , 1'b0}, lv2,
-        {shift_right, 1'b0}, lv2,
-        {shift_left , 1'b1}, {lv2[27:0], 4'b0},
-        {shift_right, 1'b1}, {{4{L_A}}, lv2[31:4] }
+        {shift_left , 1'b0}, lvl2,
+        {shift_right, 1'b0}, lvl2,
+        {shift_left , 1'b1}, {lvl2[27:0], 4'b0},
+        {shift_right, 1'b1}, {{4{L_A}}, lvl2[31:4] }
     })
 );
 
@@ -49,19 +49,19 @@ wire [31:0] lvl4;
 
 ysyx_26060173_MuxKey #(4, 2, 32) u3 (
     .key({R_L, shift[0]}), .out(lvl4), .lut({
-        {shift_left , 1'b0}, lv3,
-        {shift_right, 1'b0}, lv3,
-        {shift_left , 1'b1}, {lv3[23:0], 8'b0},
-        {shift_right, 1'b1}, {{8{L_A}}, lv3[31:8] }
+        {shift_left , 1'b0}, lvl3,
+        {shift_right, 1'b0}, lvl3,
+        {shift_left , 1'b1}, {lvl3[23:0], 8'b0},
+        {shift_right, 1'b1}, {{8{L_A}}, lvl3[31:8] }
     })
 );
 
 ysyx_26060173_MuxKey #(4, 2, 32) u4 (
     .key({R_L, shift[0]}), .out(out), .lut({
-        {shift_left , 1'b0}, lv4,
-        {shift_right, 1'b0}, lv4,
-        {shift_left , 1'b1}, {lv4[15:0], 16'b0},
-        {shift_right, 1'b1}, {{16{L_A}}, lv4[31:16] }
+        {shift_left , 1'b0}, lvl4,
+        {shift_right, 1'b0}, lvl4,
+        {shift_left , 1'b1}, {lvl4[15:0], 16'b0},
+        {shift_right, 1'b1}, {{16{L_A}}, lvl4[31:16] }
     })
 );
 endmodule
