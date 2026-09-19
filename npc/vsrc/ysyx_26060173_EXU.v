@@ -97,8 +97,16 @@ ysyx_26060173_MuxKeyWithDefault #(3, 8, 2) u6(
     })
 );
 
+ysyx_26060173_Shifter u7(
+    .op_encoded(op_encoded),
+    .dst(dst),
+    .src1(src1),
+    .src2_4_0(src2[4:0]),
+    .imm_4_0(imm[4:0]),
+);
+
 /* dst and dnpc handle module */
-ysyx_26060173_MuxKey #(27,8, 32) u7(
+ysyx_26060173_MuxKey #(27,8, 32) u8(
     .key(op_encoded), .out(dst), .lut({
         lb_encoded      , {{24{M_rdata[7]}}, M_rdata[7:0]}      ,
         lbu_encoded     , M_rdata                               ,
@@ -106,12 +114,9 @@ ysyx_26060173_MuxKey #(27,8, 32) u7(
         lhu_encoded     , M_rdata                               ,
         lw_encoded      , M_rdata                               ,
         addi_encoded    , (src1 + imm)                          ,
-        slli_encoded    , (src1 << imm[4:0])                    ,
         slti_encoded    , (((src1[31] ^ imm[31]) ? (src1[31] > imm[31]) : (src1 < imm)) ? 32'b1 : 32'b0),
         sltiu_encoded   , ((src1 < imm) ? 32'b1 : 32'b0)        ,
         xori_encoded    , (src1 ^ imm)                          ,
-        srli_encoded    , (src1 >> imm[4:0])                    ,
-        srai_encoded    , (src1 >> imm[4:0])                    ,
         ori_encoded     , (src1 | imm)                          ,
         andi_encoded    , (src1 & imm)                          ,
         jalr_encoded    , (pc + 4)                              ,
@@ -123,17 +128,14 @@ ysyx_26060173_MuxKey #(27,8, 32) u7(
 
         add_encoded     , (src1 + src2)                         ,
         sub_encoded     , (src1 - src2)                         ,
-        sll_encoded     , (src1 << src2)                        ,
         slt_encoded     , (((src1[31] ^ src2[31]) ? (src1[31] > src2[31]) : (src1 < src2)) ? 32'b1 : 32'b0),
         sltu_encoded    , ((src1 < src2) ? 32'b1 : 32'b0)       ,
         xor_encoded     , (src1 ^ src2)                         ,
-        srl_encoded     , (src1 >> src2[4:0])                   ,
-        sra_encoded     , (src1 >> src2[4:0])                   ,
         or_encoded      , (src1 | src2)                                                 
     })
 );
 
-ysyx_26060173_MuxKeyWithDefault #(8, 8, 32) u8(
+ysyx_26060173_MuxKeyWithDefault #(8, 8, 32) u9(
     .key(op_encoded), .out(dnpc), .default_out(pc + 4), .lut({
         jalr_encoded  , (src1 + imm) & 32'hFFFFFFFE             ,
 
