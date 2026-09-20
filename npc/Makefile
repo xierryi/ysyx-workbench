@@ -28,7 +28,10 @@ CSRC := $(shell find $(abspath ./csrc) -name "*.cpp")
 VERILATOR_INPUT := $(VSRC) $(CSRC)
 
 VERILATOR_FLAGS += -I$(NPC_HOME)/csrc/tools/capstone/repo/include
-VERILATOR_FLAGS += -I$(VSRC_DIR)/include
+
+VERILATOR_INC_DIRS = $(VSRC_DIR)/include
+
+VERILATOR_FLAGS += -I$(VERILATOR_INC_DIRS)
 
 NEMU_DIFF = $(NEMU_HOME)/build/riscv32-nemu-interpreter-so
 # NEMU_DIFF = $(NPC_HOME)/csrc/tools/nemu-diff/riscv32-nemu-interpreter-so
@@ -49,6 +52,11 @@ sim:
 	@echo	
 	@echo "--RUN----------------------"
 	obj_dir/Vtop $(IMG).bin $(IMG).elf $(NEMU_DIFF) 
+
+run_sta:
+	@echo
+	@echo "--RUN--STA----------------"
+	$(MAKE) -C $(YOSYS_STA_DIR) sta RTL_FILES="$(VSRC)" DESIGN=top O="$(PROJ_PATH)/result"
 
 clean:
 	rm -rf obj_dir/
