@@ -16,7 +16,7 @@ module ysyx_26060173_RegisterFile #(ADDR_WIDTH = 1, DATA_WIDTH = 1) (
       end
   end
 
-  always @(*) begin
+  always @* begin
     rf[0] = 0; // R[0] = 0
   end
 

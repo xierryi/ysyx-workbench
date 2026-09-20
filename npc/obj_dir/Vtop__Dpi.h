@@ -24,7 +24,7 @@ extern "C" {
     extern void ftrace_get_addr(int inst_addr, int func_addr, char rs1, char rd, int imm);
     // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_EXU.v:161:30
     extern void npc_trap(int pc, int halt_ret);
-    // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_RegisterFile.v:26:30
+    // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_RegisterFile.v:27:30
     extern void reg_get_val(int idx, int val);
     // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_IFU.v:21:29
     extern int vaddr_ifetch(int raddr, int len);
