@@ -33,6 +33,8 @@ VERILATOR_INC_DIRS = $(VSRC_DIR)/include
 
 VERILATOR_FLAGS += -I$(VERILATOR_INC_DIRS)
 
+VERILATOR_FLAGS += +define+ysyx_26060173_SIMULATION
+
 NEMU_DIFF = $(NEMU_HOME)/build/riscv32-nemu-interpreter-so
 # NEMU_DIFF = $(NPC_HOME)/csrc/tools/nemu-diff/riscv32-nemu-interpreter-so
 
@@ -56,7 +58,7 @@ sim:
 run_sta:
 	@echo
 	@echo "--RUN--STA----------------"
-	$(MAKE) -C $(YOSYS_STA_DIR) sta RTL_FILES="$(VSRC)" DESIGN=top O="$(PROJ_PATH)/result"
+	$(MAKE) -C $(YOSYS_STA_DIR) sta RTL_FILES="$(VSRC)" DESIGN=top O="$(PROJ_PATH)/result" YOSYS_INC_DIRS="$(VERILATOR_INC_DIRS)"
 
 clean:
 	rm -rf obj_dir/

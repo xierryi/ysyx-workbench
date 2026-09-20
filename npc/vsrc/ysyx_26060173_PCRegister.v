@@ -7,6 +7,7 @@ module ysyx_26060173_PCRegister #(DATA_WIDTH = 32)(
     output reg [DATA_WIDTH-1:0] pc
 );
 
+`ifdef ysyx_26060173_SIMULATION
     import "DPI-C" function void difftest_step(input int pc, input int npc); 
 
     always @(posedge clk or posedge rst) begin
@@ -16,4 +17,6 @@ module ysyx_26060173_PCRegister #(DATA_WIDTH = 32)(
             difftest_step(pc, d_pcreg);
         end
     end
+`endif
+
 endmodule 
