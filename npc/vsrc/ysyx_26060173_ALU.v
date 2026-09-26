@@ -3,6 +3,7 @@ module ysyx_26060173_ALU(
     input inst_30,
     input M_ren,
     input M_wen,
+    input Branch,
     input isB_type,
     input ALUIn1Sel, 
     input ALUIn2Sel,
