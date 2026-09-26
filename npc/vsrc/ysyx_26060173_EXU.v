@@ -97,12 +97,20 @@ ysyx_26060173_MuxKeyWithDefault #(3,2, 2) M_wlenMUX(
     })
 );
 
+wire [31:0] M_rdatatoReg;
+ysyx_26060173_MuxKeyWithDefault #(2, 3, 32) M_rdataMUX(
+    .key(funct3), .out(M_rdatatoReg), .default_out(M_rdata), .lut({
+        3'b000  , {{24{M_rdata[7]}}, M_rdata[7:0]},
+        3'b001  , {{16{M_rdata[15]}}, M_rdata[15:0]}
+    })
+); 
+
 /* RegIn Part */
 ysyx_26060173_MuxKey #(4, 2, 32) RegInMUX(
     .key(RegIn), .out(dst), .lut({
         2'b00   , ALUResult,
-        2'b01   , M_rdata, 
-        2'b01   , (pc + 4),
+        2'b01   , M_rdatatoReg, 
+        2'b10   , (pc + 4),
         2'b11   , imm
     })
 );

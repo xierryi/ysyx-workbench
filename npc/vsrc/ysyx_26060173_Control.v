@@ -22,9 +22,10 @@ ysyx_26060173_MuxKeywithDefault #(3, 7, 2) BranchEnc(
 
 ysyx_26060173_MuxKeywithDefault #(3, 7, 2) RegInEnc(
     .key(opcode), .out(RegIn), .default_out(2'b00), .lut({
-        ysyx_26060173_lui   , 2'b11,
+        ysyx_26060173_load  , 2'b01,
         ysyx_26060173_jal   , 2'b10,
-        ysyx_26060173_jalr  , 2'b10
+        ysyx_26060173_jalr  , 2'b10,
+        ysyx_26060173_lui   , 2'b11
     }) 
 );
 
