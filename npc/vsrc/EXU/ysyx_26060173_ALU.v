@@ -103,7 +103,7 @@ ysyx_26060173_Barrelshifter ShiftModule(
     .L_A(inst_30),
     .load(ALUIn1),
     .shift(ALUIn2[4:0]),
-    .out(SHIFTResult),
+    .out(SHIFTResult)
 );
 
 /* LOGIC Module */
