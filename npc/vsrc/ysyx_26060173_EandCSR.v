@@ -10,7 +10,7 @@ module ysyx_26060173_EandCSR(
 //     })
 // );
 
-ysyx_26060173_MuxKeyWithDefault #(1, 32, 1) u0(
+ysyx_26060173_MuxKeyWithDefault #(1, 25, 1) u0(
     .key(inst_31_7), .out(ebreak), .default_out(1'b0), .lut({
         25'b0, en
     })
