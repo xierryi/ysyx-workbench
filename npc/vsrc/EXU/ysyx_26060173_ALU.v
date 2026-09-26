@@ -3,7 +3,7 @@ module ysyx_26060173_ALU(
     input inst_30,
     input M_ren,
     input M_wen,
-    input [1:0] Branch,
+    input Branch_1,
     input ALUIn1Sel, 
     input ebreak,
     input [31:0] ALUIn1,
@@ -32,7 +32,7 @@ ysyx_26060173_MuxKeyWithDefault #(3, 1, 1) u0(
     .key(1'b1), .out(ADDSUB), .default_out(1'b0), .lut({
         isM                                     , 1'b1,
         ALUIn1Sel                               , 1'b1,
-        (~ebreak & ~Branch[1] & ADDSUBfunct3)   , 1'b1
+        (~ebreak & ~Branch_1 & ADDSUBfunct3)   , 1'b1
     }) 
 );
 
@@ -55,7 +55,7 @@ assign COMPADDERIn2 = ~ALUIn2;
 
 ysyx_26060173_MuxKeyWithDefault #(2, 1, 1) u1(
     .key(1'b1), .out(COMP), .default_out(1'b0), .lut({
-        Branch[1] , 1'b1,
+        Branch_1 , 1'b1,
         (~isM & ~ebreak & COMPfunct3), 1'b1
     }) 
 );
@@ -100,7 +100,7 @@ ysyx_26060173_MuxKeyWithDefault #(1, 2, 1) u2(
     }) 
 );
 
-assign SHIFT = ~isM & ~ebreak & ~Branch[1] & SHIFTfunct3;
+assign SHIFT = ~isM & ~ebreak & ~Branch_1 & SHIFTfunct3;
 
 ysyx_26060173_Barrelshifter ShiftModule(
     .R_L(funct3[2]),
@@ -123,7 +123,7 @@ ysyx_26060173_MuxKeyWithDefault #(3, 3, 1) u3(
     }) 
 );
 
-assign LOGIC = ~isM & ~ebreak & ~Branch[1] & LOGICfunct3;
+assign LOGIC = ~isM & ~ebreak & ~Branch_1 & LOGICfunct3;
 
 ysyx_26060173_MuxKeyWithDefault #(3, 3, 32) LogicModule(
     .key(funct3), .out(LOGICResult), .default_out(32'b0), .lut({

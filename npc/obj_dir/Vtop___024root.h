@@ -193,9 +193,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         VlUnpacked<SData/*8:0*/, 3> top__DOT__u2__DOT__u0__DOT__BranchEnc__DOT__i0__DOT__pair_list;
         VlUnpacked<CData/*6:0*/, 3> top__DOT__u2__DOT__u0__DOT__BranchEnc__DOT__i0__DOT__key_list;
         VlUnpacked<CData/*1:0*/, 3> top__DOT__u2__DOT__u0__DOT__BranchEnc__DOT__i0__DOT__data_list;
-        VlUnpacked<SData/*8:0*/, 3> top__DOT__u2__DOT__u0__DOT__RegInEnc__DOT__i0__DOT__pair_list;
-        VlUnpacked<CData/*6:0*/, 3> top__DOT__u2__DOT__u0__DOT__RegInEnc__DOT__i0__DOT__key_list;
-        VlUnpacked<CData/*1:0*/, 3> top__DOT__u2__DOT__u0__DOT__RegInEnc__DOT__i0__DOT__data_list;
+        VlUnpacked<SData/*8:0*/, 4> top__DOT__u2__DOT__u0__DOT__RegInEnc__DOT__i0__DOT__pair_list;
+        VlUnpacked<CData/*6:0*/, 4> top__DOT__u2__DOT__u0__DOT__RegInEnc__DOT__i0__DOT__key_list;
+        VlUnpacked<CData/*1:0*/, 4> top__DOT__u2__DOT__u0__DOT__RegInEnc__DOT__i0__DOT__data_list;
         VlUnpacked<CData/*7:0*/, 2> top__DOT__u2__DOT__u0__DOT__ALUIn1SelEnc__DOT__i0__DOT__pair_list;
         VlUnpacked<CData/*6:0*/, 2> top__DOT__u2__DOT__u0__DOT__ALUIn1SelEnc__DOT__i0__DOT__key_list;
         VlUnpacked<CData/*0:0*/, 2> top__DOT__u2__DOT__u0__DOT__ALUIn1SelEnc__DOT__i0__DOT__data_list;
