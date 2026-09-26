@@ -128,6 +128,10 @@ ysyx_26060173_MuxKey #(2,1,32) BranchMUX(
     })
 );
 
+always @(posedge clk) begin 
+    $display("ALUIn1: %x",ALUIn1);
+end
+
 /* ebreak match and execute module */
 `ifdef ysyx_26060173_SIMULATION
 import "DPI-C" function void npc_trap (input int pc, input int halt_ret);
