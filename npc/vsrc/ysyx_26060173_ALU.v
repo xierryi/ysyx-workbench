@@ -123,7 +123,7 @@ ysyx_26060173_MuxKeyWithDefault #(3, 3, 1) u3(
     }) 
 );
 
-assign LOGIC = ~isM & ~ebreak & ~isB_type & LOGICfunct3;
+assign LOGIC = ~isM & ~ebreak & ~isB_type &  ~ALUIn1Sel & LOGICfunct3;
 
 ysyx_26060173_MuxKeyWithDefault #(3, 3, 32) LogicModule(
     .key(funct3), .out(LOGICResult), .default_out(32'b0), .lut({
