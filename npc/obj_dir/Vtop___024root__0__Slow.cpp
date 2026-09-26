@@ -2526,7 +2526,6 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->top__DOT__u3__DOT__ALU__DOT__ADDSUBADDERIn2 = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 11280484357922700510ull);
     vlSelf->top__DOT__u3__DOT__ALU__DOT__ADDSUBResult = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 6967814971099140844ull);
     vlSelf->top__DOT__u3__DOT__ALU__DOT__COMP = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 965863100291928625ull);
-    vlSelf->top__DOT__u3__DOT__ALU__DOT__COMPResult_0 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 6935590544922664749ull);
     vlSelf->top__DOT__u3__DOT__ALU__DOT____Vcellout__COMPResultMUX__out = 0;
     vlSelf->top__DOT__u3__DOT__ALU__DOT__SHIFT = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 7304308912563010992ull);
     vlSelf->top__DOT__u3__DOT__ALU__DOT__SHIFTResult = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 7353868994442100819ull);

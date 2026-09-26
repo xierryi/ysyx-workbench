@@ -78,12 +78,12 @@ ysyx_26060173_MuxKeyWithDefault #(8, 3,1) COMPResultMUX(
     .key(funct3), .out(COMPResult[0]), .default_out(1'b0), .lut({
         3'b000  ,  (ADDERResult == 32'b0)   ,  
         3'b001  , ~(ADDERResult == 32'b0)   ,  
-        3'b010  ,  ((ALUIn1[31] ^ ALUIn2[31]) ? (ALUIn1[31] > ALUIn2[31]) : (ADDERResult < 32'b0))  ,  
-        3'b011  ,  (ADDERResult < 32'b0)    ,  
-        3'b100  ,  ((ALUIn1[31] ^ ALUIn2[31]) ? (ALUIn1[31] > ALUIn2[31]) : (ADDERResult < 32'b0))  ,  
-        3'b101  , ~((ALUIn1[31] ^ ALUIn2[31]) ? (ALUIn1[31] > ALUIn2[31]) : (ADDERResult < 32'b0))  ,  
-        3'b110  ,  (ADDERResult < 32'b0)    ,  
-        3'b111  , ~(ADDERResult < 32'b0)      
+        3'b010  ,  ((ALUIn1[31] ^ ALUIn2[31]) ? (ALUIn1[31] > ALUIn2[31]) : (ADDERResult[31]))  ,  
+        3'b011  ,  (ADDERResult[31])    ,  
+        3'b100  ,  ((ALUIn1[31] ^ ALUIn2[31]) ? (ALUIn1[31] > ALUIn2[31]) : (ADDERResult[31]))  ,  
+        3'b101  , ~((ALUIn1[31] ^ ALUIn2[31]) ? (ALUIn1[31] > ALUIn2[31]) : (ADDERResult[31]))  ,  
+        3'b110  ,  (ADDERResult[31])    ,  
+        3'b111  , ~(ADDERResult[31])      
     })
 );
 
