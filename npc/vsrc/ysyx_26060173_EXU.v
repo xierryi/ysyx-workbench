@@ -131,6 +131,7 @@ ysyx_26060173_MuxKey #(2,1,32) BranchMUX(
 always @(posedge clk) begin 
     $display("ALUIn1: %x",ALUIn1);
     $display("ALUIn2: %x",ALUIn2);
+    $display("ALUResult: %x",ALUResult);
 end
 
 /* ebreak match and execute module */
