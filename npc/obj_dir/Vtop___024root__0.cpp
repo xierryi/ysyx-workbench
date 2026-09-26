@@ -2169,10 +2169,6 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     CData/*0:0*/ __VdlySet__top__DOT__u0__DOT__rf__v0;
     __VdlySet__top__DOT__u0__DOT__rf__v0 = 0;
     // Body
-    VL_WRITEF_NX("ALUIn1: %x\nALUIn2: %x\nALUResult: %x\n",3
-                 , '#',32,vlSelfRef.top__DOT__u3__DOT__ALUIn1
-                 , '#',32,vlSelfRef.top__DOT__u3__DOT__ALUIn2
-                 , '#',32,vlSelfRef.top__DOT__u3__DOT__ALUResult);
     if (vlSelfRef.top__DOT__ebreak) {
         Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__npc_trap_TOP(vlSelfRef.top__DOT__pc, vlSelfRef.top__DOT__u0__DOT__rf
                                                                      [
@@ -2180,8 +2176,6 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                       & (IData)(vlSelfRef.top__DOT__u2__DOT__rs1))]);
     }
     __VdlySet__top__DOT__u0__DOT__rf__v0 = 0U;
-    VL_WRITEF_NX("PC: %x\ninst: %x\n   \n",2, '#',32,vlSelfRef.top__DOT__pc
-                 , '#',32,vlSelfRef.top__DOT__inst);
     if (vlSelfRef.top__DOT__R_wen) {
         if ((0U != (0x0000000fU & (vlSelfRef.top__DOT__inst 
                                    >> 7U)))) {
