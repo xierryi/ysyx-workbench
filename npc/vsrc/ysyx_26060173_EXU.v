@@ -3,7 +3,7 @@ module ysyx_26060173_EXU(
     input clk,
     
     // opcode encoded and operand from IDU
-    input Branch,
+    input [1:0] Branch,
     input isB_type,
     output B_en,
     input [1:0] RegIn,
@@ -121,10 +121,11 @@ ysyx_26060173_MuxKey #(4, 2, 32) RegInMUX(
 
 assign B_en = ALUResult[0];
 
-ysyx_26060173_MuxKey #(2,1,32) BranchMUX(
+ysyx_26060173_MuxKey #(2,2,32) BranchMUX(
     .key(Branch), .out(dnpc), .lut({
-        1'b0    , (pc + 4),        
-        1'b1    , ALUResult
+        2'b00    , (pc + 4)     ,        
+        2'b01    , (pc + imm)   ,        
+        2'b10    , ALUResult
     })
 );
 

@@ -15,7 +15,7 @@ module ysyx_26060173_IDU(
 
     // ctrl signal
     input B_en,
-    output Branch,
+    output [1:0] Branch,
     output isB_type,
     output [1:0] RegIn,
     output ALUIn1Sel,
@@ -90,7 +90,7 @@ assign src2 = rdata2;
 `ifdef ysyx_26060173_SIMULATION
 import "DPI-C" function void ftrace_get_addr(input int inst_addr, input int func_addr, input byte rs1, input byte rd, input int imm);
 always @(*) begin
-    if(Branch == 1'b1) begin
+    if(Branch == 2'b10) begin
        ftrace_get_addr(pc, dnpc, {3'b0, rs1}, {3'b0, rd}, imm);
     end
 end

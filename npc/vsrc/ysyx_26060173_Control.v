@@ -3,7 +3,7 @@
 module ysyx_26060173_Control(
     input [6:0] opcode,
     input B_en,
-    output Branch,
+    output [1:0] Branch,
     output isB_type,
     output [1:0] RegIn,
     output ALUIn1Sel,
@@ -14,11 +14,11 @@ module ysyx_26060173_Control(
     output EandCSR
 );
 
-ysyx_26060173_MuxKeyWithDefault #(3, 7, 1) BranchEnc(
-    .key(opcode), .out(Branch), .default_out(1'b0), .lut({
-        ysyx_26060173_jal   , 1'b1,
-        ysyx_26060173_jalr  , 1'b1,
-        ysyx_26060173_B_type, B_en
+ysyx_26060173_MuxKeyWithDefault #(3, 7, 2) BranchEnc(
+    .key(opcode), .out(Branch), .default_out(2'b0), .lut({
+        ysyx_26060173_jal   , 2'b1,
+        ysyx_26060173_jalr  , 2'b1,
+        ysyx_26060173_B_type, {1'b0, B_en}
     }) 
 );
 

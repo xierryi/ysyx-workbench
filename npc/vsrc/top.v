@@ -41,7 +41,7 @@ wire [31:0] M_raddr;
 wire [1:0] M_rlen;
 
 // Control Signal
-wire Branch;
+wire [1:0] Branch;
 wire isB_type;
 wire B_en;
 wire [1:0] RegIn;
