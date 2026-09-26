@@ -13,7 +13,7 @@ module ysyx_26060173_Control(
     output EandCSR
 );
 
-ysyx_26060173_MuxKeywithDefault #(3, 7, 2) BranchEnc(
+ysyx_26060173_MuxKeyWithDefault #(3, 7, 2) BranchEnc(
     .key(opcode), .out(Branch), .default_out(2'b00), .lut({
         ysyx_26060173_jal   , 2'b01,
         ysyx_26060173_jalr  , 2'b01,
@@ -29,14 +29,14 @@ ysyx_26060173_MuxKeyWithDefault #(3, 7, 2) RegInEnc(
     }) 
 );
 
-ysyx_26060173_MuxKeywithDefault #(2, 7, 1) ALUIn1SelEnc(
+ysyx_26060173_MuxKeyWithDefault #(2, 7, 1) ALUIn1SelEnc(
     .key(opcode), .out(ALUIn1Sel), .default_out(1'b0), .lut({
         ysyx_26060173_auipc , 1'b1,
         ysyx_26060173_jal   , 1'b1
     }) 
 );
 
-ysyx_26060173_MuxKeywithDefault #(2, 7, 1) ALUIn2SelEnc(
+ysyx_26060173_MuxKeyWithDefault #(2, 7, 1) ALUIn2SelEnc(
     .key(opcode), .out(ALUIn2Sel), .default_out(1'b0), .lut({
         ysyx_26060173_B_type, 1'b1,
         ysyx_26060173_R_type, 1'b1
@@ -55,13 +55,13 @@ ysyx_26060173_MuxKeyWithDefault #(7, 7, 1) R_wenEnc(
     })    
 );
     
-ysyx_26060173_MuxKeywithDefault #(1, 7, 1) M_renEnc(
+ysyx_26060173_MuxKeyWithDefault #(1, 7, 1) M_renEnc(
     .key(opcode), .out(M_ren), .default_out(1'b0), .lut({
         ysyx_26060173_load, 1'b1
     }) 
 );
 
-ysyx_26060173_MuxKeywithDefault #(1, 7, 1) M_wenEnc(
+ysyx_26060173_MuxKeyWithDefault #(1, 7, 1) M_wenEnc(
     .key(opcode), .out(M_wen), .default_out(1'b0), .lut({
         ysyx_26060173_store, 1'b1
     }) 
