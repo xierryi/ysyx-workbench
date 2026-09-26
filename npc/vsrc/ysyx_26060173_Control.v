@@ -23,7 +23,7 @@ ysyx_26060173_MuxKeyWithDefault #(3, 7, 1) BranchEnc(
 );
 
 ysyx_26060173_MuxKeyWithDefault #(1, 7, 1) isB_typeEnc(
-    .key(opcode), .out(Branch), .default_out(1'b0), .lut({
+    .key(opcode), .out(isB_type), .default_out(1'b0), .lut({
         ysyx_26060173_B_type    , 1'b1 
     }) 
 );
