@@ -129,12 +129,12 @@ ysyx_26060173_MuxKey #(3,2,32) BranchMUX(
     })
 );
 
-always @(posedge clk) begin 
-    $display("ALUIn1: %x",ALUIn1);
-    $display("ALUIn2: %x",ALUIn2);
-    $display("ALUResult: %x",ALUResult);
-    // $display("logic:%x",~M_ren & ~M_wen & ~ebreak & ~isB_type );
-end
+// always @(posedge clk) begin 
+//     $display("ALUIn1: %x",ALUIn1);
+//     $display("ALUIn2: %x",ALUIn2);
+//     $display("ALUResult: %x",ALUResult);
+//     // $display("logic:%x",~M_ren & ~M_wen & ~ebreak & ~isB_type );
+// end
 
 /* ebreak match and execute module */
 `ifdef ysyx_26060173_SIMULATION
