@@ -56,7 +56,7 @@ assign COMPADDERIn2 = ~ALUIn2;
 ysyx_26060173_MuxKeyWithDefault #(2, 1, 1) u1(
     .key(1'b1), .out(COMP), .default_out(1'b0), .lut({
         isB_type , 1'b1,
-        (~isM & ~ebreak & COMPfunct3), 1'b1
+        (~isM & ~ebreak & ~ALUIn1Sel & COMPfunct3), 1'b1
     }) 
 );
 
