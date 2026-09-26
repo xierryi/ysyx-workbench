@@ -62,6 +62,7 @@ ysyx_26060173_MuxKeyWithDefault #(2, 1, 1) u1(
 
 /* ADDER PART */
 wire [31:0] ADDERResult;
+wire ADDEROverflow;
 
 assign ADDERIn1 = ALUIn1;
 ysyx_26060173_MuxKey #(2, 1, 32) ADDERIn2MUX(
@@ -71,7 +72,8 @@ ysyx_26060173_MuxKey #(2, 1, 32) ADDERIn2MUX(
     })
 );
 
-assign ADDERResult = ADDERIn1 + ADDERIn2 + {31'b0, (ADDSUBSuben & ADDSUB | COMP)}; // Must shared with COMP
+assign {ADDEROverflow, ADDERResult} = ADDERIn1 + ADDERIn2 + {31'b0, (ADDSUBSuben & ADDSUB | COMP)}; // Must shared with COMP
+
 assign ADDSUBResult = ADDERResult;
 
 assign COMPResult[31:1] = 31'b0;
@@ -80,11 +82,11 @@ ysyx_26060173_MuxKeyWithDefault #(8, 3,1) COMPResultMUX(
         3'b000  ,  (ADDERResult == 32'b0)   ,  
         3'b001  , ~(ADDERResult == 32'b0)   ,  
         3'b010  ,  ((ALUIn1[31] ^ ALUIn2[31]) ? (ALUIn1[31] > ALUIn2[31]) : (ADDERResult[31]))  ,  
-        3'b011  ,  (ADDERResult[31])    ,  
+        3'b011  , ~(ADDEROverflow)          ,  
         3'b100  ,  ((ALUIn1[31] ^ ALUIn2[31]) ? (ALUIn1[31] > ALUIn2[31]) : (ADDERResult[31]))  ,  
         3'b101  , ~((ALUIn1[31] ^ ALUIn2[31]) ? (ALUIn1[31] > ALUIn2[31]) : (ADDERResult[31]))  ,  
-        3'b110  ,  (ADDERResult[31])    ,  
-        3'b111  , ~(ADDERResult[31])      
+        3'b110  , ~(ADDEROverflow)        ,  
+        3'b111  ,  (ADDEROverflow)
     })
 );
 
