@@ -16,8 +16,8 @@ module ysyx_26060173_Control(
 
 ysyx_26060173_MuxKeyWithDefault #(3, 7, 2) BranchEnc(
     .key(opcode), .out(Branch), .default_out(2'b0), .lut({
-        ysyx_26060173_jal   , 2'b1,
-        ysyx_26060173_jalr  , 2'b1,
+        ysyx_26060173_jal   , 2'b10,
+        ysyx_26060173_jalr  , 2'b10,
         ysyx_26060173_B_type, {1'b0, B_en}
     }) 
 );
