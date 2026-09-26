@@ -11,6 +11,7 @@ module ysyx_26060173_ALU(
     output [31:0] ALUResult
 );
 
+wire isM;
 assign isM = M_ren | M_wen;
 
 /* ADDER PART DEFINES */
@@ -19,6 +20,7 @@ wire [31:0] ADDERIn2;
 
 /* ADDSUB Module */
 wire ADDSUB;
+wire ADDSUBfunct3;
 wire ADDSUBSuben;
 wire [31:0] ADDSUBADDERIn2;
 wire [31:0] ADDSUBResult;
@@ -43,6 +45,7 @@ ysyx_26060173_MuxKey #(2, 1, 32) SUBMux(
 
 /* COMP Module */
 wire COMP;
+wire COMPfunct3;
 wire [31:0] COMPADDERIn2;
 wire [31:0] COMPResult;
 wire COMPResult_0;

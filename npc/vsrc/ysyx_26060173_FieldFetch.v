@@ -1,3 +1,5 @@
+
+`include "ysyx_26060173_defines.vh"
 module ysyx_26060173_FieldFetch (
     /* verilator lint_off UNUSEDSIGNAL */
     input [31:0] inst,
