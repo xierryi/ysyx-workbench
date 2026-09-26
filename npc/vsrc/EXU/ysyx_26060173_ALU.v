@@ -76,7 +76,7 @@ assign ADDSUBResult = ADDERResult;
 
 assign COMPResult[31:1] = 31'b0;
 ysyx_26060173_MuxKeyWithDefault #(8, 3,1) COMPResultMUX(
-    .key(funct3), .out(COMPResult[0]), .default_out(32'b0), .lut({
+    .key(funct3), .out(COMPResult[0]), .default_out(1'b0), .lut({
         3'b000  ,  (ADDERResult == 32'b0)   ,  
         3'b001  , ~(ADDERResult == 32'b0)   ,  
         3'b010  ,  ((ALUIn1[31] ^ ALUIn2[31]) ? (ALUIn1[31] > ALUIn2[31]) : (ADDERResult < 32'b0))  ,  
