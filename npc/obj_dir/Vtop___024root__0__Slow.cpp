@@ -38,7 +38,7 @@ VL_ATTR_COLD void Vtop___024root___eval_initial__TOP(Vtop___024root* vlSelf) {
     vlSelfRef.top__DOT__u2__DOT__u0__DOT__BranchEnc__DOT__i0__DOT__key_list[0U] = 0x63U;
     vlSelfRef.top__DOT__u2__DOT__u0__DOT__BranchEnc__DOT__i0__DOT__key_list[1U] = 0x67U;
     vlSelfRef.top__DOT__u2__DOT__u0__DOT__BranchEnc__DOT__i0__DOT__key_list[2U] = 0x6fU;
-    vlSelfRef.top__DOT__u2__DOT__u2__DOT__u0__DOT__i0__DOT__data_list[0U] = 0x0aU;
+    vlSelfRef.top__DOT__u2__DOT__u2__DOT__u0__DOT__i0__DOT__data_list[0U] = 0x0bU;
     vlSelfRef.top__DOT__u2__DOT__u2__DOT__u1__DOT__i0__DOT__pair_list[0U] = 0x0000003300000000ULL;
     vlSelfRef.top__DOT__u2__DOT__u2__DOT__u1__DOT__i0__DOT__data_list[0U] = 0U;
     vlSelfRef.top__DOT__u2__DOT__u2__DOT__u1__DOT__i0__DOT__key_list[0U] = 0x33U;
@@ -1037,7 +1037,7 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
     vlSelfRef.top__DOT__u3__DOT__ALUIn2MUX__DOT__i0__DOT__data_list[1U] 
         = vlSelfRef.top__DOT__imm;
     vlSelfRef.top__DOT__u2__DOT__u2__DOT__u0__DOT__i0__DOT__pair_list[0U] 
-        = (0x0aU | ((IData)(vlSelfRef.top__DOT__ebreak) 
+        = (0x0bU | ((IData)(vlSelfRef.top__DOT__ebreak) 
                     << 5U));
     vlSelfRef.__VdfgRegularize_h6e95ff9d_0_28 = (((~ (IData)(vlSelfRef.top__DOT__isB_type)) 
                                                   & (~ (IData)(vlSelfRef.top__DOT__ebreak))) 

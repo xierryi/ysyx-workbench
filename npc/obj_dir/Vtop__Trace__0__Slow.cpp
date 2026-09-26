@@ -3191,7 +3191,7 @@ VL_ATTR_COLD void Vtop___024root__trace_full_0_sub_0(Vtop___024root* vlSelf, Ver
     bufp->fullBit(oldp+228,(vlSelfRef.top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__hit));
     bufp->fullCData(oldp+229,((0x0000001fU & (vlSelfRef.top__DOT__inst 
                                               >> 0x0000000fU))),5);
-    bufp->fullCData(oldp+230,((0x0aU | ((IData)(vlSelfRef.top__DOT__ebreak) 
+    bufp->fullCData(oldp+230,((0x0bU | ((IData)(vlSelfRef.top__DOT__ebreak) 
                                         << 5U))),6);
     bufp->fullCData(oldp+231,(vlSelfRef.top__DOT__u2__DOT__u2__DOT__u0__DOT__i0__DOT__pair_list[0]),6);
     bufp->fullBit(oldp+232,(vlSelfRef.top__DOT__u2__DOT__u2__DOT__u0__DOT__i0__DOT__key_list[0]));
