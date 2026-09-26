@@ -38,6 +38,13 @@ module ysyx_26060173_EXU(
 
 );
 
+/* Branch get bit */
+wire Branch_0;
+assign Branch_0 = Branch[0];
+
+wire Branch_1;
+assign Branch_1 = Branch[1];
+
 /* ALU Module */
 wire [31:0] ALUIn1;
 wire [31:0] ALUIn2;
@@ -62,7 +69,7 @@ ysyx_26060173_ALU ALU(
     .inst_30(inst_30),
     .M_ren(M_ren),
     .M_wen(M_wen),
-    .Branch_1(Branch[1]),
+    .Branch_1(Branch_1),
     .ALUIn1Sel(ALUIn1Sel),
     .ebreak(ebreak),
     .ALUIn1(ALUIn1),
@@ -120,7 +127,7 @@ ysyx_26060173_MuxKey #(4, 2, 32) RegInMUX(
 assign B_en = ALUResult[0];
 
 ysyx_26060173_MuxKey #(2,1,32) BranchMUX(
-    .key(Branch[0]), .out(dnpc), .lut({
+    .key(Branch_0), .out(dnpc), .lut({
         1'b0    , (pc + 4),        
         1'b1    , ALUResult
     })
