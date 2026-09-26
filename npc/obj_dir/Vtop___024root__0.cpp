@@ -2155,14 +2155,16 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                      (0x0000000fU 
                                                                       & (IData)(vlSelfRef.top__DOT__u2__DOT__rs1))]);
     }
-    VL_WRITEF_NX("PC: %x\ninst: %x\nimm: %x\nsrc1: %x\nsrc2: %x\nwdata: %x\n",6
+    VL_WRITEF_NX("PC: %x\ninst: %x\nraddr1: %x\nimm: %x\nsrc1: %x\nsrc2: %x\nwaddr: %x\nwdata: %x\n",8
                  , '#',32,vlSelfRef.top__DOT__pc, '#',32,vlSelfRef.top__DOT__inst
+                 , '#',4,(0x0000000fU & (IData)(vlSelfRef.top__DOT__u2__DOT__rs1))
                  , '#',32,vlSelfRef.top__DOT__imm, '#',32,vlSelfRef.top__DOT__u0__DOT__rf
                  [(0x0000000fU & (IData)(vlSelfRef.top__DOT__u2__DOT__rs1))]
                  , '#',32,vlSelfRef.top__DOT__u0__DOT__rf
                  [(0x0000000fU & (vlSelfRef.top__DOT__inst 
                                   >> 0x00000014U))]
-                 , '#',32,vlSelfRef.top__DOT__dst);
+                 , '#',4,(0x0000000fU & (vlSelfRef.top__DOT__inst 
+                                         >> 7U)), '#',32,vlSelfRef.top__DOT__dst);
     if (vlSelfRef.top__DOT__R_wen) {
         if ((0U != (0x0000000fU & (vlSelfRef.top__DOT__inst 
                                    >> 7U)))) {
