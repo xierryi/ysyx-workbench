@@ -48,7 +48,6 @@ wire COMP;
 wire COMPfunct3;
 wire [31:0] COMPADDERIn2;
 wire [31:0] COMPResult;
-wire COMPResult_0;
 assign COMPfunct3 = (funct3[2:1] == 2'b01);
 
 assign COMPADDERIn2 = ~ALUIn2;
