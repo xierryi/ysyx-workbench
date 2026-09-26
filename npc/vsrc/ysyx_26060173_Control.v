@@ -3,7 +3,8 @@
 module ysyx_26060173_Control(
     input [6:0] opcode,
     input B_en,
-    output [1:0] Branch,
+    output Branch,
+    output isB_type,
     output [1:0] RegIn,
     output ALUIn1Sel,
     output ALUIn2Sel,

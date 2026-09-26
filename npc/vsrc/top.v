@@ -41,7 +41,8 @@ wire [31:0] M_raddr;
 wire [1:0] M_rlen;
 
 // Control Signal
-wire [1:0] Branch;
+wire Branch;
+wire isB_type;
 wire B_en;
 wire [1:0] RegIn;
 wire ALUIn1Sel;
@@ -118,6 +119,7 @@ ysyx_26060173_IDU u2(
     .imm(imm),
     .B_en(B_en),
     .Branch(Branch),
+    .isB_type(isB_type),
     .RegIn(RegIn),
     .ALUIn1Sel(ALUIn1Sel),
     .ALUIn2Sel(ALUIn2Sel),
@@ -135,6 +137,7 @@ ysyx_26060173_IDU u2(
 ysyx_26060173_EXU u3(
     .clk(clk),
     .Branch(Branch),
+    .isB_type(isB_type),
     .B_en(B_en),
     .RegIn(RegIn),
     .ALUIn1Sel(ALUIn1Sel),

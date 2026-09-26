@@ -15,7 +15,8 @@ module ysyx_26060173_IDU(
 
     // ctrl signal
     input B_en,
-    output [1:0] Branch,
+    output Branch,
+    output isB_type,
     output [1:0] RegIn,
     output ALUIn1Sel,
     output ALUIn2Sel,
@@ -47,6 +48,7 @@ ysyx_26060173_Control u0(
     .opcode(opcode),
     .B_en(B_en),
     .Branch(Branch),
+    .isB_type(isB_type),
     .RegIn(RegIn),
     .ALUIn1Sel(ALUIn1Sel),
     .ALUIn2Sel(ALUIn2Sel),
