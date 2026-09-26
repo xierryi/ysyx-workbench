@@ -29,9 +29,9 @@ VERILATOR_INPUT := $(VSRC) $(CSRC)
 
 VERILATOR_FLAGS += -I$(NPC_HOME)/csrc/tools/capstone/repo/include
 
-VERILATOR_INC_DIRS = $(VSRC_DIR)/include
+# VERILATOR_INC_DIRS = $(VSRC_DIR)/include
 
-VERILATOR_FLAGS += -I$(VERILATOR_INC_DIRS)
+# VERILATOR_FLAGS += -I$(VERILATOR_INC_DIRS)
 
 VERILATOR_FLAGS += +define+ysyx_26060173_SIMULATION
 
@@ -64,8 +64,17 @@ run_sta:
 		RTL_FILES="$(VSRC)" \
 		DESIGN=top \
 		O="$(PROJ_PATH)/result" \
-		YOSYS_INC_DIRS="$(VERILATOR_INC_DIRS)" \
 		YOSYS_DEFINES="-D$(SYNTHESIS_DEFINE)"
+
+# run_sta:
+# 	@echo
+# 	@echo "--RUN--STA----------------"
+# 	$(MAKE) -C $(YOSYS_STA_DIR) sta \
+# 		RTL_FILES="$(VSRC)" \
+# 		DESIGN=top \
+# 		O="$(PROJ_PATH)/result" \
+# 		YOSYS_INC_DIRS="$(VERILATOR_INC_DIRS)" \
+# 		YOSYS_DEFINES="-D$(SYNTHESIS_DEFINE)"
 
 clean:
 	rm -rf obj_dir/

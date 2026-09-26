@@ -1,4 +1,4 @@
-`include "ysyx_26060173_defines.vh"
+`include "ysyx_26060173_defines.v"
 module ysyx_26060173_IDU(
     input [31:0] inst,
 
