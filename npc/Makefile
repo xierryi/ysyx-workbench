@@ -60,7 +60,7 @@ sim:
 run_sta:
 	@echo
 	@echo "--RUN--STA----------------"
-	$(MAKE) -C $(YOSYS_STA_DIR) sta \ 
+	$(MAKE) -C $(YOSYS_STA_DIR) sta \
 		RTL_FILES="$(VSRC)" \
 		DESIGN=top \
 		O="$(PROJ_PATH)/result" \
