@@ -46,9 +46,10 @@ wire EandCSR;
 ysyx_26060173_Control u0(
     .opcode(opcode),
     .B_en(B_en),
+    .Branch(Branch),
+    .RegIn(RegIn),
     .ALUIn1Sel(ALUIn1Sel),
     .ALUIn2Sel(ALUIn2Sel),
-    .Branch(Branch),
     .R_wen(R_wen),
     .M_ren(M_ren),
     .M_wen(M_wen),
