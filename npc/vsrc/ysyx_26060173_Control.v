@@ -20,7 +20,7 @@ ysyx_26060173_MuxKeyWithDefault #(3, 7, 2) BranchEnc(
         ysyx_26060173_B_type, {1'b1, B_en}
     }) 
 );
-ysyx_26060173_MuxKeyWithDefault #(3, 7, 2) RegInEnc(
+ysyx_26060173_MuxKeyWithDefault #(4, 7, 2) RegInEnc(
     .key(opcode), .out(RegIn), .default_out(2'b00), .lut({
         ysyx_26060173_load  , 2'b01,
         ysyx_26060173_jal   , 2'b10,
