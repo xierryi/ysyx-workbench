@@ -1,4 +1,6 @@
 `include "ysyx_26060173_defines.vh"
+`include "ysyx_26060173_MuxTemplete.v"
+
 module ysyx_26060173_Control(
     input [6:0] opcode,
     input B_en,
