@@ -65,6 +65,7 @@ ysyx_26060173_ALU ALU(
     .M_wen(M_wen),
     .isB_type(isB_type),
     .ALUIn1Sel(ALUIn1Sel),
+    .ALUIn2Sel(ALUIn2Sel),
     .ebreak(ebreak),
     .ALUIn1(ALUIn1),
     .ALUIn2(ALUIn2),

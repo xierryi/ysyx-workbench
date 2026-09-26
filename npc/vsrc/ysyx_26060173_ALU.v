@@ -5,6 +5,7 @@ module ysyx_26060173_ALU(
     input M_wen,
     input isB_type,
     input ALUIn1Sel, 
+    input ALUIn2Sel,
     input ebreak,
     input [31:0] ALUIn1,
     input [31:0] ALUIn2,
@@ -26,13 +27,13 @@ wire [31:0] ADDSUBADDERIn2;
 wire [31:0] ADDSUBResult;
 
 assign ADDSUBfunct3 = (funct3 == 3'b000);
-assign ADDSUBSuben = inst_30;
+assign ADDSUBSuben = inst_30 & ALUIn2Sel;
 
 ysyx_26060173_MuxKeyWithDefault #(3, 1, 1) u0(
     .key(1'b1), .out(ADDSUB), .default_out(1'b0), .lut({
         isM                                     , 1'b1,
         ALUIn1Sel                               , 1'b1,
-        (~ebreak & ~isB_type & ADDSUBfunct3)   , 1'b1
+        (~ebreak & ~isB_type & ADDSUBfunct3)    , 1'b1
     }) 
 );
 
