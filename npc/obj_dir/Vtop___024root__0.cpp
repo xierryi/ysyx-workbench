@@ -794,7 +794,7 @@ void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
             << 8U) | (vlSelfRef.top__DOT__u2__DOT__u2__DOT__u1__DOT__i0__DOT__lut[9U] 
                       >> 0x00000018U));
     vlSelfRef.top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__pair_list[0U] 
-        = vlSelfRef.top__DOT__u2__DOT__EandCSR;
+        = (0x00004000U | (IData)(vlSelfRef.top__DOT__u2__DOT__EandCSR));
     vlSelfRef.top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__data_list[0U] 
         = vlSelfRef.top__DOT__u2__DOT__EandCSR;
     vlSelfRef.top__DOT__u3__DOT__ALU__DOT__u0__DOT__i0__DOT__key_list[2U] 
@@ -2155,7 +2155,7 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                      (0x0000000fU 
                                                                       & (IData)(vlSelfRef.top__DOT__u2__DOT__rs1))]);
     }
-    VL_WRITEF_NX("PC: %x\ninst: %x\nraddr1: %x\nimm: %x\nsrc1: %x\nsrc2: %x\nwaddr: %x\nwdata: %x\n",8
+    VL_WRITEF_NX("PC: %x\ninst: %x\nraddr1: %x\nimm: %x\nsrc1: %x\nsrc2: %x\nwaddr: %x\nwdata: %x\nebreak: %x\n   \n",9
                  , '#',32,vlSelfRef.top__DOT__pc, '#',32,vlSelfRef.top__DOT__inst
                  , '#',4,(0x0000000fU & (IData)(vlSelfRef.top__DOT__u2__DOT__rs1))
                  , '#',32,vlSelfRef.top__DOT__imm, '#',32,vlSelfRef.top__DOT__u0__DOT__rf
@@ -2164,7 +2164,8 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                  [(0x0000000fU & (vlSelfRef.top__DOT__inst 
                                   >> 0x00000014U))]
                  , '#',4,(0x0000000fU & (vlSelfRef.top__DOT__inst 
-                                         >> 7U)), '#',32,vlSelfRef.top__DOT__dst);
+                                         >> 7U)), '#',32,vlSelfRef.top__DOT__dst
+                 , '#',1,(IData)(vlSelfRef.top__DOT__ebreak));
     if (vlSelfRef.top__DOT__R_wen) {
         if ((0U != (0x0000000fU & (vlSelfRef.top__DOT__inst 
                                    >> 7U)))) {
@@ -2859,7 +2860,7 @@ void Vtop___024root___nba_sequent__TOP__1(Vtop___024root* vlSelf) {
             << 8U) | (vlSelfRef.top__DOT__u2__DOT__u2__DOT__u1__DOT__i0__DOT__lut[9U] 
                       >> 0x00000018U));
     vlSelfRef.top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__pair_list[0U] 
-        = vlSelfRef.top__DOT__u2__DOT__EandCSR;
+        = (0x00004000U | (IData)(vlSelfRef.top__DOT__u2__DOT__EandCSR));
     vlSelfRef.top__DOT__u2__DOT__u1__DOT__u0__DOT__i0__DOT__data_list[0U] 
         = vlSelfRef.top__DOT__u2__DOT__EandCSR;
     vlSelfRef.top__DOT__u3__DOT__ALU__DOT__u0__DOT__i0__DOT__key_list[2U] 

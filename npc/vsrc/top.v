@@ -203,7 +203,7 @@ always @(posedge clk) begin
     // $display("M_wen: %x", M_wen);
     // $display("M_wdata: %x", M_wdata);
     // $display("op_encoded: %d", op_encoded);
-    $display("ebreak: %x", ebreak);
+    // $display("ebreak: %x", ebreak);
 
     $display("   ");
 end

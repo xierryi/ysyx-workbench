@@ -15,7 +15,7 @@ module ysyx_26060173_FieldFetch (
 
 ysyx_26060173_MuxKeyWithDefault #(1, 1, 5) u0(
     .key(ebreak), .out(rs1), .default_out(inst[19:15]), .lut({
-        ebreak, 5'ha // To monitor a0
+        ebreak, 5'hb // To monitor a0
     })
 );
 assign rs2 = inst[24:20];
