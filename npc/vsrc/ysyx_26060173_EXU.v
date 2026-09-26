@@ -132,6 +132,7 @@ always @(posedge clk) begin
     $display("ALUIn1: %x",ALUIn1);
     $display("ALUIn2: %x",ALUIn2);
     $display("ALUResult: %x",ALUResult);
+    $display("a:%x",inst_30 & ALUIn2Sel);
 end
 
 /* ebreak match and execute module */
