@@ -102,7 +102,7 @@ ysyx_26060173_MuxKeyWithDefault #(1, 2, 1) u2(
     }) 
 );
 
-assign SHIFT = ~isM & ~ebreak & ~isB_type & SHIFTfunct3;
+assign SHIFT = ~isM & ~ebreak & ~isB_type & ~ALUIn1Sel & SHIFTfunct3;
 
 ysyx_26060173_Barrelshifter ShiftModule(
     .R_L(funct3[2]),
