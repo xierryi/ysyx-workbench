@@ -132,8 +132,7 @@ always @(posedge clk) begin
     $display("ALUIn1: %x",ALUIn1);
     $display("ALUIn2: %x",ALUIn2);
     $display("ALUResult: %x",ALUResult);
-    $display("a:%x",inst_30 & ALUIn2Sel);
-    $display("b:%x",(~(M_wen | M_ren)& ~ebreak & ~ALUIn1Sel & (funct3[2:1] == 2'b01)));
+    $display("logic:%x",~M_ren & ~M_wen & ~ebreak & ~isB_type );
 end
 
 /* ebreak match and execute module */
