@@ -63,7 +63,6 @@ ysyx_26060173_ALU ALU(
     .inst_30(inst_30),
     .M_ren(M_ren),
     .M_wen(M_wen),
-    .Branch(Branch),
     .isB_type(isB_type),
     .ALUIn1Sel(ALUIn1Sel),
     .ALUIn2Sel(ALUIn2Sel),
