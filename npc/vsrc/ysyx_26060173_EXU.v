@@ -109,7 +109,7 @@ ysyx_26060173_MuxKey #(4, 2, 32) RegInMUX(
 
 /* Branch Part */
 
-assign B_en = inst[0];
+assign B_en = ALUResult[0];
 
 ysyx_26060173_MuxKey #() BranchMUX(
     .key(Branch[0]), .out(dnpc), .lut({
