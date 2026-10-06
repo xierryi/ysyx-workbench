@@ -13,8 +13,8 @@
 * See the Mulan PSL v2 for more details.
 ***************************************************************************************/
 
-#include "local-include/sr.h"
 #include "local-include/reg.h"
+#include "local-include/sr.h"
 #include <cpu/cpu.h>
 #include <cpu/ifetch.h>
 #include <cpu/decode.h>
@@ -22,7 +22,7 @@
 #include <ftrace.h>
 
 #define R(i) gpr(i)
-// #define SR(i) sr(i)
+#define SR(i) sr(i)
 
 #define Mr vaddr_read
 #define Mw vaddr_write
@@ -87,8 +87,8 @@ static int decode_exec(Decode *s) {
   INSTPAT("??????? ????? ????? 010 ????? 00100 11", slti   , I, R(rd) = ((sword_t)src1 < (sword_t)imm) ? 1 : 0);
 
   // CSR 
-  // INSTPAT("??????? ????? ????? 001 ????? 11100 11", csrrw  , I, R(rd) = SR((imm & 0xFFF)); SR((imm & 0xFFF)) = src1);
-  // INSTPAT("??????? ????? ????? 010 ????? 11100 11", csrrs  , I, R(rd) = SR((imm & 0xFFF)); SR((imm & 0xFFF)) = SR((imm & 0xFFF)) | src1);
+  INSTPAT("??????? ????? ????? 001 ????? 11100 11", csrrw  , I, R(rd) = SR((imm & 0xFFF)); SR((imm & 0xFFF)) = src1);
+  INSTPAT("??????? ????? ????? 010 ????? 11100 11", csrrs  , I, R(rd) = SR((imm & 0xFFF)); SR((imm & 0xFFF)) = SR((imm & 0xFFF)) | src1);
 
   //TYPE_U
   INSTPAT("??????? ????? ????? ??? ????? 00101 11", auipc  , U, R(rd) = s->pc + imm);
@@ -133,7 +133,7 @@ static int decode_exec(Decode *s) {
 
   //TYPE_N
   INSTPAT("0000000 00001 00000 000 00000 11100 11", ebreak , N, NEMUTRAP(s->pc, R(10))); // R(10) is $a0
-  // INSTPAT("0000000 00000 00000 000 00000 11100 11", ecall  , N, );
+  INSTPAT("0000000 00000 00000 000 00000 11100 11", ecall  , N, );
   INSTPAT("??????? ????? ????? ??? ????? ????? ??", inv    , N, INV(s->pc));
 
   INSTPAT_END();
