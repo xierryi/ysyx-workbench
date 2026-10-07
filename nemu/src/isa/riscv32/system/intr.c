@@ -14,16 +14,15 @@
 ***************************************************************************************/
 
 #include <isa.h>
-#include "../local-include/sr.h"
 
 word_t isa_raise_intr(word_t NO, vaddr_t epc) {
   /* TODO: Trigger an interrupt/exception with ``NO''.
    * Then return the address of the interrupt/exception vector.
    */
   word_t trap_addr = 0;
-  sr(0x341) = cpu.pc;     // SR[mepc] <- PC
-  sr(0x342) = NO;         // SR[mcause] <- 一个描述失败原因的号码
-  trap_addr = sr(0x305);  // PC <- SR[mtvec]
+  cpu.csr[CSR_MEPC] = epc;     // SR[mepc] <- PC
+  cpu.csr[CSR_MCAUSE] = NO;         // SR[mcause] <- 一个描述失败原因的号码
+  trap_addr = cpu.csr[CSR_MTVEC];  // PC <- SR[mtvec]
 
   return trap_addr;
 }

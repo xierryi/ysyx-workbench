@@ -14,15 +14,15 @@
 ***************************************************************************************/
 
 #include "local-include/reg.h"
-#include "local-include/sr.h"
 #include <cpu/cpu.h>
 #include <cpu/ifetch.h>
 #include <cpu/decode.h>
 #include <iringbuf.h>
 #include <ftrace.h>
+#include <isa.h>
 
 #define R(i) gpr(i)
-#define SR(i) sr(i)
+#define SR(i) cpu.csr[i]
 
 #define Mr vaddr_read
 #define Mw vaddr_write
@@ -133,7 +133,7 @@ static int decode_exec(Decode *s) {
 
   //TYPE_N
   INSTPAT("0000000 00001 00000 000 00000 11100 11", ebreak , N, NEMUTRAP(s->pc, R(10))); // R(10) is $a0
-  INSTPAT("0000000 00000 00000 000 00000 11100 11", ecall  , N, );
+  INSTPAT("0000000 00000 00000 000 00000 11100 11", ecall  , N, s->dnpc = isa_raise_intr(1, s->pc));
   INSTPAT("??????? ????? ????? ??? ????? ????? ??", inv    , N, INV(s->pc));
 
   INSTPAT_END();
