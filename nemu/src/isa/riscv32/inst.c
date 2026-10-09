@@ -24,7 +24,6 @@
 
 #define R(i) gpr(i)
 
-extern word_t csr[CSR_NUM];
 #define SR(i) csr[i]
 
 #define Mr vaddr_read

@@ -16,8 +16,6 @@
 #include <isa.h>
 #include "../local-include/csr.h"
 
-word_t csr[CSR_NUM] = {[CSR_MSTATUS] = 0x1800};
-
 word_t isa_raise_intr(word_t NO, vaddr_t epc) {
   /* TODO: Trigger an interrupt/exception with ``NO''.
    * Then return the address of the interrupt/exception vector.
