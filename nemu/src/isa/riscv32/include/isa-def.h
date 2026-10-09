@@ -18,18 +18,8 @@
 
 #include <common.h>
 
-enum {
-  CSR_MTVEC  = 0x305,
-  CSR_MEPC   = 0x341,
-  CSR_MCAUSE = 0x342,
-  CSR_MSTATUS= 0x300,
-  // ...
-  CSR_NUM    = 0x400,   // 足够覆盖
-};
-
 typedef struct {
   word_t gpr[MUXDEF(CONFIG_RVE, 16, 32)];
-  // word_t csr[CSR_NUM];
   vaddr_t pc;
 } MUXDEF(CONFIG_RV64, riscv64_CPU_state, riscv32_CPU_state);
 

@@ -14,6 +14,7 @@
 ***************************************************************************************/
 
 #include "local-include/reg.h"
+#include "local-include/csr.h"
 #include <cpu/cpu.h>
 #include <cpu/ifetch.h>
 #include <cpu/decode.h>
@@ -22,7 +23,7 @@
 #include <isa.h>
 
 #define R(i) gpr(i)
-#define SR(i) cpu.csr[i]
+#define SR(i) csr[i]
 
 #define Mr vaddr_read
 #define Mw vaddr_write
