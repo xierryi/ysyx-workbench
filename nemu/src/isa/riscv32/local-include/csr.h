@@ -12,6 +12,5 @@ enum {
   // ...
   CSR_NUM    = 0x400,   // 足够覆盖
 };
-word_t csr[CSR_NUM];
 
 #endif
