@@ -11,11 +11,11 @@ Context* __am_irq_handle(Context *c) {
       default: ev.event = EVENT_ERROR; break;
     }
 
+    printf("c:%08x", c->mepc, c->mcause, c->mstatus);
     c = user_handler(ev, c);
     assert(c != NULL);
   }
 
-  printf("c:%08x", c->mepc, c->mcause, c->mstatus);
   return c;
 }
 
