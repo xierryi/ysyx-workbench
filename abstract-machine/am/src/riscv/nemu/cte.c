@@ -15,6 +15,7 @@ Context* __am_irq_handle(Context *c) {
     assert(c != NULL);
   }
 
+  printf("c:%08x", c->mepc, c->mcause, c->mstatus);
   return c;
 }
 
