@@ -27,10 +27,11 @@ word_t isa_raise_intr(word_t NO, vaddr_t epc) {
 
   /* etrace part */
   printf("[etrace]");
-  printf("mepc:\t" FMT_WORD"\n", csr[CSR_MEPC]);
+  printf("-------------------------\n");
+  printf("mepc:\t\t" FMT_WORD"\n", csr[CSR_MEPC]);
   printf("mcause:\t" FMT_WORD"\n", csr[CSR_MCAUSE]);
-  printf("mstatus:\t" FMT_WORD"\n", csr[CSR_MSTATUS]);
-  printf("mtvec:\t" FMT_WORD"\n", csr[CSR_MTVEC]);
+  printf("mstatus:\t\t" FMT_WORD"\n", csr[CSR_MSTATUS]);
+  printf("mtvec:\t\t" FMT_WORD"\n", csr[CSR_MTVEC]);
   return trap_addr;
   // return 0;
 }
