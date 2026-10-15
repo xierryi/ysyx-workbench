@@ -57,7 +57,8 @@ Context *kcontext(Area kstack, void (*entry)(void *), void *arg) {
 
   // set return pc for kernel thread
   cp->mepc = (uintptr_t)entry;
-  
+  arg = cp;
+
   return cp;
 }
 
