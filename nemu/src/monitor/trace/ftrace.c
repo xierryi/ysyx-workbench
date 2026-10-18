@@ -100,8 +100,8 @@ void load_elf(char * elf_file) {
     }
 
     /* get func name */
-    assert(strtbl_size < 100000);
-    uint8_t str_seq[100000];
+    assert(strtbl_size < 1000000);
+    uint8_t str_seq[1000000];
     assert(strtbl_offset != 0);
     fseek(fp, strtbl_offset, SEEK_SET);
     ret = fread(str_seq, strtbl_size, 1, fp);
