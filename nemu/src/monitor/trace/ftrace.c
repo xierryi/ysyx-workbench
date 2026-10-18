@@ -6,7 +6,7 @@
 #include <elf.h>
 // FEAT ME with ELF64 
 
-elf_func func_list[2048];
+elf_func func_list[128];
 int func_count = 0;
 
 void load_elf(char * elf_file) {
@@ -74,8 +74,8 @@ void load_elf(char * elf_file) {
     }
     
     /* parse symbol table */
-    assert(symtbl_size < 2000000);
-    uint8_t sym_tbl[2000000];
+    assert(symtbl_size < 4096);
+    uint8_t sym_tbl[4096];
     assert(symtbl_offset != 0);
     fseek(fp, symtbl_offset, SEEK_SET);
     ret = fread(sym_tbl, symtbl_size, 1, fp);
@@ -95,13 +95,13 @@ void load_elf(char * elf_file) {
         // printf("start_addr:0x%x\n", func_list[func_count].start_addr);
         // printf("end_addr:0x%x\n", func_list[func_count].end_addr);
         func_count ++; 
-        assert(func_count < 2048);
+        assert(func_count < 128);
       }
     }
 
     /* get func name */
-    assert(strtbl_size < 2000000);
-    uint8_t str_seq[2000000];
+    assert(strtbl_size < 4096);
+    uint8_t str_seq[4096];
     assert(strtbl_offset != 0);
     fseek(fp, strtbl_offset, SEEK_SET);
     ret = fread(str_seq, strtbl_size, 1, fp);
