@@ -39,10 +39,18 @@ void cpu_init(){
   top->rst_pc = 0;
   top->d_init_pc = CONFIG_MBASE;
   top->eval();
-  top->rst_pc = 1;
-  top->eval();
-  top->rst_pc = 0;
+
+  top->rst_pc = 1;    // async reset
   top->wen_pc = 1;
+  top->eval();
+
+  top->clk = 1;   // sync reset(wen_pc)
+  top->eval();
+  
+  top->clk = 0;
+  top->eval();
+
+  top->rst_pc = 0;
   top->eval();
 }
 
