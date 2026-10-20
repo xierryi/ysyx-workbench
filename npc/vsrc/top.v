@@ -231,16 +231,16 @@ always @(posedge clk) begin
     // $display("imm: %x", imm);
     $display("src1: %x", src1);
     // $display("src2: %x", src2);
-    // $display("waddr: %x", waddr);
+    $display("waddr: %x", waddr);
     $display("wdata: %x", wdata);
     // $display("M_rdata: %x", M_rdata);
     // $display("M_raddr: %x", M_raddr);
     // $display("rlen: %x", M_rlen);
 
     // $display("dnpc: %x", dnpc);
-    $display("M_waddr: %x", M_waddr);
+    // $display("M_waddr: %x", M_waddr);
     // $display("M_wen: %x", M_wen);
-    $display("M_wdata: %x", M_wdata);
+    // $display("M_wdata: %x", M_wdata);
     // $display("op_encoded: %d", op_encoded);
     // $display("ebreak: %x", ebreak);
     $display("SR_addr: %x", SR_addr);
