@@ -34,7 +34,7 @@ void _trm_init() {
   asm volatile ("csrr %0, mvendorid" : "=r"(u.vendorid));
   asm volatile ("csrr %0, marchid" : "=r"(archid));
   printf("id:");
-  printf("%c%c%c%c_",u.id[0], u.id[1], u.id[2], u.id[3]);
+  printf("%c%c%c%c_",u.id[3], u.id[2], u.id[1], u.id[0]);
   printf("%d",archid);
   int ret = main(mainargs);
   halt(ret);
