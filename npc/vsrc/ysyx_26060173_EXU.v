@@ -175,7 +175,7 @@ ysyx_26060173_MuxKey #(3,2,32) BranchMUX(
 );
 
 ysyx_26060173_MuxKeyWithDefault #(1, 1, 32) dnpcMUX(
-    .key(1'b1), .out(dst), .default_out(dnpc_main), .lut({
+    .key(1'b1), .out(dnpc), .default_out(dnpc_main), .lut({
         (ecall | mret)  ,  SR_rdata      
     })
 );

@@ -2478,8 +2478,8 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
             = __VdlyVal__top__DOT__u1__DOT__rf__v0;
     }
     if (__VdlySet__top__DOT__u1__DOT__rf__v1) {
-        vlSelfRef.top__DOT__u1__DOT__rf[1U] = __VdlyVal__top__DOT__u1__DOT__rf__v1;
-        vlSelfRef.top__DOT__u1__DOT__rf[4U] = 0x0000000bU;
+        vlSelfRef.top__DOT__u1__DOT__rf[2U] = __VdlyVal__top__DOT__u1__DOT__rf__v1;
+        vlSelfRef.top__DOT__u1__DOT__rf[3U] = 0x0000000bU;
     }
     if (__VdlySet__top__DOT__u0__DOT__rf__v0) {
         vlSelfRef.top__DOT__u0__DOT__rf[__VdlyDim0__top__DOT__u0__DOT__rf__v0] 
