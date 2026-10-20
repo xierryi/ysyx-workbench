@@ -2366,8 +2366,8 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
     vlSelfRef.top__DOT__u3__DOT__u0__DOT__BranchEnc__DOT__i0__DOT__data_list[0U] 
         = (1U & vlSelfRef.top__DOT__u4__DOT__ALUResult);
     if (vlSelfRef.top__DOT__M_ren) {
-        Vtop___024root____Vdpiimwrap_top__DOT__u6__DOT__vaddr_read_TOP(vlSelfRef.top__DOT__u4__DOT__ALUResult, vlSelfRef.top__DOT__u6__DOT__rlen_num, vlSelfRef.__Vfunc_top__DOT__u6__DOT__vaddr_read__6__Vfuncout);
-        vlSelfRef.top__DOT__M_rdata = vlSelfRef.__Vfunc_top__DOT__u6__DOT__vaddr_read__6__Vfuncout;
+        Vtop___024root____Vdpiimwrap_top__DOT__u6__DOT__vaddr_read_TOP(vlSelfRef.top__DOT__u4__DOT__ALUResult, vlSelfRef.top__DOT__u6__DOT__rlen_num, vlSelfRef.__Vfunc_top__DOT__u6__DOT__vaddr_read__5__Vfuncout);
+        vlSelfRef.top__DOT__M_rdata = vlSelfRef.__Vfunc_top__DOT__u6__DOT__vaddr_read__5__Vfuncout;
     } else {
         vlSelfRef.top__DOT__M_rdata = 0U;
     }
@@ -3243,7 +3243,7 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     }
     vlSelf->top__DOT__u6__DOT__u1__DOT__i0__DOT__lut_out = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 9395138687963657395ull);
     vlSelf->top__DOT__u6__DOT__u1__DOT__i0__DOT__hit = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 8728741548840765544ull);
-    vlSelf->__Vfunc_top__DOT__u6__DOT__vaddr_read__6__Vfuncout = 0;
+    vlSelf->__Vfunc_top__DOT__u6__DOT__vaddr_read__5__Vfuncout = 0;
     vlSelf->__VdfgRegularize_h6e95ff9d_0_1 = 0;
     vlSelf->__VdfgRegularize_h6e95ff9d_0_4 = 0;
     vlSelf->__VdfgRegularize_h6e95ff9d_0_5 = 0;
@@ -3266,7 +3266,6 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->__VdfgRegularize_h6e95ff9d_0_34 = 0;
     vlSelf->__VdfgRegularize_h6e95ff9d_0_35 = 0;
     vlSelf->__VdfgRegularize_h6e95ff9d_0_36 = 0;
-    vlSelf->__Vdly__top__DOT__pc = 0;
     vlSelf->__VdlyVal__top__DOT__u1__DOT__rf__v0 = 0;
     vlSelf->__VdlySet__top__DOT__u1__DOT__rf__v0 = 0;
     vlSelf->__VdlyVal__top__DOT__u1__DOT__rf__v1 = 0;
