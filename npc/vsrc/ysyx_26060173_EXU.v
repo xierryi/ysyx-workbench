@@ -46,8 +46,8 @@ module ysyx_26060173_EXU(
 );
 
 /* CSR part */
+parameter CSR_CSRRW = 1'b0;
 parameter CSR_CSRRS = 1'b1;
-parameter nCSR      = 1'b0;
 
 wire csr_type;
 /* ALU Module */
@@ -72,9 +72,9 @@ ysyx_26060173_MuxKey #(2, 1, 32) ALUIn2_mainMUX(
 );
 
 ysyx_26060173_MuxKey #(2, 1, 32) ALUIn2MUX(
-    .key(csr_type), .out(ALUIn2), .lut({
-        1'b0, ALUIn2_main, 
-        1'b1, SR_rdata
+    .key(1'b1), .out(ALUIn2), .lut({
+        ~csr, ALUIn2_main, 
+        csr & (csr_type == CSR_CSRRS), SR_rdata
     })
 );
 
@@ -88,6 +88,7 @@ ysyx_26060173_ALU ALU(
     .ALUIn1Sel(ALUIn1Sel),
     .ALUIn2Sel(ALUIn2Sel),
     .ebreak(ebreak),
+    .csr(csr),
     .csr_type(csr_type),
     .ALUIn1(ALUIn1),
     .ALUIn2(ALUIn2),
@@ -95,9 +96,10 @@ ysyx_26060173_ALU ALU(
 );
 
 /* csr part */
-ysyx_26060173_MuxKeyWithDefault #(1, 3, 1) CSRMUX(
-    .key(funct3), .out(csr_type), .default_out(nCSR), .lut({
-        3'b010,  (CSR_CSRRS & csr)
+ysyx_26060173_MuxKey #(1, 3, 1) CSRMUX(
+    .key(funct3), .out(csr_type), .lut({
+        3'b001,  CSR_CSRRW  ,
+        3'b010,  CSR_CSRRS
     })
 );
 
@@ -155,9 +157,10 @@ ysyx_26060173_MuxKeyWithDefault #(1, 1, 32) dstMUX(
 );
 
 /* SR_wdata part */
-ysyx_26060173_MuxKeyWithDefault #(1, 1, 32) SR_dstMUX(
+ysyx_26060173_MuxKeyWithDefault #(2, 1, 32) SR_dstMUX(
     .key(csr_type), .out(SR_dst), .default_out(32'd0), .lut({
-        CSR_CSRRS,   ALUResult
+        CSR_CSRRW,  src1,  
+        CSR_CSRRS,  ALUResult
     })
 );
 

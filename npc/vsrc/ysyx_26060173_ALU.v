@@ -7,12 +7,14 @@ module ysyx_26060173_ALU(
     input ALUIn1Sel, 
     input ALUIn2Sel,
     input ebreak,
+    input csr,
     input csr_type,
     input [31:0] ALUIn1,
     input [31:0] ALUIn2,
     output [31:0] ALUResult
 );
 
+parameter CSR_CSRRW = 1'b0;
 parameter CSR_CSRRS = 1'b1;
 
 wire isM;
@@ -134,7 +136,7 @@ ysyx_26060173_MuxKeyWithDefault #(3, 1, 2) u3(
     }) 
 );
 
-assign LOGIC = ~isM & ~ebreak & ~isB_type &  ~ALUIn1Sel & ~(LOGICfunc == LOGIC_NONE);
+assign LOGIC = ~isM & ~ebreak & ~isB_type &  ~ALUIn1Sel & (~(LOGICfunc == LOGIC_NONE) | csr);
 
 ysyx_26060173_MuxKeyWithDefault #(3, 2, 32) LogicModule(
     .key(LOGICfunc), .out(LOGICResult), .default_out(32'b0), .lut({
