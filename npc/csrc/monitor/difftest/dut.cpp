@@ -92,7 +92,7 @@ bool isa_difftest_checkregs(CPU_state *ref_r, int pc) {
     if(cpu.gpr[i] != ref_r->gpr[i]) {
       printf("[DiffTest] errors at 0x%08x\n" ,pc);
       printf("-------------------------------------------------\n");
-      printf("| reg_name\t| dut\t\t| ref\t\t|\n");
+      printf("| reg_idx\t| dut\t\t| ref\t\t|\n");
       printf("| %d\t\t| 0x%08x\t| 0x%08x\t|\n" , 
         i, cpu.gpr[i], ref_r->gpr[i]);
       printf("-------------------------------------------------\n");
