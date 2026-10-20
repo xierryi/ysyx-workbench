@@ -2403,18 +2403,15 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     CData/*0:0*/ __VdlySet__top__DOT__u0__DOT__rf__v0;
     __VdlySet__top__DOT__u0__DOT__rf__v0 = 0;
     // Body
-    VL_WRITEF_NX("cycle num: %x %x\nsrc1: %x\nwdata: %x\nM_waddr: %x\nM_wdata: %x\nSR_addr: %x\nSR_en: %x\nSR_rdata: %x\nSR_wdata: %x\n   \n",10
+    VL_WRITEF_NX("cycle num: %x %x\nsrc1: %x\nwaddr: %x\nwdata: %x\nSR_addr: %x\nSR_en: %x\nSR_rdata: %x\nSR_wdata: %x\n   \n",9
                  , '#',32,vlSelfRef.top__DOT__u1__DOT__rf[5U]
                  , '#',32,vlSelfRef.top__DOT__u1__DOT__rf[4U]
                  , '#',32,vlSelfRef.top__DOT__u0__DOT__rf
                  [(0x0000000fU & (IData)(vlSelfRef.top__DOT__u3__DOT__rs1))]
-                 , '#',32,vlSelfRef.top__DOT__dst, '#',32,vlSelfRef.top__DOT__u4__DOT__ALUResult
-                 , '#',32,vlSelfRef.top__DOT__u0__DOT__rf
-                 [(0x0000000fU & (vlSelfRef.top__DOT__inst 
-                                  >> 0x00000014U))]
-                 , '#',12,vlSelfRef.top__DOT__SR_addr
-                 , '#',1,(IData)(vlSelfRef.top__DOT__csr)
-                 , '#',32,vlSelfRef.top__DOT__u1__DOT__rf
+                 , '#',4,(0x0000000fU & (vlSelfRef.top__DOT__inst 
+                                         >> 7U)), '#',32,vlSelfRef.top__DOT__dst
+                 , '#',12,(IData)(vlSelfRef.top__DOT__SR_addr)
+                 , '#',1,vlSelfRef.top__DOT__csr, '#',32,vlSelfRef.top__DOT__u1__DOT__rf
                  [vlSelfRef.top__DOT__u1__DOT__addr_enc]
                  , '#',32,vlSelfRef.top__DOT__SR_dst);
     __VdlySet__top__DOT__u0__DOT__rf__v0 = 0U;
