@@ -26,11 +26,16 @@ void halt(int code) {
 }
 
 void _trm_init() {
-  uint32_t vendorid;
+  union {
+    uint32_t vendorid;
+    uint8_t id[4];
+  } u;
   uint32_t archid;
-  asm volatile ("csrr %0, mcycle" : "=r"(vendorid));
+  asm volatile ("csrr %0, mvendorid" : "=r"(u.vendorid));
   asm volatile ("csrr %0, marchid" : "=r"(archid));
-  printf("id:%d_%d",vendorid,archid);
+  printf("id:");
+  printf("%c%c%c%c_",u.id[0], u.id[1], u.id[2], u.id[3]);
+  printf("%d",archid);
   int ret = main(mainargs);
   halt(ret);
 }
