@@ -2441,7 +2441,7 @@ void Vtop___024root___nba_sequent__TOP__1(Vtop___024root* vlSelf) {
     CData/*0:0*/ __VdlySet__top__DOT__u0__DOT__rf__v0;
     __VdlySet__top__DOT__u0__DOT__rf__v0 = 0;
     // Body
-    VL_WRITEF_NX("src1: %x\nwdata: %x\nSR_addr: %x\nen: %x\nrdata: %x\nwdata: %x\n   \n",6
+    VL_WRITEF_NX("src1: %x\nwdata: %x\nSR_addr: %x\nSR_en: %x\nSR_rdata: %x\nSR_wdata: %x\n   \n",6
                  , '#',32,vlSelfRef.top__DOT__u0__DOT__rf
                  [(0x0000000fU & (IData)(vlSelfRef.top__DOT__u3__DOT__rs1))]
                  , '#',32,vlSelfRef.top__DOT__dst, '#',12,(IData)(vlSelfRef.top__DOT__SR_addr)
