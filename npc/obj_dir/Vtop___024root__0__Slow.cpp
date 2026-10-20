@@ -3259,6 +3259,16 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->__VdfgRegularize_h6e95ff9d_0_34 = 0;
     vlSelf->__VdfgRegularize_h6e95ff9d_0_35 = 0;
     vlSelf->__VdfgRegularize_h6e95ff9d_0_36 = 0;
+    vlSelf->__VdlySet__top__DOT__u1__DOT__rf__v0 = 0;
+    vlSelf->__VdlyVal__top__DOT__u1__DOT__rf__v1 = 0;
+    vlSelf->__VdlyDim0__top__DOT__u1__DOT__rf__v1 = 0;
+    vlSelf->__VdlySet__top__DOT__u1__DOT__rf__v1 = 0;
+    vlSelf->__VdlyVal__top__DOT__u1__DOT__rf__v2 = 0;
+    vlSelf->__VdlySet__top__DOT__u1__DOT__rf__v2 = 0;
+    vlSelf->__VdlySet__top__DOT__u1__DOT__rf__v4 = 0;
+    vlSelf->__VdlyVal__top__DOT__u1__DOT__rf__v6 = 0;
+    vlSelf->__VdlySet__top__DOT__u1__DOT__rf__v6 = 0;
+    vlSelf->__VdlyVal__top__DOT__u1__DOT__rf__v7 = 0;
     for (int __Vi0 = 0; __Vi0 < 1; ++__Vi0) {
         vlSelf->__VstlTriggered[__Vi0] = 0;
     }
