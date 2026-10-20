@@ -23,8 +23,8 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
       end
     else if(ecall_wen)
       begin
-        rf[12'h341] <= pc;    // mepc
-        rf[12'h324] <= 'd11;  // mcause
+        rf[3'd2] <= pc;    // mepc
+        rf[3'd3] <= 'd11;  // mcause
       end
   end
 
