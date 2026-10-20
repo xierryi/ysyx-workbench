@@ -157,8 +157,8 @@ ysyx_26060173_MuxKeyWithDefault #(1, 1, 32) dstMUX(
 );
 
 /* SR_wdata part */
-ysyx_26060173_MuxKeyWithDefault #(2, 1, 32) SR_dstMUX(
-    .key(csr_type), .out(SR_dst), .default_out(32'd0), .lut({
+ysyx_26060173_MuxKey #(2, 1, 32) SR_dstMUX(
+    .key(csr_type), .out(SR_dst), .lut({
         CSR_CSRRW,  src1,  
         CSR_CSRRS,  ALUResult
     })
