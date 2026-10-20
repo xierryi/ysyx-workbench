@@ -1,6 +1,9 @@
 module ysyx_26060173_SystemReg #(ADDR_WIDTH = 1, DATA_WIDTH = 1) (
   input clk,
+
+  /* verilator lint_off UNUSEDSIGNAL */
   input rst,
+  /* verilator lint_on UNUSEDSIGNAL */
   input [DATA_WIDTH-1:0] wdata,
   input [11:0] addr,
   input csr_wen,
