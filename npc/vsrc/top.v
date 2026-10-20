@@ -243,7 +243,6 @@ always @(posedge clk) begin
     // $display("M_wdata: %x", M_wdata);
     // $display("op_encoded: %d", op_encoded);
     // $display("ebreak: %x", ebreak);
-    $display("csr_type: %x", csr_type);
     $display("SR_addr: %x", SR_addr);
     $display("en: %x", SR_csr_wen);
     $display("rdata: %x", SR_rdata);
