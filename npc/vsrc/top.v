@@ -229,7 +229,7 @@ always @(posedge clk) begin
     // $display("raddr1: %x", raddr1);
     // $display("raddr2: %x", raddr2);
     // $display("imm: %x", imm);
-    // $display("src1: %x", src1);
+    $display("src1: %x", src1);
     // $display("src2: %x", src2);
     // $display("waddr: %x", waddr);
     // $display("wdata: %x", wdata);
