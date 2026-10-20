@@ -150,9 +150,10 @@ ysyx_26060173_MuxKey #(4, 2, 32) RegInMUX(
     })
 );
 
-ysyx_26060173_MuxKeyWithDefault #(1, 1, 32) dstMUX(
-    .key(csr_type), .out(dst), .default_out(dst_main), .lut({
-        CSR_CSRRS,   SR_rdata
+ysyx_26060173_MuxKey #(2, 1, 32) dstMUX(
+    .key(1'b1), .out(dst), .lut({
+        ~csr    , dst_main,
+        csr & (csr_type == CSR_CSRRS),   SR_rdata
     })
 );
 
