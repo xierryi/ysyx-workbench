@@ -90,10 +90,10 @@ void init_difftest(char *ref_so_file, long img_size, int port) {
 bool isa_difftest_checkregs(CPU_state *ref_r, int pc) {
   for(int i = 0; i < NR_GPR; i ++) {
     if(cpu.gpr(i) != ref_r->gpr[i]) {
-      printf("[DiffTest] errors at " FMT_WORD"\n" ,pc);
+      printf("[DiffTest] errors at 0x%08x\n" ,pc);
       printf("-------------------------------------------------\n");
       printf("| reg_name\t| dut\t\t| ref\t\t|\n");
-      printf("| %d\t\t| " FMT_WORD"\t| " FMT_WORD"\t|\n" , 
+      printf("| %d\t\t| 0x%08x\t| 0x%08x\t|\n" , 
         i, cpu.gpr(i), ref_r->gpr[i]);
       printf("-------------------------------------------------\n");
       return false;
