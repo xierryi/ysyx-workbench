@@ -158,13 +158,19 @@ ysyx_26060173_MuxKey #(2, 1, 32) dstMUX(
 );
 
 /* SR_wdata part */
+// ysyx_26060173_MuxKey #(2, 1, 32) SR_dstMUX(
+//     .key(csr_type), .out(SR_dst), .lut({
+//         CSR_CSRRW,  src1,  
+//         CSR_CSRRS,  ALUResult
+//     })
+// );
+
 ysyx_26060173_MuxKey #(2, 1, 32) SR_dstMUX(
-    .key(csr_type), .out(SR_dst), .lut({
-        CSR_CSRRW,  src1,  
-        CSR_CSRRS,  ALUResult
+    .key(1'b1), .out(SR_dst), .lut({
+        csr & (csr_type == CSR_CSRRW),  src1,  
+        csr & (csr_type == CSR_CSRRS),  ALUResult
     })
 );
-
 /* Branch Part */
 wire [31:0] dnpc_main;
 
