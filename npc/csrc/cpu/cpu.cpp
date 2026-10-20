@@ -34,24 +34,21 @@ extern "C" void cpu_get_pc(int pc) {
   cpu.pc = pc;
 }
 
-void cpu_init(){
-  top->clk = 0;
-  top->rst_pc = 0;
-  top->d_init_pc = CONFIG_MBASE;
-  top->eval();
+void cpu_init() {
+    top->clk = 0;
+    top->d_init_pc = CONFIG_MBASE;
+    top->wen_pc = 0;
+    top->rst_pc = 1;
+    top->eval();
 
-  top->rst_pc = 1;    // async reset
-  top->wen_pc = 1;
-  top->eval();
+    // 复位期间给一个时钟沿，让同步复位寄存器也进复位值
+    top->clk = 1; top->eval();
+    top->clk = 0; top->eval();
 
-  top->clk = 1;   // sync reset(wen_pc)
-  top->eval();
-  
-  top->clk = 0;
-  top->eval();
-
-  top->rst_pc = 0;
-  top->eval();
+    // 释放复位
+    top->rst_pc = 0;
+    top->wen_pc = 1;
+    top->eval();
 }
 
 void exec_once() {
