@@ -220,6 +220,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_23;
         IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_35;
         IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_36;
+        IData/*31:0*/ __Vdly__top__DOT__pc;
         IData/*31:0*/ __VactIterCount;
         QData/*38:0*/ top__DOT__u3__DOT__u2__DOT__u2__DOT__i0__DOT__lut;
         QData/*32:0*/ top__DOT__u4__DOT__dstMUX__DOT__i0__DOT__lut;
@@ -277,9 +278,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         VlUnpacked<QData/*38:0*/, 9> top__DOT__u3__DOT__u2__DOT__u1__DOT__i0__DOT__pair_list;
         VlUnpacked<CData/*6:0*/, 9> top__DOT__u3__DOT__u2__DOT__u1__DOT__i0__DOT__key_list;
         VlUnpacked<IData/*31:0*/, 9> top__DOT__u3__DOT__u2__DOT__u1__DOT__i0__DOT__data_list;
-        VlUnpacked<SData/*12:0*/, 3> top__DOT__u3__DOT__u2__DOT__u2__DOT__i0__DOT__pair_list;
     };
     struct {
+        VlUnpacked<SData/*12:0*/, 3> top__DOT__u3__DOT__u2__DOT__u2__DOT__i0__DOT__pair_list;
         VlUnpacked<CData/*0:0*/, 3> top__DOT__u3__DOT__u2__DOT__u2__DOT__i0__DOT__key_list;
         VlUnpacked<SData/*11:0*/, 3> top__DOT__u3__DOT__u2__DOT__u2__DOT__i0__DOT__data_list;
         VlUnpacked<QData/*32:0*/, 2> top__DOT__u4__DOT__ALUIn1MUX__DOT__i0__DOT__pair_list;
@@ -343,9 +344,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         VlUnpacked<CData/*1:0*/, 3> top__DOT__u4__DOT__M_rlenMUX__DOT__i0__DOT__key_list;
         VlUnpacked<CData/*1:0*/, 3> top__DOT__u4__DOT__M_rlenMUX__DOT__i0__DOT__data_list;
         VlUnpacked<CData/*3:0*/, 3> top__DOT__u4__DOT__M_wlenMUX__DOT__i0__DOT__pair_list;
-        VlUnpacked<CData/*1:0*/, 3> top__DOT__u4__DOT__M_wlenMUX__DOT__i0__DOT__key_list;
     };
     struct {
+        VlUnpacked<CData/*1:0*/, 3> top__DOT__u4__DOT__M_wlenMUX__DOT__i0__DOT__key_list;
         VlUnpacked<CData/*1:0*/, 3> top__DOT__u4__DOT__M_wlenMUX__DOT__i0__DOT__data_list;
         VlUnpacked<QData/*34:0*/, 2> top__DOT__u4__DOT__M_rdataMUX__DOT__i0__DOT__pair_list;
         VlUnpacked<CData/*2:0*/, 2> top__DOT__u4__DOT__M_rdataMUX__DOT__i0__DOT__key_list;
