@@ -27,7 +27,7 @@ void halt(int code) {
 
 void _trm_init() {
   uint32_t vendorid;
-  int archid;
+  uint32_t archid;
   asm volatile ("csrr %0, mcycle" : "=r"(vendorid));
   asm volatile ("csrr %0, marchid" : "=r"(archid));
   printf("id:%s_%d",vendorid,archid);
