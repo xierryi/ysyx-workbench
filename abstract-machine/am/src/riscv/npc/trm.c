@@ -1,5 +1,6 @@
 #include <am.h>
 #include <klib-macros.h>
+#include <klib.h>
 
 extern char _heap_start;
 int main(const char *args);
@@ -25,6 +26,11 @@ void halt(int code) {
 }
 
 void _trm_init() {
+  uint32_t vendorid;
+  int archid;
+  asm volatile ("csrr %0, mcycle" : "=r"(vendorid));
+  asm volatile ("csrr %0, marchid" : "=r"(archid));
+  printf("id:%s_%d",vendorid,archid);
   int ret = main(mainargs);
   halt(ret);
 }
