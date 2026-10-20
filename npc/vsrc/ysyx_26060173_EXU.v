@@ -72,9 +72,9 @@ ysyx_26060173_MuxKey #(2, 1, 32) ALUIn2_mainMUX(
 );
 
 ysyx_26060173_MuxKey #(2, 1, 32) ALUIn2MUX(
-    .key(csr_type), .out(ALUIn2), .lut({
-        1'b0, ALUIn2_main, 
-        1'b1, SR_rdata
+    .key(1'b1), .out(ALUIn2), .lut({
+        ~csr, ALUIn2_main, 
+        csr & (csr_type == CSR_CSRRS), SR_rdata
     })
 );
 
