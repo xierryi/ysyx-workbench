@@ -221,7 +221,7 @@ ysyx_26060173_LSU u6(
 );
 
 /* test module */
-// always (posedge clk) begin
+always @(posedge clk) begin
     // $display("PC: %x", pc);
     // $display("inst: %x", inst);
     // $display("rdata1: %x", rdata1);
@@ -232,7 +232,7 @@ ysyx_26060173_LSU u6(
     // $display("src1: %x", src1);
     // $display("src2: %x", src2);
     // $display("waddr: %x", waddr);
-    // $display("wdata: %x", wdata);
+    $display("wdata: %x", wdata);
     // $display("M_rdata: %x", M_rdata);
     // $display("M_raddr: %x", M_raddr);
     // $display("rlen: %x", M_rlen);
@@ -245,6 +245,6 @@ ysyx_26060173_LSU u6(
     // $display("ebreak: %x", ebreak);
 
     // $display("   ");
-// end
+end
 
 endmodule
