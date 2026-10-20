@@ -2439,8 +2439,8 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     CData/*0:0*/ __VdlySet__top__DOT__u0__DOT__rf__v0;
     __VdlySet__top__DOT__u0__DOT__rf__v0 = 0;
     // Body
-    VL_WRITEF_NX("cycle num: %x %x\n",2, '#',32,vlSelfRef.top__DOT__u1__DOT__rf[4U]
-                 , '#',32,vlSelfRef.top__DOT__u1__DOT__rf[5U]);
+    VL_WRITEF_NX("cycle num: %x %x\n",2, '#',32,vlSelfRef.top__DOT__u1__DOT__rf[5U]
+                 , '#',32,vlSelfRef.top__DOT__u1__DOT__rf[4U]);
     if (vlSelfRef.top__DOT__ebreak) {
         Vtop___024root____Vdpiimwrap_top__DOT__u4__DOT__npc_trap_TOP(vlSelfRef.top__DOT__pc, vlSelfRef.top__DOT__u0__DOT__rf
                                                                      [
