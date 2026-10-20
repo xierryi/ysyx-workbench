@@ -24,7 +24,7 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
   always @(posedge clk or posedge rst) begin
   // always @(posedge clk) begin
     if(rst) rf[3'd0] <= 32'h1800;
-    // else begin
+    else begin
       if (csr_wen && addr_enc != 3'd4 && addr_enc != 3'd5) 
         begin
           rf[addr_enc] <= wdata;
