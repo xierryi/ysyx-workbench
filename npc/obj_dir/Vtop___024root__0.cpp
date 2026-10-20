@@ -2453,6 +2453,8 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     IData/*31:0*/ __VdlyVal__top__DOT__u1__DOT__rf__v4;
     __VdlyVal__top__DOT__u1__DOT__rf__v4 = 0;
     // Body
+    VL_WRITEF_NX("cycle num: %x %x\n",2, '#',32,vlSelfRef.top__DOT__u1__DOT__rf[5U]
+                 , '#',32,vlSelfRef.top__DOT__u1__DOT__rf[4U]);
     __VdlySet__top__DOT__u1__DOT__rf__v0 = 0U;
     __VdlySet__top__DOT__u1__DOT__rf__v1 = 0U;
     if (vlSelfRef.top__DOT__ebreak) {
