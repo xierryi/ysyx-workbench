@@ -1,6 +1,6 @@
 module ysyx_26060173_SystemReg #(ADDR_WIDTH = 1, DATA_WIDTH = 1) (
   input clk,
-  input rst,
+  // input rst,
   input [DATA_WIDTH-1:0] wdata,
   input [11:0] addr,
   input csr_wen,
@@ -17,9 +17,10 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
 );
 
   reg [DATA_WIDTH-1:0] rf [2**ADDR_WIDTH-1:0];
-  always @(posedge clk or posedge rst) begin
-    if(rst) rf[3'd0] <= 32'h1800;
-    else begin
+  // always @(posedge clk or posedge rst) begin
+  always @(posedge clk) begin
+    // if(rst) rf[3'd0] <= 32'h1800;
+    // else begin
       if (csr_wen) 
         begin
           rf[addr_enc] <= wdata;
@@ -29,7 +30,7 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
           rf[3'd2] <= pc;    // mepc
           rf[3'd3] <= 'd11;  // mcause
         end
-    end
+    // end
   end
 
   assign rdata = rf[addr_enc]; // rdata1 = R[raddr1]

@@ -115,7 +115,7 @@ ysyx_26060173_SystemReg #(
     32
 ) u1(
     .clk(clk),
-    .rst(rst_pc),
+    // .rst(rst_pc),
     .pc(pc),
     .addr(SR_addr),
     .rdata(SR_rdata),
