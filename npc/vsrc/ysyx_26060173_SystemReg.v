@@ -30,4 +30,8 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
 
   assign rdata = rf[addr_enc]; // rdata1 = R[raddr1]
 
+always @(posedge clk) begin
+  $display("SR[MCYCLE]: %x", rf[3'd4]);
+  $display("SR[MCYCLEH]: %x", rf[3'd5]);
+end
 endmodule
