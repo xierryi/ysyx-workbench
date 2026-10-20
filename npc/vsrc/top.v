@@ -221,7 +221,7 @@ ysyx_26060173_LSU u6(
 );
 
 /* test module */
-// always @(posedge clk) begin
+always @(posedge clk) begin
     // $display("PC: %x", pc);
     // $display("inst: %x", inst);
     // $display("rdata1: %x", rdata1);
