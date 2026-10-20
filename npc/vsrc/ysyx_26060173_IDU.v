@@ -40,8 +40,10 @@ module ysyx_26060173_IDU(
     output [4:0] rd,
 
     // for ftrace
+    /* verilator lint_off UNUSEDSIGNAL */
     input [31:0] pc,
     input [31:0] dnpc
+    /* verilator lint_on UNUSEDSIGNAL */ 
 );
 
 wire [6:0] opcode;
@@ -108,7 +110,7 @@ assign SR_ecall_wen = ecall;
 
 /* TO DO!!! */
 `ifdef ysyx_26060173_SIMULATION
-`ifdef CONFIG_DIFFTEST
+`ifdef CONFIG_FTRACE
 import "DPI-C" function void ftrace_get_addr(input int inst_addr, input int func_addr, input byte rs1, input byte rd, input int imm);
 always @(*) begin
     if(Branch == 2'b10) begin
