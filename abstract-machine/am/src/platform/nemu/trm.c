@@ -19,6 +19,11 @@ void halt(int code) {
 }
 
 void _trm_init() {
+  char vendorid[5];
+  int archid;
+  asm volatile("csrr %0, mvendorid" : "=r"(vendorid));
+  asm volatile("csrr %0, marchid" : "=r"(archid));
+  printf("id:%s_%d",vendorid,archid);
   int ret = main(mainargs);
   halt(ret);
 }
