@@ -50,8 +50,19 @@ wire ALUIn2Sel;
 wire R_wen;
 wire M_wen;
 wire M_ren;
-// wire EandCSR;
+
+// EandCSR part
 wire ebreak;
+wire ecall;
+wire mret;
+wire csr;
+
+// System Register
+wire [11:0] SR_addr;
+wire [31:0] SR_wdata;
+wire SR_csr_wen;
+wire SR_ecall_wen;
+wire [31:0] SR_rdata;
 
 wire [2:0] funct3;
 wire inst_30;
@@ -64,6 +75,7 @@ wire [31:0] imm;
 wire [4:0] rd;
 wire [31:0] dst;
 wire [31:0] dnpc;
+wire [31:0] SR_dst;
 
 // output of WBU 
 wire [31:0] d_pcreg;
@@ -98,7 +110,20 @@ ysyx_26060173_RegisterFile #(
     .rdata2(rdata2)
 );
 
-ysyx_26060173_IFU u1(
+ysyx_26060173_SystemReg #(
+    3,
+    32
+) u1(
+    .clk(clk),
+    .pc(pc),
+    .addr(SR_addr),
+    .rdata(SR_rdata),
+    .wdata(SR_wdata),
+    .csr_wen(SR_csr_wen),
+    .ecall_wen(SR_ecall_wen)
+);
+
+ysyx_26060173_IFU u2(
     .clk(clk), 
     .rst(rst_pc),
     .wen(wen_pc), 
@@ -108,7 +133,7 @@ ysyx_26060173_IFU u1(
     .inst(inst)
 );
 
-ysyx_26060173_IDU u2(
+ysyx_26060173_IDU u3(
     .inst(inst),
     .rdata1(rdata1),
     .rdata2(rdata2),
@@ -127,6 +152,12 @@ ysyx_26060173_IDU u2(
     .M_ren(M_ren),
     .M_wen(M_wen),
     .ebreak(ebreak),
+    .ecall(ecall),
+    .mret(mret),
+    .csr(csr),
+    .SR_addr(SR_addr),
+    .SR_csr_wen(SR_csr_wen),
+    .SR_ecall_wen(SR_ecall_wen),
     .funct3(funct3),
     .inst_30(inst_30),
     .rd(rd),
@@ -134,7 +165,7 @@ ysyx_26060173_IDU u2(
     .dnpc(dnpc)
 );
 
-ysyx_26060173_EXU u3(
+ysyx_26060173_EXU u4(
     .clk(clk),
     .Branch(Branch),
     .isB_type(isB_type),
@@ -145,6 +176,10 @@ ysyx_26060173_EXU u3(
     .M_ren(M_ren),
     .M_wen(M_wen),
     .ebreak(ebreak),
+    .ecall(ecall),
+    .mret(mret),
+    .csr(csr),
+    .SR_rdata(SR_rdata),
     .funct3(funct3),
     .inst_30(inst_30),
     .src1(src1),
@@ -158,19 +193,22 @@ ysyx_26060173_EXU u3(
     .M_wlen(M_wlen),
     .M_wdata(M_wdata),
     .dst(dst),
-    .dnpc(dnpc)
+    .dnpc(dnpc),
+    .SR_dst(SR_dst)
 );
 
-ysyx_26060173_WBU u4(
+ysyx_26060173_WBU u5(
     .dnpc(dnpc),
     .rd(rd),
     .dst(dst),
+    .SR_dst(SR_dst),
     .waddr(waddr),
     .wdata(wdata),
-    .d_pcreg(d_pcreg)
+    .d_pcreg(d_pcreg),
+    .SR_wdata(SR_wdata)
 );
 
-ysyx_26060173_LSU u5(
+ysyx_26060173_LSU u6(
     .ren(M_ren),
     .wen(M_wen),
     .waddr(M_waddr),
