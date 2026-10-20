@@ -96,7 +96,7 @@ ysyx_26060173_ALU ALU(
 );
 
 /* csr part */
-ysyx_26060173_MuxKey #(1, 3, 1) CSRMUX(
+ysyx_26060173_MuxKey #(2, 3, 1) CSRMUX(
     .key(funct3), .out(csr_type), .default_out(CSR_CSRRW), .lut({
         3'b010,  CSR_CSRRS & csr,
         3'b001,  CSR_CSRRW & csr
