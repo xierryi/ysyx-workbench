@@ -2448,6 +2448,10 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     __VdlyVal__top__DOT__u1__DOT__rf__v1 = 0;
     CData/*0:0*/ __VdlySet__top__DOT__u1__DOT__rf__v1;
     __VdlySet__top__DOT__u1__DOT__rf__v1 = 0;
+    IData/*31:0*/ __VdlyVal__top__DOT__u1__DOT__rf__v3;
+    __VdlyVal__top__DOT__u1__DOT__rf__v3 = 0;
+    IData/*31:0*/ __VdlyVal__top__DOT__u1__DOT__rf__v4;
+    __VdlyVal__top__DOT__u1__DOT__rf__v4 = 0;
     // Body
     __VdlySet__top__DOT__u1__DOT__rf__v0 = 0U;
     __VdlySet__top__DOT__u1__DOT__rf__v1 = 0U;
@@ -2458,6 +2462,15 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                       & (IData)(vlSelfRef.top__DOT__u3__DOT__rs1))]);
     }
     __VdlySet__top__DOT__u0__DOT__rf__v0 = 0U;
+    __VdlyVal__top__DOT__u1__DOT__rf__v3 = (IData)(
+                                                   ((1ULL 
+                                                     + 
+                                                     (((QData)((IData)(vlSelfRef.top__DOT__u1__DOT__rf[5U])) 
+                                                       << 0x00000020U) 
+                                                      | (QData)((IData)(vlSelfRef.top__DOT__u1__DOT__rf[4U])))) 
+                                                    >> 0x00000020U));
+    __VdlyVal__top__DOT__u1__DOT__rf__v4 = ((IData)(1U) 
+                                            + vlSelfRef.top__DOT__u1__DOT__rf[4U]);
     if ((((IData)(vlSelfRef.top__DOT__csr) & (4U != (IData)(vlSelfRef.top__DOT__u1__DOT__addr_enc))) 
          & (5U != (IData)(vlSelfRef.top__DOT__u1__DOT__addr_enc)))) {
         __VdlyVal__top__DOT__u1__DOT__rf__v0 = vlSelfRef.top__DOT__SR_dst;
@@ -2486,6 +2499,8 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
         vlSelfRef.top__DOT__u1__DOT__rf[2U] = __VdlyVal__top__DOT__u1__DOT__rf__v1;
         vlSelfRef.top__DOT__u1__DOT__rf[3U] = 0x0000000bU;
     }
+    vlSelfRef.top__DOT__u1__DOT__rf[5U] = __VdlyVal__top__DOT__u1__DOT__rf__v3;
+    vlSelfRef.top__DOT__u1__DOT__rf[4U] = __VdlyVal__top__DOT__u1__DOT__rf__v4;
     if (__VdlySet__top__DOT__u0__DOT__rf__v0) {
         vlSelfRef.top__DOT__u0__DOT__rf[__VdlyDim0__top__DOT__u0__DOT__rf__v0] 
             = __VdlyVal__top__DOT__u0__DOT__rf__v0;
