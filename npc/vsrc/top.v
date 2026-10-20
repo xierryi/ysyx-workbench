@@ -244,9 +244,9 @@ always @(posedge clk) begin
     // $display("op_encoded: %d", op_encoded);
     // $display("ebreak: %x", ebreak);
     $display("SR_addr: %x", SR_addr);
-    $display("en: %x", SR_csr_wen);
-    $display("rdata: %x", SR_rdata);
-    $display("wdata: %x", SR_wdata);
+    $display("SR_en: %x", SR_csr_wen);
+    $display("SR_rdata: %x", SR_rdata);
+    $display("SR_wdata: %x", SR_wdata);
 
     $display("   ");
 end
