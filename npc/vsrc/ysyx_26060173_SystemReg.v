@@ -17,10 +17,10 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
 );
 
   reg [DATA_WIDTH-1:0] rf [2**ADDR_WIDTH-1:0];
-  always @(posedge clk or posedge rst) begin
-  // always @(posedge clk) begin
-    if(rst) rf[3'd0] <= 32'h1802;
-    else begin
+  // always @(posedge clk or posedge rst) begin
+  always @(posedge clk) begin
+    // if(rst) rf[3'd0] <= 32'h1800;
+    // else begin
       if (csr_wen) 
         begin
           rf[addr_enc] <= wdata;
@@ -30,7 +30,7 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
           rf[3'd2] <= pc;    // mepc
           rf[3'd3] <= 'd11;  // mcause
         end
-    end
+    // end
   end
 
   assign rdata = rf[addr_enc]; // rdata1 = R[raddr1]
@@ -43,8 +43,8 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
     end
   end
 
-  always @(posedge clk) begin
-    $display("cycle num: %x %x", rf[3'd5], rf[3'd4]);
-  end
+  // always @(posedge clk) begin
+  //   $display("cycle num: %x %x", rf[3'd5], rf[3'd4]);
+  // end
 
 endmodule
