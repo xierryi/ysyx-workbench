@@ -40,18 +40,6 @@ void Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__cpu_get_pc_TOP(IData/*31:0*
     cpu_get_pc(pc__Vcvt);
 }
 
-extern "C" void difftest_step(int pc, int npc);
-
-void Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__u0__DOT__difftest_step_TOP(IData/*31:0*/ pc, IData/*31:0*/ npc) {
-    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__u0__DOT__difftest_step_TOP\n"); );
-    // Body
-    int pc__Vcvt;
-    pc__Vcvt = pc;
-    int npc__Vcvt;
-    npc__Vcvt = npc;
-    difftest_step(pc__Vcvt, npc__Vcvt);
-}
-
 extern "C" void ftrace_get_addr(int inst_addr, int func_addr, char rs1, char rd, int imm);
 
 void Vtop___024root____Vdpiimwrap_top__DOT__u3__DOT__ftrace_get_addr_TOP(IData/*31:0*/ inst_addr, IData/*31:0*/ func_addr, CData/*7:0*/ rs1, CData/*7:0*/ rd, IData/*31:0*/ imm) {
