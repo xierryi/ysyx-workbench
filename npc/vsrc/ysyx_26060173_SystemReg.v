@@ -43,7 +43,6 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
   end
 
 always @(posedge clk) begin
-  $display("SR[MCYCLE]: %x", rf[3'd4]);
-  $display("SR[MCYCLEH]: %x", rf[3'd5]);
+  $display("n_cycle: %x %x", rf[3'd5],rf[3'd4]);
 end
 endmodule
