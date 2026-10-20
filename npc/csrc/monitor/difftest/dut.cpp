@@ -78,16 +78,29 @@ void init_difftest(char *ref_so_file, long img_size, int port) {
   ref_difftest_regcpy(&cpu, DIFFTEST_TO_REF);
 }
 
-bool isa_difftest_checkregs(CPU_state *ref_r, int pc) {
+// bool isa_difftest_checkregs(CPU_state *ref_r, int pc) {
+//   for(int i = 0; i < NR_GPR; i ++) {
+//     if(cpu.gpr[i] != ref_r->gpr[i]) {
+//       printf("[DiffTest] errors at 0x%08x\n", pc);
+//       return false;
+//     }
+//   }
+//   return true;
+// }
+bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
   for(int i = 0; i < NR_GPR; i ++) {
-    if(cpu.gpr[i] != ref_r->gpr[i]) {
-      printf("[DiffTest] errors at 0x%08x\n", pc);
+    if(gpr(i) != ref_r->gpr[check_reg_idx(i)]) {
+      printf("[DiffTest] errors at " FMT_WORD"\n" ,pc);
+      printf("-------------------------------------------------\n");
+      printf("| reg_name\t| dut\t\t| ref\t\t|\n");
+      printf("| %s\t\t| " FMT_WORD"\t| " FMT_WORD"\t|\n" , 
+        reg_name(i), gpr(i), ref_r->gpr[check_reg_idx(i)]);
+      printf("-------------------------------------------------\n");
       return false;
     }
   }
   return true;
 }
-
 static void checkregs(CPU_state *ref, int pc) {
   if (!isa_difftest_checkregs(ref, pc)) {
     npc_state.state = NPC_ABORT;
