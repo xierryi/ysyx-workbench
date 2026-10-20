@@ -33,7 +33,6 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
         end
     // end
   end
-/* verilator lint_on MULTIDRIVEN */
   assign rdata = rf[addr_enc]; // rdata1 = R[raddr1]
 
   /* counter */
@@ -48,4 +47,5 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
   //   $display("cycle num: %x %x", rf[3'd5], rf[3'd4]);
   // end
 
+/* verilator lint_on MULTIDRIVEN */
 endmodule
