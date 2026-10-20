@@ -18,10 +18,11 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
 
   reg [DATA_WIDTH-1:0] rf [2**ADDR_WIDTH-1:0];
   // always @(posedge clk or posedge rst) begin
+  /* verilator lint_off MULTIDRIVEN */
   always @(posedge clk) begin
     // if(rst) rf[3'd0] <= 32'h1800;
     // else begin
-      if (csr_wen) 
+      if (csr_wen && addr_enc != 3'd4 && addr_enc != 3'd5) 
         begin
           rf[addr_enc] <= wdata;
         end
@@ -32,7 +33,7 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
         end
     // end
   end
-
+/* verilator lint_on MULTIDRIVEN */
   assign rdata = rf[addr_enc]; // rdata1 = R[raddr1]
 
   /* counter */

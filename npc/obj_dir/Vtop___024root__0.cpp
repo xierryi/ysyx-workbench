@@ -2475,14 +2475,14 @@ void Vtop___024root___nba_sequent__TOP__1(Vtop___024root* vlSelf) {
                                                                       & (IData)(vlSelfRef.top__DOT__u3__DOT__rs1))]);
     }
     __VdlySet__top__DOT__u0__DOT__rf__v0 = 0U;
-    if ((((IData)(vlSelfRef.top__DOT__csr) & (4U != (IData)(vlSelfRef.top__DOT__u1__DOT__addr_enc))) 
-         & (5U != (IData)(vlSelfRef.top__DOT__u1__DOT__addr_enc)))) {
+    if (vlSelfRef.top__DOT__csr) {
         vlSelfRef.__VdlyVal__top__DOT__u1__DOT__rf__v0 
             = vlSelfRef.top__DOT__SR_dst;
         vlSelfRef.__VdlyDim0__top__DOT__u1__DOT__rf__v0 
             = vlSelfRef.top__DOT__u1__DOT__addr_enc;
         vlSelfRef.__VdlySet__top__DOT__u1__DOT__rf__v0 = 1U;
-    } else if (vlSelfRef.top__DOT__ecall) {
+    }
+    if (vlSelfRef.top__DOT__ecall) {
         vlSelfRef.__VdlyVal__top__DOT__u1__DOT__rf__v1 
             = vlSelfRef.top__DOT__pc;
         vlSelfRef.__VdlySet__top__DOT__u1__DOT__rf__v1 = 1U;
