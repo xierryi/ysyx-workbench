@@ -17,7 +17,7 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
 
   reg [DATA_WIDTH-1:0] rf [2**ADDR_WIDTH-1:0];
   always @(posedge clk) begin
-    if (wen) 
+    if (csr_wen) 
       begin
         rf[addr_enc] <= wdata;
       end
