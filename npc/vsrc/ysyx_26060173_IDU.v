@@ -53,6 +53,8 @@ assign funct3 = inst[14:12];
 assign inst_30 = inst[30];
 
 wire EandCSR;
+wire R_wen_main;
+
 ysyx_26060173_Control u0(
     .opcode(opcode),
     .B_en(B_en),
@@ -61,7 +63,7 @@ ysyx_26060173_Control u0(
     .RegIn(RegIn),
     .ALUIn1Sel(ALUIn1Sel),
     .ALUIn2Sel(ALUIn2Sel),
-    .R_wen(R_wen),
+    .R_wen(R_wen_main),
     .M_ren(M_ren),
     .M_wen(M_wen),
     .EandCSR(EandCSR)
@@ -102,6 +104,8 @@ assign raddr1 = rs1[3:0];
 assign src1 = rdata1;
 assign raddr2 = rs2[3:0];
 assign src2 = rdata2;
+
+assign R_wen = R_wen_main | csr;
 
 /* interfaces for SR */
 assign SR_csr_wen = csr;
