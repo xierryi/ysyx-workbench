@@ -21,11 +21,11 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
   always @(posedge clk) begin
     // if(rst) rf[3'd0] <= 32'h1800;
     // else begin
-      if (csr_wen && addr_enc != 3'd4 && addr_enc != 3'd5) 
+      if (csr_wen) 
         begin
           rf[addr_enc] <= wdata;
         end
-      else if(ecall_wen)
+      if(ecall_wen)
         begin
           rf[3'd2] <= pc;    // mepc
           rf[3'd3] <= 'd11;  // mcause
