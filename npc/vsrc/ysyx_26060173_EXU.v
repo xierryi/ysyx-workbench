@@ -47,7 +47,7 @@ module ysyx_26060173_EXU(
 
 /* CSR part */
 parameter CSR_CSRRS = 1'b1;
-parameter nCSR      = 1'b0;
+parameter CSR_CSRRW = 1'b0;
 
 wire csr_type;
 /* ALU Module */
