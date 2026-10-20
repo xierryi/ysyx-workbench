@@ -16,9 +16,9 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
   .addr_enc(addr_enc)
 );
 
+/* verilator lint_off MULTIDRIVEN */
   reg [DATA_WIDTH-1:0] rf [2**ADDR_WIDTH-1:0];
   // always @(posedge clk or posedge rst) begin
-  /* verilator lint_off MULTIDRIVEN */
   always @(posedge clk) begin
     // if(rst) rf[3'd0] <= 32'h1800;
     // else begin
