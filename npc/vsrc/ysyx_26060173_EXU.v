@@ -98,8 +98,8 @@ ysyx_26060173_ALU ALU(
 /* csr part */
 ysyx_26060173_MuxKey #(2, 3, 1) CSRMUX(
     .key(funct3), .out(csr_type), .lut({
-        3'b010,  CSR_CSRRS & csr,
-        3'b001,  CSR_CSRRW & csr
+        3'b001,  CSR_CSRRW & csr,
+        3'b010,  CSR_CSRRS & csr
     })
 );
 
@@ -157,8 +157,9 @@ ysyx_26060173_MuxKeyWithDefault #(1, 1, 32) dstMUX(
 );
 
 /* SR_wdata part */
-ysyx_26060173_MuxKeyWithDefault #(1, 1, 32) SR_dstMUX(
+ysyx_26060173_MuxKeyWithDefault #(2, 1, 32) SR_dstMUX(
     .key(csr_type), .out(SR_dst), .default_out(32'd0), .lut({
+        CSR_CSRRW,   src1,
         CSR_CSRRS,   ALUResult
     })
 );
