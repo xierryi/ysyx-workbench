@@ -14,7 +14,6 @@ module ysyx_26060173_ALU(
     output [31:0] ALUResult
 );
 
-parameter CSR_CSRRW = 1'b0;
 parameter CSR_CSRRS = 1'b1;
 
 wire isM;
