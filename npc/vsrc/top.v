@@ -231,8 +231,8 @@ ysyx_26060173_LSU u6(
     // $display("imm: %x", imm);
     // $display("src1: %x", src1);
     // $display("src2: %x", src2);
-    // $display("waddr: %x", waddr);
-    // $display("wdata: %x", wdata);
+    $display("waddr: %x", waddr);
+    $display("wdata: %x", wdata);
     // $display("M_rdata: %x", M_rdata);
     // $display("M_raddr: %x", M_raddr);
     // $display("rlen: %x", M_rlen);
@@ -243,12 +243,12 @@ ysyx_26060173_LSU u6(
     // $display("M_wdata: %x", M_wdata);
     // $display("op_encoded: %d", op_encoded);
     // $display("ebreak: %x", ebreak);
-//     $display("SR_addr: %x", SR_addr);
-//     $display("SR_en: %x", SR_csr_wen);
-//     $display("SR_rdata: %x", SR_rdata);
-//     $display("SR_wdata: %x", SR_wdata);
+    $display("SR_addr: %x", SR_addr);
+    $display("SR_en: %x", SR_csr_wen);
+    $display("SR_rdata: %x", SR_rdata);
+    $display("SR_wdata: %x", SR_wdata);
 
-//     $display("   ");
-// end
+    $display("   ");
+end
 
 endmodule
