@@ -337,9 +337,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         VlUnpacked<QData/*32:0*/, 4> top__DOT__u4__DOT__ALU__DOT__ResultMux__DOT__i0__DOT__pair_list;
         VlUnpacked<CData/*0:0*/, 4> top__DOT__u4__DOT__ALU__DOT__ResultMux__DOT__i0__DOT__key_list;
         VlUnpacked<IData/*31:0*/, 4> top__DOT__u4__DOT__ALU__DOT__ResultMux__DOT__i0__DOT__data_list;
-        VlUnpacked<CData/*3:0*/, 1> top__DOT__u4__DOT__CSRMUX__DOT__i0__DOT__pair_list;
-        VlUnpacked<CData/*2:0*/, 1> top__DOT__u4__DOT__CSRMUX__DOT__i0__DOT__key_list;
-        VlUnpacked<CData/*0:0*/, 1> top__DOT__u4__DOT__CSRMUX__DOT__i0__DOT__data_list;
+        VlUnpacked<CData/*3:0*/, 2> top__DOT__u4__DOT__CSRMUX__DOT__i0__DOT__pair_list;
+        VlUnpacked<CData/*2:0*/, 2> top__DOT__u4__DOT__CSRMUX__DOT__i0__DOT__key_list;
+        VlUnpacked<CData/*0:0*/, 2> top__DOT__u4__DOT__CSRMUX__DOT__i0__DOT__data_list;
         VlUnpacked<CData/*3:0*/, 3> top__DOT__u4__DOT__M_rlenMUX__DOT__i0__DOT__pair_list;
         VlUnpacked<CData/*1:0*/, 3> top__DOT__u4__DOT__M_rlenMUX__DOT__i0__DOT__key_list;
         VlUnpacked<CData/*1:0*/, 3> top__DOT__u4__DOT__M_rlenMUX__DOT__i0__DOT__data_list;
