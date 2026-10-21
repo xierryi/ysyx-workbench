@@ -9,11 +9,8 @@ const char *regs[] = {
 
 int size = sizeof(regs) / sizeof(char *);
 
-extern "C" void reg_get_val(int idx, int val, char wen, char clk) {
-  if(wen && ~clk)
+extern "C" void reg_get_val(int idx, int val) {
   if(idx >= 0 && idx < 16) cpu.gpr[idx] = val; // def
-
-  printf("reg:0x%x\n",cpu.gpr[2]);
 }
 
 void isa_reg_display() {
