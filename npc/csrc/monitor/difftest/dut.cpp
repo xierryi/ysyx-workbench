@@ -102,6 +102,7 @@ bool isa_difftest_checkregs(CPU_state *ref_r, int pc) {
   printf("ref_r: 0x%08x\n", ref_r->gpr[2]);
   printf("cpu: 0x%08x\n", cpu.gpr[2]);
   printf("pc: 0x%08x\n", pc);
+  printf("cpu_pc: 0x%08x\n", cpu.pc);
   return true;
 }
 static void checkregs(CPU_state *ref, int pc) {
