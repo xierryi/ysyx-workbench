@@ -320,6 +320,7 @@ VL_ATTR_COLD bool Vtop___024root___trigger_anySet__stl(const VlUnpacked<QData/*6
     return (0U);
 }
 
+void Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__cpu_get_pc_TOP(IData/*31:0*/ pc);
 void Vtop___024root____Vdpiimwrap_top__DOT__u0__DOT__reg_get_val_TOP(IData/*31:0*/ idx, IData/*31:0*/ val);
 void Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__vaddr_ifetch_TOP(IData/*31:0*/ raddr, IData/*31:0*/ len, IData/*31:0*/ &vaddr_ifetch__Vfuncrtn);
 void Vtop___024root____Vdpiimwrap_top__DOT__u6__DOT__vaddr_read_TOP(IData/*31:0*/ raddr, IData/*31:0*/ len, IData/*31:0*/ &vaddr_read__Vfuncrtn);
@@ -330,6 +331,7 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
+    Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__cpu_get_pc_TOP(vlSelfRef.top__DOT__pc);
     vlSelfRef.top__DOT__u0__DOT__unnamedblk1__DOT__i = 0U;
     while (VL_GTS_III(32, 0x00000010U, vlSelfRef.top__DOT__u0__DOT__unnamedblk1__DOT__i)) {
         Vtop___024root____Vdpiimwrap_top__DOT__u0__DOT__reg_get_val_TOP(vlSelfRef.top__DOT__u0__DOT__unnamedblk1__DOT__i, vlSelfRef.top__DOT__u0__DOT__rf
@@ -3300,6 +3302,7 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->__VdfgRegularize_h6e95ff9d_0_38 = 0;
     vlSelf->__VdfgRegularize_h6e95ff9d_0_40 = 0;
     vlSelf->__VdfgRegularize_h6e95ff9d_0_41 = 0;
+    vlSelf->__Vdly__top__DOT__pc = 0;
     for (int __Vi0 = 0; __Vi0 < 1; ++__Vi0) {
         vlSelf->__VstlTriggered[__Vi0] = 0;
     }
