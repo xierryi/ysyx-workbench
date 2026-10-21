@@ -28,7 +28,7 @@ CONFIG_DEFINES_to_csrc :=
 $(foreach v,$(filter CONFIG_%,$(.VARIABLES)),\
   $(if $(filter y,$($(v))),\
     $(eval CONFIG_DEFINES_to_csrc += "-D$(v)")))	
-VERILATOR_FLAGS += -CFLAGS $(CONFIG_DEFINES_to_vsrc)
+VERILATOR_FLAGS += -CFLAGS $(CONFIG_DEFINES_to_csrc)
 
 # for %.v
 CONFIG_DEFINES_to_vsrc :=
