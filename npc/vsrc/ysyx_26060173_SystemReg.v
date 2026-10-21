@@ -39,7 +39,7 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
           rf[3'd3] <= 'd11;  // mcause
         end
     end
-  // end
+  end
   assign rdata = rf[addr_enc]; // rdata1 = R[raddr1]
 
   /* counter */ 
