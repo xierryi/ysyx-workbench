@@ -7,10 +7,9 @@ extern bool g_print_step;
 
 void mtrace_output(uint32_t addr, uint32_t data, int len, int mode){
     // #if defined(CONFIG_MTRACE) && defined(CONFIG_MTRACE_BASE) && defined(CONFIG_MTRACE_SIZE)
-    // #ifdef CONFIG_MTRACE
-    #if defined(CONFIG_MTRACE) 
-    if(addr >= CONFIG_MTRACE_BASE && addr <= CONFIG_MTRACE_BASE + CONFIG_MTRACE_SIZE
-    && g_print_step) {
+    #ifdef CONFIG_MTRACE
+    // if(addr >= CONFIG_MTRACE_BASE && addr <= CONFIG_MTRACE_BASE + CONFIG_MTRACE_SIZE
+    // && g_print_step) {
         char buf[128] = {0};
         char *p = buf;
         p += snprintf(p, sizeof(buf), "0x%08x: ", addr);
@@ -30,6 +29,6 @@ void mtrace_output(uint32_t addr, uint32_t data, int len, int mode){
         else 
         p += snprintf(p, buf + sizeof(buf) - p, " %d bytes]", len);
         printf("%s\n",buf);
-    }
+    // }
     #endif
 }
