@@ -2453,7 +2453,12 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     CData/*0:0*/ __VdlySet__top__DOT__u0__DOT__rf__v0;
     __VdlySet__top__DOT__u0__DOT__rf__v0 = 0;
     // Body
-    VL_WRITEF_NX("mstatus: %x \n",1, '#',32,vlSelfRef.top__DOT__u1__DOT__rf[0U]);
+    VL_WRITEF_NX("mstatus: %x \nmstatus: %x \nmstatus: %x \nmstatus: %x \nmstatus: %x \n",5
+                 , '#',32,vlSelfRef.top__DOT__u1__DOT__rf[0U]
+                 , '#',32,vlSelfRef.top__DOT__u1__DOT__rf[1U]
+                 , '#',32,vlSelfRef.top__DOT__u1__DOT__rf[2U]
+                 , '#',32,vlSelfRef.top__DOT__u1__DOT__rf[3U]
+                 , '#',32,vlSelfRef.top__DOT__u1__DOT__rf[4U]);
     if (vlSelfRef.top__DOT__ebreak) {
         Vtop___024root____Vdpiimwrap_top__DOT__u4__DOT__npc_trap_TOP(vlSelfRef.top__DOT__pc, vlSelfRef.top__DOT__u0__DOT__rf
                                                                      [
