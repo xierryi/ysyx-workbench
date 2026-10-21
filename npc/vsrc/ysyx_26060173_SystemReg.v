@@ -54,6 +54,9 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
   // always @(posedge clk) begin
   //   $display("cycle num: %x %x", rf[3'd5], rf[3'd4]);
   // end
+  always @(posedge clk) begin
+    $display("mstatus: %x ", rf[3'd0]);
+  end
 
 /* verilator lint_on MULTIDRIVEN */
 endmodule
