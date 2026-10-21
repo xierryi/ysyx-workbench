@@ -2677,6 +2677,7 @@ VL_ATTR_COLD void Vtop___024root____Vm_traceActivitySetAll(Vtop___024root* vlSel
     vlSelfRef.__Vm_traceActivity[2U] = 1U;
     vlSelfRef.__Vm_traceActivity[3U] = 1U;
     vlSelfRef.__Vm_traceActivity[4U] = 1U;
+    vlSelfRef.__Vm_traceActivity[5U] = 1U;
 }
 
 VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
@@ -3300,6 +3301,16 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->__VdfgRegularize_h6e95ff9d_0_38 = 0;
     vlSelf->__VdfgRegularize_h6e95ff9d_0_40 = 0;
     vlSelf->__VdfgRegularize_h6e95ff9d_0_41 = 0;
+    vlSelf->__VdlySet__top__DOT__u1__DOT__rf__v0 = 0;
+    vlSelf->__VdlyVal__top__DOT__u1__DOT__rf__v2 = 0;
+    vlSelf->__VdlySet__top__DOT__u1__DOT__rf__v2 = 0;
+    vlSelf->__VdlyVal__top__DOT__u1__DOT__rf__v3 = 0;
+    vlSelf->__VdlySet__top__DOT__u1__DOT__rf__v4 = 0;
+    vlSelf->__VdlyVal__top__DOT__u1__DOT__rf__v7 = 0;
+    vlSelf->__VdlyDim0__top__DOT__u1__DOT__rf__v7 = 0;
+    vlSelf->__VdlySet__top__DOT__u1__DOT__rf__v7 = 0;
+    vlSelf->__VdlyVal__top__DOT__u1__DOT__rf__v8 = 0;
+    vlSelf->__VdlySet__top__DOT__u1__DOT__rf__v8 = 0;
     for (int __Vi0 = 0; __Vi0 < 1; ++__Vi0) {
         vlSelf->__VstlTriggered[__Vi0] = 0;
     }
@@ -3314,7 +3325,7 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     for (int __Vi0 = 0; __Vi0 < 1; ++__Vi0) {
         vlSelf->__VnbaTriggered[__Vi0] = 0;
     }
-    for (int __Vi0 = 0; __Vi0 < 5; ++__Vi0) {
+    for (int __Vi0 = 0; __Vi0 < 6; ++__Vi0) {
         vlSelf->__Vm_traceActivity[__Vi0] = 0;
     }
 }
