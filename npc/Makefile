@@ -26,7 +26,7 @@ VERILATOR_FLAGS += --LDFLAGS "-lreadline -fsanitize=address"
 # for %.cpp
 CONFIG_DEFINES_to_csrc :=
 $(foreach v,$(filter CONFIG_%,$(.VARIABLES)),\
-  $(if $(filter y,$($(v))),\
+  $(if $(filter n,$($(v))),,\
     $(eval CONFIG_DEFINES_to_csrc += -D$(v))))	
 VERILATOR_FLAGS += --CFLAGS "$(CONFIG_DEFINES_to_csrc)"
 
