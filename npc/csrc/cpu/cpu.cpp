@@ -43,6 +43,7 @@ void cpu_init(){
   top->rst_pc = 1;
   top->eval();
   top->rst_pc = 0;
+  top->eval();
   top->wen_pc = 1;
   top->eval();
 
