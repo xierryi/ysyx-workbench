@@ -16,7 +16,7 @@ extern "C" {
 
 
     // DPI IMPORTS
-    // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_IFU.v:26:30
+    // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_PCRegister.v:38:30
     extern void cpu_get_pc(int pc);
     // DPI import at /home/xierry/ysyx-workbench/npc/vsrc/ysyx_26060173_PCRegister.v:12:34
     extern void difftest_step(int pc, int npc);

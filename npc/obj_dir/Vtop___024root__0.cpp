@@ -30,16 +30,6 @@ void Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__vaddr_ifetch_TOP(IData/*31:
     vaddr_ifetch__Vfuncrtn = (vaddr_ifetch__Vfuncrtn__Vcvt);
 }
 
-extern "C" void cpu_get_pc(int pc);
-
-void Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__cpu_get_pc_TOP(IData/*31:0*/ pc) {
-    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__cpu_get_pc_TOP\n"); );
-    // Body
-    int pc__Vcvt;
-    pc__Vcvt = pc;
-    cpu_get_pc(pc__Vcvt);
-}
-
 extern "C" void difftest_step(int pc, int npc);
 
 void Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__u0__DOT__difftest_step_TOP(IData/*31:0*/ pc, IData/*31:0*/ npc) {
@@ -50,6 +40,16 @@ void Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__u0__DOT__difftest_step_TOP(
     int npc__Vcvt;
     npc__Vcvt = npc;
     difftest_step(pc__Vcvt, npc__Vcvt);
+}
+
+extern "C" void cpu_get_pc(int pc);
+
+void Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__u0__DOT__cpu_get_pc_TOP(IData/*31:0*/ pc) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__u0__DOT__cpu_get_pc_TOP\n"); );
+    // Body
+    int pc__Vcvt;
+    pc__Vcvt = pc;
+    cpu_get_pc(pc__Vcvt);
 }
 
 extern "C" void npc_trap(int pc, int halt_ret);
@@ -2454,7 +2454,7 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     __VdlySet__top__DOT__u0__DOT__rf__v0 = 0;
     // Body
     if (vlSelfRef.wen_pc) {
-        Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__cpu_get_pc_TOP(vlSelfRef.top__DOT__pc);
+        Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__u0__DOT__cpu_get_pc_TOP(vlSelfRef.top__DOT__dnpc);
     }
     if (vlSelfRef.top__DOT__ebreak) {
         Vtop___024root____Vdpiimwrap_top__DOT__u4__DOT__npc_trap_TOP(vlSelfRef.top__DOT__pc, vlSelfRef.top__DOT__u0__DOT__rf
