@@ -8,7 +8,6 @@ extern bool g_print_step;
 void mtrace_output(uint32_t addr, uint32_t data, int len, int mode){
     #if defined(CONFIG_MTRACE) && defined(CONFIG_MTRACE_BASE) && defined(CONFIG_MTRACE_SIZE)
     // #ifdef CONFIG_MTRACE
-    printf("%d, \t %d\n",CONFIG_MTRACE_BASE, CONFIG_MTRACE_SIZE);
     if(addr >= CONFIG_MTRACE_BASE && addr <= CONFIG_MTRACE_BASE + CONFIG_MTRACE_SIZE
     && g_print_step) {
     // if(g_print_step) {
