@@ -37,8 +37,6 @@ $(foreach v,$(filter CONFIG_%,$(.VARIABLES)),\
     $(eval CONFIG_DEFINES_to_vsrc += +define+$(v))))	
 VERILATOR_FLAGS += $(CONFIG_DEFINES_to_vsrc)
 
-$(info hhh: $(VERILATOR_FLAGS))
-
 # Input files for Verilator
 VSRC_DIR := $(abspath ./vsrc)
 VSRC := $(shell find $(VSRC_DIR) -name "*.v")
