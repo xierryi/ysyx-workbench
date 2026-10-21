@@ -5,7 +5,9 @@
  *
  */
 #define CONFIG_MTRACE_BASE 0x80000000
+#define CONFIG_ITRACE 1
 #define CONFIG_MTRACE_SIZE 0x10000
 #define CONFIG_MTRACE_COND "true"
 #define CONFIG_MTRACE 1
+#define CONFIG_ITRACE_COND "true"
 #define CONFIG_TRACE 1
