@@ -31,7 +31,6 @@ VERILATOR_FLAGS += --LDFLAGS "-lreadline -fsanitize=address"
 # VERILATOR_FLAGS += --CFLAGS "$(CONFIG_DEFINES_to_csrc)"
 VERILATOR_FLAGS += --CFLAGS "-DCONFIG_FTRACE"
 
-$(info hhh: $(VERILATOR_FLAGS))
 # for %.v
 CONFIG_DEFINES_to_vsrc := 
 $(foreach v,$(filter CONFIG_%,$(.VARIABLES)),\
@@ -39,6 +38,7 @@ $(foreach v,$(filter CONFIG_%,$(.VARIABLES)),\
     $(eval CONFIG_DEFINES_to_vsrc += +define+$(v))))	
 VERILATOR_FLAGS += $(CONFIG_DEFINES_to_vsrc)
 
+$(info hhh: $(VERILATOR_FLAGS))
 
 # Input files for Verilator
 VSRC_DIR := $(abspath ./vsrc)
