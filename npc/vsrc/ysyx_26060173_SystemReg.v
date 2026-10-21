@@ -45,8 +45,8 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
   /* counter */ 
   always @(posedge clk) begin
   // always @(posedge clk or posedge rst) begin
-    if(rst) begin rf[3'd4] <= 0; rf[3'd5] <= 0; end 
-    else
+    // if(rst) begin rf[3'd4] <= 0; rf[3'd5] <= 0; end 
+    // else
     begin
       {rf[3'd5], rf[3'd4]} <= {rf[3'd5], rf[3'd4]} + 64'd1;
     end
