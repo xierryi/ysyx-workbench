@@ -40,6 +40,9 @@ SYNTHESIS_DEFINE = ysyx_26060173_SYNTHESIS
 NEMU_DIFF = $(NEMU_HOME)/build/riscv32-nemu-interpreter-so
 # NEMU_DIFF = $(NPC_HOME)/csrc/tools/nemu-diff/riscv32-nemu-interpreter-so
 
+# Include rules for menuconfig
+include $(NPC_HOME)/scripts/config.mk
+
 default: sim
 
 all:
