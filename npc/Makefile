@@ -30,7 +30,7 @@ VERILATOR_FLAGS += --LDFLAGS "-lreadline -fsanitize=address"
 #     $(eval CONFIG_DEFINES_to_csrc += -D$(v))))	
 # VERILATOR_FLAGS += --CFLAGS "$(CONFIG_DEFINES_to_csrc)"
 VERILATOR_FLAGS += -CFLAGS "-DCONFIG_FTRACE"
-VERILATOR_FLAGS += -include $(NPC_HOME)/include/config/auto.conf
+VERILATOR_FLAGS += include $(NPC_HOME)/include/config/auto.conf
 $(info hhh: $(VERILATOR_FLAGS))
 # for %.v
 CONFIG_DEFINES_to_vsrc := 
