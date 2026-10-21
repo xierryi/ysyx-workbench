@@ -24,7 +24,7 @@ always @(*) begin
 end    
 
 import "DPI-C" function void cpu_get_pc(input int pc);
-always @(*) begin
+always @(posedge clk) begin
     cpu_get_pc(pc);
 end    
 `endif
