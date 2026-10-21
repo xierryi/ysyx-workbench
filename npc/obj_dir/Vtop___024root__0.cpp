@@ -2419,12 +2419,9 @@ void Vtop___024root___eval_triggers_vec__act(Vtop___024root* vlSelf) {
     vlSelfRef.__VactTriggered[0U] = (QData)((IData)(
                                                     ((((IData)(vlSelfRef.rst_pc) 
                                                        & (~ (IData)(vlSelfRef.__Vtrigprevexpr___TOP__rst_pc__0))) 
-                                                      << 2U) 
-                                                     | ((((~ (IData)(vlSelfRef.clk)) 
-                                                          & (IData)(vlSelfRef.__Vtrigprevexpr___TOP__clk__0)) 
-                                                         << 1U) 
-                                                        | ((IData)(vlSelfRef.clk) 
-                                                           & (~ (IData)(vlSelfRef.__Vtrigprevexpr___TOP__clk__0)))))));
+                                                      << 1U) 
+                                                     | ((IData)(vlSelfRef.clk) 
+                                                        & (~ (IData)(vlSelfRef.__Vtrigprevexpr___TOP__clk__0))))));
     vlSelfRef.__Vtrigprevexpr___TOP__clk__0 = vlSelfRef.clk;
     vlSelfRef.__Vtrigprevexpr___TOP__rst_pc__0 = vlSelfRef.rst_pc;
 }
@@ -2479,6 +2476,15 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     if (__VdlySet__top__DOT__u0__DOT__rf__v0) {
         vlSelfRef.top__DOT__u0__DOT__rf[__VdlyDim0__top__DOT__u0__DOT__rf__v0] 
             = __VdlyVal__top__DOT__u0__DOT__rf__v0;
+    }
+    vlSelfRef.top__DOT__u0__DOT__unnamedblk1__DOT__i = 0U;
+    while (VL_GTS_III(32, 0x00000010U, vlSelfRef.top__DOT__u0__DOT__unnamedblk1__DOT__i)) {
+        Vtop___024root____Vdpiimwrap_top__DOT__u0__DOT__reg_get_val_TOP(vlSelfRef.top__DOT__u0__DOT__unnamedblk1__DOT__i, vlSelfRef.top__DOT__u0__DOT__rf
+                                                                        [
+                                                                        (0x0000000fU 
+                                                                         & vlSelfRef.top__DOT__u0__DOT__unnamedblk1__DOT__i)]);
+        vlSelfRef.top__DOT__u0__DOT__unnamedblk1__DOT__i 
+            = ((IData)(1U) + vlSelfRef.top__DOT__u0__DOT__unnamedblk1__DOT__i);
     }
 }
 
@@ -3624,25 +3630,6 @@ void Vtop___024root___nba_sequent__TOP__1(Vtop___024root* vlSelf) {
            | vlSelfRef.top__DOT__u4__DOT__ALU__DOT__ADDERIn2MUX__DOT__i0__DOT__key_list[1U]);
     vlSelfRef.top__DOT__u4__DOT__ALU__DOT__ResultMux__DOT__i0__DOT__key_list[0U] 
         = vlSelfRef.top__DOT__u4__DOT__ALU__DOT__LOGIC;
-}
-
-void Vtop___024root___nba_sequent__TOP__2(Vtop___024root* vlSelf) {
-    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___nba_sequent__TOP__2\n"); );
-    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    auto& vlSelfRef = std::ref(*vlSelf).get();
-    // Locals
-    IData/*31:0*/ top__DOT__u0__DOT__unnamedblk1__DOT__i;
-    top__DOT__u0__DOT__unnamedblk1__DOT__i = 0;
-    // Body
-    top__DOT__u0__DOT__unnamedblk1__DOT__i = 0U;
-    while (VL_GTS_III(32, 0x00000010U, top__DOT__u0__DOT__unnamedblk1__DOT__i)) {
-        Vtop___024root____Vdpiimwrap_top__DOT__u0__DOT__reg_get_val_TOP(top__DOT__u0__DOT__unnamedblk1__DOT__i, vlSelfRef.top__DOT__u0__DOT__rf
-                                                                        [
-                                                                        (0x0000000fU 
-                                                                         & top__DOT__u0__DOT__unnamedblk1__DOT__i)]);
-        top__DOT__u0__DOT__unnamedblk1__DOT__i = ((IData)(1U) 
-                                                  + top__DOT__u0__DOT__unnamedblk1__DOT__i);
-    }
 }
 
 void Vtop___024root___nba_comb__TOP__0(Vtop___024root* vlSelf) {
@@ -4825,14 +4812,11 @@ void Vtop___024root___eval_nba(Vtop___024root* vlSelf) {
         Vtop___024root___nba_sequent__TOP__0(vlSelf);
         vlSelfRef.__Vm_traceActivity[2U] = 1U;
     }
-    if ((5ULL & vlSelfRef.__VnbaTriggered[0U])) {
+    if ((3ULL & vlSelfRef.__VnbaTriggered[0U])) {
         Vtop___024root___nba_sequent__TOP__1(vlSelf);
         vlSelfRef.__Vm_traceActivity[3U] = 1U;
     }
-    if ((2ULL & vlSelfRef.__VnbaTriggered[0U])) {
-        Vtop___024root___nba_sequent__TOP__2(vlSelf);
-    }
-    if ((5ULL & vlSelfRef.__VnbaTriggered[0U])) {
+    if ((3ULL & vlSelfRef.__VnbaTriggered[0U])) {
         Vtop___024root___nba_comb__TOP__0(vlSelf);
         vlSelfRef.__Vm_traceActivity[4U] = 1U;
     }
