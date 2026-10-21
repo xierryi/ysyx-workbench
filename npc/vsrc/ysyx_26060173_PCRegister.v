@@ -16,13 +16,22 @@ module ysyx_26060173_PCRegister #(DATA_WIDTH = 32)(
     always @(posedge clk or posedge rst) begin
         if(rst) pc <= d_init;
         else if(wen) begin 
-`ifdef ysyx_26060173_SIMULATION
-`ifdef CONFIG_DIFFTEST
-            difftest_step(pc, d_pcreg);
-`endif
-`endif
             pc <= d_pcreg;
+// `ifdef ysyx_26060173_SIMULATION
+// `ifdef CONFIG_DIFFTEST
+//             difftest_step(pc, d_pcreg);
+// `endif
+// `endif
         end
     end
+`ifdef ysyx_26060173_SIMULATION
+`ifdef CONFIG_DIFFTEST
+    always @(posedge clk) begin
+       if(wen) begin
+        difftest_step(pc, d_pcreg);
+       end 
+    end
+`endif
+`endif
 
 endmodule 
