@@ -24,6 +24,7 @@ CONFIG_DEFINES :=
 $(foreach v,$(filter CONFIG_%,$(.VARIABLES)),\
   $(if $(filter y,$($(v))),\
     $(eval CONFIG_DEFINES += +define+$(v))))
+$(info CONFIG_DEFINES = $(CONFIG_DEFINES))
 VERILATOR_FLAGS += $(CONFIG_DEFINES)
 
 # Input files for Verilator
