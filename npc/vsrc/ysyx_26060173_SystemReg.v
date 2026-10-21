@@ -56,6 +56,10 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
   // end
   always @(posedge clk) begin
     $display("mstatus: %x ", rf[3'd0]);
+    $display("mstatus: %x ", rf[3'd1]);
+    $display("mstatus: %x ", rf[3'd2]);
+    $display("mstatus: %x ", rf[3'd3]);
+    $display("mstatus: %x ", rf[3'd4]);
   end
 
 /* verilator lint_on MULTIDRIVEN */

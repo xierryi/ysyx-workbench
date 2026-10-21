@@ -3302,7 +3302,6 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->__VdfgRegularize_h6e95ff9d_0_38 = 0;
     vlSelf->__VdfgRegularize_h6e95ff9d_0_40 = 0;
     vlSelf->__VdfgRegularize_h6e95ff9d_0_41 = 0;
-    vlSelf->__Vdly__top__DOT__pc = 0;
     for (int __Vi0 = 0; __Vi0 < 1; ++__Vi0) {
         vlSelf->__VstlTriggered[__Vi0] = 0;
     }
