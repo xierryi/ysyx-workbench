@@ -56,7 +56,7 @@ void exec_once() {
   top->eval();
 }
 
-bool g_print_step = false;
+bool g_print_step = true;
 
 void cpu_exec(int n) {
   unsigned int n_U = (unsigned int) n;
