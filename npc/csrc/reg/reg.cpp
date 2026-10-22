@@ -9,24 +9,9 @@ const char *regs[] = {
 
 int size = sizeof(regs) / sizeof(char *);
 
-extern "C" void reg_get_val(int idx, int val, char clk, char wen) {
-  static bool is_valid = false; // status val
-  static int call_count = 0;
-  static int gprs_update_count = 0; // stimulate
-  
-  call_count ++;  // call once, inc once
-  gprs_update_count = call_count / size;  // update all regfiles once, inc once
-
-  printf("111\n");
-  // status transfer
-  switch (gprs_update_count) {
-    case 2: is_valid = true; break;
-    case 3: call_count = 0; gprs_update_count = 0; break;
-    default: is_valid = false; break;
-  }
-
-  if(is_valid && clk && wen)
-  if(idx >= 0 && idx < size) {printf("cpu.gpr[2]:%x\n", cpu.gpr[2]);cpu.gpr[idx] = val;} // def
+extern "C" void reg_get_val(int idx, int val) {
+  printf("cpu.gpr[2]:0x%08x",cpu.gpr[2]);
+  if(idx >= 0 && idx < 16) cpu.gpr[idx] = val; // def
 }
 
 void isa_reg_display() {
