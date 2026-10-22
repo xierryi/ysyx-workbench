@@ -17,6 +17,7 @@ extern "C" void reg_get_val(int idx, int val, char clk, char wen) {
   call_count ++;  // call once, inc once
   gprs_update_count = call_count / size;  // update all regfiles once, inc once
 
+  printf("111\n");
   // status transfer
   switch (gprs_update_count) {
     case 2: is_valid = true; break;
