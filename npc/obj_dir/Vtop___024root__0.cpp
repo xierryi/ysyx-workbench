@@ -2500,79 +2500,80 @@ void Vtop___024root___nba_sequent__TOP__1(Vtop___024root* vlSelf) {
     // Locals
     CData/*0:0*/ __VdlySet__top__DOT__u1__DOT__rf__v0;
     __VdlySet__top__DOT__u1__DOT__rf__v0 = 0;
-    IData/*31:0*/ __VdlyVal__top__DOT__u1__DOT__rf__v2;
-    __VdlyVal__top__DOT__u1__DOT__rf__v2 = 0;
-    CData/*2:0*/ __VdlyDim0__top__DOT__u1__DOT__rf__v2;
-    __VdlyDim0__top__DOT__u1__DOT__rf__v2 = 0;
-    CData/*0:0*/ __VdlySet__top__DOT__u1__DOT__rf__v2;
-    __VdlySet__top__DOT__u1__DOT__rf__v2 = 0;
     IData/*31:0*/ __VdlyVal__top__DOT__u1__DOT__rf__v3;
     __VdlyVal__top__DOT__u1__DOT__rf__v3 = 0;
+    CData/*2:0*/ __VdlyDim0__top__DOT__u1__DOT__rf__v3;
+    __VdlyDim0__top__DOT__u1__DOT__rf__v3 = 0;
     CData/*0:0*/ __VdlySet__top__DOT__u1__DOT__rf__v3;
     __VdlySet__top__DOT__u1__DOT__rf__v3 = 0;
-    CData/*0:0*/ __VdlySet__top__DOT__u1__DOT__rf__v5;
-    __VdlySet__top__DOT__u1__DOT__rf__v5 = 0;
-    IData/*31:0*/ __VdlyVal__top__DOT__u1__DOT__rf__v7;
-    __VdlyVal__top__DOT__u1__DOT__rf__v7 = 0;
-    CData/*0:0*/ __VdlySet__top__DOT__u1__DOT__rf__v7;
-    __VdlySet__top__DOT__u1__DOT__rf__v7 = 0;
+    IData/*31:0*/ __VdlyVal__top__DOT__u1__DOT__rf__v4;
+    __VdlyVal__top__DOT__u1__DOT__rf__v4 = 0;
+    CData/*0:0*/ __VdlySet__top__DOT__u1__DOT__rf__v4;
+    __VdlySet__top__DOT__u1__DOT__rf__v4 = 0;
+    CData/*0:0*/ __VdlySet__top__DOT__u1__DOT__rf__v6;
+    __VdlySet__top__DOT__u1__DOT__rf__v6 = 0;
     IData/*31:0*/ __VdlyVal__top__DOT__u1__DOT__rf__v8;
     __VdlyVal__top__DOT__u1__DOT__rf__v8 = 0;
+    CData/*0:0*/ __VdlySet__top__DOT__u1__DOT__rf__v8;
+    __VdlySet__top__DOT__u1__DOT__rf__v8 = 0;
+    IData/*31:0*/ __VdlyVal__top__DOT__u1__DOT__rf__v9;
+    __VdlyVal__top__DOT__u1__DOT__rf__v9 = 0;
     // Body
-    __VdlySet__top__DOT__u1__DOT__rf__v5 = 0U;
-    __VdlySet__top__DOT__u1__DOT__rf__v7 = 0U;
+    __VdlySet__top__DOT__u1__DOT__rf__v6 = 0U;
+    __VdlySet__top__DOT__u1__DOT__rf__v8 = 0U;
     __VdlySet__top__DOT__u1__DOT__rf__v0 = 0U;
-    __VdlySet__top__DOT__u1__DOT__rf__v2 = 0U;
     __VdlySet__top__DOT__u1__DOT__rf__v3 = 0U;
+    __VdlySet__top__DOT__u1__DOT__rf__v4 = 0U;
     if (vlSelfRef.rst_pc) {
-        __VdlySet__top__DOT__u1__DOT__rf__v5 = 1U;
+        __VdlySet__top__DOT__u1__DOT__rf__v6 = 1U;
         __VdlySet__top__DOT__u1__DOT__rf__v0 = 1U;
         vlSelfRef.top__DOT__pc = vlSelfRef.d_init_pc;
     } else {
-        __VdlyVal__top__DOT__u1__DOT__rf__v7 = (IData)(
+        __VdlyVal__top__DOT__u1__DOT__rf__v8 = (IData)(
                                                        ((1ULL 
                                                          + 
                                                          (((QData)((IData)(vlSelfRef.top__DOT__u1__DOT__rf[5U])) 
                                                            << 0x00000020U) 
                                                           | (QData)((IData)(vlSelfRef.top__DOT__u1__DOT__rf[4U])))) 
                                                         >> 0x00000020U));
-        __VdlySet__top__DOT__u1__DOT__rf__v7 = 1U;
-        __VdlyVal__top__DOT__u1__DOT__rf__v8 = ((IData)(1U) 
+        __VdlySet__top__DOT__u1__DOT__rf__v8 = 1U;
+        __VdlyVal__top__DOT__u1__DOT__rf__v9 = ((IData)(1U) 
                                                 + vlSelfRef.top__DOT__u1__DOT__rf[4U]);
         if ((((IData)(vlSelfRef.top__DOT__csr) & (4U 
                                                   != (IData)(vlSelfRef.top__DOT__u1__DOT__addr_enc))) 
              & (5U != (IData)(vlSelfRef.top__DOT__u1__DOT__addr_enc)))) {
-            __VdlyVal__top__DOT__u1__DOT__rf__v2 = vlSelfRef.top__DOT__SR_dst;
-            __VdlyDim0__top__DOT__u1__DOT__rf__v2 = vlSelfRef.top__DOT__u1__DOT__addr_enc;
-            __VdlySet__top__DOT__u1__DOT__rf__v2 = 1U;
+            __VdlyVal__top__DOT__u1__DOT__rf__v3 = vlSelfRef.top__DOT__SR_dst;
+            __VdlyDim0__top__DOT__u1__DOT__rf__v3 = vlSelfRef.top__DOT__u1__DOT__addr_enc;
+            __VdlySet__top__DOT__u1__DOT__rf__v3 = 1U;
         }
         if (vlSelfRef.top__DOT__ecall) {
-            __VdlyVal__top__DOT__u1__DOT__rf__v3 = vlSelfRef.top__DOT__pc;
-            __VdlySet__top__DOT__u1__DOT__rf__v3 = 1U;
+            __VdlyVal__top__DOT__u1__DOT__rf__v4 = vlSelfRef.top__DOT__pc;
+            __VdlySet__top__DOT__u1__DOT__rf__v4 = 1U;
         }
         if (vlSelfRef.wen_pc) {
             vlSelfRef.top__DOT__pc = vlSelfRef.top__DOT__dnpc;
         }
     }
     if (__VdlySet__top__DOT__u1__DOT__rf__v0) {
+        vlSelfRef.top__DOT__u1__DOT__rf[0U] = 0x00001800U;
         vlSelfRef.top__DOT__u1__DOT__rf[6U] = 0x79737978U;
         vlSelfRef.top__DOT__u1__DOT__rf[7U] = 0x018da58dU;
     }
-    if (__VdlySet__top__DOT__u1__DOT__rf__v2) {
-        vlSelfRef.top__DOT__u1__DOT__rf[__VdlyDim0__top__DOT__u1__DOT__rf__v2] 
-            = __VdlyVal__top__DOT__u1__DOT__rf__v2;
-    }
     if (__VdlySet__top__DOT__u1__DOT__rf__v3) {
-        vlSelfRef.top__DOT__u1__DOT__rf[2U] = __VdlyVal__top__DOT__u1__DOT__rf__v3;
+        vlSelfRef.top__DOT__u1__DOT__rf[__VdlyDim0__top__DOT__u1__DOT__rf__v3] 
+            = __VdlyVal__top__DOT__u1__DOT__rf__v3;
+    }
+    if (__VdlySet__top__DOT__u1__DOT__rf__v4) {
+        vlSelfRef.top__DOT__u1__DOT__rf[2U] = __VdlyVal__top__DOT__u1__DOT__rf__v4;
         vlSelfRef.top__DOT__u1__DOT__rf[3U] = 0x0000000bU;
     }
-    if (__VdlySet__top__DOT__u1__DOT__rf__v5) {
+    if (__VdlySet__top__DOT__u1__DOT__rf__v6) {
         vlSelfRef.top__DOT__u1__DOT__rf[4U] = 0U;
         vlSelfRef.top__DOT__u1__DOT__rf[5U] = 0U;
     }
-    if (__VdlySet__top__DOT__u1__DOT__rf__v7) {
-        vlSelfRef.top__DOT__u1__DOT__rf[5U] = __VdlyVal__top__DOT__u1__DOT__rf__v7;
-        vlSelfRef.top__DOT__u1__DOT__rf[4U] = __VdlyVal__top__DOT__u1__DOT__rf__v8;
+    if (__VdlySet__top__DOT__u1__DOT__rf__v8) {
+        vlSelfRef.top__DOT__u1__DOT__rf[5U] = __VdlyVal__top__DOT__u1__DOT__rf__v8;
+        vlSelfRef.top__DOT__u1__DOT__rf[4U] = __VdlyVal__top__DOT__u1__DOT__rf__v9;
     }
     vlSelfRef.top__DOT__u4__DOT__ALUIn1MUX__DOT__i0__DOT__pair_list[0U] 
         = (0x0000000100000000ULL | (QData)((IData)(vlSelfRef.top__DOT__pc)));
