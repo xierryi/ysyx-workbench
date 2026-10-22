@@ -24,15 +24,6 @@ module ysyx_26060173_PCRegister #(DATA_WIDTH = 32)(
 // `endif
         end
     end
-// `ifdef ysyx_26060173_SIMULATION
-// `ifdef CONFIG_DIFFTEST
-//     always @(*) begin
-//        if(wen & clk) begin
-//         difftest_step(pc, d_pcreg);
-//        end 
-//     end
-// `endif
-// `endif
 
 `ifdef ysyx_26060173_SIMULATION
 import "DPI-C" function void cpu_get_pc(input int pc);
