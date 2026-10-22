@@ -14,7 +14,7 @@
 
 extern Vtop *top;
 
-static int is_batch_mode = true;
+static int is_batch_mode = false;
 
 /* We use the `readline' library to provide more flexibility to read from stdin. */
 static char* rl_gets() {
@@ -211,7 +211,7 @@ static int cmd_info(char* args) {
 }
 
 void sdb_set_batch_mode() {
-  is_batch_mode = false;
+  is_batch_mode = true;
 }
 
 void sdb_mainloop() {
