@@ -25,7 +25,7 @@ extern "C" void reg_get_val(int idx, int val, char clk, char wen) {
   }
 
   if(is_valid && clk && wen)
-  if(idx >= 0 && idx < size) {printf("cpu.gpr[2]:%x\n", cpr.gpr[2]);cpu.gpr[idx] = val;} // def
+  if(idx >= 0 && idx < size) {printf("cpu.gpr[2]:%x\n", cpu.gpr[2]);cpu.gpr[idx] = val;} // def
 }
 
 void isa_reg_display() {
