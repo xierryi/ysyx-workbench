@@ -40,16 +40,20 @@ void Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__u0__DOT__cpu_get_pc_TOP(IDa
     cpu_get_pc(pc__Vcvt);
 }
 
-extern "C" void difftest_step(int pc, int npc);
+extern "C" void difftest_step(int pc, int npc, char clk, char wen);
 
-void Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__u0__DOT__difftest_step_TOP(IData/*31:0*/ pc, IData/*31:0*/ npc) {
+void Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__u0__DOT__difftest_step_TOP(IData/*31:0*/ pc, IData/*31:0*/ npc, CData/*7:0*/ clk, CData/*7:0*/ wen) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__u0__DOT__difftest_step_TOP\n"); );
     // Body
     int pc__Vcvt;
     pc__Vcvt = pc;
     int npc__Vcvt;
     npc__Vcvt = npc;
-    difftest_step(pc__Vcvt, npc__Vcvt);
+    char clk__Vcvt;
+    clk__Vcvt = clk;
+    char wen__Vcvt;
+    wen__Vcvt = wen;
+    difftest_step(pc__Vcvt, npc__Vcvt, clk__Vcvt, wen__Vcvt);
 }
 
 extern "C" void npc_trap(int pc, int halt_ret);
@@ -2301,7 +2305,7 @@ void Vtop___024root___ico_sequent__TOP__0(Vtop___024root* vlSelf) {
     vlSelfRef.top__DOT__u4__DOT__M_rdatatoReg = ((IData)(vlSelfRef.top__DOT__u4__DOT__M_rdataMUX__DOT__i0__DOT__hit)
                                                   ? vlSelfRef.top__DOT__u4__DOT__M_rdataMUX__DOT__i0__DOT__lut_out
                                                   : vlSelfRef.top__DOT__M_rdata);
-    Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__u0__DOT__difftest_step_TOP(vlSelfRef.top__DOT__pc, vlSelfRef.top__DOT__dnpc);
+    Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__u0__DOT__difftest_step_TOP(vlSelfRef.top__DOT__pc, vlSelfRef.top__DOT__dnpc, (IData)(vlSelfRef.clk), vlSelfRef.wen_pc);
     vlSelfRef.top__DOT__u4__DOT__RegInMUX__DOT__i0__DOT__lut[0U] 
         = (IData)((0x0000000300000000ULL | (QData)((IData)(vlSelfRef.top__DOT__imm))));
     vlSelfRef.top__DOT__u4__DOT__RegInMUX__DOT__i0__DOT__lut[1U] 
@@ -4767,7 +4771,7 @@ void Vtop___024root___nba_comb__TOP__0(Vtop___024root* vlSelf) {
     vlSelfRef.top__DOT__u4__DOT__M_rdatatoReg = ((IData)(vlSelfRef.top__DOT__u4__DOT__M_rdataMUX__DOT__i0__DOT__hit)
                                                   ? vlSelfRef.top__DOT__u4__DOT__M_rdataMUX__DOT__i0__DOT__lut_out
                                                   : vlSelfRef.top__DOT__M_rdata);
-    Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__u0__DOT__difftest_step_TOP(vlSelfRef.top__DOT__pc, vlSelfRef.top__DOT__dnpc);
+    Vtop___024root____Vdpiimwrap_top__DOT__u2__DOT__u0__DOT__difftest_step_TOP(vlSelfRef.top__DOT__pc, vlSelfRef.top__DOT__dnpc, (IData)(vlSelfRef.clk), vlSelfRef.wen_pc);
     vlSelfRef.top__DOT__u4__DOT__RegInMUX__DOT__i0__DOT__lut[0U] 
         = (IData)((0x0000000300000000ULL | (QData)((IData)(vlSelfRef.top__DOT__imm))));
     vlSelfRef.top__DOT__u4__DOT__RegInMUX__DOT__i0__DOT__lut[1U] 
