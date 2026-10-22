@@ -10,7 +10,6 @@ const char *regs[] = {
 int size = sizeof(regs) / sizeof(char *);
 
 extern "C" void reg_get_val(int idx, int val) {
-  printf("cpu.gpr[2]:0x%08x\n",cpu.gpr[2]);
   if(idx >= 0 && idx < 16) cpu.gpr[idx] = val; // def
 }
 
