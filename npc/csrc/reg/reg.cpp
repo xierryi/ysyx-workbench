@@ -24,7 +24,7 @@ extern "C" void reg_get_val(int idx, int val, char clk, char wen) {
     default: is_valid = false; break;
   }
 
-  if(is_valid)
+  if(is_valid && clk && wen)
   if(idx >= 0 && idx < size) cpu.gpr[idx] = val; // def
 }
 
