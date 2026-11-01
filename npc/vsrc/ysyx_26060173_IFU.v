@@ -5,7 +5,7 @@ module ysyx_26060173_IFU(
     input [31:0] d_init,
     input [31:0] d_pcreg,
     output reg [31:0] pc,
-    output [31:0] inst,
+    output [31:0] inst
 
     // async bus // implement later
     // input ready,    // IFU <- IDU
