@@ -5,13 +5,10 @@ module top(clk, rst_pc, wen_pc, d_init_pc_0_, d_init_pc_1_, d_init_pc_2_, d_init
 , imem_addr_7_, imem_addr_8_, imem_addr_9_, imem_addr_10_, imem_addr_11_, imem_addr_12_, imem_addr_13_, imem_addr_14_, imem_addr_15_, imem_addr_16_, imem_addr_17_, imem_addr_18_, imem_addr_19_, imem_addr_20_, imem_addr_21_, imem_addr_22_, imem_addr_23_, imem_addr_24_, imem_addr_25_, imem_addr_26_, imem_addr_27_
 , imem_addr_28_, imem_addr_29_, imem_addr_30_, imem_addr_31_, imem_rdata_0_, imem_rdata_1_, imem_rdata_2_, imem_rdata_3_, imem_rdata_4_, imem_rdata_5_, imem_rdata_6_, imem_rdata_7_, imem_rdata_8_, imem_rdata_9_, imem_rdata_10_, imem_rdata_11_, imem_rdata_12_, imem_rdata_13_, imem_rdata_14_, imem_rdata_15_, imem_rdata_16_
 , imem_rdata_17_, imem_rdata_18_, imem_rdata_19_, imem_rdata_20_, imem_rdata_21_, imem_rdata_22_, imem_rdata_23_, imem_rdata_24_, imem_rdata_25_, imem_rdata_26_, imem_rdata_27_, imem_rdata_28_, imem_rdata_29_, imem_rdata_30_, imem_rdata_31_, dmem_ren, dmem_wen, dmem_raddr_0_, dmem_raddr_1_, dmem_raddr_2_, dmem_raddr_3_
-, dmem_raddr_4_, dmem_raddr_5_, dmem_raddr_6_, dmem_raddr_7_, dmem_raddr_8_, dmem_raddr_9_, dmem_raddr_10_, dmem_raddr_11_, dmem_raddr_12_, dmem_raddr_13_, dmem_raddr_14_, dmem_raddr_15_, dmem_raddr_16_, dmem_raddr_17_, dmem_raddr_18_, dmem_raddr_19_, dmem_raddr_20_, dmem_raddr_21_, dmem_raddr_22_, dmem_raddr_23_, dmem_raddr_24_
-, dmem_raddr_25_, dmem_raddr_26_, dmem_raddr_27_, dmem_raddr_28_, dmem_raddr_29_, dmem_raddr_30_, dmem_raddr_31_, dmem_rlen_0_, dmem_rlen_1_, dmem_waddr_0_, dmem_waddr_1_, dmem_waddr_2_, dmem_waddr_3_, dmem_waddr_4_, dmem_waddr_5_, dmem_waddr_6_, dmem_waddr_7_, dmem_waddr_8_, dmem_waddr_9_, dmem_waddr_10_, dmem_waddr_11_
-, dmem_waddr_12_, dmem_waddr_13_, dmem_waddr_14_, dmem_waddr_15_, dmem_waddr_16_, dmem_waddr_17_, dmem_waddr_18_, dmem_waddr_19_, dmem_waddr_20_, dmem_waddr_21_, dmem_waddr_22_, dmem_waddr_23_, dmem_waddr_24_, dmem_waddr_25_, dmem_waddr_26_, dmem_waddr_27_, dmem_waddr_28_, dmem_waddr_29_, dmem_waddr_30_, dmem_waddr_31_, dmem_wlen_0_
-, dmem_wlen_1_, dmem_wdata_0_, dmem_wdata_1_, dmem_wdata_2_, dmem_wdata_3_, dmem_wdata_4_, dmem_wdata_5_, dmem_wdata_6_, dmem_wdata_7_, dmem_wdata_8_, dmem_wdata_9_, dmem_wdata_10_, dmem_wdata_11_, dmem_wdata_12_, dmem_wdata_13_, dmem_wdata_14_, dmem_wdata_15_, dmem_wdata_16_, dmem_wdata_17_, dmem_wdata_18_, dmem_wdata_19_
-, dmem_wdata_20_, dmem_wdata_21_, dmem_wdata_22_, dmem_wdata_23_, dmem_wdata_24_, dmem_wdata_25_, dmem_wdata_26_, dmem_wdata_27_, dmem_wdata_28_, dmem_wdata_29_, dmem_wdata_30_, dmem_wdata_31_, dmem_rdata_0_, dmem_rdata_1_, dmem_rdata_2_, dmem_rdata_3_, dmem_rdata_4_, dmem_rdata_5_, dmem_rdata_6_, dmem_rdata_7_, dmem_rdata_8_
-, dmem_rdata_9_, dmem_rdata_10_, dmem_rdata_11_, dmem_rdata_12_, dmem_rdata_13_, dmem_rdata_14_, dmem_rdata_15_, dmem_rdata_16_, dmem_rdata_17_, dmem_rdata_18_, dmem_rdata_19_, dmem_rdata_20_, dmem_rdata_21_, dmem_rdata_22_, dmem_rdata_23_, dmem_rdata_24_, dmem_rdata_25_, dmem_rdata_26_, dmem_rdata_27_, dmem_rdata_28_, dmem_rdata_29_
-, dmem_rdata_30_, dmem_rdata_31_);
+, dmem_raddr_4_, dmem_raddr_5_, dmem_raddr_6_, dmem_raddr_7_, dmem_rlen_0_, dmem_rlen_1_, dmem_waddr_0_, dmem_waddr_1_, dmem_waddr_2_, dmem_waddr_3_, dmem_waddr_4_, dmem_waddr_5_, dmem_waddr_6_, dmem_waddr_7_, dmem_wlen_0_, dmem_wlen_1_, dmem_wdata_0_, dmem_wdata_1_, dmem_wdata_2_, dmem_wdata_3_, dmem_wdata_4_
+, dmem_wdata_5_, dmem_wdata_6_, dmem_wdata_7_, dmem_wdata_8_, dmem_wdata_9_, dmem_wdata_10_, dmem_wdata_11_, dmem_wdata_12_, dmem_wdata_13_, dmem_wdata_14_, dmem_wdata_15_, dmem_wdata_16_, dmem_wdata_17_, dmem_wdata_18_, dmem_wdata_19_, dmem_wdata_20_, dmem_wdata_21_, dmem_wdata_22_, dmem_wdata_23_, dmem_wdata_24_, dmem_wdata_25_
+, dmem_wdata_26_, dmem_wdata_27_, dmem_wdata_28_, dmem_wdata_29_, dmem_wdata_30_, dmem_wdata_31_, dmem_rdata_0_, dmem_rdata_1_, dmem_rdata_2_, dmem_rdata_3_, dmem_rdata_4_, dmem_rdata_5_, dmem_rdata_6_, dmem_rdata_7_, dmem_rdata_8_, dmem_rdata_9_, dmem_rdata_10_, dmem_rdata_11_, dmem_rdata_12_, dmem_rdata_13_, dmem_rdata_14_
+, dmem_rdata_15_, dmem_rdata_16_, dmem_rdata_17_, dmem_rdata_18_, dmem_rdata_19_, dmem_rdata_20_, dmem_rdata_21_, dmem_rdata_22_, dmem_rdata_23_, dmem_rdata_24_, dmem_rdata_25_, dmem_rdata_26_, dmem_rdata_27_, dmem_rdata_28_, dmem_rdata_29_, dmem_rdata_30_, dmem_rdata_31_);
   input clk;
   wire clk;
   input rst_pc;
@@ -230,54 +227,6 @@ module top(clk, rst_pc, wen_pc, d_init_pc_0_, d_init_pc_1_, d_init_pc_2_, d_init
   wire dmem_raddr_6_;
   output dmem_raddr_7_;
   wire dmem_raddr_7_;
-  output dmem_raddr_8_;
-  wire dmem_raddr_8_;
-  output dmem_raddr_9_;
-  wire dmem_raddr_9_;
-  output dmem_raddr_10_;
-  wire dmem_raddr_10_;
-  output dmem_raddr_11_;
-  wire dmem_raddr_11_;
-  output dmem_raddr_12_;
-  wire dmem_raddr_12_;
-  output dmem_raddr_13_;
-  wire dmem_raddr_13_;
-  output dmem_raddr_14_;
-  wire dmem_raddr_14_;
-  output dmem_raddr_15_;
-  wire dmem_raddr_15_;
-  output dmem_raddr_16_;
-  wire dmem_raddr_16_;
-  output dmem_raddr_17_;
-  wire dmem_raddr_17_;
-  output dmem_raddr_18_;
-  wire dmem_raddr_18_;
-  output dmem_raddr_19_;
-  wire dmem_raddr_19_;
-  output dmem_raddr_20_;
-  wire dmem_raddr_20_;
-  output dmem_raddr_21_;
-  wire dmem_raddr_21_;
-  output dmem_raddr_22_;
-  wire dmem_raddr_22_;
-  output dmem_raddr_23_;
-  wire dmem_raddr_23_;
-  output dmem_raddr_24_;
-  wire dmem_raddr_24_;
-  output dmem_raddr_25_;
-  wire dmem_raddr_25_;
-  output dmem_raddr_26_;
-  wire dmem_raddr_26_;
-  output dmem_raddr_27_;
-  wire dmem_raddr_27_;
-  output dmem_raddr_28_;
-  wire dmem_raddr_28_;
-  output dmem_raddr_29_;
-  wire dmem_raddr_29_;
-  output dmem_raddr_30_;
-  wire dmem_raddr_30_;
-  output dmem_raddr_31_;
-  wire dmem_raddr_31_;
   output dmem_rlen_0_;
   wire dmem_rlen_0_;
   output dmem_rlen_1_;
@@ -298,54 +247,6 @@ module top(clk, rst_pc, wen_pc, d_init_pc_0_, d_init_pc_1_, d_init_pc_2_, d_init
   wire dmem_waddr_6_;
   output dmem_waddr_7_;
   wire dmem_waddr_7_;
-  output dmem_waddr_8_;
-  wire dmem_waddr_8_;
-  output dmem_waddr_9_;
-  wire dmem_waddr_9_;
-  output dmem_waddr_10_;
-  wire dmem_waddr_10_;
-  output dmem_waddr_11_;
-  wire dmem_waddr_11_;
-  output dmem_waddr_12_;
-  wire dmem_waddr_12_;
-  output dmem_waddr_13_;
-  wire dmem_waddr_13_;
-  output dmem_waddr_14_;
-  wire dmem_waddr_14_;
-  output dmem_waddr_15_;
-  wire dmem_waddr_15_;
-  output dmem_waddr_16_;
-  wire dmem_waddr_16_;
-  output dmem_waddr_17_;
-  wire dmem_waddr_17_;
-  output dmem_waddr_18_;
-  wire dmem_waddr_18_;
-  output dmem_waddr_19_;
-  wire dmem_waddr_19_;
-  output dmem_waddr_20_;
-  wire dmem_waddr_20_;
-  output dmem_waddr_21_;
-  wire dmem_waddr_21_;
-  output dmem_waddr_22_;
-  wire dmem_waddr_22_;
-  output dmem_waddr_23_;
-  wire dmem_waddr_23_;
-  output dmem_waddr_24_;
-  wire dmem_waddr_24_;
-  output dmem_waddr_25_;
-  wire dmem_waddr_25_;
-  output dmem_waddr_26_;
-  wire dmem_waddr_26_;
-  output dmem_waddr_27_;
-  wire dmem_waddr_27_;
-  output dmem_waddr_28_;
-  wire dmem_waddr_28_;
-  output dmem_waddr_29_;
-  wire dmem_waddr_29_;
-  output dmem_waddr_30_;
-  wire dmem_waddr_30_;
-  output dmem_waddr_31_;
-  wire dmem_waddr_31_;
   output dmem_wlen_0_;
   wire dmem_wlen_0_;
   output dmem_wlen_1_;
@@ -478,265 +379,721 @@ module top(clk, rst_pc, wen_pc, d_init_pc_0_, d_init_pc_1_, d_init_pc_2_, d_init
   wire dmem_rdata_30_;
   input dmem_rdata_31_;
   wire dmem_rdata_31_;
-  wire \imem_addr[1]_reg_p_C ;
+  wire d_pcreg_10_;
+  wire d_pcreg_10__XNOR2X0P5H7L_Y_B;
+  wire d_pcreg_11_;
+  wire d_pcreg_11__XNOR2X1H7L_Y_B;
+  wire d_pcreg_12_;
+  wire d_pcreg_12__XOR2X0P5H7L_Y_B;
+  wire d_pcreg_13_;
+  wire d_pcreg_13__XNOR2X1H7L_Y_B;
+  wire d_pcreg_14_;
+  wire d_pcreg_14__XOR2X0P5H7L_Y_B;
+  wire d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y_A;
+  wire d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y_C;
+  wire d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y_D;
+  wire d_pcreg_15_;
+  wire d_pcreg_15__XNOR2X1H7L_Y_B;
+  wire d_pcreg_16_;
+  wire d_pcreg_16__XOR2X0P5H7L_Y_B;
+  wire d_pcreg_17_;
+  wire d_pcreg_17__XNOR2X1H7L_Y_B;
+  wire d_pcreg_18_;
+  wire d_pcreg_18__XNOR2X1H7L_Y_B;
+  wire d_pcreg_19_;
+  wire d_pcreg_19__XNOR2X0P5H7L_Y_B;
+  wire d_pcreg_20_;
+  wire d_pcreg_20__XNOR2X1H7L_Y_B;
+  wire d_pcreg_21_;
+  wire d_pcreg_21__XNOR2X3H7L_Y_B;
+  wire d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C;
+  wire d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A;
+  wire d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A_NOR4X6H7L_A_B;
+  wire d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A_NOR4X6H7L_A_C;
+  wire d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A_NOR4X6H7L_A_D;
+  wire d_pcreg_22_;
+  wire d_pcreg_22__XNOR2X0P5H7L_Y_B;
+  wire d_pcreg_23_;
+  wire d_pcreg_23__XNOR2X1H7L_Y_B;
+  wire d_pcreg_24_;
+  wire d_pcreg_24__XNOR2X3H7L_Y_B;
+  wire d_pcreg_25_;
+  wire d_pcreg_25__XNOR2X1H7L_Y_B;
+  wire d_pcreg_25__XNOR2X1H7L_Y_B_NAND3X1P4H7L_Y_A;
+  wire d_pcreg_26_;
+  wire d_pcreg_26__XNOR2X1H7L_Y_B;
+  wire d_pcreg_27_;
+  wire d_pcreg_27__XNOR2X3H7L_Y_B;
+  wire d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_B;
+  wire d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C;
+  wire d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D;
+  wire d_pcreg_28_;
+  wire d_pcreg_28__XNOR2X1H7L_Y_B;
+  wire d_pcreg_28__XNOR2X1H7L_Y_B_NAND3X1P4H7L_Y_C;
+  wire d_pcreg_29_;
+  wire d_pcreg_29__XNOR2X3H7L_Y_B;
+  wire d_pcreg_29__XNOR2X3H7L_Y_B_NAND3X0P5H7L_Y_C;
+  wire d_pcreg_2_;
+  wire d_pcreg_30_;
+  wire d_pcreg_30__XNOR2X3H7L_Y_B;
+  wire d_pcreg_31_;
+  wire d_pcreg_31__XNOR2X3H7L_Y_B;
+  wire d_pcreg_31__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D;
+  wire d_pcreg_31__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D_NOR2BX1P4H7L_Z_B;
+  wire d_pcreg_3_;
+  wire d_pcreg_4_;
+  wire d_pcreg_4__XNOR2X0P5H7L_Y_B;
+  wire d_pcreg_5_;
+  wire d_pcreg_5__XNOR2X0P5H7L_Y_B;
+  wire d_pcreg_6_;
+  wire d_pcreg_6__XNOR2X0P5H7L_Y_B;
+  wire d_pcreg_7_;
+  wire d_pcreg_7__XOR2X0P5H7L_Y_B;
+  wire d_pcreg_8_;
+  wire d_pcreg_8__XOR2X0P5H7L_Y_B;
+  wire d_pcreg_9_;
+  wire d_pcreg_9__XOR2X0P5H7L_Y_B;
+  wire \imem_addr[7]_reg_p_C ;
   ICGX0P5H7L clk_ICGX0P5H7L_CK (
     .CK(clk),
     .E(wen_pc),
-    .ECK(\imem_addr[1]_reg_p_C )
+    .ECK(\imem_addr[7]_reg_p_C )
+  );
+  XNOR2X0P5H7L d_pcreg_10__XNOR2X0P5H7L_Y (
+    .A(imem_addr_10_),
+    .B(d_pcreg_10__XNOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_10_)
+  );
+  NAND2X0P5H7L d_pcreg_10__XNOR2X0P5H7L_Y_B_NAND2X0P5H7L_Y (
+    .A(imem_addr_9_),
+    .B(d_pcreg_9__XOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_10__XNOR2X0P5H7L_Y_B)
+  );
+  XNOR2X1H7L d_pcreg_11__XNOR2X1H7L_Y (
+    .A(imem_addr_11_),
+    .B(d_pcreg_11__XNOR2X1H7L_Y_B),
+    .Y(d_pcreg_11_)
+  );
+  NAND3X1P4H7L d_pcreg_11__XNOR2X1H7L_Y_B_NAND3X1P4H7L_Y (
+    .A(imem_addr_10_),
+    .B(imem_addr_9_),
+    .C(d_pcreg_9__XOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_11__XNOR2X1H7L_Y_B)
+  );
+  XOR2X0P5H7L d_pcreg_12__XOR2X0P5H7L_Y (
+    .A(imem_addr_12_),
+    .B(d_pcreg_12__XOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_12_)
+  );
+  NOR3X0P5H7L d_pcreg_12__XOR2X0P5H7L_Y_B_NOR3X0P5H7L_Y (
+    .A(d_pcreg_6__XNOR2X0P5H7L_Y_B),
+    .B(d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y_C),
+    .C(d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y_D),
+    .Y(d_pcreg_12__XOR2X0P5H7L_Y_B)
+  );
+  XNOR2X1H7L d_pcreg_13__XNOR2X1H7L_Y (
+    .A(imem_addr_13_),
+    .B(d_pcreg_13__XNOR2X1H7L_Y_B),
+    .Y(d_pcreg_13_)
+  );
+  NAND2X1P4H7L d_pcreg_13__XNOR2X1H7L_Y_B_NAND2X1P4H7L_Y (
+    .A(imem_addr_12_),
+    .B(d_pcreg_12__XOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_13__XNOR2X1H7L_Y_B)
+  );
+  XOR2X0P5H7L d_pcreg_14__XOR2X0P5H7L_Y (
+    .A(imem_addr_14_),
+    .B(d_pcreg_14__XOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_14_)
+  );
+  NOR4X2H7L d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y (
+    .A(d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y_A),
+    .B(d_pcreg_6__XNOR2X0P5H7L_Y_B),
+    .C(d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y_C),
+    .D(d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y_D),
+    .Y(d_pcreg_14__XOR2X0P5H7L_Y_B)
+  );
+  NAND2X0P5H7L d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y_A_NAND2X0P5H7L_Y (
+    .A(imem_addr_13_),
+    .B(imem_addr_12_),
+    .Y(d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y_A)
+  );
+  NAND3X1H7L d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y_C_NAND3X1H7L_Y (
+    .A(imem_addr_8_),
+    .B(imem_addr_7_),
+    .C(imem_addr_6_),
+    .Y(d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y_C)
+  );
+  NAND3X3H7L d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y_D_NAND3X3H7L_Y (
+    .A(imem_addr_10_),
+    .B(imem_addr_11_),
+    .C(imem_addr_9_),
+    .Y(d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y_D)
+  );
+  NOR2X6H7L d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y_D_NOR2X6H7L_B (
+    .A(d_pcreg_6__XNOR2X0P5H7L_Y_B),
+    .B(d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y_D),
+    .Y(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D)
+  );
+  XNOR2X1H7L d_pcreg_15__XNOR2X1H7L_Y (
+    .A(imem_addr_15_),
+    .B(d_pcreg_15__XNOR2X1H7L_Y_B),
+    .Y(d_pcreg_15_)
+  );
+  NAND2X1P4H7L d_pcreg_15__XNOR2X1H7L_Y_B_NAND2X1P4H7L_Y (
+    .A(imem_addr_14_),
+    .B(d_pcreg_14__XOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_15__XNOR2X1H7L_Y_B)
+  );
+  XOR2X0P5H7L d_pcreg_16__XOR2X0P5H7L_Y (
+    .A(imem_addr_16_),
+    .B(d_pcreg_16__XOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_16_)
+  );
+  XNOR2X1H7L d_pcreg_17__XNOR2X1H7L_Y (
+    .A(imem_addr_17_),
+    .B(d_pcreg_17__XNOR2X1H7L_Y_B),
+    .Y(d_pcreg_17_)
+  );
+  NAND2X0P5H7L d_pcreg_17__XNOR2X1H7L_Y_B_NAND2X0P5H7L_Y (
+    .A(imem_addr_16_),
+    .B(d_pcreg_16__XOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_17__XNOR2X1H7L_Y_B)
+  );
+  XNOR2X1H7L d_pcreg_18__XNOR2X1H7L_Y (
+    .A(imem_addr_18_),
+    .B(d_pcreg_18__XNOR2X1H7L_Y_B),
+    .Y(d_pcreg_18_)
+  );
+  NAND3X1P4H7L d_pcreg_18__XNOR2X1H7L_Y_B_NAND3X1P4H7L_Y (
+    .A(imem_addr_16_),
+    .B(imem_addr_17_),
+    .C(d_pcreg_16__XOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_18__XNOR2X1H7L_Y_B)
+  );
+  XNOR2X0P5H7L d_pcreg_19__XNOR2X0P5H7L_Y (
+    .A(imem_addr_19_),
+    .B(d_pcreg_19__XNOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_19_)
+  );
+  NAND2X0P5H7L d_pcreg_19__XNOR2X0P5H7L_Y_B_NAND2X0P5H7L_Y (
+    .A(d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C),
+    .B(d_pcreg_16__XOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_19__XNOR2X0P5H7L_Y_B)
+  );
+  XNOR2X1H7L d_pcreg_20__XNOR2X1H7L_Y (
+    .A(imem_addr_20_),
+    .B(d_pcreg_20__XNOR2X1H7L_Y_B),
+    .Y(d_pcreg_20_)
+  );
+  NAND3X1P4H7L d_pcreg_20__XNOR2X1H7L_Y_B_NAND3X1P4H7L_Y (
+    .A(imem_addr_19_),
+    .B(d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C),
+    .C(d_pcreg_16__XOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_20__XNOR2X1H7L_Y_B)
+  );
+  XNOR2X3H7L d_pcreg_21__XNOR2X3H7L_Y (
+    .A(imem_addr_21_),
+    .B(d_pcreg_21__XNOR2X3H7L_Y_B),
+    .Y(d_pcreg_21_)
+  );
+  NAND4X2H7L d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y (
+    .A(imem_addr_19_),
+    .B(imem_addr_20_),
+    .C(d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C),
+    .D(d_pcreg_16__XOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_21__XNOR2X3H7L_Y_B)
+  );
+  INVX0P5H7L d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y (
+    .A(d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A),
+    .Y(d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C)
+  );
+  NAND3X1P4H7L d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A_NAND3X1P4H7L_Y (
+    .A(imem_addr_16_),
+    .B(imem_addr_17_),
+    .C(imem_addr_18_),
+    .Y(d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A)
+  );
+  NOR4X6H7L d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A_NOR4X6H7L_A (
+    .A(d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A),
+    .B(d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A_NOR4X6H7L_A_B),
+    .C(d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A_NOR4X6H7L_A_C),
+    .D(d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A_NOR4X6H7L_A_D),
+    .Y(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C)
+  );
+  NAND2X0P5H7L d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A_NOR4X6H7L_A_B_NAND2X0P5H7L_Y (
+    .A(imem_addr_19_),
+    .B(imem_addr_20_),
+    .Y(d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A_NOR4X6H7L_A_B)
+  );
+  NAND4X6H7L d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A_NOR4X6H7L_A_C_NAND4X6H7L_Y (
+    .A(imem_addr_14_),
+    .B(imem_addr_15_),
+    .C(imem_addr_13_),
+    .D(imem_addr_12_),
+    .Y(d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A_NOR4X6H7L_A_C)
+  );
+  NOR4X6H7L d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A_NOR4X6H7L_A_C_NOR4X6H7L_A (
+    .A(d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A_NOR4X6H7L_A_C),
+    .B(d_pcreg_6__XNOR2X0P5H7L_Y_B),
+    .C(d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y_C),
+    .D(d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y_D),
+    .Y(d_pcreg_16__XOR2X0P5H7L_Y_B)
+  );
+  NAND4X1H7L d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A_NOR4X6H7L_A_D_NAND4X1H7L_Y (
+    .A(imem_addr_8_),
+    .B(imem_addr_21_),
+    .C(imem_addr_7_),
+    .D(imem_addr_6_),
+    .Y(d_pcreg_21__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C_INVX0P5H7L_Y_A_NOR4X6H7L_A_D)
+  );
+  XNOR2X0P5H7L d_pcreg_22__XNOR2X0P5H7L_Y (
+    .A(imem_addr_22_),
+    .B(d_pcreg_22__XNOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_22_)
+  );
+  NAND2X0P5H7L d_pcreg_22__XNOR2X0P5H7L_Y_B_NAND2X0P5H7L_Y (
+    .A(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C),
+    .B(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D),
+    .Y(d_pcreg_22__XNOR2X0P5H7L_Y_B)
+  );
+  XNOR2X1H7L d_pcreg_23__XNOR2X1H7L_Y (
+    .A(imem_addr_23_),
+    .B(d_pcreg_23__XNOR2X1H7L_Y_B),
+    .Y(d_pcreg_23_)
+  );
+  NAND3X1P4H7L d_pcreg_23__XNOR2X1H7L_Y_B_NAND3X1P4H7L_Y (
+    .A(imem_addr_22_),
+    .B(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C),
+    .C(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D),
+    .Y(d_pcreg_23__XNOR2X1H7L_Y_B)
+  );
+  XNOR2X3H7L d_pcreg_24__XNOR2X3H7L_Y (
+    .A(imem_addr_24_),
+    .B(d_pcreg_24__XNOR2X3H7L_Y_B),
+    .Y(d_pcreg_24_)
+  );
+  NAND4X2H7L d_pcreg_24__XNOR2X3H7L_Y_B_NAND4X2H7L_Y (
+    .A(imem_addr_22_),
+    .B(imem_addr_23_),
+    .C(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C),
+    .D(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D),
+    .Y(d_pcreg_24__XNOR2X3H7L_Y_B)
+  );
+  XNOR2X1H7L d_pcreg_25__XNOR2X1H7L_Y (
+    .A(imem_addr_25_),
+    .B(d_pcreg_25__XNOR2X1H7L_Y_B),
+    .Y(d_pcreg_25_)
+  );
+  NAND3X1P4H7L d_pcreg_25__XNOR2X1H7L_Y_B_NAND3X1P4H7L_Y (
+    .A(d_pcreg_25__XNOR2X1H7L_Y_B_NAND3X1P4H7L_Y_A),
+    .B(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C),
+    .C(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D),
+    .Y(d_pcreg_25__XNOR2X1H7L_Y_B)
+  );
+  AND3X1P4H7L d_pcreg_25__XNOR2X1H7L_Y_B_NAND3X1P4H7L_Y_A_AND3X1P4H7L_Y (
+    .A(imem_addr_22_),
+    .B(imem_addr_23_),
+    .C(imem_addr_24_),
+    .Y(d_pcreg_25__XNOR2X1H7L_Y_B_NAND3X1P4H7L_Y_A)
+  );
+  XNOR2X1H7L d_pcreg_26__XNOR2X1H7L_Y (
+    .A(imem_addr_26_),
+    .B(d_pcreg_26__XNOR2X1H7L_Y_B),
+    .Y(d_pcreg_26_)
+  );
+  NAND3X1P4H7L d_pcreg_26__XNOR2X1H7L_Y_B_NAND3X1P4H7L_Y (
+    .A(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_B),
+    .B(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C),
+    .C(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D),
+    .Y(d_pcreg_26__XNOR2X1H7L_Y_B)
+  );
+  XNOR2X3H7L d_pcreg_27__XNOR2X3H7L_Y (
+    .A(imem_addr_27_),
+    .B(d_pcreg_27__XNOR2X3H7L_Y_B),
+    .Y(d_pcreg_27_)
+  );
+  NAND4X2H7L d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y (
+    .A(imem_addr_26_),
+    .B(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_B),
+    .C(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C),
+    .D(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D),
+    .Y(d_pcreg_27__XNOR2X3H7L_Y_B)
+  );
+  AND4X1P4H7L d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_B_AND4X1P4H7L_Y (
+    .A(imem_addr_22_),
+    .B(imem_addr_25_),
+    .C(imem_addr_23_),
+    .D(imem_addr_24_),
+    .Y(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_B)
+  );
+  XNOR2X1H7L d_pcreg_28__XNOR2X1H7L_Y (
+    .A(imem_addr_28_),
+    .B(d_pcreg_28__XNOR2X1H7L_Y_B),
+    .Y(d_pcreg_28_)
+  );
+  NAND3X1P4H7L d_pcreg_28__XNOR2X1H7L_Y_B_NAND3X1P4H7L_Y (
+    .A(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C),
+    .B(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D),
+    .C(d_pcreg_28__XNOR2X1H7L_Y_B_NAND3X1P4H7L_Y_C),
+    .Y(d_pcreg_28__XNOR2X1H7L_Y_B)
+  );
+  AND3X1P4H7L d_pcreg_28__XNOR2X1H7L_Y_B_NAND3X1P4H7L_Y_C_AND3X1P4H7L_Y (
+    .A(imem_addr_27_),
+    .B(imem_addr_26_),
+    .C(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_B),
+    .Y(d_pcreg_28__XNOR2X1H7L_Y_B_NAND3X1P4H7L_Y_C)
+  );
+  XNOR2X3H7L d_pcreg_29__XNOR2X3H7L_Y (
+    .A(imem_addr_29_),
+    .B(d_pcreg_29__XNOR2X3H7L_Y_B),
+    .Y(d_pcreg_29_)
+  );
+  NAND3X0P5H7L d_pcreg_29__XNOR2X3H7L_Y_B_NAND3X0P5H7L_Y (
+    .A(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C),
+    .B(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D),
+    .C(d_pcreg_29__XNOR2X3H7L_Y_B_NAND3X0P5H7L_Y_C),
+    .Y(d_pcreg_29__XNOR2X3H7L_Y_B)
+  );
+  AND4X0P5H7L d_pcreg_29__XNOR2X3H7L_Y_B_NAND3X0P5H7L_Y_C_AND4X0P5H7L_Y (
+    .A(imem_addr_27_),
+    .B(imem_addr_28_),
+    .C(imem_addr_26_),
+    .D(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_B),
+    .Y(d_pcreg_29__XNOR2X3H7L_Y_B_NAND3X0P5H7L_Y_C)
+  );
+  INVX0P5H7L d_pcreg_2__INVX0P5H7L_Y (
+    .A(imem_addr_2_),
+    .Y(d_pcreg_2_)
+  );
+  XNOR2X3H7L d_pcreg_30__XNOR2X3H7L_Y (
+    .A(imem_addr_30_),
+    .B(d_pcreg_30__XNOR2X3H7L_Y_B),
+    .Y(d_pcreg_30_)
+  );
+  NAND3X0P5H7L d_pcreg_30__XNOR2X3H7L_Y_B_NAND3X0P5H7L_Y (
+    .A(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C),
+    .B(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D),
+    .C(d_pcreg_31__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D),
+    .Y(d_pcreg_30__XNOR2X3H7L_Y_B)
+  );
+  XNOR2X3H7L d_pcreg_31__XNOR2X3H7L_Y (
+    .A(imem_addr_31_),
+    .B(d_pcreg_31__XNOR2X3H7L_Y_B),
+    .Y(d_pcreg_31_)
+  );
+  NAND4X2H7L d_pcreg_31__XNOR2X3H7L_Y_B_NAND4X2H7L_Y (
+    .A(imem_addr_30_),
+    .B(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_C),
+    .C(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D),
+    .D(d_pcreg_31__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D),
+    .Y(d_pcreg_31__XNOR2X3H7L_Y_B)
+  );
+  NOR2BX1P4H7L d_pcreg_31__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D_NOR2BX1P4H7L_Z (
+    .AN(d_pcreg_27__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_B),
+    .B(d_pcreg_31__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D_NOR2BX1P4H7L_Z_B),
+    .Z(d_pcreg_31__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D)
+  );
+  NAND4X0P5H7L d_pcreg_31__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D_NOR2BX1P4H7L_Z_B_NAND4X0P5H7L_Y (
+    .A(imem_addr_27_),
+    .B(imem_addr_29_),
+    .C(imem_addr_28_),
+    .D(imem_addr_26_),
+    .Y(d_pcreg_31__XNOR2X3H7L_Y_B_NAND4X2H7L_Y_D_NOR2BX1P4H7L_Z_B)
+  );
+  XOR2X0P5H7L d_pcreg_3__XOR2X0P5H7L_Y (
+    .A(imem_addr_3_),
+    .B(imem_addr_2_),
+    .Y(d_pcreg_3_)
+  );
+  XNOR2X0P5H7L d_pcreg_4__XNOR2X0P5H7L_Y (
+    .A(imem_addr_4_),
+    .B(d_pcreg_4__XNOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_4_)
+  );
+  NAND2X0P5H7L d_pcreg_4__XNOR2X0P5H7L_Y_B_NAND2X0P5H7L_Y (
+    .A(imem_addr_3_),
+    .B(imem_addr_2_),
+    .Y(d_pcreg_4__XNOR2X0P5H7L_Y_B)
+  );
+  XNOR2X0P5H7L d_pcreg_5__XNOR2X0P5H7L_Y (
+    .A(imem_addr_5_),
+    .B(d_pcreg_5__XNOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_5_)
+  );
+  NAND3X0P5H7L d_pcreg_5__XNOR2X0P5H7L_Y_B_NAND3X0P5H7L_Y (
+    .A(imem_addr_4_),
+    .B(imem_addr_3_),
+    .C(imem_addr_2_),
+    .Y(d_pcreg_5__XNOR2X0P5H7L_Y_B)
+  );
+  XNOR2X0P5H7L d_pcreg_6__XNOR2X0P5H7L_Y (
+    .A(imem_addr_6_),
+    .B(d_pcreg_6__XNOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_6_)
+  );
+  NAND4X6H7L d_pcreg_6__XNOR2X0P5H7L_Y_B_NAND4X6H7L_Y (
+    .A(imem_addr_5_),
+    .B(imem_addr_4_),
+    .C(imem_addr_3_),
+    .D(imem_addr_2_),
+    .Y(d_pcreg_6__XNOR2X0P5H7L_Y_B)
+  );
+  XOR2X0P5H7L d_pcreg_7__XOR2X0P5H7L_Y (
+    .A(imem_addr_7_),
+    .B(d_pcreg_7__XOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_7_)
+  );
+  NOR2BX1P4H7L d_pcreg_7__XOR2X0P5H7L_Y_B_NOR2BX1P4H7L_Z (
+    .AN(imem_addr_6_),
+    .B(d_pcreg_6__XNOR2X0P5H7L_Y_B),
+    .Z(d_pcreg_7__XOR2X0P5H7L_Y_B)
+  );
+  XOR2X0P5H7L d_pcreg_8__XOR2X0P5H7L_Y (
+    .A(imem_addr_8_),
+    .B(d_pcreg_8__XOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_8_)
+  );
+  AND2X1H7L d_pcreg_8__XOR2X0P5H7L_Y_B_AND2X1H7L_Y (
+    .A(imem_addr_7_),
+    .B(d_pcreg_7__XOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_8__XOR2X0P5H7L_Y_B)
+  );
+  XOR2X0P5H7L d_pcreg_9__XOR2X0P5H7L_Y (
+    .A(imem_addr_9_),
+    .B(d_pcreg_9__XOR2X0P5H7L_Y_B),
+    .Y(d_pcreg_9_)
+  );
+  NOR2X0P5H7L d_pcreg_9__XOR2X0P5H7L_Y_B_NOR2X0P5H7L_Y (
+    .A(d_pcreg_6__XNOR2X0P5H7L_Y_B),
+    .B(d_pcreg_14__XOR2X0P5H7L_Y_B_NOR4X2H7L_Y_C),
+    .Y(d_pcreg_9__XOR2X0P5H7L_Y_B)
   );
   TIELOH7L dmem_raddr_TIELOH7L_Z (
     .Z(dmem_raddr_0_)
   );
-  \$_ALDFF_PP_  \imem_addr[0]_reg_p  (
-    .AD(d_init_pc_0_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
-    .L(rst_pc),
-    .Q(imem_addr_0_)
-  );
   \$_ALDFF_PP_  \imem_addr[10]_reg_p  (
     .AD(d_init_pc_10_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_10_),
     .L(rst_pc),
     .Q(imem_addr_10_)
   );
   \$_ALDFF_PP_  \imem_addr[11]_reg_p  (
     .AD(d_init_pc_11_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_11_),
     .L(rst_pc),
     .Q(imem_addr_11_)
   );
   \$_ALDFF_PP_  \imem_addr[12]_reg_p  (
     .AD(d_init_pc_12_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_12_),
     .L(rst_pc),
     .Q(imem_addr_12_)
   );
   \$_ALDFF_PP_  \imem_addr[13]_reg_p  (
     .AD(d_init_pc_13_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_13_),
     .L(rst_pc),
     .Q(imem_addr_13_)
   );
   \$_ALDFF_PP_  \imem_addr[14]_reg_p  (
     .AD(d_init_pc_14_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_14_),
     .L(rst_pc),
     .Q(imem_addr_14_)
   );
   \$_ALDFF_PP_  \imem_addr[15]_reg_p  (
     .AD(d_init_pc_15_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_15_),
     .L(rst_pc),
     .Q(imem_addr_15_)
   );
   \$_ALDFF_PP_  \imem_addr[16]_reg_p  (
     .AD(d_init_pc_16_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_16_),
     .L(rst_pc),
     .Q(imem_addr_16_)
   );
   \$_ALDFF_PP_  \imem_addr[17]_reg_p  (
     .AD(d_init_pc_17_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_17_),
     .L(rst_pc),
     .Q(imem_addr_17_)
   );
   \$_ALDFF_PP_  \imem_addr[18]_reg_p  (
     .AD(d_init_pc_18_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_18_),
     .L(rst_pc),
     .Q(imem_addr_18_)
   );
   \$_ALDFF_PP_  \imem_addr[19]_reg_p  (
     .AD(d_init_pc_19_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_19_),
     .L(rst_pc),
     .Q(imem_addr_19_)
   );
-  \$_ALDFF_PP_  \imem_addr[1]_reg_p  (
-    .AD(d_init_pc_1_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
-    .L(rst_pc),
-    .Q(imem_addr_1_)
-  );
   \$_ALDFF_PP_  \imem_addr[20]_reg_p  (
     .AD(d_init_pc_20_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_20_),
     .L(rst_pc),
     .Q(imem_addr_20_)
   );
   \$_ALDFF_PP_  \imem_addr[21]_reg_p  (
     .AD(d_init_pc_21_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_21_),
     .L(rst_pc),
     .Q(imem_addr_21_)
   );
   \$_ALDFF_PP_  \imem_addr[22]_reg_p  (
     .AD(d_init_pc_22_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_22_),
     .L(rst_pc),
     .Q(imem_addr_22_)
   );
   \$_ALDFF_PP_  \imem_addr[23]_reg_p  (
     .AD(d_init_pc_23_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_23_),
     .L(rst_pc),
     .Q(imem_addr_23_)
   );
   \$_ALDFF_PP_  \imem_addr[24]_reg_p  (
     .AD(d_init_pc_24_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_24_),
     .L(rst_pc),
     .Q(imem_addr_24_)
   );
   \$_ALDFF_PP_  \imem_addr[25]_reg_p  (
     .AD(d_init_pc_25_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_25_),
     .L(rst_pc),
     .Q(imem_addr_25_)
   );
   \$_ALDFF_PP_  \imem_addr[26]_reg_p  (
     .AD(d_init_pc_26_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_26_),
     .L(rst_pc),
     .Q(imem_addr_26_)
   );
   \$_ALDFF_PP_  \imem_addr[27]_reg_p  (
     .AD(d_init_pc_27_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_27_),
     .L(rst_pc),
     .Q(imem_addr_27_)
   );
   \$_ALDFF_PP_  \imem_addr[28]_reg_p  (
     .AD(d_init_pc_28_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_28_),
     .L(rst_pc),
     .Q(imem_addr_28_)
   );
   \$_ALDFF_PP_  \imem_addr[29]_reg_p  (
     .AD(d_init_pc_29_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_29_),
     .L(rst_pc),
     .Q(imem_addr_29_)
   );
   \$_ALDFF_PP_  \imem_addr[2]_reg_p  (
     .AD(d_init_pc_2_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_2_),
     .L(rst_pc),
     .Q(imem_addr_2_)
   );
   \$_ALDFF_PP_  \imem_addr[30]_reg_p  (
     .AD(d_init_pc_30_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_30_),
     .L(rst_pc),
     .Q(imem_addr_30_)
   );
   \$_ALDFF_PP_  \imem_addr[31]_reg_p  (
     .AD(d_init_pc_31_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_31_),
     .L(rst_pc),
     .Q(imem_addr_31_)
   );
   \$_ALDFF_PP_  \imem_addr[3]_reg_p  (
     .AD(d_init_pc_3_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_3_),
     .L(rst_pc),
     .Q(imem_addr_3_)
   );
   \$_ALDFF_PP_  \imem_addr[4]_reg_p  (
     .AD(d_init_pc_4_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_4_),
     .L(rst_pc),
     .Q(imem_addr_4_)
   );
   \$_ALDFF_PP_  \imem_addr[5]_reg_p  (
     .AD(d_init_pc_5_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_5_),
     .L(rst_pc),
     .Q(imem_addr_5_)
   );
   \$_ALDFF_PP_  \imem_addr[6]_reg_p  (
     .AD(d_init_pc_6_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_6_),
     .L(rst_pc),
     .Q(imem_addr_6_)
   );
   \$_ALDFF_PP_  \imem_addr[7]_reg_p  (
     .AD(d_init_pc_7_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_7_),
     .L(rst_pc),
     .Q(imem_addr_7_)
   );
   \$_ALDFF_PP_  \imem_addr[8]_reg_p  (
     .AD(d_init_pc_8_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_8_),
     .L(rst_pc),
     .Q(imem_addr_8_)
   );
   \$_ALDFF_PP_  \imem_addr[9]_reg_p  (
     .AD(d_init_pc_9_),
-    .C(\imem_addr[1]_reg_p_C ),
-    .D(dmem_raddr_0_),
+    .C(\imem_addr[7]_reg_p_C ),
+    .D(d_pcreg_9_),
     .L(rst_pc),
     .Q(imem_addr_9_)
   );
+  \$_DLATCH_P_  \imem_addr_$_DLATCH_P__Q  (
+    .D(d_init_pc_0_),
+    .E(rst_pc),
+    .Q(imem_addr_0_)
+  );
+  \$_DLATCH_P_  \imem_addr_$_DLATCH_P__Q_1  (
+    .D(d_init_pc_1_),
+    .E(rst_pc),
+    .Q(imem_addr_1_)
+  );
   assign dmem_wlen_1_ = 1'b0;
   assign dmem_wlen_0_ = 1'b0;
-  assign dmem_waddr_31_ = dmem_raddr_0_;
-  assign dmem_waddr_30_ = dmem_raddr_0_;
-  assign dmem_waddr_29_ = dmem_raddr_0_;
-  assign dmem_waddr_28_ = dmem_raddr_0_;
-  assign dmem_waddr_27_ = dmem_raddr_0_;
-  assign dmem_waddr_26_ = dmem_raddr_0_;
-  assign dmem_waddr_25_ = dmem_raddr_0_;
-  assign dmem_waddr_24_ = dmem_raddr_0_;
-  assign dmem_waddr_23_ = dmem_raddr_0_;
-  assign dmem_waddr_22_ = dmem_raddr_0_;
-  assign dmem_waddr_21_ = dmem_raddr_0_;
-  assign dmem_waddr_20_ = dmem_raddr_0_;
-  assign dmem_waddr_19_ = dmem_raddr_0_;
-  assign dmem_waddr_18_ = dmem_raddr_0_;
-  assign dmem_waddr_17_ = dmem_raddr_0_;
-  assign dmem_waddr_16_ = dmem_raddr_0_;
-  assign dmem_waddr_15_ = dmem_raddr_0_;
-  assign dmem_waddr_14_ = dmem_raddr_0_;
-  assign dmem_waddr_13_ = dmem_raddr_0_;
-  assign dmem_waddr_12_ = dmem_raddr_0_;
-  assign dmem_waddr_11_ = dmem_raddr_0_;
-  assign dmem_waddr_10_ = dmem_raddr_0_;
-  assign dmem_waddr_9_ = dmem_raddr_0_;
-  assign dmem_waddr_8_ = dmem_raddr_0_;
   assign dmem_waddr_7_ = dmem_raddr_0_;
   assign dmem_waddr_6_ = dmem_raddr_0_;
   assign dmem_waddr_5_ = dmem_raddr_0_;
@@ -747,30 +1104,6 @@ module top(clk, rst_pc, wen_pc, d_init_pc_0_, d_init_pc_1_, d_init_pc_2_, d_init
   assign dmem_waddr_0_ = dmem_raddr_0_;
   assign dmem_rlen_1_ = 1'b0;
   assign dmem_rlen_0_ = 1'b0;
-  assign dmem_raddr_31_ = dmem_raddr_0_;
-  assign dmem_raddr_30_ = dmem_raddr_0_;
-  assign dmem_raddr_29_ = dmem_raddr_0_;
-  assign dmem_raddr_28_ = dmem_raddr_0_;
-  assign dmem_raddr_27_ = dmem_raddr_0_;
-  assign dmem_raddr_26_ = dmem_raddr_0_;
-  assign dmem_raddr_25_ = dmem_raddr_0_;
-  assign dmem_raddr_24_ = dmem_raddr_0_;
-  assign dmem_raddr_23_ = dmem_raddr_0_;
-  assign dmem_raddr_22_ = dmem_raddr_0_;
-  assign dmem_raddr_21_ = dmem_raddr_0_;
-  assign dmem_raddr_20_ = dmem_raddr_0_;
-  assign dmem_raddr_19_ = dmem_raddr_0_;
-  assign dmem_raddr_18_ = dmem_raddr_0_;
-  assign dmem_raddr_17_ = dmem_raddr_0_;
-  assign dmem_raddr_16_ = dmem_raddr_0_;
-  assign dmem_raddr_15_ = dmem_raddr_0_;
-  assign dmem_raddr_14_ = dmem_raddr_0_;
-  assign dmem_raddr_13_ = dmem_raddr_0_;
-  assign dmem_raddr_12_ = dmem_raddr_0_;
-  assign dmem_raddr_11_ = dmem_raddr_0_;
-  assign dmem_raddr_10_ = dmem_raddr_0_;
-  assign dmem_raddr_9_ = dmem_raddr_0_;
-  assign dmem_raddr_8_ = dmem_raddr_0_;
   assign dmem_raddr_7_ = dmem_raddr_0_;
   assign dmem_raddr_6_ = dmem_raddr_0_;
   assign dmem_raddr_5_ = dmem_raddr_0_;
