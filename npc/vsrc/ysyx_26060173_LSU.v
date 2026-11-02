@@ -2,10 +2,12 @@ module ysyx_26060173_LSU(
     input clk,
     input ren,
     input wen,
-    input [31:0] waddr,
+    // input [31:0] waddr,
+    input [7:0] waddr,
     input [1:0] wlen,
     input [31:0] wdata,
-    input [31:0] raddr,
+    // input [31:0] raddr,
+    input [7:0] raddr,
     input [1:0] rlen,
     output reg [31:0] rdata
 );
