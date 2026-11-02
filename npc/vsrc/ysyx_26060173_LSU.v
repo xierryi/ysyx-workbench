@@ -41,7 +41,7 @@ ysyx_26060173_RegisterFile_forM #(8, 32) u2(
     .rdata(rdata_),
     .waddr(waddr),
     .wen(wen),
-    .wdata(wdata),
+    .wdata(wdata)
 );
 
 assign rdata = ren ? rdata_ : 0;
