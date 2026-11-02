@@ -45,8 +45,6 @@ void _trm_init() {
     uint32_t cycle_num[2];
     uint64_t cycle_num_wrap;
   } n;
-  
-  uint64_t cycle_num;
 
   asm volatile ("csrr %0, mcycle" : "=r"(n.cycle_num[0]));
   asm volatile ("csrr %0, mcycle" : "=r"(n.cycle_num[1]));
