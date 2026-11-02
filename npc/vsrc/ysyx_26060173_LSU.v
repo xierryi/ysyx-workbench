@@ -33,14 +33,19 @@ ysyx_26060173_MuxKey #(3, 2, 32) u1(
     })
 );
 
+wire rdata_;
+
 ysyx_26060173_RegisterFile_forM #(8, 32) u2(
     .clk(clk),
     .raddr(raddr),
-    .rdata(rdata),
+    .rdata(rdata_),
     .waddr(waddr),
     .wen(wen),
     .wdata(wdata),
 );
+
+assign rdata = ren ? rdata_ : 0;
+
 /* verilator lint_on UNUSEDSIGNAL */
 // `ifdef ysyx_26060173_SIMULATION
 // import "DPI-C" function int vaddr_read(input int raddr, input int len);
