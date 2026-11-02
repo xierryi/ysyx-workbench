@@ -33,7 +33,7 @@ ysyx_26060173_MuxKey #(3, 2, 32) u1(
     })
 );
 
-wire rdata_;
+wire [31:0] rdata_;
 
 ysyx_26060173_RegisterFile_forM #(8, 32) u2(
     .clk(clk),
