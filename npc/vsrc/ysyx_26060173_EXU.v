@@ -31,9 +31,11 @@ module ysyx_26060173_EXU(
 
     // Memory interfaces
     input [31:0] M_rdata,
-    output [31:0] M_raddr,
+    // output [31:0] M_raddr,
+    output [7:0] M_raddr,
     output [1:0] M_rlen,
-    output [31:0] M_waddr,
+    // output [31:0] M_waddr,
+    output [7:0] M_waddr,
     output [1:0] M_wlen,
     output [31:0] M_wdata,
 

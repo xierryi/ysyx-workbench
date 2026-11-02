@@ -33,11 +33,13 @@ wire [31:0] rdata1;
 wire [31:0] rdata2;
 
 // LSU interfaces
-wire [31:0] M_waddr;
+wire [7:0] M_waddr;
+// wire [31:0] M_waddr;
 wire [1:0] M_wlen;
 wire [31:0] M_wdata;
 wire [31:0] M_rdata;
-wire [31:0] M_raddr; 
+// wire [31:0] M_raddr; 
+wire [7:0] M_raddr; 
 wire [1:0] M_rlen;
 
 // Control Signal
