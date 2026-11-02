@@ -26,6 +26,7 @@ void halt(int code) {
 }
 
 void _trm_init() {
+  // display ID
   union {
     uint32_t vendorid;
     uint8_t id[4];
@@ -38,5 +39,19 @@ void _trm_init() {
   printf("%d\n",archid);
 
   int ret = main(mainargs);
+
+  // display cycle num
+  union {
+    uint32_t cycle_num[2];
+    uint64_t cycle_num_wrap;
+  } n;
+  
+  uint64_t cycle_num;
+
+  asm volatile ("csrr %0, mcycle" : "=r"(n.cycle_num[0]));
+  asm volatile ("csrr %0, mcycle" : "=r"(n.cycle_num[1]));
+
+  printf("Cycle num is:");
+  printf("%d(0x%x)\n",n.cycle_num_wrap, n.cycle_num_wrap);
   halt(ret);
 }
