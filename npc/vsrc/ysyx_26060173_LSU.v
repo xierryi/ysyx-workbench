@@ -1,4 +1,5 @@
 module ysyx_26060173_LSU(
+    input clk,
     input ren,
     input wen,
     input [31:0] waddr,
@@ -31,25 +32,32 @@ ysyx_26060173_MuxKey #(3, 2, 32) u1(
         LEN_4, 32'd4
     })
 );
+
+ysyx_26060173_RegisterFile_forM #(8, 32) u2(
+    .clk(clk),
+    .raddr(raddr),
+    .rdata(rdata),
+    .waddr(waddr),
+    .wen(wen),
+    .wdata(wdata),
+);
 /* verilator lint_on UNUSEDSIGNAL */
-`ifdef ysyx_26060173_SIMULATION
-import "DPI-C" function int vaddr_read(input int raddr, input int len);
-import "DPI-C" function void vaddr_write(
-  input int waddr, input int wdata, input int len);
+// `ifdef ysyx_26060173_SIMULATION
+// import "DPI-C" function int vaddr_read(input int raddr, input int len);
+// import "DPI-C" function void vaddr_write(
+//   input int waddr, input int wdata, input int len);
 
-always @(*) begin
-    if(ren) begin
-        rdata = vaddr_read(raddr, rlen_num);
-    end
-    else begin
-        rdata = 0;
-    end
-    if(wen) begin
-        vaddr_write(waddr, wdata, wlen_num);
-    end
-end
-`endif
-
-
+// always @(*) begin
+//     if(ren) begin
+//         rdata = vaddr_read(raddr, rlen_num);
+//     end
+//     else begin
+//         rdata = 0;
+//     end
+//     if(wen) begin
+//         vaddr_write(waddr, wdata, wlen_num);
+//     end
+// end
+// `endif
 
 endmodule
