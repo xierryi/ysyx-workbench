@@ -40,18 +40,18 @@ ysyx_26060173_PCRegister #(32) u0(
 // );
 
 
-ysyx_26060173_RegisterFile_forM #(8, 32) u2(
-    .clk(clk),
-    .raddr(pc[7:0]),
-    .rdata(inst)
-);
+// ysyx_26060173_RegisterFile_forM #(8, 32) u2(
+//     .clk(clk),
+//     .raddr(pc[7:0]),
+//     .rdata(inst)
+// );
 
-// `ifdef ysyx_26060173_SIMULATION
-// import "DPI-C" function int vaddr_ifetch(input int raddr, input int len);
-// always @(*) begin
-//     inst = wen ? vaddr_ifetch(pc, 4) : 0; 
-// end    
+`ifdef ysyx_26060173_SIMULATION
+import "DPI-C" function int vaddr_ifetch(input int raddr, input int len);
+always @(*) begin
+    inst = wen ? vaddr_ifetch(pc, 4) : 0; 
+end    
 
-// `endif
+`endif
 
 endmodule
