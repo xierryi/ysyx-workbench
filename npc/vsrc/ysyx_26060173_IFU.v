@@ -42,7 +42,7 @@ ysyx_26060173_PCRegister #(32) u0(
 
 ysyx_26060173_RegisterFile_forM #(8, 32) u2(
     .clk(clk),
-    .raddr(pc),
+    .raddr(pc[7:0]),
     .rdata(inst)
 );
 
