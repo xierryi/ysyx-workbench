@@ -16,7 +16,10 @@
 
 VerilatedContext* contextp = new VerilatedContext;
 Vtop* top = new Vtop{contextp};
-VerilatedFstC* tfp = NULL;
+
+#ifdef CONFIG_WAVEFORM
+  VerilatedFstC* tfp = new VerilatedFstC;
+#endif 
 
 NPCState npc_state = {.state = NPC_STOP};
 CPU_state cpu;
@@ -25,7 +28,6 @@ void system_init(int argc, char **argv) {
   contextp->commandArgs(argc, argv);
 
 #ifdef CONFIG_WAVEFORM
-	tfp = new VerilatedFstC;
 	contextp->traceEverOn(true);
 	top->trace(tfp, 0);
 	Verilated::mkdir("tracing_logs");
