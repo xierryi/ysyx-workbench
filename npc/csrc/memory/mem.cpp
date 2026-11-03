@@ -134,7 +134,7 @@ extern "C" int vaddr_read(int raddr, int len) {
 }
 
 extern "C" int vaddr_ifetch(int raddr, int len) {
-  printf("0x%x\n",raddr);
+  // printf("0x%x\n",raddr);
   int inst = paddr_read(raddr, len);
   #ifdef CONFIG_ITRACE
   static int call_count_2 = 0; // call_count_2 is strange!! TO FIX ME
