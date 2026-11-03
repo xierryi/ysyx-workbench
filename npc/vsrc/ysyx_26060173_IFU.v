@@ -17,15 +17,15 @@ module ysyx_26060173_IFU(
 
 );
 
-// wire pc_wen_in;
-// wire pc_wen;
+wire pc_wen_in;
+wire pc_wen;
 
-// assign pc_wen = pc_wen_in & pc_wen_out;
+assign pc_wen = pc_wen_in & pc_wen_out;
 
 ysyx_26060173_PCRegister #(32) u0(
     .clk(clk),
     .rst(rst),
-    .wen(pc_wen_out),
+    .wen(pc_wen),
     .d_init(d_init),
     .d_pcreg(d_pcreg),
     .pc(ifu_raddr)
