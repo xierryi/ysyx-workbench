@@ -75,9 +75,9 @@ void cpu_init(){
 }
 
 void exec_once() {
-  top->clk = ~top->clk;
+  top->clk = 1;
   step();
-  top->clk = ~top->clk;
+  top->clk = 0;
   step();
 }
 
