@@ -9,7 +9,7 @@ module ysyx_26060173_IFU(
 
     // simple bus
     output reg [31:0] ifu_raddr,
-    input  [31:0] ifu_rdata
+    output [31:0] ifu_rdata
 
     // async bus // implement later
     // input ready,    // IFU <- IDU
