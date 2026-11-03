@@ -220,7 +220,7 @@ ysyx_26060173_WBU u5(
 
 ysyx_26060173_LSU u6(
     .clk(clk),
-    .ren(M_ren),
+    .ren(M_ren & ifu_valid),
     .wen(M_wen & ifu_valid),
     .waddr(M_waddr),
     .wlen(M_wlen),
