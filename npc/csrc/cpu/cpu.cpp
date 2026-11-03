@@ -15,8 +15,8 @@
 
 
 VerilatedContext* contextp = new VerilatedContext;
-// Vtop* top = new Vtop{contextp};
-static Vtop* top; 
+Vtop* top = new Vtop{contextp};
+// static Vtop* top; 
 
 #ifdef CONFIG_WAVEFORM
   VerilatedFstC* tfp = new VerilatedFstC;
