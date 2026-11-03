@@ -15,6 +15,7 @@
 
 VerilatedContext* contextp = new VerilatedContext;
 Vtop* top = new Vtop{contextp};
+VerilatedFstC* tfp = NULL;
 
 NPCState npc_state = {.state = NPC_STOP};
 CPU_state cpu;
