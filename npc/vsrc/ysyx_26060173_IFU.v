@@ -9,7 +9,8 @@ module ysyx_26060173_IFU(
 
     // simple bus
     output reg [31:0] ifu_raddr,
-    output [31:0] ifu_rdata
+    output [31:0] ifu_rdata,
+    output ifu_valid
 
     // async bus // implement later
     // input ready,    // IFU <- IDU
@@ -17,10 +18,9 @@ module ysyx_26060173_IFU(
 
 );
 
-wire pc_wen_in;
 wire pc_wen;
 
-assign pc_wen = pc_wen_in & pc_wen_out;
+assign pc_wen = ifu_valid & pc_wen_out;
 
 ysyx_26060173_PCRegister #(32) u0(
     .clk(clk),
@@ -49,7 +49,7 @@ ysyx_26060173_MuxKey #(2,1, 1) ST_next_state(
 );
 
 ysyx_26060173_MuxKey #(2,1, 1) wenMux(
-    .key(cur_state), .out(pc_wen_in),.lut({
+    .key(cur_state), .out(ifu_valid),.lut({
         s_idle      , 1'b1,
         s_wait      , 1'b0
     }) 
