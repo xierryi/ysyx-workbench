@@ -50,10 +50,10 @@ extern "C" void cpu_get_pc(int pc) {
 
 void step() {
   top->eval();
-  #ifdef CONFIG_WAVEFORM
+  // #ifdef CONFIG_WAVEFORM
   contextp->timeInc(1);
 	tfp->dump(contextp->time());
-  #endif
+  // #endif
 }
 
 void cpu_init(){
