@@ -32,38 +32,38 @@ ysyx_26060173_PCRegister #(32) u0(
 );
 
 // // bus status transfer
-// parameter s_idle        = 1'b0;
-// parameter s_wait        = 1'b1;
+parameter s_idle        = 1'b0;
+parameter s_wait        = 1'b1;
 
-// reg cur_state, next_state;
+reg cur_state, next_state;
 
-// always @(posedge clk) begin
-//     cur_state <= next_state;
-// end
+always @(posedge clk) begin
+    cur_state <= next_state;
+end
 
-// ysyx_26060173_MuxKey #(2,1, 1) ST_next_state(
-//     .key(cur_state), .out(next_state),.lut({
-//         s_idle      , s_wait,
-//         s_wait      , s_idle
-//     }) 
-// );
+ysyx_26060173_MuxKey #(2,1, 1) ST_next_state(
+    .key(cur_state), .out(next_state),.lut({
+        s_idle      , s_wait,
+        s_wait      , s_idle
+    }) 
+);
 
-// ysyx_26060173_MuxKey #(2,1, 1) wenMux(
-//     .key(cur_state), .out(pc_wen_in),.lut({
-//         s_idle      , 1'b1,
-//         s_wait      , 1'b0
-//     }) 
-// );
+ysyx_26060173_MuxKey #(2,1, 1) wenMux(
+    .key(cur_state), .out(pc_wen_in),.lut({
+        s_idle      , 1'b1,
+        s_wait      , 1'b0
+    }) 
+);
 
 
 `ifdef ysyx_26060173_SIMULATION
-import "DPI-C" function int vaddr_ifetch(input int raddr, input int len);
-always @(*) begin
-    ifu_rdata = pc_wen_out ? vaddr_ifetch(ifu_raddr, 4) : 0; 
-end    
-// always @(posedge clk) begin
-//     ifu_rdata <= pc_wen ? vaddr_ifetch(ifu_raddr, 4) : 0; 
-// end   
+// import "DPI-C" function int vaddr_ifetch(input int raddr, input int len);
+// always @(*) begin
+//     ifu_rdata = pc_wen_out ? vaddr_ifetch(ifu_raddr, 4) : 0; 
+// end    
+always @(posedge clk) begin
+    ifu_rdata <= pc_wen ? vaddr_ifetch(ifu_raddr, 4) : 0; 
+end   
 `endif
 
 endmodule
