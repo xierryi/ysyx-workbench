@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "verilated.h"
+#include "verilated_fst_c.h"
 #include "Vtop.h"
 #include "svdpi.h"
 #include "Vtop__Dpi.h"
