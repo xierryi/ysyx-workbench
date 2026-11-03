@@ -119,6 +119,7 @@ void cpu_exec(int n) {
 void system_free() {
 #ifdef CONFIG_WAVEFORM
 	tfp->close();
+  delete tfp;
 #endif
   delete top;
   delete contextp;
