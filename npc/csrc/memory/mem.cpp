@@ -154,13 +154,13 @@ extern "C" void vaddr_write(int waddr, int wdata, int len) {
 
   // printf("C:wdata:%x\n",wdata);
   /* SERIAL PART */
-  static int call_count_2 = 0; // call_count_2 is strange!! TO FIX ME
+  // static int call_count_2 = 0; // call_count_2 is strange!! TO FIX ME
   if(waddr == SERIAL_ADDR) 
   { 
-    if(call_count_2 > 1) call_count_2 = 0; 
-    else call_count_2 ++;
-    // printf("call_count:%d\n",call_count);
-    if(!call_count_2)
+    // if(call_count_2 > 1) call_count_2 = 0; 
+    // else call_count_2 ++;
+    // // printf("call_count:%d\n",call_count);
+    // if(!call_count_2)
     putchar(wdata);   
     return;
   }
