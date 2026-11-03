@@ -17,12 +17,13 @@ module ysyx_26060173_IFU(
     // output valid    // IFU -> IDU
 
 );
+wire [31:0] pc;
 
 wire pc_wen;
 wire pc_wen_in;
 
 // assign pc_wen = ifu_valid & pc_wen_out;
-assign pc_wen = pc_wen_in & pc_wen_out;
+assign pc_wen = ifu_valid & pc_wen_out;
 
 ysyx_26060173_PCRegister #(32) u0(
     .clk(clk),
@@ -30,7 +31,7 @@ ysyx_26060173_PCRegister #(32) u0(
     .wen(pc_wen),
     .d_init(d_init),
     .d_pcreg(d_pcreg),
-    .pc(ifu_raddr)
+    .pc(pc)
 );
 
 // // bus status transfer
@@ -52,15 +53,15 @@ ysyx_26060173_MuxKey #(2,1, 1) ST_next_state(
 
 ysyx_26060173_MuxKey #(2,1, 1) validMux(
     .key(cur_state), .out(ifu_valid),.lut({
-        s_idle      , 1'b1,
-        s_wait      , 1'b0
+        s_idle      , 1'b0,
+        s_wait      , 1'b1
     }) 
 );
 
-ysyx_26060173_MuxKey #(2,1, 1) wenMux(
-    .key(cur_state), .out(pc_wen_in),.lut({
-        s_idle      , 1'b1,
-        s_wait      , 1'b0
+ysyx_26060173_MuxKey #(2,1, 1) ifu_addrMux(
+    .key(cur_state), .out(ifu_raddr),.lut({
+        s_idle      , pc,
+        s_wait      , 32'b0
     }) 
 );
 
