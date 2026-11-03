@@ -45,7 +45,7 @@ always @(posedge clk) begin
     end
 end
 
-always @(*) begin
+always @(posedge clk) begin
     if(ren) begin
         rdata = vaddr_read(raddr, rlen_num);
     end
