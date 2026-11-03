@@ -79,7 +79,7 @@ sim:
 
 	@echo 
 	@echo "--VERILATE-----------------"
-	$(VERILATOR) $(VERILATOR_FLAGS) $(VERILATOR_INPUT)
+	$(VERILATOR) $(VERILATOR_FLAGS_FST) $(VERILATOR_INPUT)
 
 	@echo	
 	@echo "--RUN----------------------"
