@@ -67,7 +67,7 @@ void cpu_init(){
   step();
 
   top->rst_pc = 0;
-  top->wen_pc = 1;
+  // top->wen_pc = 1;
   step();
   // top->clk = 0;
   // step();
