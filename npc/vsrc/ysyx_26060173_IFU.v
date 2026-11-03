@@ -53,8 +53,8 @@ ysyx_26060173_MuxKey #(2,1, 1) ST_next_state(
 
 ysyx_26060173_MuxKey #(2,1, 1) validMux(
     .key(cur_state), .out(ifu_valid),.lut({
-        s_idle      , 1'b1,
-        s_wait      , 1'b0
+        s_idle      , 1'b0,
+        s_wait      , 1'b1
     }) 
 );
 
@@ -74,8 +74,8 @@ import "DPI-C" function int vaddr_ifetch(input int raddr, input int len);
 //     ifu_rdata = pc_wen_out ? vaddr_ifetch(ifu_raddr, 4) : 0; 
 // end    
 always @(posedge clk) begin
-    // ifu_rdata <= vaddr_ifetch(ifu_raddr, 4); 
-    ifu_rdata <= pc_wen ? vaddr_ifetch(ifu_raddr, 4) : 0; 
+    ifu_rdata <= vaddr_ifetch(ifu_raddr, 4); 
+    // ifu_rdata <= pc_wen ? vaddr_ifetch(ifu_raddr, 4) : 0; 
 end   
 `endif
 
