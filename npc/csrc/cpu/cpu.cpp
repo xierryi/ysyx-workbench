@@ -20,7 +20,17 @@ NPCState npc_state = {.state = NPC_STOP};
 CPU_state cpu;
 
 void system_init(int argc, char **argv) {
-    contextp->commandArgs(argc, argv);
+  contextp->commandArgs(argc, argv);
+
+#ifdef CONFIG_WAVEFORM
+	tfp = new VerilatedFstC;
+	contextp->traceEverOn(true);
+	top->trace(tfp, 0);
+	Verilated::mkdir("tracing_logs");
+	tfp->open("tracing_logs/dump.fst");
+#endif
+
+
 }
 
 extern "C" void npc_trap(int pc, int halt_ret) { 
@@ -54,8 +64,17 @@ void cpu_init(){
 void exec_once() {
   top->clk = ~top->clk;
   top->eval();
+  #ifdef CONFIG_WAVEFORM
+  contextp->timeInc(1);
+	tfp->dump(contextp->time());
+  #endif
+
   top->clk = ~top->clk;
   top->eval();
+  #ifdef CONFIG_WAVEFORM
+  contextp->timeInc(1);
+	tfp->dump(contextp->time());
+  #endif
 }
 
 bool g_print_step = false;

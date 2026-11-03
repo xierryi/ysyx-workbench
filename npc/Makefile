@@ -64,9 +64,10 @@ NEMU_DIFF = $(NEMU_HOME)/build/riscv32-nemu-interpreter-so
 # Include rules for menuconfig
 include $(NPC_HOME)/scripts/config.mk
 
-# wave 
-FST_FILES = ./tracing_logs/dump.fst
-VERILATOR_FLAGS_FST = $(VERILATOR_FLAGS) --trace-fst  # Enable FST tracing
+# waveform
+ifeq ($(CONFIG_WAVEFORM), y)
+	VERILATOR_FLAGS += --trace-fst  # Enable FST tracing
+endif
 
 default: sim
 
@@ -84,21 +85,6 @@ sim:
 	@echo	
 	@echo "--RUN----------------------"
 	obj_dir/Vtop $(IMG).bin $(IMG).elf $(NEMU_DIFF) 
-
-sim_tracing:
-	@echo "Write this Makefile by your self."
-
-	@echo 
-	@echo "--VERILATE-----------------"
-	$(VERILATOR) $(VERILATOR_FLAGS_FST) $(VERILATOR_INPUT)
-
-	@echo	
-	@echo "--RUN----------------------"
-	obj_dir/Vtop    
-
-	@echo	
-	@echo "--OPEN FILES---------------"
-	$(GTKWAVE) $(FST_FILES)
 
 run_sta:
 	@echo
