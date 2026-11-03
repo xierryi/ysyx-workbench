@@ -42,14 +42,14 @@ always @(posedge clk) begin
 end
 
 ysyx_26060173_MuxKey #(2,1, 1) ST_next_state(
-    .key(cur_state), .out(next_state),lut({
+    .key(cur_state), .out(next_state),.lut({
         s_idle      , s_wait,
         s_wait      , s_idle
     }) 
 );
 
 ysyx_26060173_MuxKey #(2,1, 1) wenMux(
-    .key(cur_state), .out(pc_wen_in),lut({
+    .key(cur_state), .out(pc_wen_in),.lut({
         s_idle      , 1'b1,
         s_wait      , 1'b0
     }) 
