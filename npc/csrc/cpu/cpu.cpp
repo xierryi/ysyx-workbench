@@ -34,8 +34,6 @@ void system_init(int argc, char **argv) {
 	Verilated::mkdir("tracing_logs");
 	tfp->open("tracing_logs/dump.fst");
 #endif
-
-
 }
 
 extern "C" void npc_trap(int pc, int halt_ret) { 
@@ -50,36 +48,35 @@ extern "C" void cpu_get_pc(int pc) {
   cpu.pc = pc;
 }
 
+void step() {
+  top->eval();
+  #ifdef CONFIG_WAVEFORM
+  contextp->timeInc(1);
+	tfp->dump(contextp->time());
+  #endif
+}
+
 void cpu_init(){
   top->clk = 0;
   top->rst_pc = 0;
   top->d_init_pc = CONFIG_MBASE;
-  top->eval();
+  step();
   top->rst_pc = 1;
-  top->eval();
+  step();
   top->rst_pc = 0;
-  top->eval();
+  step();
   top->wen_pc = 1;
-  top->eval();
+  step();
 
   // top->clk = 1;
-  // top->eval();
+  // step();
 }
 
 void exec_once() {
   top->clk = ~top->clk;
-  top->eval();
-  #ifdef CONFIG_WAVEFORM
-  contextp->timeInc(1);
-	tfp->dump(contextp->time());
-  #endif
-
+  step();
   top->clk = ~top->clk;
-  top->eval();
-  #ifdef CONFIG_WAVEFORM
-  contextp->timeInc(1);
-	tfp->dump(contextp->time());
-  #endif
+  step();
 }
 
 bool g_print_step = false;
