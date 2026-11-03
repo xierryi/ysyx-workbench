@@ -62,7 +62,7 @@ import "DPI-C" function int vaddr_ifetch(input int raddr, input int len);
 //     inst = wen ? vaddr_ifetch(pc, 4) : 0; 
 // end    
 always @(posedge clk) begin
-    ifu_rdata <= vaddr_ifetch(ifu_raddr, 4); 
+    ifu_rdata <= pc_wen ? vaddr_ifetch(ifu_raddr, 4) : 0; 
 end   
 `endif
 
