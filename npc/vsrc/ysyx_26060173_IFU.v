@@ -1,7 +1,7 @@
 module ysyx_26060173_IFU(
     input clk,
     input rst,
-    input pc_wen_out,
+    // input pc_wen_out,
     input [31:0] d_init,
     input [31:0] d_pcreg,
     // output reg [31:0] pc,
@@ -19,16 +19,16 @@ module ysyx_26060173_IFU(
 );
 wire [31:0] pc;
 
-wire pc_wen;
+// wire pc_wen;
 // wire pc_wen_in;
 
 // assign pc_wen = ifu_valid & pc_wen_out;
-assign pc_wen = ifu_valid | pc_wen_out;
+// assign pc_wen = ifu_valid | pc_wen_out;
 
 ysyx_26060173_PCRegister #(32) u0(
     .clk(clk),
     .rst(rst),
-    .wen(pc_wen),
+    .wen(ifu_valid),
     .d_init(d_init),
     .d_pcreg(d_pcreg),
     .pc(pc)
