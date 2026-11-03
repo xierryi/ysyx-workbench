@@ -10,6 +10,7 @@ module ysyx_26060173_IFU(
     // async bus // implement later
     // input ready,    // IFU <- IDU
     // output valid    // IFU -> IDU
+
 );
 
 ysyx_26060173_PCRegister #(32) u0(
@@ -37,13 +38,6 @@ ysyx_26060173_PCRegister #(32) u0(
 //         s_idle      , valid ? s_wait_ready : s_idle, 
 //         s_wait_ready, ready ? s_idle : s_wait_ready 
 //     }) 
-// );
-
-
-// ysyx_26060173_RegisterFile_forM #(8, 32) u2(
-//     .clk(clk),
-//     .raddr(pc[7:0]),
-//     .rdata(inst)
 // );
 
 `ifdef ysyx_26060173_SIMULATION
