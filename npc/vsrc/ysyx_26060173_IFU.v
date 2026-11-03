@@ -58,12 +58,14 @@ ysyx_26060173_MuxKey #(2,1, 1) validMux(
     }) 
 );
 
-ysyx_26060173_MuxKey #(2,1, 32) ifu_addrMux(
-    .key(cur_state), .out(ifu_raddr),.lut({
-        s_idle      , pc,
-        s_wait      , 32'b0
-    }) 
-);
+// ysyx_26060173_MuxKey #(2,1, 32) ifu_addrMux(
+//     .key(cur_state), .out(ifu_raddr),.lut({
+//         s_idle      , pc,
+//         s_wait      , 32'b0
+//     }) 
+// );
+
+assign ifu_raddr = pc;
 
 
 `ifdef ysyx_26060173_SIMULATION
