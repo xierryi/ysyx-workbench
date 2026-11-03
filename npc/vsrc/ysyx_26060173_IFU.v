@@ -20,7 +20,7 @@ module ysyx_26060173_IFU(
 wire [31:0] pc;
 
 wire pc_wen;
-wire pc_wen_in;
+// wire pc_wen_in;
 
 // assign pc_wen = ifu_valid & pc_wen_out;
 assign pc_wen = ifu_valid & pc_wen_out;
