@@ -134,7 +134,7 @@ ysyx_26060173_SystemReg #(
 ysyx_26060173_IFU u2(
     .clk(clk), 
     .rst(rst_pc),
-    .wen(wen_pc), 
+    .pc_wen_out(wen_pc), 
     .d_init(d_init_pc),
     .d_pcreg(d_pcreg), 
     .ifu_raddr(pc),
