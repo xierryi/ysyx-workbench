@@ -9,7 +9,10 @@ module ysyx_26060173_PCRegister #(DATA_WIDTH = 32)(
 
 
     always @(posedge clk or posedge rst) begin
-        if(rst) pc <= d_init;
+        if(rst) begin 
+            pc <= d_init;
+            d_pcreg <= d_init;
+        end
         else if(wen) begin 
             pc <= d_pcreg;
 
