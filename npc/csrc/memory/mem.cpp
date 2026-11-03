@@ -181,8 +181,9 @@ extern "C" void vaddr_write(int waddr, int wdata, int len) {
   // pmem[(waddr - CONFIG_MBASE)] = (pmem[(waddr - CONFIG_MBASE)] & ~wmask_4byte) | ((wdata << one_pos * 8) & wmask_4byte);
   host_write(guest_to_host(waddr), len, wdata);
   if(g_print_step) {
-    if(call_count_2 > 1) call_count_2 = 0; 
-    else call_count_2 ++;
-    if(call_count_2 == 0) mtrace_output(waddr, wdata, len, WRITE_MODE);
+    // if(call_count_2 > 1) call_count_2 = 0; 
+    // else call_count_2 ++;
+    // if(call_count_2 == 0) mtrace_output(waddr, wdata, len, WRITE_MODE);
+    mtrace_output(waddr, wdata, len, WRITE_MODE);
   }
 }
