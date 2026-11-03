@@ -47,10 +47,10 @@ end
 
 always @(posedge clk) begin
     if(ren) begin
-        rdata = vaddr_read(raddr, rlen_num);
+        rdata <= vaddr_read(raddr, rlen_num);
     end
     else begin
-        rdata = 0;
+        rdata <= 0;
     end   
 end
 `endif
