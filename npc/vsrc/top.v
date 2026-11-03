@@ -137,8 +137,8 @@ ysyx_26060173_IFU u2(
     .wen(wen_pc), 
     .d_init(d_init_pc),
     .d_pcreg(d_pcreg), 
-    .pc(pc),
-    .inst(inst)
+    .ifu_raddr(pc),
+    .ifu_rdata(inst)
 );
 
 ysyx_26060173_IDU u3(
