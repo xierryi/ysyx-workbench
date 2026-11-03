@@ -1,11 +1,8 @@
 module ysyx_26060173_IFU(
     input clk,
     input rst,
-    // input pc_wen_out,
     input [31:0] d_init,
     input [31:0] d_pcreg,
-    // output reg [31:0] pc,
-    // output [31:0] inst,
 
     // simple bus
     output reg [31:0] ifu_raddr,
@@ -64,12 +61,8 @@ assign ifu_raddr = pc;
 
 `ifdef ysyx_26060173_SIMULATION
 import "DPI-C" function int vaddr_ifetch(input int raddr, input int len);
-// always @(*) begin
-//     ifu_rdata = pc_wen_out ? vaddr_ifetch(ifu_raddr, 4) : 0; 
-// end    
 always @(posedge clk) begin
     ifu_rdata <= vaddr_ifetch(ifu_raddr, 4); 
-    // ifu_rdata <= pc_wen ? vaddr_ifetch(ifu_raddr, 4) : 0; 
 end   
 `endif
 
