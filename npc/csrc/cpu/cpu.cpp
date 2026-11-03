@@ -58,9 +58,8 @@ void step() {
 
 void cpu_init(){
   top->clk = 0;
-  step();
+  top->wen_pc = 0;
   top->rst_pc = 1;
-  step();
   top->d_init_pc = CONFIG_MBASE;
   step();
   top->clk = 1;
@@ -70,10 +69,7 @@ void cpu_init(){
   step();
 
   top->rst_pc = 0;
-  step();
   top->wen_pc = 1;
-  step();
-
   top->clk = 1;
   step();
   top->clk = 0;
