@@ -59,7 +59,7 @@ ysyx_26060173_PCRegister #(32) u0(
 `ifdef ysyx_26060173_SIMULATION
 import "DPI-C" function int vaddr_ifetch(input int raddr, input int len);
 always @(*) begin
-    inst = pc_wen_out ? vaddr_ifetch(pc, 4) : 0; 
+    ifu_rdata = pc_wen_out ? vaddr_ifetch(ifu_raddr, 4) : 0; 
 end    
 // always @(posedge clk) begin
 //     ifu_rdata <= pc_wen ? vaddr_ifetch(ifu_raddr, 4) : 0; 
