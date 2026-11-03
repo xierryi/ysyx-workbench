@@ -57,7 +57,7 @@ ysyx_26060173_MuxKey #(2,1, 1) wenMux(
 
 
 `ifdef ysyx_26060173_SIMULATION
-// import "DPI-C" function int vaddr_ifetch(input int raddr, input int len);
+import "DPI-C" function int vaddr_ifetch(input int raddr, input int len);
 // always @(*) begin
 //     ifu_rdata = pc_wen_out ? vaddr_ifetch(ifu_raddr, 4) : 0; 
 // end    
