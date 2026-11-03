@@ -139,12 +139,6 @@ ysyx_26060173_IFU u2(
     .d_pcreg(d_pcreg), 
     .pc(pc),
     .inst(inst)
-
-    // only for reg as M
-    ,
-    // .inst_waddr(inst_waddr),
-    // .inst_wen(inst_wen),
-    // .inst_wdata(inst_wdata)
 );
 
 ysyx_26060173_IDU u3(
