@@ -127,7 +127,7 @@ ysyx_26060173_SystemReg #(
     .pc(pc),
     .addr(SR_addr),
     .rdata(SR_rdata),
-    .wdata(SR_wdata & ifu_valid),
+    .wdata(SR_wdata),
     .csr_wen(SR_csr_wen & ifu_valid),
     .ecall_wen(SR_ecall_wen & ifu_valid)
 );
