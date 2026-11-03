@@ -36,7 +36,6 @@ void _trm_init() {
     uint8_t id[4];
   } u;
   uint32_t archid;
-  printf("111111111\n");
   asm volatile ("csrr %0, mvendorid" : "=r"(u.vendorid));
   asm volatile ("csrr %0, marchid" : "=r"(archid));
   printf(BOLD BLUE "My ID is:");
