@@ -38,7 +38,7 @@ import "DPI-C" function int vaddr_read(input int raddr, input int len);
 import "DPI-C" function void vaddr_write(
   input int waddr, input int wdata, input int len);
 
-always @(*) begin
+always @(posedge clk) begin
     if(ren) begin
         rdata = vaddr_read(raddr, rlen_num);
     end
