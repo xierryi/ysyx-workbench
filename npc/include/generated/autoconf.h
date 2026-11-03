@@ -5,6 +5,8 @@
  *
  */
 #define CONFIG_MSIZE 0x8000000
+#define CONFIG_ITRACE 1
 #define CONFIG_MBASE 0x80000000
 #define CONFIG_WAVEFORM 1
+#define CONFIG_ITRACE_COND "true"
 #define CONFIG_TRACE 1
