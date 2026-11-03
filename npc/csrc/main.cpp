@@ -35,7 +35,7 @@ int main(int argc, char** argv) {
   init_regex();
 
   /* open the batch mode of sdb */
-  // sdb_set_batch_mode(); 
+  sdb_set_batch_mode(); 
 
   /* init the disasm for itrace */
   #ifdef CONFIG_ITRACE
