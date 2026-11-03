@@ -65,9 +65,9 @@ NEMU_DIFF = $(NEMU_HOME)/build/riscv32-nemu-interpreter-so
 include $(NPC_HOME)/scripts/config.mk
 
 # waveform
-# ifeq ($(CONFIG_WAVEFORM), y)
+ifeq ($(CONFIG_WAVEFORM), y)
 	VERILATOR_FLAGS += --trace-fst  # Enable FST tracing
-# endif
+endif
 
 default: sim
 
