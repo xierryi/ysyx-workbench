@@ -32,6 +32,7 @@ wire [31:0] inst;
 wire [31:0] pc;
 wire ifu_valid;
 wire lsu2ifu_ready;
+wire ifu2lsu_rvalid;
 
 // regfiles interfaces
 wire [3:0] waddr; 
@@ -143,7 +144,8 @@ ysyx_26060173_IFU u2(
     .ifu_rdata(inst),
     .ifu_valid(ifu_valid),
     .ifu_isload(M_ren),
-    .lsu2ifu_ready(lsu2ifu_ready)
+    .lsu2ifu_ready(lsu2ifu_ready),
+    .ifu2lsu_rvalid(ifu2lsu_rvalid)
 );
 
 ysyx_26060173_IDU u3(
@@ -230,7 +232,7 @@ ysyx_26060173_LSU u6(
     .lsu_wdata(M_wdata),
     .lsu_raddr(M_raddr),
     .lsu_rlen(M_rlen),
-    .ifu2lsu_valid(ifu_valid),
+    .ifu2lsu_rvalid(ifu2lsu_rvalid),
     .lsu2ifu_ready(lsu2ifu_ready),
     .lsu_rdata(M_rdata)
 );
