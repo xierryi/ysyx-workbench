@@ -230,6 +230,7 @@ ysyx_26060173_LSU u6(
     .lsu_wdata(M_wdata),
     .lsu_raddr(M_raddr),
     .lsu_rlen(M_rlen),
+    .lsu2ifu_ready(lsu2ifu_ready),
     .lsu_rdata(M_rdata)
 );
 
