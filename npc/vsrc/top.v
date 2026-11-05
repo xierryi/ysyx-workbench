@@ -223,13 +223,14 @@ ysyx_26060173_WBU u5(
 
 ysyx_26060173_LSU u6(
     .clk(clk),
-    .lsu_ren(M_ren & ifu_valid),
+    .lsu_ren(M_ren),
     .lsu_wen(M_wen & ifu_valid),
     .lsu_waddr(M_waddr),
     .lsu_wlen(M_wlen),
     .lsu_wdata(M_wdata),
     .lsu_raddr(M_raddr),
     .lsu_rlen(M_rlen),
+    .ifu2lsu_valid(ifu_valid),
     .lsu2ifu_ready(lsu2ifu_ready),
     .lsu_rdata(M_rdata)
 );
