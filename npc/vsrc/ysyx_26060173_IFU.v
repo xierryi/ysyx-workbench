@@ -40,7 +40,7 @@ always @(posedge clk) begin
     cur_state <= next_state;
 end
 
-ysyx_26060173_MuxKey #(2,2, 2) ST_next_state(
+ysyx_26060173_MuxKey #(3,2, 2) ST_next_state(
     .key(cur_state), .out(next_state),.lut({
         s_idle      , s_wait,
         s_wait      , ifu_isload ? s_idle : s_wait_lsu,
