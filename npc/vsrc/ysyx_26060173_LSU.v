@@ -53,8 +53,8 @@ ysyx_26060173_MuxKey #(2,1, 1) ST_next_state(
 
 ysyx_26060173_MuxKey #(2,1, 1) lsu2ifu_readyMUX(
     .key(cur_state), .out(lsu2ifu_ready),.lut({
-        s_idle      , lsu_ren ? 1'b1 : 1'b0,
-        s_wait      , 1'b0
+        s_idle      , 1'b0,
+        s_wait      , 1'b1
     }) 
 );
 
