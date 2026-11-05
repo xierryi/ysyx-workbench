@@ -254,6 +254,8 @@ always @(posedge clk) begin
     // $display("M_raddr: %x", M_raddr);
     // $display("rlen: %x", M_rlen);
     $display("M_ren: %x", M_ren);
+    $display("ifu_valid: %x", ifu_valid);
+    $display("ifu2lsu_rvalid: %x", ifu2lsu_rvalid);
 
     // $display("dnpc: %x", dnpc);
     // $display("M_waddr: %x", M_waddr);
