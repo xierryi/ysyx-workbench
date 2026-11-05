@@ -31,6 +31,7 @@ module top(
 wire [31:0] inst;
 wire [31:0] pc;
 wire ifu_valid;
+wire lsu2ifu_ready;
 
 // regfiles interfaces
 wire [3:0] waddr; 
@@ -140,7 +141,9 @@ ysyx_26060173_IFU u2(
     .d_pcreg(d_pcreg), 
     .ifu_raddr(pc),
     .ifu_rdata(inst),
-    .ifu_valid(ifu_valid)
+    .ifu_valid(ifu_valid),
+    .ifu_isload(M_ren),
+    .lsu2ifu_ready(lsu2ifu_ready)
 );
 
 ysyx_26060173_IDU u3(

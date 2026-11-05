@@ -7,6 +7,7 @@ module ysyx_26060173_LSU(
     input [31:0] lsu_wdata,
     input [31:0] lsu_raddr,
     input [1:0] lsu_rlen,
+    output lsu2ifu_ready,
     output reg [31:0] lsu_rdata
 );
 
@@ -33,6 +34,30 @@ ysyx_26060173_MuxKey #(3, 2, 32) u1(
     })
 );
 
+// bus status transfer
+parameter s_idle        = 1'b0;
+parameter s_wait        = 1'b1;
+
+reg cur_state, next_state;
+
+always @(posedge clk) begin
+    cur_state <= next_state;
+end
+
+ysyx_26060173_MuxKey #(2,1, 1) ST_next_state(
+    .key(cur_state), .out(next_state),.lut({
+        s_idle      , lsu_ren ? s_wait : w_idle,
+        s_wait      , s_idle
+    }) 
+);
+
+ysyx_26060173_MuxKey #(2,1, 1) lsu2ifu_readyMUX(
+    .key(cur_state), .out(lsu2ifu_ready),.lut({
+        s_idle      , lsu_ren ? 1'b1 : 1'b0,
+        s_wait      , 1'b0
+    }) 
+);
+
 /* verilator lint_on UNUSEDSIGNAL */
 `ifdef ysyx_26060173_SIMULATION
 import "DPI-C" function int vaddr_read(input int raddr, input int len);
@@ -40,19 +65,12 @@ import "DPI-C" function void vaddr_write(
   input int waddr, input int wdata, input int len);
 
 always @(posedge clk) begin
+    lsu_rdata <= (!lsu_wen & lsu_ren) ? vaddr_read(lsu_raddr, lsu_rlen_num) : 32'b0;
     if(lsu_wen) begin
         vaddr_write(lsu_waddr, lsu_wdata, lsu_wlen_num);
     end
 end
 
-always @(*) begin
-    if(lsu_ren) begin
-        lsu_rdata = vaddr_read(lsu_raddr, lsu_rlen_num);
-    end
-    else begin
-        lsu_rdata = 0;
-    end   
-end
 `endif
 
 endmodule
