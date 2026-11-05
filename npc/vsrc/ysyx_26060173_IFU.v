@@ -51,7 +51,7 @@ ysyx_26060173_MuxKey #(3,2, 2) ST_next_state(
 ysyx_26060173_MuxKey #(3,2, 1) validMux(
     .key(cur_state), .out(ifu_valid),.lut({
         s_idle      , 1'b0,
-        s_wait      , 1'b1,
+        s_wait      , ifu_isload ? 1'b0 : 1'b1,
         s_wait_lsu  , 1'b1
     }) 
 );
