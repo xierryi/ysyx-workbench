@@ -172,7 +172,7 @@ ysyx_26060173_IDU u3(
     .inst_30(inst_30),
     .rd(rd),
     .pc(pc),
-    .dnpc(dnpc),
+    .dnpc(dnpc)
 );
 
 ysyx_26060173_EXU u4(
