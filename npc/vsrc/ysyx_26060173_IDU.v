@@ -42,10 +42,8 @@ module ysyx_26060173_IDU(
     // for ftrace
     /* verilator lint_off UNUSEDSIGNAL */
     input [31:0] pc,
-    input [31:0] dnpc,
+    input [31:0] dnpc
     /* verilator lint_on UNUSEDSIGNAL */ 
-
-    input ifu_valid
 );
 
 wire [6:0] opcode;

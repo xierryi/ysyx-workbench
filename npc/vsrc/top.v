@@ -173,7 +173,6 @@ ysyx_26060173_IDU u3(
     .rd(rd),
     .pc(pc),
     .dnpc(dnpc),
-    .ifu_valid(ifu_valid)
 );
 
 ysyx_26060173_EXU u4(
