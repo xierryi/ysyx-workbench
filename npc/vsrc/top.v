@@ -220,14 +220,14 @@ ysyx_26060173_WBU u5(
 
 ysyx_26060173_LSU u6(
     .clk(clk),
-    .ren(M_ren & ifu_valid),
-    .wen(M_wen & ifu_valid),
-    .waddr(M_waddr),
-    .wlen(M_wlen),
-    .wdata(M_wdata),
-    .raddr(M_raddr),
-    .rlen(M_rlen),
-    .rdata(M_rdata)
+    .lsu_ren(M_ren & ifu_valid),
+    .lsu_wen(M_wen & ifu_valid),
+    .lsu_waddr(M_waddr),
+    .lsu_wlen(M_wlen),
+    .lsu_wdata(M_wdata),
+    .lsu_raddr(M_raddr),
+    .lsu_rlen(M_rlen),
+    .lsu_rdata(M_rdata)
 );
 
 /* test module */
