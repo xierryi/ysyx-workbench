@@ -239,8 +239,8 @@ ysyx_26060173_LSU u6(
 );
 
 /* test module */
-always @(posedge clk) begin
-    $display("PC: %x", pc);
+// always @(posedge clk) begin
+//     $display("PC: %x", pc);
     // $display("inst: %x", inst);
     // $display("rdata1: %x", rdata1);
     // $display("rdata2: %x", rdata2);
@@ -251,14 +251,14 @@ always @(posedge clk) begin
     // $display("src2: %x", src2);
     // $display("waddr: %x", waddr);
     // $display("wdata: %x", wdata);
-    $display("M_rdata: %x", M_rdata);
+    // $display("M_rdata: %x", M_rdata);
     // $display("M_raddr: %x", M_raddr);
     // $display("rlen: %x", M_rlen);
-    $display("M_ren: %x", M_ren);
-    $display("ifu_valid: %x", ifu_valid);
-    $display("ifu2lsu_rvalid: %x", ifu2lsu_rvalid);
-    $display("lsu2ifu_ready: %x", lsu2ifu_ready);
-    $display("R_wen: %x", R_wen);
+    // $display("M_ren: %x", M_ren);
+    // $display("ifu_valid: %x", ifu_valid);
+    // $display("ifu2lsu_rvalid: %x", ifu2lsu_rvalid);
+    // $display("lsu2ifu_ready: %x", lsu2ifu_ready);
+    // $display("R_wen: %x", R_wen);
 
     // $display("dnpc: %x", dnpc);
     // $display("M_waddr: %x", M_waddr);
@@ -271,7 +271,7 @@ always @(posedge clk) begin
 //     $display("SR_rdata: %x", SR_rdata);
 //     $display("SR_wdata: %x", SR_wdata);
 
-    $display("   ");
-end
+//     $display("   ");
+// end
 
 endmodule
