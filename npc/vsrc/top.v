@@ -232,7 +232,7 @@ ysyx_26060173_LSU u6(
     .lsu_wdata(M_wdata),
     .lsu_raddr(M_raddr),
     .lsu_rlen(M_rlen),
-    .ifu_valid(ifu_valid),
+    // .ifu_valid(ifu_valid),
     .ifu2lsu_rvalid(ifu2lsu_rvalid),
     .lsu2ifu_ready(lsu2ifu_ready),
     .lsu_rdata(M_rdata)
