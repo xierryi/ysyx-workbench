@@ -62,7 +62,7 @@ ysyx_26060173_MuxKey #(3,2, 1) ifu2lsu_rvalidMux(
     .key(cur_state), .out(ifu2lsu_rvalid),.lut({
         s_idle      , 1'b0,
         s_wait      , ifu_isload ? 1'b1 : 1'b0,
-        s_wait_lsu  , ifu2lsu_rvalid ? 1'b1 : 1'b0
+        s_wait_lsu  , lsu2ifu_ready ? 1'b1 : 1'b0
     }) 
 );
 
