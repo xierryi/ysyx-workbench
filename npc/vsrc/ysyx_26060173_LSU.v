@@ -48,7 +48,7 @@ end
 
 ysyx_26060173_MuxKey #(2,1, 1) ST_next_state(
     .key(cur_state), .out(next_state),.lut({
-        s_idle      , lsu_ren ? s_wait : s_idle,
+        s_idle      , ifu2lsu_rvalid ? s_wait : s_idle,
         s_wait      , s_idle
     }) 
 );
