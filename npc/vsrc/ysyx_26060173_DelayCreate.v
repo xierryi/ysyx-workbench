@@ -12,9 +12,15 @@ parameter BUSY = 1'b1;
 
 reg state;
 
+reg start_last;
+
+always @(posedge clk) begin
+    start_last <= start_frame;
+end
+
 always @(posedge clk) begin
     if(state == IDLE) begin 
-        if(start_frame) begin
+        if(start_frame & !start_last) begin
             if(delay_cycle == 0) begin
                 out <= 1'b1;
             end
