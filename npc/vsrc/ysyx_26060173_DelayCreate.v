@@ -19,6 +19,7 @@ always @(posedge clk) begin
                 out <= 1'b1;
             end
             else begin
+                out <= 1'b0;
                 state <= BUSY;
                 i <= 0;
             end
