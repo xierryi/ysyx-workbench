@@ -19,13 +19,17 @@ always @(posedge clk) begin
             i <= 0;
         end
         else state <= IDLE;
+        out <= 1'b0;
     end
     else begin
         if(i == delay_cycle) begin
             out <= 1'b1;
             state <= IDLE;
         end
-        else state <= BUSY; 
+        else begin
+            out <= 1'b0;
+            state <= BUSY; 
+        end
         i <= i + 32'b1;
     end
 end
