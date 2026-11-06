@@ -1,0 +1,33 @@
+module ysyx_26060173_DelayCreate (
+    input clk,
+    input start_frame, // start delay at end of start_frame (high level is enable )
+    input [31:0] delay_cycle,
+    output out
+);
+
+integer i;
+
+parameter IDLE = 1'b0;
+parameter BUSY = 1'b1;
+
+reg state;
+
+always @(posedge clk) begin
+    if(state == IDLE) begin 
+        if(start_frame) begin
+            state <= BUSY;
+            i <= 0;
+        end
+        else state <= IDLE;
+    end
+    else begin
+        if(i == delay_cycle) begin
+            out <= 1'b1;
+            state <= IDLE;
+        end
+        else state <= BUSY; 
+        i <= i + 32'b1;
+    end
+end
+
+endmodule
