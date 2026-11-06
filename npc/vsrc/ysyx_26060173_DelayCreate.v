@@ -14,7 +14,7 @@ reg state;
 
 always @(posedge clk) begin
     if(state == IDLE) begin 
-        if(start_frame) begin
+        if(start_frame && delay_cycle > 0) begin
             state <= BUSY;
             i <= 0;
         end
@@ -22,7 +22,7 @@ always @(posedge clk) begin
         out <= 1'b0;
     end
     else begin
-        if(i == delay_cycle) begin
+        if(i == delay_cycle - 32'b1) begin
             out <= 1'b1;
             state <= IDLE;
         end
