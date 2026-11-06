@@ -50,6 +50,7 @@ reg cur_state, next_state;
 
 always @(posedge clk) begin
     cur_state <= next_state;
+    $display("state",state);
 end
 
 ysyx_26060173_MuxKey #(2,1, 1) ST_next_state(

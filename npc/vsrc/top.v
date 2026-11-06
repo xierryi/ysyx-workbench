@@ -248,8 +248,8 @@ ysyx_26060173_DelayCreate u7(
 ); 
 
 /* test module */
-// always @(posedge clk) begin
-//     $display("PC: %x", pc);
+always @(posedge clk) begin
+    $display("PC: %x", pc);
     // $display("inst: %x", inst);
     // $display("rdata1: %x", rdata1);
     // $display("rdata2: %x", rdata2);
@@ -265,7 +265,8 @@ ysyx_26060173_DelayCreate u7(
     // $display("rlen: %x", M_rlen);
     // $display("M_ren: %x", M_ren);
     // $display("ifu_valid: %x", ifu_valid);
-    // $display("ifu2lsu_rvalid: %x", ifu2lsu_rvalid);
+    $display("ifu2lsu_rvalid: %x", ifu2lsu_rvalid);
+    $display("lsu_respValid:%x", lsu_respValid);
     // $display("lsu2ifu_ready: %x", lsu2ifu_ready);
     // $display("R_wen: %x", R_wen);
 
@@ -280,7 +281,7 @@ ysyx_26060173_DelayCreate u7(
 //     $display("SR_rdata: %x", SR_rdata);
 //     $display("SR_wdata: %x", SR_wdata);
 
-//     $display("   ");
-// end
+    $display("   ");
+end
 
 endmodule
