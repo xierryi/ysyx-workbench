@@ -123,14 +123,12 @@ static void checkregs(CPU_state *ref, int pc) {
 
 extern "C" void difftest_step(int pc, int npc, char clk, char wen) { 
   static bool is_valid = false; // status val
+  static bool count_state = false;
   static int call_count = 0;
   static char last_clk;
   static char last_wen;
   bool is_clk_posedge = false;
   bool is_start_count = false;
-  static bool count_state = false;
-  printf("1111111111111\n");
-  printf("count_state:%d\n",count_state);
 
   is_clk_posedge = (last_clk == 0) && (clk == 1);
   is_start_count = is_clk_posedge && (last_wen == 1);
