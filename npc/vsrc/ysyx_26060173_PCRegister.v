@@ -33,7 +33,7 @@ end
 `ifdef CONFIG_DIFFTEST
 import "DPI-C" function void difftest_step(input int pc, input int npc); 
 always @(posedge clk) begin
-    difftest_step(pc, d_pcreg);
+    if(wen) difftest_step(pc, d_pcreg);
 end
 `endif
 `endif
