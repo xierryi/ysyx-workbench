@@ -127,7 +127,9 @@ extern "C" void difftest_step(int pc, int npc, char clk, char wen) {
   
   call_count ++;  // call once, inc once
 
-    printf("1111\n");
+  printf("1111\n");
+  printf("count:%d\n",call_count);
+
   // status transfer
   switch (call_count & clk & wen) {
     case 6: is_valid = true; call_count = 0; break;
