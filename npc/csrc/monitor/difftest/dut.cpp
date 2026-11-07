@@ -100,7 +100,7 @@ bool isa_difftest_checkregs(CPU_state *ref_r, int pc) {
   // printf("pc: 0x%08x\n", pc);
   // printf("cpu_pc: 0x%08x\n", cpu.pc);
   for(int i = 0; i < NR_GPR; i ++) {
-    printf("ref: %d: 0x%x\n",i, ref_r->gpr[i]);
+    // printf("ref: %d: 0x%x\n",i, ref_r->gpr[i]);
     if(cpu.gpr[i] != ref_r->gpr[i]) {
       printf("[DiffTest] errors at 0x%08x\n" ,pc);
       printf("-------------------------------------------------\n");
@@ -111,7 +111,7 @@ bool isa_difftest_checkregs(CPU_state *ref_r, int pc) {
       return false;
     }
   }
-  printf("\n");
+  // printf("\n");
   
   return true;
 }
