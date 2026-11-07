@@ -31,9 +31,9 @@ end
 
 `ifdef ysyx_26060173_SIMULATION
 `ifdef CONFIG_DIFFTEST
-import "DPI-C" function void difftest_step(input int pc, input int npc); 
-always @(posedge clk) begin
-    if(wen) difftest_step(pc, d_pcreg);
+import "DPI-C" function void difftest_step(input int pc, input int npc, input byte clk, input byte wen); 
+always @(*) begin
+    difftest_step(pc, d_pcreg, {7'b0, clk}, {7'b0, wen});
 end
 `endif
 `endif
