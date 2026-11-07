@@ -20,9 +20,10 @@ module ysyx_26060173_PCRegister #(DATA_WIDTH = 32)(
 `ifdef CONFIG_TRACE
 import "DPI-C" function void cpu_get_pc(input int pc);
 always @(posedge clk) begin
-    // if(wen) begin
+    if(rst) cpu_get_pc(d_init);
+    else if(wen) begin
         cpu_get_pc(pc);
-    // end
+    end
     // $display("wen:%x",wen);
 end    
 `endif
