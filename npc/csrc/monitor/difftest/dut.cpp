@@ -128,7 +128,7 @@ extern "C" void difftest_step(int pc, int npc, char clk, char wen) {
   static char last_wen;
   bool is_clk_posedge = false;
   bool is_start_count = false;
-  bool count_state = false;
+  static bool count_state = false;
   printf("1111111111111\n");
   printf("count_state:%d\n",count_state);
 
