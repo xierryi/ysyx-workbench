@@ -127,21 +127,21 @@ extern "C" void difftest_step(int pc, int npc, char clk, char wen) {
   static char last_clk;
   static char last_wen;
   bool is_clk_posedge = false;
-  bool is_valid = false;
+  bool is_start_count = false;
+  bool count_state = false;
 
   is_clk_posedge = (last_clk == 0) && (clk == 1);
-  is_valid = is_clk_posedge && (last_wen == 1);
+  is_start_count = is_clk_posedge && (last_wen == 1);
   last_clk = clk;
   last_wen = wen;
   
-  call_count ++;  // call once, inc once
-
   printf("count:%d\n",call_count);
 
   // status transfer
-  if(is_valid)
+  if(is_start_count) count_state = true;
+  if(count_state)
   switch (call_count) {
-    case 2: is_valid = true; call_count = 0; break;
+    case 2: is_valid = true; call_count = 0; count_state = false; break;
     default: is_valid = false; call_count ++; break;
   }
 
