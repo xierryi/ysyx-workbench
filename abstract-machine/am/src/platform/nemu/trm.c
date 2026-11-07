@@ -30,7 +30,7 @@ void _trm_init() {
   // printf("My ID is:");
   // printf("%c%c%c%c_",u.id[3], u.id[2], u.id[1], u.id[0]);
   // printf("%d\n",archid);
-  printf("1111\n");
+  // printf("1111\n");
 
   int ret = main(mainargs);
   halt(ret);
