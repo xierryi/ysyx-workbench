@@ -138,7 +138,10 @@ extern "C" void difftest_step(int pc, int npc, char clk, char wen) {
   printf("count:%d\n",call_count);
 
   // status transfer
-  if(is_start_count) count_state = true;
+  if(is_start_count) {
+    count_state = true;
+    is_start_count = false;
+  }
   if(count_state) 
   switch (call_count) {
     case 1: is_valid = true; call_count = 0; count_state = false; break;
