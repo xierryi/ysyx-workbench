@@ -76,7 +76,7 @@ ysyx_26060173_MuxKey #(2, 1, 32) ADDERIn2MUX(
     })
 );
 
-assign {ADDEROverflow, ADDERResult} = 32'b1 + ADDERIn1 + ADDERIn2 + {31'b0, (ADDSUBSuben & ADDSUB | COMP)}; // Must shared with COMP
+assign {ADDEROverflow, ADDERResult} = ADDERIn1 + ADDERIn2 + {31'b0, (ADDSUBSuben & ADDSUB | COMP)}; // Must shared with COMP
 
 assign ADDSUBResult = ADDERResult;
 
