@@ -143,7 +143,7 @@ extern "C" void difftest_step(int pc, int npc, char clk, char wen) {
   }
   if(count_state) 
   switch (call_count) {
-    case 1: is_valid = true; call_count = 0; count_state = false; printf("1111\n"); break;
+    case 2: is_valid = true; call_count = 0; count_state = false; printf("1111\n"); break;
     default: is_valid = false; call_count ++;break;
   }
 
