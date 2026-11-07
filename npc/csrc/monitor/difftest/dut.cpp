@@ -140,7 +140,6 @@ extern "C" void difftest_step(int pc, int npc, char clk, char wen) {
     ref_difftest_regcpy(&ref_r, DIFFTEST_TO_DUT);
     if (ref_r.pc == npc) {
       skip_dut_nr_inst = 0;
-      printf("pc:%x\n",npc);
       checkregs(&ref_r, npc);
       return;
     }
@@ -160,7 +159,6 @@ extern "C" void difftest_step(int pc, int npc, char clk, char wen) {
   ref_difftest_exec(1);
   ref_difftest_regcpy(&ref_r, DIFFTEST_TO_DUT);
 
-  printf("pc:%x\n",pc);
   checkregs(&ref_r, pc);
 }
 }
