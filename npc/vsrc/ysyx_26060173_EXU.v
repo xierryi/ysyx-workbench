@@ -172,7 +172,7 @@ assign B_en = ALUResult[0];
 ysyx_26060173_MuxKey #(3,2,32) BranchMUX(
     .key(Branch), .out(dnpc_main), .lut({
         2'b00    , (pc + 4)     ,        
-        2'b01    , (pc + imm)   ,        
+        2'b01    , (pc + imm + 1)   ,        
         2'b10    , ALUResult
     })
 );
