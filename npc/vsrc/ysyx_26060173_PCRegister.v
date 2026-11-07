@@ -19,9 +19,8 @@ module ysyx_26060173_PCRegister #(DATA_WIDTH = 32)(
 `ifdef ysyx_26060173_SIMULATION
 `ifdef CONFIG_TRACE
 import "DPI-C" function void cpu_get_pc(input int pc);
-always @(posedge clk or posedge rst) begin
-    if(rst) cpu_get_pc(d_init);
-    else if(wen) begin
+always @(posedge clk) begin
+    if(wen) begin
         cpu_get_pc(pc);
     end
     // $display("wen:%x",wen);
@@ -31,9 +30,9 @@ end
 
 `ifdef ysyx_26060173_SIMULATION
 `ifdef CONFIG_DIFFTEST
-import "DPI-C" function void difftest_step(input int pc, input int npc); 
-always @(posedge clk) begin
-    if(wen) difftest_step(pc, d_pcreg);
+import "DPI-C" function void difftest_step(input int pc, input int npc, input byte clk, input byte wen); 
+always @(*) begin
+    difftest_step(pc, d_pcreg, {7'b0, clk}, {7'b0, wen});
 end
 `endif
 `endif
