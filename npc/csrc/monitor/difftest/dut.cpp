@@ -132,7 +132,7 @@ extern "C" void difftest_step(int pc, int npc, char clk, char wen) {
 
   // status transfer
   switch (call_count) {
-    case 6: is_valid = true; call_count = 0; break;
+    case 1: is_valid = true; call_count = 0; break;
     default: is_valid = false; break;
   }
 
