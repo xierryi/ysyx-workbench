@@ -147,6 +147,7 @@ extern "C" void difftest_step(int pc, int npc) {
   ref_difftest_exec(1);
   ref_difftest_regcpy(&ref_r, DIFFTEST_TO_DUT);
 
+  printf("pc:%x\n",pc);
   checkregs(&ref_r, pc);
 }
 #endif
