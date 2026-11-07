@@ -248,8 +248,8 @@ ysyx_26060173_DelayCreate u7(
 ); 
 
 /* test module */
-// always @(posedge clk) begin
-//     $display("PC: %x", pc);
+always @(posedge clk) begin
+    $display("PC: %x", pc);
     // $display("inst: %x", inst);
     // $display("rdata1: %x", rdata1);
     // $display("rdata2: %x", rdata2);
@@ -281,7 +281,7 @@ ysyx_26060173_DelayCreate u7(
 //     $display("SR_rdata: %x", SR_rdata);
 //     $display("SR_wdata: %x", SR_wdata);
 
-//     $display("   ");
-// end
+    $display("   ");
+end
 
 endmodule
