@@ -51,7 +51,7 @@ wire [31:0] M_rdata;
 wire [31:0] M_raddr; 
 wire [1:0] M_rlen;
 wire lsu_respValid;
-wire lsu_respReady;
+// wire lsu_respReady;
 
 // Control Signal
 wire [1:0] Branch;
