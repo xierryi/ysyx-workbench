@@ -96,7 +96,7 @@ assign araddr = pc;
 `ifdef ysyx_26060173_SIMULATION
 import "DPI-C" function int vaddr_ifetch(input int raddr, input int len);
 always @(posedge clk) begin
-    rdata <= vaddr_ifetch(araddr, 4); 
+    rdata <= (arvalid & arready) ? vaddr_ifetch(araddr, 4) : 32'b0; 
 end   
 `endif
 

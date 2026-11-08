@@ -249,15 +249,16 @@ ysyx_26060173_LSU u6(
 );
 
 /* MEM simulation */
+/* ifu */
 ysyx_26060173_DelayCreate ifu_arready_gen(
     .clk(clk),
-    .delay_cycle('d0),
+    .delay_cycle('d2),
     .out_cycle('d1),
     .start_frame(ifu_arvalid),
     .out(ifu_arready)
 );
 
-
+/* lsu */
 ysyx_26060173_DelayCreate lsu_arready_gen(
     .clk(clk),
     .delay_cycle('d2),
