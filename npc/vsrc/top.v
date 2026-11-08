@@ -265,7 +265,7 @@ ysyx_26060173_DelayCreate lsu_reqReady_gen(
 
 ysyx_26060173_DelayCreate lsu_respReady_gen(
     .clk(clk),
-    .delay_cycle('d6),
+    .delay_cycle('d7),
     .out_cycle('d1),
     .start_frame(ifu2lsu_rvalid),
     .out(lsu_respReady)
