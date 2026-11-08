@@ -7,6 +7,7 @@ module ysyx_26060173_LSU(
     input [31:0] lsu_wdata,
     input [31:0] lsu_raddr,
     input [1:0] lsu_rlen,
+    input lsu_reqReady,
     input ifu2lsu_rvalid,
     // input ifu_valid,
     output lsu2ifu_ready,
@@ -55,7 +56,7 @@ end
 
 ysyx_26060173_MuxKey #(2,1, 1) ST_next_state(
     .key(cur_state), .out(next_state),.lut({
-        s_idle      , lsu_reqValid ? s_wait : s_idle,
+        s_idle      , (lsu_reqValid & lsu_respValid) ? s_wait : s_idle,
         s_wait      , lsu_respValid ? s_idle : s_wait
     }) 
 );

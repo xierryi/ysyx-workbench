@@ -33,6 +33,7 @@ wire [31:0] pc;
 wire ifu_valid;
 wire lsu2ifu_ready;
 wire ifu2lsu_rvalid;
+wire lsu_reqReady;
 
 // regfiles interfaces
 wire [3:0] waddr; 
@@ -146,7 +147,8 @@ ysyx_26060173_IFU u2(
     .ifu_valid(ifu_valid),
     .ifu_isload(M_ren),
     .lsu2ifu_ready(lsu2ifu_ready),
-    .ifu2lsu_rvalid(ifu2lsu_rvalid)
+    .ifu2lsu_rvalid(ifu2lsu_rvalid),
+    .lsu_reqReady(lsu2ifu_ready)
 );
 
 ysyx_26060173_IDU u3(
@@ -235,6 +237,7 @@ ysyx_26060173_LSU u6(
     .lsu_rlen(M_rlen),
     // .ifu_valid(ifu_valid),
     .ifu2lsu_rvalid(ifu2lsu_rvalid),
+    .lsu_reqReady(lsu_reqReady),
     .lsu2ifu_ready(lsu2ifu_ready),
     .lsu_rdata(M_rdata),
     .lsu_respValid(lsu_respValid)
@@ -242,12 +245,19 @@ ysyx_26060173_LSU u6(
 
 /* MEM simulation */
 
-ysyx_26060173_DelayCreate u7(
+ysyx_26060173_DelayCreate lsu_respValid_gen(
     .clk(clk),
     .delay_cycle('d20),
     .start_frame(ifu2lsu_rvalid),
     .out(lsu_respValid)
 ); 
+
+ysyx_26060173_DelayCreate lsu_reqReady_gen(
+    .clk(clk),
+    .delay_cycle('d0),
+    .start_frame(ifu2lsu_rvalid),
+    .out(lsu_reqReady)
+);
 
 /* test module */
 // always @(posedge clk) begin

@@ -11,7 +11,8 @@ module ysyx_26060173_IFU(
 
     input ifu_isload,
     input lsu2ifu_ready,
-    output ifu2lsu_rvalid
+    output ifu2lsu_rvalid,
+    input lsu_reqReady
 
     // async bus // implement later
     // input ready,    // IFU <- IDU
@@ -45,7 +46,7 @@ end
 ysyx_26060173_MuxKey #(3,2, 2) ST_next_state(
     .key(cur_state), .out(next_state),.lut({
         s_idle      , s_wait,
-        s_wait      , ifu_isload ? s_wait_lsu : s_idle,
+        s_wait      , ifu_isload ? (lsu_reqReady ? s_wait_lsu : s_wait) : s_idle,
         s_wait_lsu  , lsu2ifu_ready ? s_idle : s_wait_lsu
     }) 
 );
