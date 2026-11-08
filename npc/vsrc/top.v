@@ -247,14 +247,14 @@ ysyx_26060173_LSU u6(
 
 ysyx_26060173_DelayCreate lsu_respValid_gen(
     .clk(clk),
-    .delay_cycle('d20),
+    .delay_cycle('d5),
     .start_frame(ifu2lsu_rvalid),
     .out(lsu_respValid)
 ); 
 
 ysyx_26060173_DelayCreate lsu_reqReady_gen(
     .clk(clk),
-    .delay_cycle('d0),
+    .delay_cycle('d2),
     .start_frame(ifu2lsu_rvalid),
     .out(lsu_reqReady)
 );
