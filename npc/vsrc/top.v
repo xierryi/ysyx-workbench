@@ -240,6 +240,8 @@ ysyx_26060173_LSU u6(
     .lsu_respValid(lsu_respValid)
 );
 
+/* MEM simulation */
+
 ysyx_26060173_DelayCreate u7(
     .clk(clk),
     .delay_cycle('d20),
