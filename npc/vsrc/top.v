@@ -32,8 +32,6 @@ wire [31:0] inst;
 wire [31:0] pc;
 wire ifu_valid;
 wire lsu2ifu_ready;
-wire arvalid;
-wire arready;
 
 // regfiles interfaces
 wire [3:0] waddr; 
@@ -50,8 +48,10 @@ wire [31:0] M_wdata;
 wire [31:0] M_rdata;
 wire [31:0] M_raddr; 
 wire [1:0] M_rlen;
-wire rvalid;
-wire rready;
+wire lsu_arvalid;
+wire lsu_arready;
+wire lsu_rvalid;
+wire lsu_rready;
 
 // Control Signal
 wire [1:0] Branch;
@@ -148,8 +148,8 @@ ysyx_26060173_IFU u2(
     .ifu_valid(ifu_valid),
     .ifu_isload(M_ren),
     .lsu2ifu_ready(lsu2ifu_ready),
-    .arvalid(arvalid),
-    .arready(arready)
+    .arvalid(lsu_arvalid),
+    .arready(lsu_arready)
 );
 
 ysyx_26060173_IDU u3(
@@ -234,14 +234,14 @@ ysyx_26060173_LSU u6(
     .lsu_wlen(M_wlen),
     .lsu_wdata(M_wdata),
     .araddr(M_raddr),
-    .arvalid(arvalid),
-    .arready(arready),
+    .arvalid(lsu_arvalid),
+    .arready(lsu_arready),
     .lsu_rlen(M_rlen),
     // .ifu_valid(ifu_valid),
     .lsu2ifu_ready(lsu2ifu_ready),
     .rdata(M_rdata),
-    .rvalid(rvalid),
-    .rready(rready)
+    .rvalid(lsu_rvalid),
+    .rready(lsu_rready)
 );
 
 /* MEM simulation */
@@ -258,16 +258,16 @@ ysyx_26060173_DelayCreate arready_gen(
     .clk(clk),
     .delay_cycle('d2),
     .out_cycle('d1),
-    .start_frame(arvalid),
-    .out(arready)
+    .start_frame(lsu_arvalid),
+    .out(lsu_arready)
 );
 
 ysyx_26060173_DelayCreate rready_gen(
     .clk(clk),
     .delay_cycle('d9),
     .out_cycle('d1),
-    .start_frame(arvalid),
-    .out(rready)
+    .start_frame(lsu_arvalid),
+    .out(lsu_rready)
 );
 
 /* test module */
