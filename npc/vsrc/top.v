@@ -50,8 +50,8 @@ wire [31:0] M_wdata;
 wire [31:0] M_rdata;
 wire [31:0] M_raddr; 
 wire [1:0] M_rlen;
-wire lsu_respValid;
-wire lsu_respReady;
+wire rvalid;
+wire rready;
 
 // Control Signal
 wire [1:0] Branch;
@@ -241,18 +241,18 @@ ysyx_26060173_LSU u6(
     // .ifu_valid(ifu_valid),
     .lsu2ifu_ready(lsu2ifu_ready),
     .rdata(M_rdata),
-    .rvalid(lsu_respValid),
-    .rready(lsu_respReady)
+    .rvalid(rvalid),
+    .rready(rready)
 );
 
 /* MEM simulation */
 
-ysyx_26060173_DelayCreate lsu_respValid_gen(
+ysyx_26060173_DelayCreate rvalid_gen(
     .clk(clk),
     .delay_cycle('d5),
     .out_cycle('d5),
     .start_frame(ifu2lsu_rvalid),
-    .out(lsu_respValid)
+    .out(rvalid)
 ); 
 
 ysyx_26060173_DelayCreate lsu_reqReady_gen(
@@ -263,19 +263,19 @@ ysyx_26060173_DelayCreate lsu_reqReady_gen(
     .out(lsu_reqReady)
 );
 
-ysyx_26060173_DelayCreate lsu_respReady_gen(
+ysyx_26060173_DelayCreate rready_gen(
     .clk(clk),
     .delay_cycle('d9),
     .out_cycle('d1),
     .start_frame(ifu2lsu_rvalid),
-    .out(lsu_respReady)
+    .out(rready)
 );
 
 /* test module */
 // always @(posedge clk) begin
 //     $display("PC: %x", pc);
 //     $display("lsu_reqReady:%x",lsu_reqReady);
-//     $display("lsu_respValid:%x",lsu_respValid);
+//     $display("rvalid:%x",rvalid);
     // $display("inst: %x", inst);
     // $display("rdata1: %x", rdata1);
     // $display("rdata2: %x", rdata2);
@@ -292,7 +292,7 @@ ysyx_26060173_DelayCreate lsu_respReady_gen(
     // $display("M_ren: %x", M_ren);
     // $display("ifu_valid: %x", ifu_valid);
     // $display("ifu2lsu_rvalid: %x", ifu2lsu_rvalid);
-    // $display("lsu_respValid:%x", lsu_respValid);
+    // $display("rvalid:%x", rvalid);
     // $display("lsu2ifu_ready: %x", lsu2ifu_ready);
     // $display("R_wen: %x", R_wen);
 
