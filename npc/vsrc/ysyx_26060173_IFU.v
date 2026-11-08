@@ -11,8 +11,8 @@ module ysyx_26060173_IFU(
 
     input ifu_isload,
     input lsu2ifu_ready,
-    output ifu2lsu_rvalid,
-    input lsu_reqReady
+    output arvalid,
+    input arready
 
     // async bus // implement later
     // input ready,    // IFU <- IDU
@@ -42,14 +42,14 @@ always @(posedge clk) begin
     cur_state <= next_state;
     // $display("ifu:cur_state:%x",cur_state);
     // $display("ifu_load:%x",ifu_isload);
-    // $display("lsu_reqReady:%x",lsu_reqReady);
+    // $display("arready:%x",arready);
     // $display("lsu2ifu_ready:%x",lsu2ifu_ready);
 end
 
 ysyx_26060173_MuxKey #(3,2, 2) ST_next_state(
     .key(cur_state), .out(next_state),.lut({
         s_idle      , s_wait,
-        s_wait      , ifu_isload ? (lsu_reqReady ? s_wait_lsu : s_wait) : s_idle,
+        s_wait      , ifu_isload ? (arready ? s_wait_lsu : s_wait) : s_idle,
         s_wait_lsu  , lsu2ifu_ready ? s_idle : s_wait_lsu
     }) 
 );
@@ -62,8 +62,8 @@ ysyx_26060173_MuxKey #(3,2, 1) validMux(
     }) 
 );
 
-ysyx_26060173_MuxKey #(3,2, 1) ifu2lsu_rvalidMux(
-    .key(cur_state), .out(ifu2lsu_rvalid),.lut({
+ysyx_26060173_MuxKey #(3,2, 1) arvalidMux(
+    .key(cur_state), .out(arvalid),.lut({
         s_idle      , 1'b0,
         s_wait      , ifu_isload ? 1'b1 : 1'b0,
         s_wait_lsu  , 1'b1
