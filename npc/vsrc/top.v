@@ -32,6 +32,9 @@ wire [31:0] inst;
 wire [31:0] pc;
 wire ifu_arvalid;
 wire ifu_arready;
+wire ifu_rvalid;
+wire ifu_rready;
+
 wire ifu_valid;
 wire lsu2ifu_ready;
 
@@ -149,6 +152,8 @@ ysyx_26060173_IFU u2(
     .arvalid(ifu_arvalid),
     .arready(ifu_arready),
     .rdata(inst),
+    .rvalid(rvalid),
+    .rready(rready),
     .ifu_valid(ifu_valid),
     .ifu_isload(M_ren),
     .lsu2ifu_ready(lsu2ifu_ready),
@@ -258,6 +263,21 @@ ysyx_26060173_DelayCreate ifu_arready_gen(
     .out(ifu_arready)
 );
 
+ysyx_26060173_DelayCreate ifu_rvalid_gen(
+    .clk(clk),
+    .delay_cycle('d5),
+    .out_cycle('d2),
+    .start_frame(ifu_arvalid),
+    .out(ifu_rvalid)
+);
+
+ysyx_26060173_DelayCreate ifu_rready_gen(
+    .clk(clk),
+    .delay_cycle('d6),
+    .out_cycle('d1),
+    .start_frame(ifu_arvalid),
+    .out(ifu_rready)
+);
 /* lsu */
 ysyx_26060173_DelayCreate lsu_arready_gen(
     .clk(clk),

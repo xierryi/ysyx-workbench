@@ -9,7 +9,11 @@ module ysyx_26060173_IFU(
     output arvalid,             // AR
     input arready,              // -+
 
-    output [31:0] rdata,
+    output [31:0] rdata,        // -+
+    // output rresp,               //  |
+    input rvalid,               //  R
+    input rready,               // -+
+
     output ifu_valid,
 
     input ifu_isload,
@@ -37,8 +41,9 @@ ysyx_26060173_PCRegister #(32) u0(
 
 // // bus status transfer
 parameter s_idle        = 2'b00;
-parameter s_wait        = 2'b01;
-parameter s_wait_lsu    = 2'b10;
+parameter s_wait_mem    = 2'b01;
+parameter s_wait        = 2'b10;
+parameter s_wait_lsu    = 2'b11;
 
 reg [1:0] cur_state, next_state;
 
@@ -50,34 +55,38 @@ always @(posedge clk) begin
     // $display("lsu2ifu_ready:%x",lsu2ifu_ready);
 end
 
-ysyx_26060173_MuxKey #(3,2, 2) ST_next_state(
+ysyx_26060173_MuxKey #(4,2, 2) ST_next_state(
     .key(cur_state), .out(next_state),.lut({
         s_idle      , (arvalid & arready) ? s_wait : s_idle,
-        s_wait      , ifu_isload ? (lsu_arready ? s_wait_lsu : s_wait) : s_idle,
+        s_wait_mem  , (rvalid & rready) ? s_wait : s_wait_mem,
+        s_wait      , ifu_isload ? (lsu_arready ? s_wait_lsu : s_wait) : s_idle, // TO DELETE
         s_wait_lsu  , lsu2ifu_ready ? s_idle : s_wait_lsu
     }) 
 );
 
-ysyx_26060173_MuxKey #(3,2, 1) arvalidMUX(
+ysyx_26060173_MuxKey #(4,2, 1) arvalidMUX(
     .key(cur_state), .out(arvalid),.lut({
         s_idle      , 1'b1,
+        s_wait_mem  , 1'b0,
         s_wait      , 1'b0,
         s_wait_lsu  , 1'b0
     }) 
 );
 
 
-ysyx_26060173_MuxKey #(3,2, 1) validMux(
+ysyx_26060173_MuxKey #(4,2, 1) validMux(
     .key(cur_state), .out(ifu_valid),.lut({
         s_idle      , 1'b0,
+        s_wait_mem  , 1'b0,
         s_wait      , ifu_isload ? 1'b0 : 1'b1,
         s_wait_lsu  , lsu2ifu_ready ? 1'b1 : 1'b0
     }) 
 );
 
-ysyx_26060173_MuxKey #(3,2, 1) lsu_arvalidMux(
+ysyx_26060173_MuxKey #(4,2, 1) lsu_arvalidMux(
     .key(cur_state), .out(lsu_arvalid),.lut({
         s_idle      , 1'b0,
+        s_wait_mem  , 1'b0,
         s_wait      , ifu_isload ? 1'b1 : 1'b0,
         s_wait_lsu  , 1'b1
     }) 
