@@ -13,10 +13,11 @@ module ysyx_26060173_LSU(
 
     // input ifu_valid,
     output lsu2ifu_ready,
-    output reg [31:0] lsu_rdata,
 
-    input lsu_respValid,
-    input lsu_respReady
+    output reg [31:0] rdata,// -+
+    // output rresp,        //  |
+    input rvalid,           //  R
+    input rready            // -+ 
 );
 
 parameter LEN_1 = 2'b00;
@@ -59,14 +60,14 @@ end
 ysyx_26060173_MuxKey #(2,1, 1) ST_next_state(
     .key(cur_state), .out(next_state),.lut({
         s_idle      , (arvalid & arready) ? s_wait : s_idle,
-        s_wait      , (lsu_respValid & lsu_respReady) ? s_idle : s_wait
+        s_wait      , (rvalid & rready) ? s_idle : s_wait
     }) 
 );
 
 ysyx_26060173_MuxKey #(2,1, 1) lsu2ifu_readyMUX(
     .key(cur_state), .out(lsu2ifu_ready),.lut({
         s_idle      , 1'b0,
-        s_wait      , (lsu_respValid & lsu_respReady) ? 1'b1 : 1'b0
+        s_wait      , (rvalid & rready) ? 1'b1 : 1'b0
     }) 
 );
 

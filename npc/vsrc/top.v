@@ -235,14 +235,14 @@ ysyx_26060173_LSU u6(
     .lsu_wlen(M_wlen),
     .lsu_wdata(M_wdata),
     .araddr(M_raddr),
-    .lsu_rlen(M_rlen),
-    // .ifu_valid(ifu_valid),
     .arvalid(ifu2lsu_rvalid),
     .arready(lsu_reqReady),
+    .lsu_rlen(M_rlen),
+    // .ifu_valid(ifu_valid),
     .lsu2ifu_ready(lsu2ifu_ready),
-    .lsu_rdata(M_rdata),
-    .lsu_respValid(lsu_respValid),
-    .lsu_respReady(lsu_respReady)
+    .rdata(M_rdata),
+    .rvalid(lsu_respValid),
+    .rready(lsu_respReady)
 );
 
 /* MEM simulation */
