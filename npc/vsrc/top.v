@@ -144,7 +144,7 @@ ysyx_26060173_IFU u2(
     .d_init(d_init_pc),
     .d_pcreg(d_pcreg), 
     .araddr(pc),
-    .ifu_rdata(inst),
+    .rdata(inst),
     .ifu_valid(ifu_valid),
     .ifu_isload(M_ren),
     .lsu2ifu_ready(lsu2ifu_ready),
