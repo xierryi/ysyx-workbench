@@ -143,13 +143,13 @@ ysyx_26060173_IFU u2(
     // .pc_wen_out(wen_pc), 
     .d_init(d_init_pc),
     .d_pcreg(d_pcreg), 
-    .ifu_raddr(pc),
+    .araddr(pc),
     .ifu_rdata(inst),
     .ifu_valid(ifu_valid),
     .ifu_isload(M_ren),
     .lsu2ifu_ready(lsu2ifu_ready),
-    .arvalid(lsu_arvalid),
-    .arready(lsu_arready)
+    .lsu_arvalid(lsu_arvalid),
+    .lsu_arready(lsu_arready)
 );
 
 ysyx_26060173_IDU u3(
