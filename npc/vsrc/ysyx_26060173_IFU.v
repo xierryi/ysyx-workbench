@@ -5,7 +5,7 @@ module ysyx_26060173_IFU(
     input [31:0] d_pcreg,
 
     // simple bus
-    output reg [31:0] ifu_raddr,
+    output reg [31:0] araddr, // pc
     output [31:0] ifu_rdata,
     output ifu_valid,
 
@@ -71,19 +71,19 @@ ysyx_26060173_MuxKey #(3,2, 1) ifu2lsu_rvalidMux(
 );
 
 // ysyx_26060173_MuxKey #(2,1, 32) ifu_addrMux(
-//     .key(cur_state), .out(ifu_raddr),.lut({
+//     .key(cur_state), .out(araddr),.lut({
 //         s_idle      , pc,
 //         s_wait      , 32'b0
 //     }) 
 // );
 
-assign ifu_raddr = pc;
+assign araddr = pc;
 
 
 `ifdef ysyx_26060173_SIMULATION
 import "DPI-C" function int vaddr_ifetch(input int raddr, input int len);
 always @(posedge clk) begin
-    ifu_rdata <= vaddr_ifetch(ifu_raddr, 4); 
+    ifu_rdata <= vaddr_ifetch(araddr, 4); 
 end   
 `endif
 
