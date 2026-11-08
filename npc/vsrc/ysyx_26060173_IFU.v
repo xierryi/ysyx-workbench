@@ -57,7 +57,7 @@ end
 
 ysyx_26060173_MuxKey #(4,2, 2) ST_next_state(
     .key(cur_state), .out(next_state),.lut({
-        s_idle      , (arvalid & arready) ? s_wait : s_wait_mem,
+        s_idle      , (arvalid & arready) ? s_wait_mem : s_idle,
         s_wait_mem  , (rvalid & rready) ? s_wait : s_wait_mem,
         s_wait      , ifu_isload ? (lsu_arready ? s_wait_lsu : s_wait) : s_idle, // TO DELETE
         s_wait_lsu  , lsu2ifu_ready ? s_idle : s_wait_lsu
