@@ -2,8 +2,8 @@ module ysyx_26060173_DelayCreate (
     input clk,
     input start_frame, // start delay at end of start_frame (high level is enable )
     input [31:0] delay_cycle,
-    output reg out,
-    output [31:0] out_cycle // greater than 0
+    input [31:0] out_cycle, // greater than 0
+    output reg out
 );
 
 integer i, j;
