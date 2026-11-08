@@ -32,8 +32,8 @@ wire [31:0] inst;
 wire [31:0] pc;
 wire ifu_valid;
 wire lsu2ifu_ready;
-wire ifu2lsu_rvalid;
-wire lsu_reqReady;
+wire arvalid;
+wire arready;
 
 // regfiles interfaces
 wire [3:0] waddr; 
@@ -148,8 +148,8 @@ ysyx_26060173_IFU u2(
     .ifu_valid(ifu_valid),
     .ifu_isload(M_ren),
     .lsu2ifu_ready(lsu2ifu_ready),
-    .ifu2lsu_rvalid(ifu2lsu_rvalid),
-    .lsu_reqReady(lsu_reqReady)
+    .arvalid(arvalid),
+    .arready(arready)
 );
 
 ysyx_26060173_IDU u3(
@@ -235,8 +235,8 @@ ysyx_26060173_LSU u6(
     .lsu_wlen(M_wlen),
     .lsu_wdata(M_wdata),
     .araddr(M_raddr),
-    .arvalid(ifu2lsu_rvalid),
-    .arready(lsu_reqReady),
+    .arvalid(arvalid),
+    .arready(arready),
     .lsu_rlen(M_rlen),
     // .ifu_valid(ifu_valid),
     .lsu2ifu_ready(lsu2ifu_ready),
@@ -251,30 +251,30 @@ ysyx_26060173_DelayCreate rvalid_gen(
     .clk(clk),
     .delay_cycle('d5),
     .out_cycle('d5),
-    .start_frame(ifu2lsu_rvalid),
+    .start_frame(arvalid),
     .out(rvalid)
 ); 
 
-ysyx_26060173_DelayCreate lsu_reqReady_gen(
+ysyx_26060173_DelayCreate arready_gen(
     .clk(clk),
     .delay_cycle('d2),
     .out_cycle('d1),
-    .start_frame(ifu2lsu_rvalid),
-    .out(lsu_reqReady)
+    .start_frame(arvalid),
+    .out(arready)
 );
 
 ysyx_26060173_DelayCreate rready_gen(
     .clk(clk),
     .delay_cycle('d9),
     .out_cycle('d1),
-    .start_frame(ifu2lsu_rvalid),
+    .start_frame(arvalid),
     .out(rready)
 );
 
 /* test module */
 // always @(posedge clk) begin
 //     $display("PC: %x", pc);
-//     $display("lsu_reqReady:%x",lsu_reqReady);
+//     $display("arready:%x",arready);
 //     $display("rvalid:%x",rvalid);
     // $display("inst: %x", inst);
     // $display("rdata1: %x", rdata1);
@@ -291,7 +291,7 @@ ysyx_26060173_DelayCreate rready_gen(
     // $display("rlen: %x", M_rlen);
     // $display("M_ren: %x", M_ren);
     // $display("ifu_valid: %x", ifu_valid);
-    // $display("ifu2lsu_rvalid: %x", ifu2lsu_rvalid);
+    // $display("arvalid: %x", arvalid);
     // $display("rvalid:%x", rvalid);
     // $display("lsu2ifu_ready: %x", lsu2ifu_ready);
     // $display("R_wen: %x", R_wen);
