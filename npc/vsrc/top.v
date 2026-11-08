@@ -30,6 +30,8 @@ module top(
 // output of IFU module
 wire [31:0] inst;
 wire [31:0] pc;
+wire ifu_arvalid;
+wire ifu_arready;
 wire ifu_valid;
 wire lsu2ifu_ready;
 
@@ -144,6 +146,8 @@ ysyx_26060173_IFU u2(
     .d_init(d_init_pc),
     .d_pcreg(d_pcreg), 
     .araddr(pc),
+    .arvalid(ifu_arvalid),
+    .arready(ifu_arready),
     .rdata(inst),
     .ifu_valid(ifu_valid),
     .ifu_isload(M_ren),
@@ -245,16 +249,16 @@ ysyx_26060173_LSU u6(
 );
 
 /* MEM simulation */
-
-ysyx_26060173_DelayCreate rvalid_gen(
+ysyx_26060173_DelayCreate ifu_arready_gen(
     .clk(clk),
-    .delay_cycle('d5),
-    .out_cycle('d5),
-    .start_frame(lsu_arvalid),
-    .out(lsu_rvalid)
-); 
+    .delay_cycle('d0),
+    .out_cycle('d1),
+    .start_frame(ifu_arvalid),
+    .out(ifu_arready)
+);
 
-ysyx_26060173_DelayCreate arready_gen(
+
+ysyx_26060173_DelayCreate lsu_arready_gen(
     .clk(clk),
     .delay_cycle('d2),
     .out_cycle('d1),
@@ -262,13 +266,21 @@ ysyx_26060173_DelayCreate arready_gen(
     .out(lsu_arready)
 );
 
-ysyx_26060173_DelayCreate rready_gen(
+ysyx_26060173_DelayCreate lsu_rready_gen(
     .clk(clk),
     .delay_cycle('d9),
     .out_cycle('d1),
     .start_frame(lsu_arvalid),
     .out(lsu_rready)
 );
+
+ysyx_26060173_DelayCreate lsu_rvalid_gen(
+    .clk(clk),
+    .delay_cycle('d5),
+    .out_cycle('d5),
+    .start_frame(lsu_arvalid),
+    .out(lsu_rvalid)
+); 
 
 /* test module */
 // always @(posedge clk) begin
