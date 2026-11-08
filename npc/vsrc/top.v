@@ -51,7 +51,7 @@ wire [31:0] M_rdata;
 wire [31:0] M_raddr; 
 wire [1:0] M_rlen;
 wire lsu_respValid;
-// wire lsu_respReady;
+wire lsu_respReady;
 
 // Control Signal
 wire [1:0] Branch;
@@ -241,7 +241,8 @@ ysyx_26060173_LSU u6(
     .lsu_reqReady(lsu_reqReady),
     .lsu2ifu_ready(lsu2ifu_ready),
     .lsu_rdata(M_rdata),
-    .lsu_respValid(lsu_respValid)
+    .lsu_respValid(lsu_respValid),
+    .lsu_respReady(lsu_respReady)
 );
 
 /* MEM simulation */
@@ -260,6 +261,14 @@ ysyx_26060173_DelayCreate lsu_reqReady_gen(
     .out_cycle('d1),
     .start_frame(ifu2lsu_rvalid),
     .out(lsu_reqReady)
+);
+
+ysyx_26060173_DelayCreate lsu_respReady_gen(
+    .clk(clk),
+    .delay_cycle('d6),
+    .out_cycle('d1),
+    .start_frame(ifu2lsu_rvalid),
+    .out(lsu_respReady)
 );
 
 /* test module */
