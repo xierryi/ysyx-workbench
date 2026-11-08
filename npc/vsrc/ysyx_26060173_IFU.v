@@ -7,11 +7,12 @@ module ysyx_26060173_IFU(
     // simple bus
     output reg [31:0] araddr,
 
-    output [31:0] ifu_rdata,
+    output [31:0] rdata,
     output ifu_valid,
 
     input ifu_isload,
     input lsu2ifu_ready,
+
     output lsu_arvalid,
     input lsu_arready
 
@@ -84,7 +85,7 @@ assign araddr = pc;
 `ifdef ysyx_26060173_SIMULATION
 import "DPI-C" function int vaddr_ifetch(input int raddr, input int len);
 always @(posedge clk) begin
-    ifu_rdata <= vaddr_ifetch(araddr, 4); 
+    rdata <= vaddr_ifetch(araddr, 4); 
 end   
 `endif
 
