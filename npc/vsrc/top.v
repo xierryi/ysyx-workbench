@@ -51,6 +51,7 @@ wire [31:0] M_rdata;
 wire [31:0] M_raddr; 
 wire [1:0] M_rlen;
 wire lsu_respValid;
+wire lsu_respReady;
 
 // Control Signal
 wire [1:0] Branch;
@@ -248,6 +249,7 @@ ysyx_26060173_LSU u6(
 ysyx_26060173_DelayCreate lsu_respValid_gen(
     .clk(clk),
     .delay_cycle('d6),
+    .out_cycle('d1),
     .start_frame(ifu2lsu_rvalid),
     .out(lsu_respValid)
 ); 
@@ -255,6 +257,7 @@ ysyx_26060173_DelayCreate lsu_respValid_gen(
 ysyx_26060173_DelayCreate lsu_reqReady_gen(
     .clk(clk),
     .delay_cycle('d2),
+    .out_cycle('d1),
     .start_frame(ifu2lsu_rvalid),
     .out(lsu_reqReady)
 );
