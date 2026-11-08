@@ -53,7 +53,7 @@ always @(posedge clk) begin
     cur_state <= next_state;
     $display("cur_state: %x",cur_state);
     $display("lsu_reqValid: %x",lsu_reqValid);
-    $display("lsu_reqReady: %x",lsu_reqReady);
+    // $display("lsu_reqReady: %x",lsu_reqReady);
     
 end
 

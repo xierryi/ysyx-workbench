@@ -262,6 +262,8 @@ ysyx_26060173_DelayCreate lsu_reqReady_gen(
 /* test module */
 always @(posedge clk) begin
     $display("PC: %x", pc);
+    $display("lsu_reqReady:%x",lsu_reqReady);
+    $display("lsu_respValid:%x",lsu_respValid);
     // $display("inst: %x", inst);
     // $display("rdata1: %x", rdata1);
     // $display("rdata2: %x", rdata2);

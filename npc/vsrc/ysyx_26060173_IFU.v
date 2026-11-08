@@ -42,8 +42,8 @@ always @(posedge clk) begin
     cur_state <= next_state;
     $display("ifu:cur_state:%x",cur_state);
     $display("ifu_load:%x",ifu_isload);
-    $display("lsu_reqReady:%x",lsu_reqReady);
-    $display("lsu2ifu_ready:%x",lsu2ifu_ready);
+    // $display("lsu_reqReady:%x",lsu_reqReady);
+    // $display("lsu2ifu_ready:%x",lsu2ifu_ready);
 end
 
 ysyx_26060173_MuxKey #(3,2, 2) ST_next_state(
