@@ -148,7 +148,7 @@ ysyx_26060173_IFU u2(
     .ifu_isload(M_ren),
     .lsu2ifu_ready(lsu2ifu_ready),
     .ifu2lsu_rvalid(ifu2lsu_rvalid),
-    .lsu_reqReady(lsu2ifu_ready)
+    .lsu_reqReady(lsu_reqReady)
 );
 
 ysyx_26060173_IDU u3(
