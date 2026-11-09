@@ -236,7 +236,7 @@ ysyx_26060173_MuxKey #(4,2, 1) exu2lsu_validMUX(
     .key(cur_state), .out(exu2lsu_valid),.lut({
         s_idle      , 1'b0,
         s_wait_lsu_1, 1'b1,
-        s_wait_wbu_2, 1'b0,
+        s_wait_lsu_2, 1'b0,
         s_wait_wbu,   1'b0
     }) 
 );
@@ -245,7 +245,7 @@ ysyx_26060173_MuxKey #(4,2, 1) exu2lsu_readyMUX(
     .key(cur_state), .out(exu2lsu_ready),.lut({
         s_idle      , 1'b0,
         s_wait_lsu_1, 1'b0,
-        s_wait_wbu_2, 1'b1,
+        s_wait_lsu_2, 1'b1,
         s_wait_wbu,   1'b0
     }) 
 );
@@ -254,7 +254,7 @@ ysyx_26060173_MuxKey #(4,2, 1) exu2wbu_validMUX(
     .key(cur_state), .out(exu2wbu_valid),.lut({
         s_idle      , 1'b0,
         s_wait_lsu_1, 1'b0,
-        s_wait_wbu_2, 1'b0,
+        s_wait_lsu_2, 1'b0,
         s_wait_wbu,   1'b1
     }) 
 );
@@ -263,7 +263,7 @@ ysyx_26060173_MuxKey #(4,2, 1) exu2idu_readyMUX(
     .key(cur_state), .out(exu2idu_ready),.lut({
         s_idle      , 1'b1,
         s_wait_lsu_1, 1'b0,
-        s_wait_wbu_2, 1'b0,
+        s_wait_lsu_2, 1'b0,
         s_wait_wbu,   1'b0
     }) 
 );
