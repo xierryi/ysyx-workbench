@@ -11,7 +11,7 @@ module ysyx_26060173_LSU(
     output lsu2exu_ready,
 
     input [31:0] araddr,    // -+
-    // input arvalid,          // AR   //ifu2lsu_rvalid
+    output arvalid,          // AR   //ifu2lsu_rvalid
     input arready,          // -+
 
     // input ifu_valid,
@@ -65,7 +65,7 @@ always @(posedge clk) begin
     
 end
 
-wire arvalid;
+// wire arvalid;
 wire awvalid = M_wen;
 
 ysyx_26060173_MuxKey #(3,2, 2) ST_next_state(

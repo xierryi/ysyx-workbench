@@ -65,7 +65,6 @@ wire [31:0] M_wdata;
 wire [31:0] M_rdata;
 wire [31:0] M_raddr; 
 wire [1:0] M_rlen;
-wire lsu_arvalid;
 wire lsu_arready;
 wire lsu_rvalid;
 wire lsu_rready;
@@ -275,6 +274,7 @@ ysyx_26060173_LSU u6(
     .exu2lsu_valid(exu2lsu_valid),
     .lsu2exu_ready(lsu2exu_ready),
     .araddr(M_raddr),
+    .arvalid(lsu_arvalid),
     .arready(lsu_arready),
     .rdata(M_rdata),
     .rvalid(lsu_rvalid),
