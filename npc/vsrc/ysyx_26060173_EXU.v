@@ -218,6 +218,7 @@ always @(posedge clk) begin
     cur_state <= next_state;
 end
 
+wire R_SR_wen;
 assign R_SR_wen = R_wen | SR_csr_wen | SR_ecall_wen;
 
 ysyx_26060173_MuxKey #(3,2, 2) ST_next_state(

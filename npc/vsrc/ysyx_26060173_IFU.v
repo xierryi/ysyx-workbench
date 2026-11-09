@@ -68,7 +68,7 @@ ysyx_26060173_MuxKey #(3,2, 2) ST_next_state(
     }) 
 );
 
-ysyx_26060173_MuxKey #(4,2, 1) arvalidMUX(
+ysyx_26060173_MuxKey #(3,2, 1) arvalidMUX(
     .key(cur_state), .out(arvalid),.lut({
         s_idle      , 1'b1,
         s_busy      , 1'b0,
