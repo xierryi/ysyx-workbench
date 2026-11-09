@@ -65,6 +65,7 @@ wire [31:0] M_wdata;
 wire [31:0] M_rdata;
 wire [31:0] M_raddr; 
 wire [1:0] M_rlen;
+wire lsu_arvalid;
 wire lsu_arready;
 wire lsu_rvalid;
 wire lsu_rready;
