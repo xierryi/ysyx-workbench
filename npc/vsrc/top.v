@@ -249,6 +249,8 @@ ysyx_26060173_EXU u4(
     .pc(pc),
     .exu2lsu_valid(exu2lsu_valid),
     .lsu2exu_ready(lsu2exu_ready),
+    .exu2lsu_ready(exu2lsu_ready),
+    .lsu2exu_valid(lsu2exu_valid),
     .M_rdata(M_rdata),
     .M_raddr(M_raddr),
     .M_rlen(M_rlen),
