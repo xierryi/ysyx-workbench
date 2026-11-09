@@ -42,6 +42,8 @@ module ysyx_26060173_EXU(
     // handshake EXU<->LSU
     output exu2lsu_valid,
     input lsu2exu_ready,
+    output exu2lsu_ready,
+    input lsu2exu_valid,
 
     input [31:0] M_rdata,
     output [31:0] M_raddr,
@@ -209,7 +211,8 @@ ysyx_26060173_MuxKeyWithDefault #(1, 1, 32) dnpcMUX(
 // bus status transfer
 parameter s_idle        = 2'b00;
 // parameter s_busy        = 2'b01;
-parameter s_wait_lsu    = 2'b01;
+parameter s_wait_lsu_1  = 2'b01;
+parameter s_wait_lsu_2  = 2'b01;
 parameter s_wait_wbu    = 2'b10;
 
 reg [1:0] cur_state, next_state;
@@ -220,35 +223,48 @@ always @(posedge clk) begin
     $display("exu:M_en:%x",M_ren | M_wen);
 end
 
-ysyx_26060173_MuxKey #(3,2, 2) ST_next_state(
+ysyx_26060173_MuxKey #(4,2, 2) ST_next_state(
     .key(cur_state), .out(next_state),.lut({
-        s_idle    , (idu2exu_valid & exu2idu_ready) ? ((M_ren | M_wen) ? s_wait_lsu : s_wait_wbu) : s_idle,
-        s_wait_lsu, (exu2lsu_valid & lsu2exu_ready) ? s_wait_wbu : s_wait_lsu,
-        s_wait_wbu, (exu2wbu_valid & wbu2exu_ready) ? s_idle : s_wait_wbu
+        s_idle      , (idu2exu_valid & exu2idu_ready) ? ((M_ren | M_wen) ? s_wait_lsu : s_wait_wbu) : s_idle,
+        s_wait_lsu_1, (exu2lsu_valid & lsu2exu_ready) ? s_wait_lsu_2 : s_wait_lsu_1,
+        s_wait_lsu_2, (lsu2exu_valid & exu2lsu_ready) ? s_wait_wbu : s_wait_lsu_2,
+        s_wait_wbu  , (exu2wbu_valid & wbu2exu_ready) ? s_idle : s_wait_wbu
     }) 
 );
 
-ysyx_26060173_MuxKey #(3,2, 1) exu2lsu_validMUX(
+ysyx_26060173_MuxKey #(4,2, 1) exu2lsu_validMUX(
     .key(cur_state), .out(exu2lsu_valid),.lut({
-        s_idle    , 1'b0,
-        s_wait_lsu, 1'b1,
-        s_wait_wbu, 1'b0
+        s_idle      , 1'b0,
+        s_wait_lsu_1, 1'b1,
+        s_wait_wbu_2, 1'b0,
+        s_wait_wbu,   1'b0
     }) 
 );
 
-ysyx_26060173_MuxKey #(3,2, 1) exu2wbu_validMUX(
+ysyx_26060173_MuxKey #(4,2, 1) exu2lsu_readyMUX(
+    .key(cur_state), .out(exu2lsu_ready),.lut({
+        s_idle      , 1'b0,
+        s_wait_lsu_1, 1'b0,
+        s_wait_wbu_2, 1'b1,
+        s_wait_wbu,   1'b0
+    }) 
+);
+
+ysyx_26060173_MuxKey #(4,2, 1) exu2wbu_validMUX(
     .key(cur_state), .out(exu2wbu_valid),.lut({
-        s_idle    , 1'b0,
-        s_wait_lsu, 1'b0,
-        s_wait_wbu, 1'b1
+        s_idle      , 1'b0,
+        s_wait_lsu_1, 1'b0,
+        s_wait_wbu_2, 1'b0,
+        s_wait_wbu,   1'b1
     }) 
 );
 
-ysyx_26060173_MuxKey #(3,2, 1) exu2idu_readyMUX(
+ysyx_26060173_MuxKey #(4,2, 1) exu2idu_readyMUX(
     .key(cur_state), .out(exu2idu_ready),.lut({
-        s_idle    , 1'b1,
-        s_wait_lsu, 1'b0,
-        s_wait_wbu, 1'b0   
+        s_idle      , 1'b1,
+        s_wait_lsu_1, 1'b0,
+        s_wait_wbu_2, 1'b0,
+        s_wait_wbu,   1'b0
     }) 
 );
 // always @(posedge clk) begin 

@@ -38,6 +38,9 @@ wire exu2idu_ready;
 wire exu2lsu_valid;
 wire lsu2exu_ready;
 
+wire lsu2exu_valid;
+wire exu2lsu_ready;
+
 wire exu2wbu_valid;
 wire wbu2exu_ready;
 
@@ -72,6 +75,11 @@ wire lsu_arvalid;
 wire lsu_arready;
 wire lsu_rvalid;
 wire lsu_rready;
+
+wire lsu_awvalid;
+wire lsu_awready;
+wire lsu_wvalid;
+wire lsu_wready;
 
 // Control Signal
 wire [1:0] Branch;
@@ -280,13 +288,19 @@ ysyx_26060173_LSU u6(
     .M_wen(M_wen),
     .exu2lsu_valid(exu2lsu_valid),
     .lsu2exu_ready(lsu2exu_ready),
+    .lsu2exu_valid(lsu2exu_valid),
+    .exu2lsu_ready(exu2lsu_ready),
     .araddr(M_raddr),
     .arvalid(lsu_arvalid),
     .arready(lsu_arready),
     .rdata(M_rdata),
     .rvalid(lsu_rvalid),
     .rready(lsu_rready),
-    .awaddr(M_waddr)
+    .awaddr(M_waddr),
+    .awvalid(lsu_awvalid),
+    .awready(lsu_awready),
+    .wvalid(lsu_wvalid),
+    .wready(lsu_wready)
     // .ifu_valid(ifu_valid),
 );
 
@@ -338,6 +352,30 @@ ysyx_26060173_DelayCreate lsu_rvalid_gen(
     .out_cycle('d2),
     .start_frame(lsu_arvalid),
     .out(lsu_rvalid)
+); 
+
+ysyx_26060173_DelayCreate lsu_awready_gen(
+    .clk(clk),
+    .delay_cycle('d2),
+    .out_cycle('d1),
+    .start_frame(lsu_awvalid),
+    .out(lsu_awready)
+);
+
+ysyx_26060173_DelayCreate lsu_wready_gen(
+    .clk(clk),
+    .delay_cycle('d2),
+    .out_cycle('d1),
+    .start_frame(lsu_awvalid),
+    .out(lsu_wready)
+);
+
+ysyx_26060173_DelayCreate lsu_wvalid_gen(
+    .clk(clk),
+    .delay_cycle('d1),
+    .out_cycle('d2),
+    .start_frame(lsu_awvalid),
+    .out(lsu_wvalid)
 ); 
 
 /* test module */
