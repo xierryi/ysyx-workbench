@@ -80,7 +80,7 @@ ysyx_26060173_MuxKey #(3,2, 1) ifu2idu_validMUX(
     .key(cur_state), .out(ifu2idu_valid),.lut({
         s_idle  , 1'b0,
         s_busy  , (rvalid & rready) ? 1'b1 : 1'b0,
-        s_wait  , (ifu2idu_valid & idu2ifu_ready) ? 1'b0 : 1'b1
+        s_wait  , 1'b1
     }) 
 );
 // ysyx_26060173_MuxKey #(4,2, 2) ST_next_state(
