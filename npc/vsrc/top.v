@@ -287,7 +287,7 @@ ysyx_26060173_LSU u6(
 /* ifu */
 ysyx_26060173_DelayCreate ifu_arready_gen(
     .clk(clk),
-    .delay_cycle('d2),
+    .delay_cycle('d0),
     .out_cycle('d1),
     .start_frame(ifu_arvalid),
     .out(ifu_arready)
@@ -295,15 +295,15 @@ ysyx_26060173_DelayCreate ifu_arready_gen(
 
 ysyx_26060173_DelayCreate ifu_rvalid_gen(
     .clk(clk),
-    .delay_cycle('d5),
-    .out_cycle('d2),
+    .delay_cycle('d1),
+    .out_cycle('d1),
     .start_frame(ifu_arvalid),
     .out(ifu_rvalid)
 );
 
 ysyx_26060173_DelayCreate ifu_rready_gen(
     .clk(clk),
-    .delay_cycle('d6),
+    .delay_cycle('d1),
     .out_cycle('d1),
     .start_frame(ifu_arvalid),
     .out(ifu_rready)
