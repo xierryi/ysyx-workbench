@@ -58,9 +58,7 @@ parameter s_wait        = 2'b11;
 reg [1:0] cur_state, next_state;
 
 always @(posedge clk or posedge rst) begin
-    if(rst) begin 
-        next_state <= s_busy_1; 
-    end
+    if(rst) cur_state <= s_busy_1;
     else cur_state <= next_state;
     $display("ifu:cur_state:%x",cur_state);
     // $display("ifu_load:%x",ifu_isload);
