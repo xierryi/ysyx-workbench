@@ -381,25 +381,25 @@ ysyx_26060173_DelayCreate lsu_wvalid_gen(
 ); 
 
 /* test module */
-always @(posedge clk) begin
-    $display("PC: %x", pc);
-    $display("ifu2idu_valid:%x",ifu2idu_valid);
-    $display("idu2ifu_ready:%x",idu2ifu_ready);
-    $display("---");
-    $display("idu2exu_valid:%x",idu2exu_valid);
-    $display("exu2idu_ready:%x",exu2idu_ready);
-    $display("---");
-    $display("exu2lsu_valid:%x",exu2lsu_valid);
-    $display("lsu2exu_ready:%x",lsu2exu_ready);
-    $display("---");
-    $display("lsu2exu_valid:%x",lsu2exu_valid);
-    $display("exu2lsu_ready:%x",exu2lsu_ready);
-    $display("---");
-    $display("exu2wbu_valid:%x",exu2wbu_valid);
-    $display("wbu2exu_ready:%x",wbu2exu_ready);
-    $display("---");
-    $display("wbu2ifu_valid:%x",wbu2ifu_valid);
-    $display("ifu2wbu_ready:%x",ifu2wbu_ready);
+// always @(posedge clk) begin
+//     $display("PC: %x", pc);
+//     $display("ifu2idu_valid:%x",ifu2idu_valid);
+//     $display("idu2ifu_ready:%x",idu2ifu_ready);
+//     $display("---");
+//     $display("idu2exu_valid:%x",idu2exu_valid);
+//     $display("exu2idu_ready:%x",exu2idu_ready);
+//     $display("---");
+//     $display("exu2lsu_valid:%x",exu2lsu_valid);
+//     $display("lsu2exu_ready:%x",lsu2exu_ready);
+//     $display("---");
+//     $display("lsu2exu_valid:%x",lsu2exu_valid);
+//     $display("exu2lsu_ready:%x",exu2lsu_ready);
+//     $display("---");
+//     $display("exu2wbu_valid:%x",exu2wbu_valid);
+//     $display("wbu2exu_ready:%x",wbu2exu_ready);
+//     $display("---");
+//     $display("wbu2ifu_valid:%x",wbu2ifu_valid);
+//     $display("ifu2wbu_ready:%x",ifu2wbu_ready);
 
 
 //     $display("arready:%x",arready);
@@ -435,7 +435,7 @@ always @(posedge clk) begin
 //     $display("SR_rdata: %x", SR_rdata);
 //     $display("SR_wdata: %x", SR_wdata);
 
-    $display("   ");
-end
+//     $display("   ");
+// end
 
 endmodule
