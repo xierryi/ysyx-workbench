@@ -41,6 +41,9 @@ wire lsu2exu_ready;
 wire exu2wbu_valid;
 wire wbu2exu_ready;
 
+wire wbu2ifu_valid;
+wire ifu2wbu_ready;
+
 // output of IFU module
 wire [31:0] inst;
 wire [31:0] pc;
@@ -162,6 +165,8 @@ ysyx_26060173_IFU u2(
     .d_init(d_init_pc),
     .d_pcreg(d_pcreg), 
     .R_SR_bus_en(R_SR_bus_en),
+    .ifu2wbu_ready(ifu2wbu_ready),
+    .wbu2ifu_valid(wbu2ifu_valid),
     .araddr(pc),
     .arvalid(ifu_arvalid),
     .arready(ifu_arready),
@@ -347,6 +352,11 @@ always @(posedge clk) begin
     $display("---");
     $display("exu2wbu_valid:%x",exu2wbu_valid);
     $display("wbu2exu_ready:%x",wbu2exu_ready);
+    $display("---");
+    $display("wbu2ifu_valid:%x",wbu2ifu_valid);
+    $display("ifu2wbu_ready:%x",ifu2wbu_ready);
+
+
 //     $display("arready:%x",arready);
 //     $display("rvalid:%x",rvalid);
     // $display("inst: %x", inst);

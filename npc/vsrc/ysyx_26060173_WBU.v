@@ -6,6 +6,9 @@ module ysyx_26060173_WBU(
 
     output R_SR_bus_en,
     // pc reg write interface
+    // handshake WBU<->IFU
+    output wbu2ifu_valid,
+    input ifu2wbu_ready,
     input [31:0] dnpc,
 
     // gpr write interfaces
@@ -48,7 +51,7 @@ end
 ysyx_26060173_MuxKey #(2,2, 2) ST_next_state(
     .key(cur_state), .out(next_state),.lut({
         s_idle  , (exu2wbu_valid & wbu2exu_ready) ? s_wait : s_idle,
-        s_wait  , s_idle 
+        s_wait  , (wbu2ifu_valid & ifu2wbu_ready) ? s_idle : s_wait 
     }) 
 );
 
@@ -56,6 +59,13 @@ ysyx_26060173_MuxKey #(2,2, 1) R_SR_bus_enMUX(
     .key(cur_state), .out(R_SR_bus_en),.lut({
         s_idle  , (exu2wbu_valid & wbu2exu_ready) ? 1'b1 : 1'b0,
         s_wait  , 1'b0
+    }) 
+);
+
+ysyx_26060173_MuxKey #(2,2, 1) wbu2ifu_validMUX(
+    .key(cur_state), .out(wbu2ifu_valid),.lut({
+        s_idle  , 1'b0,
+        s_wait  , 1'b1
     }) 
 );
 
