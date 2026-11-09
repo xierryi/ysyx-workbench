@@ -392,6 +392,9 @@ always @(posedge clk) begin
     $display("exu2lsu_valid:%x",exu2lsu_valid);
     $display("lsu2exu_ready:%x",lsu2exu_ready);
     $display("---");
+    $display("lsu2exu_valid:%x",lsu2exu_valid);
+    $display("exu2lsu_ready:%x",exu2lsu_ready);
+    $display("---");
     $display("exu2wbu_valid:%x",exu2wbu_valid);
     $display("wbu2exu_ready:%x",wbu2exu_ready);
     $display("---");
