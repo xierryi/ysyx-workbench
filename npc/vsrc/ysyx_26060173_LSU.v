@@ -154,9 +154,11 @@ import "DPI-C" function void vaddr_write(
   input int waddr, input int wdata, input int len);
 
 always @(posedge clk) begin
-    rdata <= (!awvalid & arvalid) ? vaddr_read(araddr, lsu_rlen_num) : 32'b0;
     if(awvalid) begin
         vaddr_write(awaddr, wdata, lsu_wlen_num);
+    end
+    else if(arvalid) begin
+        rdata <= vaddr_read(araddr, lsu_rlen_num);
     end
 end
 
