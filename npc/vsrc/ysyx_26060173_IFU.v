@@ -79,7 +79,7 @@ ysyx_26060173_MuxKey #(3,2, 1) arvalidMUX(
 ysyx_26060173_MuxKey #(3,2, 1) ifu2idu_validMUX(
     .key(cur_state), .out(ifu2idu_valid),.lut({
         s_idle  , 1'b0,
-        s_busy  , (rvalid & rready) ? 1'b1 : 1'b0,
+        s_busy  , 1'b0,
         s_wait  , 1'b1
     }) 
 );
