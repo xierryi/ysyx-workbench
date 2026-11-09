@@ -2,9 +2,6 @@ module ysyx_26060173_LSU(
     input clk,
     input [1:0] lsu_wlen,
     input [31:0] wdata,
-    input [31:0] awaddr,
-    input awvalid,
-    // input awready,
     input [1:0] lsu_rlen,
 
     input [31:0] araddr,    // -+
@@ -17,8 +14,11 @@ module ysyx_26060173_LSU(
     output reg [31:0] rdata,// -+
     // output rresp,        //  |
     input rvalid,           //  R
-    input rready            // -+ 
+    input rready,           // -+ 
 
+    input [31:0] awaddr,    // -+
+    input awvalid           // AW
+    // input awready,       // -+
 
 );
 
