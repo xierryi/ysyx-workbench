@@ -3,21 +3,26 @@ module ysyx_26060173_LSU(
     input [1:0] lsu_wlen,
     input [31:0] wdata,
     input [1:0] lsu_rlen,
+    input M_ren,
+    input M_wen,
+
+    // handshake EXU<->LSU
+    input exu2lsu_valid,
+    output lsu2exu_ready,
 
     input [31:0] araddr,    // -+
-    input arvalid,          // AR   //ifu2lsu_rvalid
+    // input arvalid,          // AR   //ifu2lsu_rvalid
     input arready,          // -+
 
     // input ifu_valid,
-    output lsu2ifu_ready,
 
     output reg [31:0] rdata,// -+
     // output rresp,        //  |
     input rvalid,           //  R
     input rready,           // -+ 
 
-    input [31:0] awaddr,    // -+
-    input awvalid           // AW
+    input [31:0] awaddr     // -+
+    // input awvalid           // AW
     // input awready,       // -+
 
 );
@@ -46,10 +51,11 @@ ysyx_26060173_MuxKey #(3, 2, 32) u1(
 );
 
 // bus status transfer
-parameter s_idle        = 1'b0;
-parameter s_wait        = 1'b1;
+parameter s_idle        = 2'b00;
+parameter s_busy        = 2'b01;
+parameter s_wait        = 2'b10;
 
-reg cur_state, next_state;
+reg [1:0] cur_state, next_state;
 
 always @(posedge clk) begin
     cur_state <= next_state;
@@ -59,19 +65,53 @@ always @(posedge clk) begin
     
 end
 
-ysyx_26060173_MuxKey #(2,1, 1) ST_next_state(
+wire arvalid;
+wire awvalid = M_wen;
+
+ysyx_26060173_MuxKey #(3,2, 2) ST_next_state(
     .key(cur_state), .out(next_state),.lut({
-        s_idle      , (arvalid & arready) ? s_wait : s_idle,
+        s_idle      , (exu2lsu_valid & lsu2exu_ready) ? s_busy : s_idle,
+        s_busy      , (arvalid & arready) ? s_wait : s_busy,
         s_wait      , (rvalid & rready) ? s_idle : s_wait
     }) 
 );
 
-ysyx_26060173_MuxKey #(2,1, 1) lsu2ifu_readyMUX(
-    .key(cur_state), .out(lsu2ifu_ready),.lut({
-        s_idle      , 1'b0,
-        s_wait      , (rvalid & rready) ? 1'b1 : 1'b0
+ysyx_26060173_MuxKey #(3,2, 1) lsu2exu_readyMUX(
+    .key(cur_state), .out(lsu2exu_ready),.lut({
+        s_idle      , 1'b1,
+        s_busy      , 1'b0,
+        s_wait      , 1'b0
     }) 
 );
+
+ysyx_26060173_MuxKey #(3,2, 1) arvalidMUX(
+    .key(cur_state), .out(arvalid),.lut({
+        s_idle      , 1'b0,
+        s_busy      , M_ren,
+        s_wait      , M_ren
+    }) 
+);
+
+// ysyx_26060173_MuxKey #(3,2, 1) awvalidMUX(
+//     .key(cur_state), .out(awvalid),.lut({
+//         s_idle      , 1'b0,
+//         s_busy      , M_wen,
+//         s_wait      , M_wen
+//     }) 
+// );
+// ysyx_26060173_MuxKey #(2,1, 1) ST_next_state(
+//     .key(cur_state), .out(next_state),.lut({
+//         s_idle      , (arvalid & arready) ? s_wait : s_idle,
+//         s_wait      , (rvalid & rready) ? s_idle : s_wait
+//     }) 
+// );
+
+// ysyx_26060173_MuxKey #(2,1, 1) lsu2ifu_readyMUX(
+//     .key(cur_state), .out(lsu2ifu_ready),.lut({
+//         s_idle      , 1'b0,
+//         s_wait      , (rvalid & rready) ? 1'b1 : 1'b0
+//     }) 
+// );
 
 /* verilator lint_on UNUSEDSIGNAL */
 `ifdef ysyx_26060173_SIMULATION

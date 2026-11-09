@@ -27,6 +27,20 @@ module top(
     // input  [31:0] dmem_rdata
     `endif
 );
+
+// handshake
+wire ifu2idu_valid;
+wire idu2ifu_ready;
+
+wire idu2exu_valid;
+wire exu2idu_ready;
+
+wire exu2lsu_valid;
+wire lsu2exu_ready;
+
+wire exu2wbu_valid;
+wire wbu2exu_ready;
+
 // output of IFU module
 wire [31:0] inst;
 wire [31:0] pc;
@@ -35,10 +49,8 @@ wire ifu_arready;
 wire ifu_rvalid;
 wire ifu_rready;
 
-wire ifu_valid;
-wire lsu2ifu_ready;
-
 // regfiles interfaces
+wire R_SR_bus_en;
 wire [3:0] waddr; 
 wire [31:0] wdata;
 wire [3:0] raddr1; 
@@ -65,6 +77,7 @@ wire B_en;
 wire [1:0] RegIn;
 wire ALUIn1Sel;
 wire ALUIn2Sel;
+wire R_wen_main;
 wire R_wen;
 wire M_wen;
 wire M_ren;
@@ -121,7 +134,7 @@ ysyx_26060173_RegisterFile #(
     .clk(clk),
     .wdata(wdata),
     .waddr(waddr),
-    .wen(R_wen & ifu_valid),
+    .wen(R_wen & R_SR_bus_en),
     .raddr1(raddr1),
     .raddr2(raddr2),
     .rdata1(rdata1),
@@ -138,8 +151,8 @@ ysyx_26060173_SystemReg #(
     .addr(SR_addr),
     .rdata(SR_rdata),
     .wdata(SR_wdata),
-    .csr_wen(SR_csr_wen & ifu_valid),
-    .ecall_wen(SR_ecall_wen & ifu_valid)
+    .csr_wen(SR_csr_wen & R_SR_bus_en),
+    .ecall_wen(SR_ecall_wen & R_SR_bus_en)
 );
 
 ysyx_26060173_IFU u2(
@@ -154,19 +167,22 @@ ysyx_26060173_IFU u2(
     .rdata(inst),
     .rvalid(ifu_rvalid),
     .rready(ifu_rready),
-    .ifu_valid(ifu_valid),
-    .ifu_isload(M_ren),
-    .lsu2ifu_ready(lsu2ifu_ready),
-    .lsu_arvalid(lsu_arvalid),
-    .lsu_arready(lsu_arready)
+    .inst(inst),
+    .ifu2idu_valid(ifu2idu_valid),
+    .idu2ifu_ready(idu2ifu_ready)
 );
 
 ysyx_26060173_IDU u3(
+    .clk(clk),
     .inst(inst),
+    .ifu2idu_valid(ifu2idu_valid),
+    .idu2ifu_ready(idu2ifu_ready),
     .rdata1(rdata1),
     .rdata2(rdata2),
     .raddr1(raddr1),
     .raddr2(raddr2),
+    .idu2exu_valid(idu2exu_valid),
+    .exu2idu_ready(exu2idu_ready),
     .src1(src1),
     .src2(src2),
     .imm(imm),
@@ -176,7 +192,7 @@ ysyx_26060173_IDU u3(
     .RegIn(RegIn),
     .ALUIn1Sel(ALUIn1Sel),
     .ALUIn2Sel(ALUIn2Sel),
-    .R_wen(R_wen),
+    .R_wen_main(R_wen_main),
     .M_ren(M_ren),
     .M_wen(M_wen),
     .ebreak(ebreak),
@@ -184,8 +200,6 @@ ysyx_26060173_IDU u3(
     .mret(mret),
     .csr(csr),
     .SR_addr(SR_addr),
-    .SR_csr_wen(SR_csr_wen),
-    .SR_ecall_wen(SR_ecall_wen),
     .funct3(funct3),
     .inst_30(inst_30),
     .rd(rd),
@@ -195,6 +209,12 @@ ysyx_26060173_IDU u3(
 
 ysyx_26060173_EXU u4(
     .clk(clk),
+    .idu2exu_valid(idu2exu_valid),
+    .exu2idu_ready(exu2idu_ready),
+    .R_wen_main(R_wen_main),
+    .R_wen(R_wen),
+    .SR_csr_wen(SR_csr_wen),
+    .SR_ecall_wen(SR_ecall_wen),
     .Branch(Branch),
     .isB_type(isB_type),
     .B_en(B_en),
@@ -214,18 +234,26 @@ ysyx_26060173_EXU u4(
     .src2(src2),
     .imm(imm),
     .pc(pc),
+    .exu2lsu_valid(exu2lsu_valid),
+    .lsu2exu_ready(lsu2exu_ready),
     .M_rdata(M_rdata),
     .M_raddr(M_raddr),
     .M_rlen(M_rlen),
     .M_waddr(M_waddr),
     .M_wlen(M_wlen),
     .M_wdata(M_wdata),
+    .exu2wbu_valid(exu2wbu_valid),
+    .wbu2exu_ready(wbu2exu_ready),
     .dst(dst),
     .dnpc(dnpc),
     .SR_dst(SR_dst)
 );
 
 ysyx_26060173_WBU u5(
+    .clk(clk),
+    .exu2wbu_valid(exu2wbu_valid),
+    .wbu2exu_ready(wbu2exu_ready),
+    .R_SR_bus_en(R_SR_bus_en),
     .dnpc(dnpc),
     .rd(rd),
     .dst(dst),
@@ -238,19 +266,20 @@ ysyx_26060173_WBU u5(
 
 ysyx_26060173_LSU u6(
     .clk(clk),
-    .awvalid(M_wen & ifu_valid),
-    .awaddr(M_waddr),
     .lsu_wlen(M_wlen),
     .wdata(M_wdata),
-    .araddr(M_raddr),
-    .arvalid(lsu_arvalid),
-    .arready(lsu_arready),
     .lsu_rlen(M_rlen),
-    // .ifu_valid(ifu_valid),
-    .lsu2ifu_ready(lsu2ifu_ready),
+    .M_ren(M_ren),
+    .M_wen(M_wen),
+    .exu2lsu_valid(exu2lsu_valid),
+    .lsu2exu_ready(lsu2exu_ready),
+    .araddr(M_raddr),
+    .arready(lsu_arready),
     .rdata(M_rdata),
     .rvalid(lsu_rvalid),
-    .rready(lsu_rready)
+    .rready(lsu_rready),
+    .awaddr(M_waddr)
+    // .ifu_valid(ifu_valid),
 );
 
 /* MEM simulation */
