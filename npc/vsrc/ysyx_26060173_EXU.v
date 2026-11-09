@@ -4,8 +4,8 @@ module ysyx_26060173_EXU(
     
     // opcode encoded and operand from IDU
     // handshake IDU<->EXU
-    output idu2exu_valid,
-    input exu2idu_ready,
+    input idu2exu_valid,
+    output exu2idu_ready,
 
     input R_wen_main,
     output R_wen,
