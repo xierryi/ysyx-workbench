@@ -59,7 +59,6 @@ reg [1:0] cur_state, next_state;
 
 always @(posedge clk or posedge rst) begin
     if(rst) begin 
-        cur_state <= s_busy_1;
         next_state <= s_busy_1; 
     end
     else cur_state <= next_state;
