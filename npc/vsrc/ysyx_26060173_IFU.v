@@ -50,10 +50,10 @@ ysyx_26060173_PCRegister #(32) u0(
 );
 
 // bus status transfer
-parameter s_idle        = 2'b00;
-parameter s_busy_1      = 2'b01;
-parameter s_busy_2      = 2'b10;
-parameter s_wait        = 2'b11;
+parameter s_idle        = 2'b11;
+parameter s_busy_1      = 2'b00;
+parameter s_busy_2      = 2'b01;
+parameter s_wait        = 2'b10;
 
 reg [1:0] cur_state, next_state;
 
