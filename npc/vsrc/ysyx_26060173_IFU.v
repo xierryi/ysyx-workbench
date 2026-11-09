@@ -16,7 +16,7 @@ module ysyx_26060173_IFU(
     input rready,               // -+
 
     // handshake: IFU<->IDU
-    output [31:0] inst,
+    // output [31:0] inst,
     output ifu2idu_valid,
     input idu2ifu_ready
 
