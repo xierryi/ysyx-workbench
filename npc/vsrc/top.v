@@ -161,6 +161,7 @@ ysyx_26060173_IFU u2(
     // .pc_wen_out(wen_pc), 
     .d_init(d_init_pc),
     .d_pcreg(d_pcreg), 
+    .R_SR_bus_en(R_SR_bus_en),
     .araddr(pc),
     .arvalid(ifu_arvalid),
     .arready(ifu_arready),
