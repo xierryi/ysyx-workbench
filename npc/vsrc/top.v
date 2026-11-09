@@ -259,6 +259,8 @@ ysyx_26060173_WBU u5(
     .exu2wbu_valid(exu2wbu_valid),
     .wbu2exu_ready(wbu2exu_ready),
     .R_SR_bus_en(R_SR_bus_en),
+    .wbu2ifu_valid(wbu2ifu_valid),
+    .ifu2wbu_ready(ifu2wbu_ready),
     .dnpc(dnpc),
     .rd(rd),
     .dst(dst),
