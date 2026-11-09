@@ -69,7 +69,7 @@ end
 ysyx_26060173_MuxKey #(4,2, 2) ST_next_state(
     .key(cur_state), .out(next_state),.lut({
         s_idle  , (wbu2ifu_valid & ifu2wbu_ready) ? s_busy_1 : s_idle,
-        s_busy_1, (arvalid & arready) ? s_busy_2 : s_idle,
+        s_busy_1, (arvalid & arready) ? s_busy_2 : s_busy_1,
         s_busy_2, (rvalid & rready) ? s_wait : s_busy_2,
         s_wait  , (ifu2idu_valid & idu2ifu_ready) ? s_idle : s_wait
     }) 
