@@ -57,8 +57,8 @@ ysyx_26060173_MuxKey #(2,2, 2) ST_next_state(
 
 ysyx_26060173_MuxKey #(2,2, 1) R_SR_bus_enMUX(
     .key(cur_state), .out(R_SR_bus_en),.lut({
-        s_idle  , (exu2wbu_valid & wbu2exu_ready) ? 1'b1 : 1'b0,
-        s_wait  , 1'b0
+        s_idle  , 1'b0,
+        s_wait  , (exu2wbu_valid & wbu2exu_ready) ? 1'b1 : 1'b0
     }) 
 );
 
