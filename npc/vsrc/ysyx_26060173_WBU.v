@@ -36,7 +36,7 @@ assign SR_wdata = SR_dst;
 // bus status transfer
 parameter s_idle        = 2'b00;
 // parameter s_busy        = 2'b01;
-parameter s_wait_wait   = 2'b10;
+parameter s_wait        = 2'b10;
 
 reg [1:0] cur_state, next_state;
 
