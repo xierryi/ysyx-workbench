@@ -214,20 +214,16 @@ parameter s_wait_wbu    = 2'b10;
 
 reg [1:0] cur_state, next_state;
 
-wire R_SR_wen;
 always @(posedge clk) begin
     cur_state <= next_state;
     $display("exu:cur_state:%x",cur_state);
-    $display("exu:R_SR_wen:%x",R_SR_wen);
     $display("exu:M_en:%x",M_ren | M_wen);
 end
 
-assign R_SR_wen = R_wen | SR_csr_wen | SR_ecall_wen;
-
 ysyx_26060173_MuxKey #(3,2, 2) ST_next_state(
     .key(cur_state), .out(next_state),.lut({
-        s_idle    , (idu2exu_valid & exu2idu_ready) ? ((M_ren | M_wen) ? s_wait_lsu : (R_SR_wen ? s_wait_wbu : s_idle)) : s_idle,
-        s_wait_lsu, (exu2lsu_valid & lsu2exu_ready) ? (R_SR_wen ? s_wait_wbu : s_idle): s_wait_lsu,
+        s_idle    , (idu2exu_valid & exu2idu_ready) ? ((M_ren | M_wen) ? s_wait_lsu : s_wait_wbu) : s_idle,
+        s_wait_lsu, (exu2lsu_valid & lsu2exu_ready) ? s_wait_wbu : s_wait_lsu,
         s_wait_wbu, (exu2wbu_valid & wbu2exu_ready) ? s_idle : s_wait_wbu
     }) 
 );
