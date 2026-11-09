@@ -225,7 +225,7 @@ end
 
 ysyx_26060173_MuxKey #(4,2, 2) ST_next_state(
     .key(cur_state), .out(next_state),.lut({
-        s_idle      , (idu2exu_valid & exu2idu_ready) ? ((M_ren | M_wen) ? s_wait_lsu : s_wait_wbu) : s_idle,
+        s_idle      , (idu2exu_valid & exu2idu_ready) ? ((M_ren | M_wen) ? s_wait_lsu_1 : s_wait_wbu) : s_idle,
         s_wait_lsu_1, (exu2lsu_valid & lsu2exu_ready) ? s_wait_lsu_2 : s_wait_lsu_1,
         s_wait_lsu_2, (lsu2exu_valid & exu2lsu_ready) ? s_wait_wbu : s_wait_lsu_2,
         s_wait_wbu  , (exu2wbu_valid & wbu2exu_ready) ? s_idle : s_wait_wbu
