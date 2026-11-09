@@ -3,6 +3,7 @@ module ysyx_26060173_IFU(
     input rst,
     input [31:0] d_init,
     input [31:0] d_pcreg,
+    input R_SR_bus_en,
 
     // AXI4-lite: IFU<->imem
     output reg [31:0] araddr,   // -+
@@ -38,7 +39,7 @@ wire [31:0] pc;
 ysyx_26060173_PCRegister #(32) u0(
     .clk(clk),
     .rst(rst),
-    .wen(ifu_valid),
+    .wen(R_SR_bus_en),
     .d_init(d_init),
     .d_pcreg(d_pcreg),
     .pc(pc)
