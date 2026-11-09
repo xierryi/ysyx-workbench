@@ -319,14 +319,14 @@ ysyx_26060173_DelayCreate ifu_arready_gen(
 ysyx_26060173_DelayCreate ifu_rvalid_gen(
     .clk(clk),
     .delay_cycle('d1),
-    .out_cycle('d1),
+    .out_cycle('d2),
     .start_frame(ifu_arvalid),
     .out(ifu_rvalid)
 );
 
 ysyx_26060173_DelayCreate ifu_rready_gen(
     .clk(clk),
-    .delay_cycle('d1),
+    .delay_cycle('d2),
     .out_cycle('d1),
     .start_frame(ifu_arvalid),
     .out(ifu_rready)
@@ -342,7 +342,7 @@ ysyx_26060173_DelayCreate lsu_arready_gen(
 
 ysyx_26060173_DelayCreate lsu_rready_gen(
     .clk(clk),
-    .delay_cycle('d2),
+    .delay_cycle('d4),
     .out_cycle('d1),
     .start_frame(lsu_arvalid),
     .out(lsu_rready)
@@ -350,7 +350,7 @@ ysyx_26060173_DelayCreate lsu_rready_gen(
 
 ysyx_26060173_DelayCreate lsu_rvalid_gen(
     .clk(clk),
-    .delay_cycle('d1),
+    .delay_cycle('d3),
     .out_cycle('d2),
     .start_frame(lsu_arvalid),
     .out(lsu_rvalid)
@@ -366,7 +366,7 @@ ysyx_26060173_DelayCreate lsu_awready_gen(
 
 ysyx_26060173_DelayCreate lsu_wready_gen(
     .clk(clk),
-    .delay_cycle('d2),
+    .delay_cycle('d4),
     .out_cycle('d1),
     .start_frame(lsu_awvalid),
     .out(lsu_wready)
@@ -374,7 +374,7 @@ ysyx_26060173_DelayCreate lsu_wready_gen(
 
 ysyx_26060173_DelayCreate lsu_wvalid_gen(
     .clk(clk),
-    .delay_cycle('d1),
+    .delay_cycle('d3),
     .out_cycle('d2),
     .start_frame(lsu_awvalid),
     .out(lsu_wvalid)
