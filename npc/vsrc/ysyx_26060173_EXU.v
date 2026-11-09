@@ -226,7 +226,7 @@ assign R_SR_wen = R_wen | SR_csr_wen | SR_ecall_wen;
 
 ysyx_26060173_MuxKey #(3,2, 2) ST_next_state(
     .key(cur_state), .out(next_state),.lut({
-        s_idle    , ((idu2exu_valid & exu2idu_ready) & R_SR_wen) ? ((M_ren | M_wen) ? s_wait_lsu : s_wait_wbu) : s_idle,
+        s_idle    , (idu2exu_valid & exu2idu_ready) ? ((M_ren | M_wen) ? s_wait_lsu : (R_SR_bus_en ? s_wait_wbu : s_idle)) : s_idle,
         s_wait_lsu, (exu2lsu_valid & lsu2exu_ready) ? s_wait_wbu : s_wait_lsu,
         s_wait_wbu, (exu2wbu_valid & wbu2exu_ready) ? s_idle : s_wait_wbu
     }) 
