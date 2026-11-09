@@ -168,6 +168,7 @@ ysyx_26060173_IFU u2(
     .rdata(inst),
     .rvalid(ifu_rvalid),
     .rready(ifu_rready),
+    .ifu2idu_valid(ifu2idu_valid),
     .idu2ifu_ready(idu2ifu_ready)
 );
 
