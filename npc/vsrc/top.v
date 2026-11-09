@@ -326,7 +326,7 @@ ysyx_26060173_DelayCreate lsu_arready_gen(
 
 ysyx_26060173_DelayCreate lsu_rready_gen(
     .clk(clk),
-    .delay_cycle('d9),
+    .delay_cycle('d2),
     .out_cycle('d1),
     .start_frame(lsu_arvalid),
     .out(lsu_rready)
@@ -334,8 +334,8 @@ ysyx_26060173_DelayCreate lsu_rready_gen(
 
 ysyx_26060173_DelayCreate lsu_rvalid_gen(
     .clk(clk),
-    .delay_cycle('d5),
-    .out_cycle('d5),
+    .delay_cycle('d1),
+    .out_cycle('d2),
     .start_frame(lsu_arvalid),
     .out(lsu_rvalid)
 ); 
