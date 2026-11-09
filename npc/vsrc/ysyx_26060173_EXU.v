@@ -212,8 +212,8 @@ ysyx_26060173_MuxKeyWithDefault #(1, 1, 32) dnpcMUX(
 parameter s_idle        = 2'b00;
 // parameter s_busy        = 2'b01;
 parameter s_wait_lsu_1  = 2'b01;
-parameter s_wait_lsu_2  = 2'b01;
-parameter s_wait_wbu    = 2'b10;
+parameter s_wait_lsu_2  = 2'b10;
+parameter s_wait_wbu    = 2'b11;
 
 reg [1:0] cur_state, next_state;
 
