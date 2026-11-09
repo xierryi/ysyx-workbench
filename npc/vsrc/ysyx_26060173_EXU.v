@@ -214,12 +214,14 @@ parameter s_wait_wbu    = 2'b10;
 
 reg [1:0] cur_state, next_state;
 
+wire R_SR_wen;
 always @(posedge clk) begin
     cur_state <= next_state;
     $display("exu:cur_state:%x",cur_state);
+    $display("exu:R_SR_wen:%x",R_SR_wen);
+    $display("exu:M_en:%x",M_ren | M_wen);
 end
 
-wire R_SR_wen;
 assign R_SR_wen = R_wen | SR_csr_wen | SR_ecall_wen;
 
 ysyx_26060173_MuxKey #(3,2, 2) ST_next_state(
