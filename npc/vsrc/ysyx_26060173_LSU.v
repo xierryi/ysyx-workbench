@@ -1,9 +1,10 @@
 module ysyx_26060173_LSU(
     input clk,
-    input lsu_wen,
-    input [31:0] lsu_waddr,
     input [1:0] lsu_wlen,
-    input [31:0] lsu_wdata,
+    input [31:0] wdata,
+    input [31:0] awaddr,
+    input awvalid,
+    // input awready,
     input [1:0] lsu_rlen,
 
     input [31:0] araddr,    // -+
@@ -17,6 +18,8 @@ module ysyx_26060173_LSU(
     // output rresp,        //  |
     input rvalid,           //  R
     input rready            // -+ 
+
+
 );
 
 parameter LEN_1 = 2'b00;
@@ -77,9 +80,9 @@ import "DPI-C" function void vaddr_write(
   input int waddr, input int wdata, input int len);
 
 always @(posedge clk) begin
-    rdata <= (!lsu_wen & arvalid) ? vaddr_read(araddr, lsu_rlen_num) : 32'b0;
-    if(lsu_wen) begin
-        vaddr_write(lsu_waddr, lsu_wdata, lsu_wlen_num);
+    rdata <= (!awvalid & arvalid) ? vaddr_read(araddr, lsu_rlen_num) : 32'b0;
+    if(awvalid) begin
+        vaddr_write(awaddr, wdata, lsu_wlen_num);
     end
 end
 
