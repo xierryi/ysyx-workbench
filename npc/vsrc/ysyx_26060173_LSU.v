@@ -157,7 +157,7 @@ always @(posedge clk) begin
     if(awvalid & awready) begin
         vaddr_write(awaddr, wdata, lsu_wlen_num);
     end
-    else if(arvalid) begin
+    else if(arvalid & arready) begin
         rdata <= vaddr_read(araddr, lsu_rlen_num);
     end
 end
