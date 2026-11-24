@@ -152,7 +152,7 @@ extern "C" void vaddr_write(int waddr, int wdata, int len) {
   if(waddr == SERIAL_ADDR) 
   { 
     putchar(wdata); // will buffer in stdout!  
-    fflush(stdout);
+    fflush(stdout); // send out ch in buffer
     return;
   }
 
