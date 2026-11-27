@@ -1,26 +1,23 @@
 module ysyx_26060173_MEM(
     input clk,
-    input rst,
 
-    output [31:0] araddr,    // -+
+    input [31:0] araddr,    // -+
     input arvalid,          // AR   //ifu2lsu_rvalid
-    output arready,          // -+
+    output arready,         // -+
 
-    // input ifu_valid,
-
-    input [31:0] rdata,     // -+
-    // input rresp,        //  |
-    input rvalid,           //  R
-    output rready,          // -+ 
+    output [31:0] rdata,   // -+
+    // output rresp,        //  |
+    output rvalid,         //  R
+    input rready,          // -+     // just signal
 
     input [31:0] awaddr,    // -+
-    output awvalid,         // AW
-    input awready,          // -+
+    input awvalid,         // AW
+    output awready,          // -+
 
     input [31:0] wdata,     // -+
     input [1:0] wlen,       //  |
     input wvalid,           //  W
-    output wready           // -+
+    output wready           // -+   // just signal
 
     // input bresp,            // -+
     // input bvalid,           //  B
@@ -37,6 +34,15 @@ ysyx_26060173_DelayCreate arready_gen(
 );
 
 // r
+wire [31:0] rdata_raw;
+
+ysyx_26060173_MuxKey #(1,1, 32) rdataMUX(
+    .key(rvalid & rready), .out(rdata),.lut({
+        1'b0,   32'b0,
+        1'b1,   rdata_raw
+    }) 
+);
+
 ysyx_26060173_DelayCreate rvalid_gen(
     .clk(clk),
     .delay_cycle('d3),
@@ -64,6 +70,9 @@ ysyx_26060173_DelayCreate wready_gen(
 );
 
 /* verilator lint_off UNUSEDSIGNAL */
+parameter LEN_1 = 2'b00;
+parameter LEN_2 = 2'b01;
+parameter LEN_4 = 2'b11;
 
 wire [31:0] wlen_num;
 ysyx_26060173_MuxKey #(3, 2, 32) u1(
@@ -81,12 +90,12 @@ import "DPI-C" function void vaddr_write(
   input int waddr, input int wdata, input int len);
 
 always @(posedge clk) begin
-    if(awvalid & awready) begin
+    if(wvalid & wready) begin
         vaddr_write(awaddr, wdata, wlen_num);
     end
     else if(arvalid & arready) begin
         // rdata <= vaddr_read(araddr, rlen_num);
-        rdata <= vaddr_read(araddr, 32'd4);
+        rdata_raw <= vaddr_read(araddr, 32'd4);
     end
 end
 

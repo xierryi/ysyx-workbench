@@ -50,8 +50,10 @@ wire ifu2wbu_ready;
 // output of IFU module
 wire [31:0] inst;
 wire [31:0] pc;
+wire [31:0] ifu_araddr;
 wire ifu_arvalid;
 wire ifu_arready;
+wire [31:0] ifu_rdata;
 wire ifu_rvalid;
 wire ifu_rready;
 
@@ -71,13 +73,18 @@ wire [31:0] M_wdata;
 wire [31:0] M_rdata;
 wire [31:0] M_raddr; 
 wire [1:0] M_rlen;
+
+wire [31:0] lsu_araddr;
 wire lsu_arvalid;
 wire lsu_arready;
+wire [31:0] lsu_rdata;
 wire lsu_rvalid;
 wire lsu_rready;
-
+wire [31:0] lsu_awaddr;
 wire lsu_awvalid;
 wire lsu_awready;
+wire [31:0] lsu_wdata;
+wire [1:0] lsu_wlen;
 wire lsu_wvalid;
 wire lsu_wready;
 
@@ -121,6 +128,24 @@ wire [31:0] SR_dst;
 
 // output of WBU 
 wire [31:0] d_pcreg;
+
+// MEM
+wire [31:0] araddr;
+wire arvalid;
+wire arready;
+
+wire [31:0] rdata;
+wire rvalid;
+wire rready;
+
+wire [31:0] awaddr;
+wire awvalid;
+wire awready;
+
+wire [31:0] wdata;
+wire [1:0] wlen;
+wire wvalid;
+wire wready;
 
 `ifdef ysyx_26060173_SYNTHESIS
 assign imem_addr = pc;
@@ -175,12 +200,14 @@ ysyx_26060173_IFU u2(
     .R_SR_bus_en(R_SR_bus_en),
     .ifu2wbu_ready(ifu2wbu_ready),
     .wbu2ifu_valid(wbu2ifu_valid),
-    .araddr(pc),
+    .araddr(ifu_araddr),
     .arvalid(ifu_arvalid),
     .arready(ifu_arready),
-    .rdata(inst),
+    .rdata(ifu_rdata),
     .rvalid(ifu_rvalid),
     .rready(ifu_rready),
+    .pc(pc),
+    .inst(inst),
     .ifu2idu_valid(ifu2idu_valid),
     .idu2ifu_ready(idu2ifu_ready)
 );
@@ -283,102 +310,97 @@ ysyx_26060173_WBU u5(
 
 ysyx_26060173_LSU u6(
     .clk(clk),
-    .lsu_wlen(M_wlen),
-    .wdata(M_wdata),
-    .lsu_rlen(M_rlen),
     .M_ren(M_ren),
+    .M_rlen(M_rlen),
+    .M_raddr(M_raddr),
+    .M_rdata(M_rdata),
     .M_wen(M_wen),
+    .M_wlen(M_wlen),
+    .M_waddr(M_waddr),
+    .M_wdata(M_wdata),
     .exu2lsu_valid(exu2lsu_valid),
     .lsu2exu_ready(lsu2exu_ready),
     .lsu2exu_valid(lsu2exu_valid),
     .exu2lsu_ready(exu2lsu_ready),
-    .araddr(M_raddr),
+    .araddr(lsu_araddr),
     .arvalid(lsu_arvalid),
     .arready(lsu_arready),
-    .rdata(M_rdata),
+    .rdata(lsu_rdata),
     .rvalid(lsu_rvalid),
     .rready(lsu_rready),
-    .awaddr(M_waddr),
+    .awaddr(lsu_waddr),
     .awvalid(lsu_awvalid),
     .awready(lsu_awready),
+    .wdata(lsu_wdata),
+    .wlen(lsu_wlen),
     .wvalid(lsu_wvalid),
     .wready(lsu_wready)
-    // .ifu_valid(ifu_valid),
 );
 
-/* MEM simulation */
-/* ifu */
-ysyx_26060173_DelayCreate ifu_arready_gen(
+ysyx_26060173_Arbiter arbiter(
     .clk(clk),
-    .delay_cycle('d0),
-    .out_cycle('d1),
-    .start_frame(ifu_arvalid),
-    .out(ifu_arready)
+    .ifu_araddr(ifu_araddr),
+    .ifu_arvalid(ifu_arvalid),
+    .ifu_arready(ifu_arready),
+
+    .ifu_rdata(ifu_rdata),
+    .ifu_rvalid(ifu_rvalid),
+    .ifu_rready(ifu_rready),
+
+    .lsu_araddr(lsu_araddr),
+    .lsu_arvalid(lsu_arvalid),
+    .lsu_arready(lsu_arready),
+
+    .lsu_rdata(lsu_rdata),
+    .lsu_rvalid(lsu_rvalid),
+    .lsu_rready(lsu_rready),
+
+    .lsu_awaddr(lsu_awaddr),
+    .lsu_awvalid(lsu_awvalid),
+    .lsu_awready(lsu_awready),
+
+    .lsu_wdata(lsu_wdata),
+    .lsu_wlen(lsu_wlen),
+    .lsu_wvalid(lsu_wvalid),
+    .lsu_wready(lsu_wready),
+
+    .araddr(araddr),
+    .arvalid(arvalid),
+    .arready(arready),
+
+    .rdata(rdata),
+    .rvalid(rvalid),
+    .rready(rready),
+
+    .awaddr(awaddr),
+    .awvalid(awvalid),
+    .awready(awready),
+
+    .wdata(wdata),
+    .wlen(wlen),
+    .wvalid(wvalid),
+    .wready(wready)
 );
 
-ysyx_26060173_DelayCreate ifu_rvalid_gen(
+ysyx_26060173_MEM mem(
     .clk(clk),
-    .delay_cycle('d1),
-    .out_cycle('d2),
-    .start_frame(ifu_arvalid),
-    .out(ifu_rvalid)
-);
+    .araddr(araddr),
+    .arvalid(arvalid),
+    .arready(arready),
 
-ysyx_26060173_DelayCreate ifu_rready_gen(
-    .clk(clk),
-    .delay_cycle('d2),
-    .out_cycle('d1),
-    .start_frame(ifu_arvalid),
-    .out(ifu_rready)
-);
-/* lsu */
-ysyx_26060173_DelayCreate lsu_arready_gen(
-    .clk(clk),
-    .delay_cycle('d2),
-    .out_cycle('d1),
-    .start_frame(lsu_arvalid),
-    .out(lsu_arready)
-);
+    .rdata  (rdata),
+    .rvalid (rvalid),
+    .rready (rready),
 
-ysyx_26060173_DelayCreate lsu_rready_gen(
-    .clk(clk),
-    .delay_cycle('d4),
-    .out_cycle('d1),
-    .start_frame(lsu_arvalid),
-    .out(lsu_rready)
+    .awaddr (awaddr),
+    .awvalid(awvalid),
+    .awready(awready),
+
+    .wdata  (wdata),
+    .wlen   (wlen),
+    .wvalid (wvalid),
+    .wready (wready) 
 );
-
-ysyx_26060173_DelayCreate lsu_rvalid_gen(
-    .clk(clk),
-    .delay_cycle('d3),
-    .out_cycle('d2),
-    .start_frame(lsu_arvalid),
-    .out(lsu_rvalid)
-); 
-
-ysyx_26060173_DelayCreate lsu_awready_gen(
-    .clk(clk),
-    .delay_cycle('d2),
-    .out_cycle('d1),
-    .start_frame(lsu_awvalid),
-    .out(lsu_awready)
-);
-
-ysyx_26060173_DelayCreate lsu_wready_gen(
-    .clk(clk),
-    .delay_cycle('d4),
-    .out_cycle('d1),
-    .start_frame(lsu_awvalid),
-    .out(lsu_wready)
-);
-
-ysyx_26060173_DelayCreate lsu_wvalid_gen(
-    .clk(clk),
-    .delay_cycle('d3),
-    .out_cycle('d2),
-    .start_frame(lsu_awvalid),
-    .out(lsu_wvalid)
-); 
 
 /* test module */
 // always @(posedge clk) begin

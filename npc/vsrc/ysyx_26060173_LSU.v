@@ -1,8 +1,13 @@
 module ysyx_26060173_LSU(
     input clk,
-    input [1:0] lsu_rlen,
     input M_ren,
+    input [1:0] M_rlen,
+    input [31:0] M_raddr,
+    output [31:0] M_rdata,
     input M_wen,
+    input [1:0] M_wlen,
+    input [31:0] M_waddr,
+    input [31:0] M_wdata,
 
     // handshake EXU<->LSU
     input exu2lsu_valid,
@@ -10,24 +15,22 @@ module ysyx_26060173_LSU(
     output lsu2exu_valid,
     input exu2lsu_ready,
 
-    input [31:0] araddr,    // -+
+    output [31:0] araddr,    // -+
     output arvalid,          // AR   //ifu2lsu_rvalid
     input arready,          // -+
 
-    // input ifu_valid,
-
-    output reg [31:0] rdata,// -+
+    input [31:0] rdata,     // -+
     // output rresp,        //  |
     input rvalid,           //  R
-    input rready,           // -+ 
+    output rready,           // -+ 
 
-    input [31:0] awaddr,    // -+
+    output [31:0] awaddr,    // -+
     output awvalid,         // AW
     input awready,          // -+
 
-    input [31:0] wdata,     // -+
-    input [1:0] lsu_wlen,   //  |
-    input wvalid,           //  W
+    output [31:0] wdata,     // -+
+    output [1:0] wlen,   //  |
+    output wvalid,           //  W
     input wready            // -+
 
     // input bresp,            // -+
@@ -36,28 +39,18 @@ module ysyx_26060173_LSU(
 
 );
 
-parameter LEN_1 = 2'b00;
-parameter LEN_2 = 2'b01;
-parameter LEN_4 = 2'b11;
-
-/* verilator lint_off UNUSEDSIGNAL */
-wire [31:0] lsu_rlen_num;
-ysyx_26060173_MuxKey #(3, 2, 32) u0(
-    .key(lsu_rlen), .out(lsu_rlen_num), .lut({
-        LEN_1, 32'd1,
-        LEN_2, 32'd2,
-        LEN_4, 32'd4
+// basic signal
+assign araddr = M_raddr;
+ysyx_26060173_MuxKey #(3,2,32) M_rdataMUX(
+    .key(M_rlen), .out(M_rdata), .lut({
+        2'b00,  {24'b0, rdata[7:0]},
+        2'b01,  {16'b0, rdata[15:0]},
+        2'b11,  rdata
     })
 );
-
-wire [31:0] lsu_wlen_num;
-ysyx_26060173_MuxKey #(3, 2, 32) u1(
-    .key(lsu_wlen), .out(lsu_wlen_num), .lut({
-        LEN_1, 32'd1,
-        LEN_2, 32'd2,
-        LEN_4, 32'd4
-    })
-);
+assign awaddr = M_waddr;
+assign wdata = M_wdata;
+assign wlen = M_wlen;
 
 // bus status transfer
 parameter s_idle        = 3'b000;
@@ -126,42 +119,22 @@ ysyx_26060173_MuxKey #(5,3, 1) awvalidMUX(
         s_wait_exu  , 1'b0
     }) 
 );
-// ysyx_26060173_MuxKey #(3,2, 1) awvalidMUX(
-//     .key(cur_state), .out(awvalid),.lut({
-//         s_idle      , 1'b0,
-//         s_busy      , M_wen,
-//         s_wait      , M_wen
-//     }) 
-// );
-// ysyx_26060173_MuxKey #(2,1, 1) ST_next_state(
-//     .key(cur_state), .out(next_state),.lut({
-//         s_idle      , (arvalid & arready) ? s_wait : s_idle,
-//         s_wait      , (rvalid & rready) ? s_idle : s_wait
-//     }) 
-// );
 
-// ysyx_26060173_MuxKey #(2,1, 1) lsu2ifu_readyMUX(
-//     .key(cur_state), .out(lsu2ifu_ready),.lut({
-//         s_idle      , 1'b0,
-//         s_wait      , (rvalid & rready) ? 1'b1 : 1'b0
-//     }) 
-// );
+// create delay
+ysyx_26060173_DelayCreate rready_gen(
+    .clk(clk),
+    .delay_cycle('d1),
+    .out_cycle('d1),
+    .start_frame(rvalid),
+    .out(rready)
+);
 
-/* verilator lint_on UNUSEDSIGNAL */
-`ifdef ysyx_26060173_SIMULATION
-import "DPI-C" function int vaddr_read(input int raddr, input int len);
-import "DPI-C" function void vaddr_write(
-  input int waddr, input int wdata, input int len);
-
-always @(posedge clk) begin
-    if(awvalid & awready) begin
-        vaddr_write(awaddr, wdata, lsu_wlen_num);
-    end
-    else if(arvalid & arready) begin
-        rdata <= vaddr_read(araddr, lsu_rlen_num);
-    end
-end
-
-`endif
+ysyx_26060173_DelayCreate wvalid_gen(
+    .clk(clk),
+    .delay_cycle('d3),
+    .out_cycle('d2),
+    .start_frame(awvalid & awready),
+    .out(wvalid)
+); 
 
 endmodule
