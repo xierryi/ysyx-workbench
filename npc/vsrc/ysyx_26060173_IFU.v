@@ -10,35 +10,21 @@ module ysyx_26060173_IFU(
     output ifu2wbu_ready,
 
     // AXI4-lite: IFU<->imem
-    output reg [31:0] araddr,   // -+
+    output [31:0] araddr,   // -+
     output arvalid,             // AR
     input arready,              // -+
 
-    output [31:0] rdata,        // -+
+    input [31:0] rdata,        // -+
     // output rresp,               //  |
     input rvalid,               //  R
-    input rready,               // -+
+    output rready,               // -+
 
     // handshake: IFU<->IDU
-    // output [31:0] inst,
+    output [31:0] pc,
+    output [31:0] inst,
     output ifu2idu_valid,
     input idu2ifu_ready
-
-    // output ifu_valid,
-
-    // input ifu_isload,
-    // input lsu2ifu_ready,
-
-    // output lsu_arvalid,
-    // input lsu_arready
-
-    // async bus // implement later
-    // input ready,    // IFU <- IDU
-    // output valid    // IFU -> IDU
-
 );
-wire [31:0] pc;
-// wire pc_wen;
 
 ysyx_26060173_PCRegister #(32) u0(
     .clk(clk),
@@ -48,6 +34,10 @@ ysyx_26060173_PCRegister #(32) u0(
     .d_pcreg(d_pcreg),
     .pc(pc)
 );
+
+// basic signal
+assign araddr = pc;
+assign inst = rdata;
 
 // bus status transfer
 parameter s_idle        = 2'b11;
@@ -100,51 +90,14 @@ ysyx_26060173_MuxKey #(4,2, 1) ifu2wbu_readyMUX(
         s_wait  , 1'b0
     }) 
 );
-// ysyx_26060173_MuxKey #(4,2, 2) ST_next_state(
-//     .key(cur_state), .out(next_state),.lut({
-//         s_idle      , (arvalid & arready) ? s_wait_mem : s_idle,
-//         s_wait_mem  , (rvalid & rready) ? s_wait : s_wait_mem,
-//         s_wait      , ifu_isload ? (lsu_arready ? s_wait_lsu : s_wait) : s_idle, // TO DELETE
-//         s_wait_lsu  , lsu2ifu_ready ? s_idle : s_wait_lsu
-//     }) 
-// );
 
-
-
-
-// ysyx_26060173_MuxKey #(4,2, 1) validMux(
-//     .key(cur_state), .out(ifu_valid),.lut({
-//         s_idle      , 1'b0,
-//         s_wait_mem  , 1'b0,
-//         s_wait      , ifu_isload ? 1'b0 : 1'b1,
-//         s_wait_lsu  , lsu2ifu_ready ? 1'b1 : 1'b0
-//     }) 
-// );
-
-// ysyx_26060173_MuxKey #(4,2, 1) lsu_arvalidMux(
-//     .key(cur_state), .out(lsu_arvalid),.lut({
-//         s_idle      , 1'b0,
-//         s_wait_mem  , 1'b0,
-//         s_wait      , ifu_isload ? 1'b1 : 1'b0,
-//         s_wait_lsu  , 1'b1
-//     }) 
-// );
-
-// ysyx_26060173_MuxKey #(2,1, 32) ifu_addrMux(
-//     .key(cur_state), .out(araddr),.lut({
-//         s_idle      , pc,
-//         s_wait      , 32'b0
-//     }) 
-// );
-
-assign araddr = pc;
-
-
-`ifdef ysyx_26060173_SIMULATION
-import "DPI-C" function int vaddr_ifetch(input int raddr, input int len);
-always @(posedge clk) begin
-    if(arvalid & arready) rdata <= vaddr_ifetch(araddr, 4); 
-end   
-`endif
+// delay signal
+ysyx_26060173_DelayCreate rready_gen(
+    .clk(clk),
+    .delay_cycle('d2),
+    .out_cycle('d1),
+    .start_frame(rvalid),
+    .out(rready)
+);
 
 endmodule
