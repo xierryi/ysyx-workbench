@@ -116,7 +116,6 @@ wire [31:0] SR_rdata;
 wire [2:0] funct3;
 wire inst_30;
 
-wire [4:0] rd;
 wire [31:0] src1;
 wire [31:0] src2;
 wire [31:0] imm;
@@ -301,7 +300,7 @@ ysyx_26060173_WBU u5(
     .wbu2ifu_valid(wbu2ifu_valid),
     .ifu2wbu_ready(ifu2wbu_ready),
     .dnpc(dnpc),
-    .waddr_raw(R_waddr_raw),
+    .rd(rd),
     .dst(dst),
     .SR_dst(SR_dst),
     .waddr(R_waddr),
@@ -316,7 +315,7 @@ ysyx_26060173_LSU u6(
     .M_rlen(M_rlen),
     .M_raddr(M_raddr),
     .M_rdata(M_rdata),
-    .M_wen(M_wen_reg),
+    .M_wen(M_wen),
     .M_wlen(M_wlen),
     .M_waddr(M_waddr),
     .M_wdata(M_wdata),
