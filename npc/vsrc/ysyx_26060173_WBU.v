@@ -13,7 +13,7 @@ module ysyx_26060173_WBU(
 
     // gpr write interfaces
 /* verilator lint_off UNUSEDSIGNAL */
-    input [4:0] waddr_raw,
+    input [4:0] rd,
 /* verilator lint_on UNUSEDSIGNAL */
     input [31:0] dst,
 
