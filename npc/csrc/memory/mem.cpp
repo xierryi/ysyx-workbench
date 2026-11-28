@@ -129,6 +129,10 @@ extern "C" int vaddr_read(int raddr, int len) {
     else call_count_2 ++;
     if(call_count_2 == 0) mtrace_output(raddr, data, len, READ_MODE);
   }
+  #ifdef CONFIG_ITRACE
+  if(g_print_step)
+  itrace_output(data, raddr);
+  #endif
   return data; // avoid any shift in RTL
   // return pmem[raddr - CONFIG_MBASE];
 }
@@ -147,7 +151,7 @@ extern "C" void vaddr_write(int waddr, int wdata, int len) {
   // `wmask`中每比特表示`wdata`中1个字节的掩码,
   // 如`wmask = 0x3`代表只写入最低2个字节, 内存中的其它字节保持不变
 
-  // printf("C:wdata:%x\n",wdata);
+  // printf("C:waddr:%x\n",waddr);
   /* SERIAL PART */
   if(waddr == SERIAL_ADDR) 
   { 

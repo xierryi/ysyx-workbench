@@ -21,7 +21,7 @@ module ysyx_26060173_IFU(
 
     // handshake: IFU<->IDU
     output [31:0] pc,
-    output [31:0] inst,
+    output reg [31:0] inst,
     output ifu2idu_valid,
     input idu2ifu_ready
 );
@@ -37,7 +37,6 @@ ysyx_26060173_PCRegister #(32) u0(
 
 // basic signal
 assign araddr = pc;
-assign inst = rdata;
 
 // bus status transfer
 parameter s_idle        = 2'b11;
@@ -49,10 +48,7 @@ reg [1:0] cur_state, next_state;
 
 always @(posedge clk) begin
     cur_state <= next_state;
-    // $display("ifu:cur_state:%x",cur_state);
-    // $display("ifu_load:%x",ifu_isload);
-    // $display("lsu_arready:%x",lsu_arready);
-    // $display("lsu2ifu_ready:%x",lsu2ifu_ready);
+    if(rvalid & rvalid) inst <= rdata;
 end
 
 ysyx_26060173_MuxKey #(4,2, 2) ST_next_state(

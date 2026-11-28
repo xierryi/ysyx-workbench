@@ -422,7 +422,10 @@ ysyx_26060173_MEM mem(
 //     $display("---");
 //     $display("wbu2ifu_valid:%x",wbu2ifu_valid);
 //     $display("ifu2wbu_ready:%x",ifu2wbu_ready);
-
+    // $display("R_wdata:%x",R_wdata);
+    // $display("R_waddr:%x",R_waddr);
+    // $display("R_wen:%x",R_wen);
+    // $display("R_wen2:%x",R_SR_bus_en);
 
 //     $display("arready:%x",arready);
     // $display("rvalid:%x",rvalid);
