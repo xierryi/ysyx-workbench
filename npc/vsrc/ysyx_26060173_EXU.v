@@ -219,7 +219,7 @@ reg [1:0] cur_state, next_state;
 
 always @(posedge clk) begin
     cur_state <= next_state;
-    // $display("exu:cur_state:%x",cur_state);
+    $display("exu:cur_state:%x",cur_state);
     // $display("exu:M_en:%x",M_ren | M_wen);
 end
 
