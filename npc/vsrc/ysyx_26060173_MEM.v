@@ -90,9 +90,10 @@ import "DPI-C" function void vaddr_write(
   input int waddr, input int wdata, input int len);
 
 always @(posedge clk) begin
+    $display("wvalid: %x", wvalid);
+    $display("wready: %x", wready);
     if(wvalid & wready) begin
         vaddr_write(awaddr, wdata, wlen_num);
-        $display("awaddr:%x",awaddr);
     end
     else if(arvalid & arready) begin
         // rdata <= vaddr_read(araddr, rlen_num);
