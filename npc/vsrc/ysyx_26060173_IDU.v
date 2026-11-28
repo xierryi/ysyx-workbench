@@ -52,13 +52,11 @@ module ysyx_26060173_IDU(
     /* verilator lint_on UNUSEDSIGNAL */ 
 );
 
-reg [31:0] inst_buf;
-
 wire [6:0] opcode;
 
-assign opcode = inst_buf[6:0];
-assign funct3 = inst_buf[14:12];
-assign inst_30 = inst_buf[30];
+assign opcode = inst[6:0];
+assign funct3 = inst[14:12];
+assign inst_30 = inst[30];
 
 wire EandCSR;
 
@@ -83,7 +81,7 @@ wire [4:0] rs2;
 /* verilator lint_on UNUSEDSIGNAL */
 
 ysyx_26060173_EandCSR u1(
-    .inst_31_7(inst_buf[31:7]),
+    .inst_31_7(inst[31:7]),
     .funct3(funct3),
     .en(EandCSR),
     .ebreak(ebreak),
@@ -93,7 +91,7 @@ ysyx_26060173_EandCSR u1(
 );
 
 ysyx_26060173_FieldFetch u2(
-    .inst(inst_buf),
+    .inst(inst),
     .opcode(opcode),
     .ebreak(ebreak),
     .csr(csr),
@@ -123,7 +121,6 @@ reg [1:0] cur_state, next_state;
 always @(posedge clk) begin
     cur_state <= next_state;
     // $display("idu:cur_state:%x",cur_state);
-    if(ifu2idu_valid & idu2ifu_ready) inst_buf <= inst;
 end
 
 ysyx_26060173_MuxKey #(2,2, 2) ST_next_state(
@@ -150,12 +147,14 @@ ysyx_26060173_MuxKey #(2,2, 1) idu2ifu_readyMUX(
     }) 
 );
 
+
+
 /* TO DO!!! */
 `ifdef ysyx_26060173_SIMULATION
 `ifdef CONFIG_FTRACE
 import "DPI-C" function void ftrace_get_addr(input int inst_addr, input int func_addr, input byte rs1, input byte rd, input int imm);
 always @(*) begin
-    if(Branch == 2'b10 && ifu2idu_valid) begin
+    if(Branch == 2'b10 && ifu_valid) begin
        ftrace_get_addr(pc, dnpc, {3'b0, rs1}, {3'b0, rd}, imm);
     end
 end

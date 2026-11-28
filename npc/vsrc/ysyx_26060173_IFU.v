@@ -21,7 +21,7 @@ module ysyx_26060173_IFU(
 
     // handshake: IFU<->IDU
     output [31:0] pc,
-    output [31:0] inst,
+    output reg [31:0] inst,
     output ifu2idu_valid,
     input idu2ifu_ready
 );
@@ -37,7 +37,6 @@ ysyx_26060173_PCRegister #(32) u0(
 
 // basic signal
 assign araddr = pc;
-reg [31:0] inst_buf;
 
 // bus status transfer
 parameter s_idle        = 2'b11;
@@ -49,7 +48,7 @@ reg [1:0] cur_state, next_state;
 
 always @(posedge clk) begin
     cur_state <= next_state;
-    if(rvalid & rvalid) inst_buf <= rdata;
+    if(rvalid & rvalid) inst <= rdata;
 end
 
 ysyx_26060173_MuxKey #(4,2, 2) ST_next_state(
@@ -88,14 +87,6 @@ ysyx_26060173_MuxKey #(4,2, 1) ifu2wbu_readyMUX(
     }) 
 );
 
-ysyx_26060173_MuxKey #(4,2, 32) instMUX(
-    .key(cur_state), .out(inst),.lut({
-        s_idle  , 32'b0,
-        s_busy_1, 32'b0,
-        s_busy_2, 32'b0,
-        s_wait  , (ifu2idu_valid & idu2ifu_ready) ? inst_buf : 32'b0
-    }) 
-);
 // delay signal
 ysyx_26060173_DelayCreate rready_gen(
     .clk(clk),
