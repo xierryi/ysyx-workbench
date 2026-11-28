@@ -250,14 +250,12 @@ always @(posedge clk) begin
     $display("M_waddr:%x",M_waddr_cal);
     $display("M_wdata:%x",M_wdata_cal);
     $display("M_wlen:%x",M_wlen_cal);
-    if(exu2lsu_valid & lsu2exu_ready) begin
+    if(idu2exu_valid & exu2idu_ready) begin 
         M_raddr <= M_raddr_cal;
         M_rlen <= M_rlen_cal;
         M_waddr <= M_waddr_cal;
         M_wdata <= M_wdata_cal;
         M_wlen <= M_wlen_cal;
-    end
-    else if(idu2exu_valid & exu2idu_ready) begin
         R_wen <= R_wen_cal;
         dnpc <= dnpc_cal;
         R_waddr <= rd;
