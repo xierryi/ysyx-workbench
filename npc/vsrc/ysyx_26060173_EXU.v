@@ -246,9 +246,9 @@ reg [1:0] cur_state, next_state;
 always @(posedge clk) begin
     cur_state <= next_state;
     // $display("exu:cur_state:%x",cur_state);
-    $display("exu:dst:%x",dst);
+    $display("exu:dst:%x",dst_cal);
     $display("exu:RegIn:%x",RegIn);
-    $display("M_rdata:%x",M_rdata);
+    $display("exu:M_rdata:%x",M_rdata);
     // $display("M_raddr:%x",M_raddr);
     // $display("M_rlen:%x",M_rlen);
     // $display("M_waddr:%x",M_waddr);
