@@ -13,7 +13,7 @@ module ysyx_26060173_WBU(
 
     // gpr write interfaces
 /* verilator lint_off UNUSEDSIGNAL */
-    input [4:0] rd,
+    input [4:0] waddr_raw,
 /* verilator lint_on UNUSEDSIGNAL */
     input [31:0] dst,
 
@@ -29,7 +29,7 @@ module ysyx_26060173_WBU(
     // write into SR 
     output [31:0] SR_wdata
 );
-assign waddr = rd[3:0];
+assign waddr = waddr_raw[3:0];
 assign wdata = dst;
 assign d_pcreg = dnpc;
 
@@ -45,8 +45,7 @@ reg [1:0] cur_state, next_state;
 
 always @(posedge clk) begin
     cur_state <= next_state;
-    $display("wbu:cur_state:%x",cur_state);
-    $display("wbu:wdata:%x",wdata);
+    // $display("wbu:cur_state:%x",cur_state);
 end
 
 ysyx_26060173_MuxKey #(2,2, 2) ST_next_state(

@@ -116,12 +116,13 @@ wire [31:0] SR_rdata;
 wire [2:0] funct3;
 wire inst_30;
 
+wire [4:0] rd;
 wire [31:0] src1;
 wire [31:0] src2;
 wire [31:0] imm;
 
 // input of WBU
-wire [4:0] rd;
+wire [4:0] R_waddr_raw;
 wire [31:0] dst;
 wire [31:0] dnpc;
 wire [31:0] SR_dst;
@@ -270,6 +271,7 @@ ysyx_26060173_EXU u4(
     .SR_rdata(SR_rdata),
     .funct3(funct3),
     .inst_30(inst_30),
+    .rd(rd),
     .src1(src1),
     .src2(src2),
     .imm(imm),
@@ -288,7 +290,8 @@ ysyx_26060173_EXU u4(
     .wbu2exu_ready(wbu2exu_ready),
     .dst(dst),
     .dnpc(dnpc),
-    .SR_dst(SR_dst)
+    .SR_dst(SR_dst),
+    .R_waddr(R_waddr_raw)
 );
 
 ysyx_26060173_WBU u5(
@@ -299,7 +302,7 @@ ysyx_26060173_WBU u5(
     .wbu2ifu_valid(wbu2ifu_valid),
     .ifu2wbu_ready(ifu2wbu_ready),
     .dnpc(dnpc),
-    .rd(rd),
+    .waddr_raw(R_waddr_raw),
     .dst(dst),
     .SR_dst(SR_dst),
     .waddr(R_waddr),

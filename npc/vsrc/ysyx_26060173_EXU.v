@@ -8,7 +8,7 @@ module ysyx_26060173_EXU(
     output exu2idu_ready,
 
     input R_wen_main,
-    output R_wen,
+    output reg R_wen,
     output SR_csr_wen,
     output SR_ecall_wen,
 
@@ -31,6 +31,7 @@ module ysyx_26060173_EXU(
     input [2:0] funct3,
     input inst_30,
 
+    input [4:0] rd,
     input [31:0] src1, // reg
     input [31:0] src2, // reg
     input [31:0] imm,
@@ -52,7 +53,6 @@ module ysyx_26060173_EXU(
     output reg [1:0] M_wlen,
     output reg [31:0] M_wdata,
 
-
     // input of WBU
     // handshake EXU<->WBU
     output exu2wbu_valid,
@@ -60,7 +60,8 @@ module ysyx_26060173_EXU(
 
     output reg [31:0] dst, // dst -> wdata
     output reg [31:0] dnpc,
-    output reg [31:0] SR_dst // SR_dst->SR_wdata
+    output reg [31:0] SR_dst, // SR_dst->SR_wdata
+    output reg [4:0] R_waddr
 
 );
 
@@ -167,7 +168,9 @@ ysyx_26060173_MuxKeyWithDefault #(2, 3, 32) M_rdataMUX(
 ); 
 
 /* RegIn Part */
-assign R_wen = R_wen_main | csr;
+wire R_wen_cal
+
+assign R_wen_cal = R_wen_main | csr;
 
 wire [31:0] dst_main;
 
@@ -251,7 +254,9 @@ always @(posedge clk) begin
         M_wlen <= M_wlen_cal;
     end
     else if(idu2exu_valid & exu2idu_ready) begin
+        R_wen <= R_wen_cal;
         dnpc <= dnpc_cal;
+        R_waddr <= rd;
         dst <= dst_cal;
         SR_dst <= SR_dst_cal;
     end
