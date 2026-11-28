@@ -67,7 +67,6 @@ wire [31:0] R_rdata1;
 wire [31:0] R_rdata2;
 
 // LSU interfaces
-wire M_wen_reg;
 wire [31:0] M_waddr;
 wire [1:0] M_wlen;
 wire [31:0] M_wdata;
