@@ -245,11 +245,11 @@ always @(posedge clk) begin
     cur_state <= next_state;
     $display("exu:cur_state:%x",cur_state);
     // $display("exu:dst:%x",dst);
-    $display("M_raddr:%x",M_raddr_cal);
-    $display("M_rlen:%x",M_rlen_cal);
-    $display("M_waddr:%x",M_waddr_cal);
-    $display("M_wdata:%x",M_wdata_cal);
-    $display("M_wlen:%x",M_wlen_cal);
+    $display("M_raddr:%x",M_raddr);
+    $display("M_rlen:%x",M_rlen);
+    $display("M_waddr:%x",M_waddr);
+    $display("M_wdata:%x",M_wdata);
+    $display("M_wlen:%x",M_wlen);
     if(idu2exu_valid & exu2idu_ready) begin 
         M_raddr <= M_raddr_cal;
         M_rlen <= M_rlen_cal;
