@@ -267,6 +267,7 @@ always @(posedge clk) begin
         dst <= dst_cal;
         SR_dst <= SR_dst_cal;
     end
+    else if(exu2wbu_valid & wbu2exu_ready) dst<= dst_cal;
     // $display("exu:M_en:%x",M_ren | M_wen);
 end
 
