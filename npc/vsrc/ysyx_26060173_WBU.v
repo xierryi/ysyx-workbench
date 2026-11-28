@@ -29,7 +29,7 @@ module ysyx_26060173_WBU(
     // write into SR 
     output [31:0] SR_wdata
 );
-assign waddr = waddr_raw[3:0];
+assign waddr = rd[3:0];
 assign wdata = dst;
 assign d_pcreg = dnpc;
 
