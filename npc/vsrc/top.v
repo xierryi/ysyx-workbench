@@ -426,6 +426,7 @@ always @(posedge clk) begin
 
 //     $display("arready:%x",arready);
     $display("rvalid:%x",rvalid);
+    $display("rready:%x",rready);
     $display("inst: %x", inst);
     // $display("rdata1: %x", rdata1);
     // $display("rdata2: %x", rdata2);
