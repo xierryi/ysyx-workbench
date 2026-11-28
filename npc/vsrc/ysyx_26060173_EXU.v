@@ -8,7 +8,7 @@ module ysyx_26060173_EXU(
     output exu2idu_ready,
 
     input R_wen_main,
-    output reg R_wen,
+    output R_wen,
     output SR_csr_wen,
     output SR_ecall_wen,
 
@@ -47,23 +47,21 @@ module ysyx_26060173_EXU(
     input lsu2exu_valid,
 
     input [31:0] M_rdata,
-    output reg M_ren_reg,
-    output reg [31:0] M_raddr,
-    output reg [1:0] M_rlen,
-    output reg M_wen_reg,
-    output reg [31:0] M_waddr,
-    output reg [1:0] M_wlen,
-    output reg [31:0] M_wdata,
+    output [31:0] M_raddr,
+    output [1:0] M_rlen,
+    output [31:0] M_waddr,
+    output [1:0] M_wlen,
+    output [31:0] M_wdata,
+
 
     // input of WBU
     // handshake EXU<->WBU
     output exu2wbu_valid,
     input wbu2exu_ready,
 
-    output reg [31:0] dst, // dst -> wdata
-    output reg [31:0] dnpc,
-    output reg [31:0] SR_dst, // SR_dst->SR_wdata
-    output reg [4:0] R_waddr
+    output [31:0] dst, // dst -> wdata
+    output [31:0] dnpc,
+    output [31:0] SR_dst // SR_dst->SR_wdata
 
 );
 
@@ -131,30 +129,21 @@ parameter M_LEN_1 = 2'b00;
 parameter M_LEN_2 = 2'b01;
 parameter M_LEN_4 = 2'b11;
 
-wire [31:0] M_raddr_cal;
-wire [31:0] M_waddr_cal;
-
-assign M_raddr_cal = ALUResult;
-assign M_waddr_cal = ALUResult;
-
-wire [1:0] M_rlen_cal;
+assign M_raddr = ALUResult;
+assign M_waddr = ALUResult;
 
 ysyx_26060173_MuxKeyWithDefault #(3,2, 2) M_rlenMUX(
-    .key(funct3[1:0]), .out(M_rlen_cal), .default_out(2'b0), .lut({
+    .key(funct3[1:0]), .out(M_rlen), .default_out(2'b0), .lut({
         2'b00   , M_LEN_1,
         2'b01   , M_LEN_2,
         2'b10   , M_LEN_4
     })
 );
 
-wire [31:0] M_wdata_cal;
-
-assign M_wdata_cal = src2;
-
-wire [1:0] M_wlen_cal;
+assign M_wdata = src2;
 
 ysyx_26060173_MuxKeyWithDefault #(3,2, 2) M_wlenMUX(
-    .key(funct3[1:0]), .out(M_wlen_cal), .default_out(2'b0), .lut({
+    .key(funct3[1:0]), .out(M_wlen), .default_out(2'b0), .lut({
         2'b00   , M_LEN_1,
         2'b01   , M_LEN_2,
         2'b10   , M_LEN_4
@@ -170,9 +159,7 @@ ysyx_26060173_MuxKeyWithDefault #(2, 3, 32) M_rdataMUX(
 ); 
 
 /* RegIn Part */
-wire R_wen_cal;
-
-assign R_wen_cal = R_wen_main | csr;
+assign R_wen = R_wen_main | csr;
 
 wire [31:0] dst_main;
 
@@ -185,10 +172,8 @@ ysyx_26060173_MuxKey #(4, 2, 32) RegInMUX(
     })
 );
 
-wire [31:0] dst_cal;
-
 ysyx_26060173_MuxKeyWithDefault #(1, 1, 32) dstMUX(
-    .key(csr), .out(dst_cal), .default_out(dst_main), .lut({
+    .key(csr), .out(dst), .default_out(dst_main), .lut({
         1'b1,  SR_rdata
     })
 );
@@ -198,10 +183,8 @@ ysyx_26060173_MuxKeyWithDefault #(1, 1, 32) dstMUX(
 assign SR_csr_wen = csr;
 assign SR_ecall_wen = ecall;
 
-wire [31:0] SR_dst_cal;
-
 ysyx_26060173_MuxKeyWithDefault #(2, 1, 32) SR_dstMUX(
-    .key(csr_type), .out(SR_dst_cal), .default_out(32'd0), .lut({
+    .key(csr_type), .out(SR_dst), .default_out(32'd0), .lut({
         CSR_CSRRW,   src1,
         CSR_CSRRS,   ALUResult
     })
@@ -220,10 +203,8 @@ ysyx_26060173_MuxKey #(3,2,32) BranchMUX(
     })
 );
 
-wire [31:0] dnpc_cal;
-
 ysyx_26060173_MuxKeyWithDefault #(1, 1, 32) dnpcMUX(
-    .key(1'b1), .out(dnpc_cal), .default_out(dnpc_main), .lut({
+    .key(1'b1), .out(dnpc), .default_out(dnpc_main), .lut({
         (ecall | mret)  ,  SR_rdata      
     })
 );
@@ -237,40 +218,8 @@ parameter s_wait_wbu    = 2'b11;
 
 reg [1:0] cur_state, next_state;
 
-// reg [31:0] M_raddr_buf;
-// reg [1:0] M_rlen_buf;
-// reg [31:0] M_waddr_buf;
-// reg [1:0] M_wlen_buf;
-// reg [31:0] M_wdata_buf;
-
-assign dst = dst_cal;
-assign        M_ren_reg = M_ren;
-assign        M_raddr = M_raddr_cal;
-assign        M_rlen = M_rlen_cal;
-assign        M_wen_reg = M_wen;
-assign        M_waddr = M_waddr_cal;
-assign        M_wdata = M_wdata_cal;
-assign        M_wlen = M_wlen_cal;
-assign        R_wen = R_wen_cal;
-assign        dnpc = dnpc_cal;
-assign        R_waddr = rd;
-assign        SR_dst = SR_dst_cal;
-
 always @(posedge clk) begin
     cur_state <= next_state;
-    // $display("exu:cur_state:%x",cur_state);
-    $display("exu:dst:%x",dst_cal);
-    $display("exu:RegIn:%x",RegIn);
-    $display("exu:M_rdata:%x",M_rdata);
-    // $display("M_raddr:%x",M_raddr);
-    // $display("M_rlen:%x",M_rlen);
-    // $display("M_waddr:%x",M_waddr);
-    // $display("M_wdata:%x",M_wdata);
-    // $display("M_wlen:%x",M_wlen);
-    // if(idu2exu_valid & exu2idu_ready) begin 
-        
-    // end
-    // $display("exu:M_en:%x",M_ren | M_wen);
 end
 
 ysyx_26060173_MuxKey #(4,2, 2) ST_next_state(
