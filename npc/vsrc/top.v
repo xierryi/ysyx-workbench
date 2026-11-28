@@ -461,7 +461,7 @@ ysyx_26060173_MEM mem(
 //     $display("SR_rdata: %x", SR_rdata);
 //     $display("SR_wdata: %x", SR_wdata);
 
-    $display("   ");
-end
+//     $display("   ");
+// end
 
 endmodule
