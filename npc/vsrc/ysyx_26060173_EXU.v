@@ -242,6 +242,7 @@ always @(posedge clk) begin
     cur_state <= next_state;
     $display("exu:cur_state:%x",cur_state);
     $display("exu:dst:%x",dst);
+    $display("exu:dst:%x",dst_cal);
     if(cur_state == s_wait_lsu_1) begin
         M_raddr <= M_raddr_cal;
         M_rlen <= M_rlen_cal;
