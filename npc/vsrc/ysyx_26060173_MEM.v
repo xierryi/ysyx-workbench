@@ -95,6 +95,7 @@ always @(posedge clk) begin
     $display("rvalid: %x", rvalid);
     $display("rready: %x", rready);
     $display("rdata_raw: %x",rdata_raw);
+    $display("rdata: %x",rdata);
     if(wvalid & wready) begin
         vaddr_write(awaddr, wdata, wlen_num);
     end
