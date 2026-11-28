@@ -403,8 +403,8 @@ ysyx_26060173_MEM mem(
 );
 
 /* test module */
-always @(posedge clk) begin
-    $display("PC: %x", pc);
+// always @(posedge clk) begin
+//     $display("PC: %x", pc);
 //     $display("ifu2idu_valid:%x",ifu2idu_valid);
 //     $display("idu2ifu_ready:%x",idu2ifu_ready);
 //     $display("---");
@@ -425,9 +425,9 @@ always @(posedge clk) begin
 
 
 //     $display("arready:%x",arready);
-    $display("rvalid:%x",rvalid);
-    $display("rready:%x",rready);
-    $display("inst: %x", inst);
+    // $display("rvalid:%x",rvalid);
+    // $display("rready:%x",rready);
+    // $display("inst: %x", inst);
     // $display("rdata1: %x", rdata1);
     // $display("rdata2: %x", rdata2);
     // $display("raddr1: %x", raddr1);
@@ -458,7 +458,7 @@ always @(posedge clk) begin
 //     $display("SR_rdata: %x", SR_rdata);
 //     $display("SR_wdata: %x", SR_wdata);
 
-    $display("   ");
-end
+//     $display("   ");
+// end
 
 endmodule
