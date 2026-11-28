@@ -52,11 +52,13 @@ module ysyx_26060173_IDU(
     /* verilator lint_on UNUSEDSIGNAL */ 
 );
 
+reg [31:0] inst_buf;
+
 wire [6:0] opcode;
 
-assign opcode = inst[6:0];
-assign funct3 = inst[14:12];
-assign inst_30 = inst[30];
+assign opcode = inst_buf[6:0];
+assign funct3 = inst_buf[14:12];
+assign inst_30 = inst_buf[30];
 
 wire EandCSR;
 
@@ -81,7 +83,7 @@ wire [4:0] rs2;
 /* verilator lint_on UNUSEDSIGNAL */
 
 ysyx_26060173_EandCSR u1(
-    .inst_31_7(inst[31:7]),
+    .inst_31_7(inst_buf[31:7]),
     .funct3(funct3),
     .en(EandCSR),
     .ebreak(ebreak),
@@ -91,7 +93,7 @@ ysyx_26060173_EandCSR u1(
 );
 
 ysyx_26060173_FieldFetch u2(
-    .inst(inst),
+    .inst(inst_buf),
     .opcode(opcode),
     .ebreak(ebreak),
     .csr(csr),
@@ -121,6 +123,9 @@ reg [1:0] cur_state, next_state;
 always @(posedge clk) begin
     cur_state <= next_state;
     $display("idu:cur_state:%x",cur_state);
+    $display("idu:inst_buf:%x",inst_buf);
+    if(ifu2idu_valid & idu2ifu_ready) inst_buf <= inst;
+    else if(idu2exu_valid & exu2idu_ready) inst_buf <= 32'b0;
 end
 
 ysyx_26060173_MuxKey #(2,2, 2) ST_next_state(
@@ -146,8 +151,6 @@ ysyx_26060173_MuxKey #(2,2, 1) idu2ifu_readyMUX(
         s_wait  , 1'b0
     }) 
 );
-
-
 
 /* TO DO!!! */
 `ifdef ysyx_26060173_SIMULATION
