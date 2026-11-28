@@ -21,7 +21,7 @@ end
 
 always @(posedge clk) begin
     if(state == IDLE) begin 
-        if(start_frame & !start_last) begin
+        if(start_frame & !start_last) begin // rise edge
             if(delay_cycle == 0) begin
                 out <= 1'b1;
             end
