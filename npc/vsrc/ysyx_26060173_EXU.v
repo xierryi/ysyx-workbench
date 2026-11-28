@@ -162,10 +162,12 @@ ysyx_26060173_MuxKeyWithDefault #(3,2, 2) M_wlenMUX(
 );
 
 wire [31:0] M_rdatatoReg;
+reg [31:0] M_rdata_reg;
+
 ysyx_26060173_MuxKeyWithDefault #(2, 3, 32) M_rdataMUX(
-    .key(funct3), .out(M_rdatatoReg), .default_out(M_rdata), .lut({
-        3'b000  , {{24{M_rdata[7]}}, M_rdata[7:0]},
-        3'b001  , {{16{M_rdata[15]}}, M_rdata[15:0]}
+    .key(funct3), .out(M_rdata_regtoReg), .default_out(M_rdata_reg), .lut({
+        3'b000  , {{24{M_rdata_reg[7]}}, M_rdata_reg[7:0]},
+        3'b001  , {{16{M_rdata_reg[15]}}, M_rdata_reg[15:0]}
     })
 ); 
 
@@ -247,6 +249,7 @@ always @(posedge clk) begin
     cur_state <= next_state;
     $display("exu:cur_state:%x",cur_state);
     // $display("exu:dst:%x",dst);
+    $display("M_rdata:%x",M_rdata_reg);
     $display("M_raddr:%x",M_raddr);
     $display("M_rlen:%x",M_rlen);
     $display("M_waddr:%x",M_waddr);
@@ -265,6 +268,9 @@ always @(posedge clk) begin
         R_waddr <= rd;
         dst <= dst_cal;
         SR_dst <= SR_dst_cal;
+    end
+    else if(lsu2exu_valid & exu2lsu_ready) begin
+        rdata_reg <= rdata;
     end
     // $display("exu:M_en:%x",M_ren | M_wen);
 end
