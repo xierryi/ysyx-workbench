@@ -70,7 +70,7 @@ reg [1:0] cur_state, next_state;
 
 always @(posedge clk) begin
     cur_state <= next_state;
-    // $display("arbiter:cur_state:%x",cur_state);
+    $display("arbiter:cur_state:%x",cur_state);
 end
 
 // simple schedule
