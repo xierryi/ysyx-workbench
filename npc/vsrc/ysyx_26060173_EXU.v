@@ -245,15 +245,15 @@ reg [1:0] cur_state, next_state;
 
 always @(posedge clk) begin
     cur_state <= next_state;
-    $display("exu:cur_state:%x",cur_state);
-    $display("exu:dst:%x",dst_cal);
+    // $display("exu:cur_state:%x",cur_state);
+    // $display("exu:dst:%x",dst_cal);
     $display("exu:RegIn:%x",RegIn);
     $display("M_rdata:%x",M_rdata);
-    $display("M_raddr:%x",M_raddr);
-    $display("M_rlen:%x",M_rlen);
-    $display("M_waddr:%x",M_waddr);
-    $display("M_wdata:%x",M_wdata);
-    $display("M_wlen:%x",M_wlen);
+    // $display("M_raddr:%x",M_raddr);
+    // $display("M_rlen:%x",M_rlen);
+    // $display("M_waddr:%x",M_waddr);
+    // $display("M_wdata:%x",M_wdata);
+    // $display("M_wlen:%x",M_wlen);
     if(idu2exu_valid & exu2idu_ready) begin 
         M_ren_reg <= M_ren;
         M_raddr <= M_raddr_cal;
