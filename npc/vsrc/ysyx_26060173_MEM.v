@@ -94,7 +94,7 @@ always @(posedge clk) begin
     // $display("MEM:wready: %x", wready);
     $display("rvalid: %x", rvalid);
     $display("rready: %x", rready);
-    $displsy("rdata_raw: %x",rdata_raw);
+    $display("rdata_raw: %x",rdata_raw);
     if(wvalid & wready) begin
         vaddr_write(awaddr, wdata, wlen_num);
     end
