@@ -168,7 +168,7 @@ ysyx_26060173_MuxKeyWithDefault #(2, 3, 32) M_rdataMUX(
 ); 
 
 /* RegIn Part */
-wire R_wen_cal
+wire R_wen_cal;
 
 assign R_wen_cal = R_wen_main | csr;
 
