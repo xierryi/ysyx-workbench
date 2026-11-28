@@ -49,6 +49,7 @@ reg [1:0] cur_state, next_state;
 
 always @(posedge clk) begin
     cur_state <= next_state;
+    $display("inst: %x", inst);
     // $display("ifu:cur_state:%x",cur_state);
     // $display("ifu_load:%x",ifu_isload);
     // $display("lsu_arready:%x",lsu_arready);

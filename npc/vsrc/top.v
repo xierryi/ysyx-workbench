@@ -423,6 +423,8 @@ always @(posedge clk) begin
 //     $display("wbu2ifu_valid:%x",wbu2ifu_valid);
 //     $display("ifu2wbu_ready:%x",ifu2wbu_ready);
     $display("R_wdata:%x",R_wdata);
+    $display("R_waddr:%x",R_waddr);
+    $display("R_wen:%x",R_wen);
 
 //     $display("arready:%x",arready);
     // $display("rvalid:%x",rvalid);
