@@ -126,7 +126,6 @@ always @(posedge clk) begin
     $display("idu:inst_buf:%x",inst_buf);
     $display("idu:RegIn:%x",RegIn);
     if(ifu2idu_valid & idu2ifu_ready) inst_buf <= inst;
-    else if(idu2exu_valid & exu2idu_ready) inst_buf <= 32'b0;
 end
 
 ysyx_26060173_MuxKey #(2,2, 2) ST_next_state(
