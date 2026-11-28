@@ -328,7 +328,7 @@ ysyx_26060173_LSU u6(
     .rdata(lsu_rdata),
     .rvalid(lsu_rvalid),
     .rready(lsu_rready),
-    .awaddr(lsu_waddr),
+    .awaddr(lsu_awaddr),
     .awvalid(lsu_awvalid),
     .awready(lsu_awready),
     .wdata(lsu_wdata),
