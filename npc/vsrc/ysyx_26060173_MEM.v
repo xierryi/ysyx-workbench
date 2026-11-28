@@ -47,7 +47,7 @@ ysyx_26060173_DelayCreate rvalid_gen(
     .clk(clk),
     .delay_cycle('d3),
     .out_cycle('d2),
-    .start_frame(arvalid),
+    .start_frame(arvalid & arready),
     .out(rvalid)
 ); 
 
