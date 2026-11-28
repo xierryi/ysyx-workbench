@@ -244,6 +244,18 @@ reg [1:0] cur_state, next_state;
 // reg [31:0] M_wdata_buf;
 
 assign dst = dst_cal;
+assign        M_ren_reg = M_ren;
+assign        M_raddr = M_raddr_cal;
+assign        M_rlen = M_rlen_cal;
+assign        M_wen_reg = M_wen;
+assign        M_waddr = M_waddr_cal;
+assign        M_wdata = M_wdata_cal;
+assign        M_wlen = M_wlen_cal;
+assign        R_wen = R_wen_cal;
+assign        dnpc = dnpc_cal;
+assign        R_waddr = rd;
+assign        SR_dst = SR_dst_cal;
+
 always @(posedge clk) begin
     cur_state <= next_state;
     // $display("exu:cur_state:%x",cur_state);
@@ -255,20 +267,9 @@ always @(posedge clk) begin
     // $display("M_waddr:%x",M_waddr);
     // $display("M_wdata:%x",M_wdata);
     // $display("M_wlen:%x",M_wlen);
-    if(idu2exu_valid & exu2idu_ready) begin 
-        M_ren_reg <= M_ren;
-        M_raddr <= M_raddr_cal;
-        M_rlen <= M_rlen_cal;
-        M_wen_reg <= M_wen;
-        M_waddr <= M_waddr_cal;
-        M_wdata <= M_wdata_cal;
-        M_wlen <= M_wlen_cal;
-        R_wen <= R_wen_cal;
-        dnpc <= dnpc_cal;
-        R_waddr <= rd;
-        // dst <= dst_cal;
-        SR_dst <= SR_dst_cal;
-    end
+    // if(idu2exu_valid & exu2idu_ready) begin 
+        
+    // end
     // $display("exu:M_en:%x",M_ren | M_wen);
 end
 
