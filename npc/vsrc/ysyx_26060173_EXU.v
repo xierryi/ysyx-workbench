@@ -47,8 +47,10 @@ module ysyx_26060173_EXU(
     input lsu2exu_valid,
 
     input [31:0] M_rdata,
+    output reg M_ren_reg,
     output reg [31:0] M_raddr,
     output reg [1:0] M_rlen,
+    output reg M_wen_reg,
     output reg [31:0] M_waddr,
     output reg [1:0] M_wlen,
     output reg [31:0] M_wdata,
@@ -251,8 +253,10 @@ always @(posedge clk) begin
     $display("M_wdata:%x",M_wdata);
     $display("M_wlen:%x",M_wlen);
     if(idu2exu_valid & exu2idu_ready) begin 
+        M_ren_reg <= M_ren;
         M_raddr <= M_raddr_cal;
         M_rlen <= M_rlen_cal;
+        M_wen_reg <= M_wen;
         M_waddr <= M_waddr_cal;
         M_wdata <= M_wdata_cal;
         M_wlen <= M_wlen_cal;

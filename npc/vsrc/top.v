@@ -67,9 +67,11 @@ wire [31:0] R_rdata1;
 wire [31:0] R_rdata2;
 
 // LSU interfaces
+wire M_wen_reg;
 wire [31:0] M_waddr;
 wire [1:0] M_wlen;
 wire [31:0] M_wdata;
+wire M_ren_reg;
 wire [31:0] M_rdata;
 wire [31:0] M_raddr; 
 wire [1:0] M_rlen;
@@ -281,8 +283,10 @@ ysyx_26060173_EXU u4(
     .exu2lsu_ready(exu2lsu_ready),
     .lsu2exu_valid(lsu2exu_valid),
     .M_rdata(M_rdata),
+    .M_ren_reg(M_ren_reg),
     .M_raddr(M_raddr),
     .M_rlen(M_rlen),
+    .M_wen_reg(M_wen_reg),
     .M_waddr(M_waddr),
     .M_wlen(M_wlen),
     .M_wdata(M_wdata),
@@ -313,11 +317,11 @@ ysyx_26060173_WBU u5(
 
 ysyx_26060173_LSU u6(
     .clk(clk),
-    .M_ren(M_ren),
+    .M_ren(M_ren_reg),
     .M_rlen(M_rlen),
     .M_raddr(M_raddr),
     .M_rdata(M_rdata),
-    .M_wen(M_wen),
+    .M_wen(M_wen_reg),
     .M_wlen(M_wlen),
     .M_waddr(M_waddr),
     .M_wdata(M_wdata),
