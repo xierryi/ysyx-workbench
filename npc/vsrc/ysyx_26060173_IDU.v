@@ -123,8 +123,6 @@ reg [1:0] cur_state, next_state;
 always @(posedge clk) begin
     cur_state <= next_state;
     // $display("idu:cur_state:%x",cur_state);
-    $display("idu:inst_buf:%x",inst_buf);
-    $display("idu:RegIn:%x",RegIn);
     if(ifu2idu_valid & idu2ifu_ready) inst_buf <= inst;
 end
 
