@@ -94,7 +94,7 @@ ysyx_26060173_MuxKey #(4,2, 1) ifu2wbu_readyMUX(
 // delay signal
 ysyx_26060173_DelayCreate rready_gen(
     .clk(clk),
-    .delay_cycle('d2),
+    .delay_cycle('d1),
     .out_cycle('d1),
     .start_frame(rvalid),
     .out(rready)

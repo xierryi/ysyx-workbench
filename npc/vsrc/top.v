@@ -59,12 +59,12 @@ wire ifu_rready;
 
 // regfiles interfaces
 wire R_SR_bus_en;
-wire [3:0] waddr; 
-wire [31:0] wdata;
-wire [3:0] raddr1; 
-wire [3:0] raddr2; 
-wire [31:0] rdata1;
-wire [31:0] rdata2;
+wire [3:0] R_waddr; 
+wire [31:0] R_wdata;
+wire [3:0] R_raddr1; 
+wire [3:0] R_raddr2; 
+wire [31:0] R_rdata1;
+wire [31:0] R_rdata2;
 
 // LSU interfaces
 wire [31:0] M_waddr;
@@ -168,13 +168,13 @@ ysyx_26060173_RegisterFile #(
     32
 ) u0(
     .clk(clk),
-    .wdata(wdata),
-    .waddr(waddr),
+    .wdata(R_wdata),
+    .waddr(R_waddr),
     .wen(R_wen & R_SR_bus_en),
-    .raddr1(raddr1),
-    .raddr2(raddr2),
-    .rdata1(rdata1),
-    .rdata2(rdata2)
+    .raddr1(R_raddr1),
+    .raddr2(R_raddr2),
+    .rdata1(R_rdata1),
+    .rdata2(R_rdata2)
 );
 
 ysyx_26060173_SystemReg #(
@@ -217,10 +217,10 @@ ysyx_26060173_IDU u3(
     .inst(inst),
     .ifu2idu_valid(ifu2idu_valid),
     .idu2ifu_ready(idu2ifu_ready),
-    .rdata1(rdata1),
-    .rdata2(rdata2),
-    .raddr1(raddr1),
-    .raddr2(raddr2),
+    .rdata1(R_rdata1),
+    .rdata2(R_rdata2),
+    .raddr1(R_raddr1),
+    .raddr2(R_raddr2),
     .idu2exu_valid(idu2exu_valid),
     .exu2idu_ready(exu2idu_ready),
     .src1(src1),
@@ -302,8 +302,8 @@ ysyx_26060173_WBU u5(
     .rd(rd),
     .dst(dst),
     .SR_dst(SR_dst),
-    .waddr(waddr),
-    .wdata(wdata),
+    .waddr(R_waddr),
+    .wdata(R_wdata),
     .d_pcreg(d_pcreg),
     .SR_wdata(SR_wdata)
 );
@@ -328,7 +328,7 @@ ysyx_26060173_LSU u6(
     .rdata(lsu_rdata),
     .rvalid(lsu_rvalid),
     .rready(lsu_rready),
-    .awaddr(lsu_waddr),
+    .awaddr(lsu_awaddr),
     .awvalid(lsu_awvalid),
     .awready(lsu_awready),
     .wdata(lsu_wdata),
@@ -425,7 +425,8 @@ ysyx_26060173_MEM mem(
 
 
 //     $display("arready:%x",arready);
-//     $display("rvalid:%x",rvalid);
+    // $display("rvalid:%x",rvalid);
+    // $display("rready:%x",rready);
     // $display("inst: %x", inst);
     // $display("rdata1: %x", rdata1);
     // $display("rdata2: %x", rdata2);

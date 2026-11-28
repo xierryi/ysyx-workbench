@@ -1,6 +1,6 @@
 module ysyx_26060173_DelayCreate (
     input clk,
-    input start_frame, // start delay at end of start_frame (high level is enable )
+    input start_frame, 
     input [31:0] delay_cycle,
     input [31:0] out_cycle, // greater than 0
     output reg out
@@ -21,7 +21,7 @@ end
 
 always @(posedge clk) begin
     if(state == IDLE) begin 
-        if(start_frame & !start_last) begin
+        if(start_frame & !start_last) begin // rise edge
             if(delay_cycle == 0) begin
                 out <= 1'b1;
             end

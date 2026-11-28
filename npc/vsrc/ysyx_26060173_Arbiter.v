@@ -70,6 +70,7 @@ reg [1:0] cur_state, next_state;
 
 always @(posedge clk) begin
     cur_state <= next_state;
+    // $display("arbiter:cur_state:%x",cur_state);
 end
 
 // simple schedule
@@ -96,8 +97,8 @@ assign lsu_arready = arready & choose_lsu_r;
 // r
 assign ifu_rdata = rdata & {32{choose_ifu}};
 assign lsu_rdata = rdata & {32{choose_lsu_r}};
-assign ifu_rvalid = rvalid & {32{choose_ifu}};
-assign lsu_rvalid = rvalid & {32{choose_lsu_r}};
+assign ifu_rvalid = rvalid & choose_ifu;
+assign lsu_rvalid = rvalid & choose_lsu_r;
 assign rready = ifu_rready & choose_ifu | lsu_rready & choose_lsu_r;
 
 // aw
