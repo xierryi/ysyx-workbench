@@ -246,7 +246,7 @@ reg [1:0] cur_state, next_state;
 always @(posedge clk) begin
     cur_state <= next_state;
     $display("exu:cur_state:%x",cur_state);
-    $display("exu:dst:%x",dst);
+    $display("exu:dst:%x",dst_cal);
     $display("M_rdata:%x",M_rdata);
     $display("M_raddr:%x",M_raddr);
     $display("M_rlen:%x",M_rlen);
@@ -267,7 +267,6 @@ always @(posedge clk) begin
         dst <= dst_cal;
         SR_dst <= SR_dst_cal;
     end
-    else if(exu2wbu_valid & wbu2exu_ready) dst<= dst_cal;
     // $display("exu:M_en:%x",M_ren | M_wen);
 end
 
