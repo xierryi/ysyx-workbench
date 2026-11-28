@@ -131,7 +131,7 @@ extern "C" int vaddr_read(int raddr, int len) {
   }
   #ifdef CONFIG_ITRACE
   if(g_print_step)
-  itrace_output(inst, raddr);
+  itrace_output(data, raddr);
   #endif
   return data; // avoid any shift in RTL
   // return pmem[raddr - CONFIG_MBASE];
