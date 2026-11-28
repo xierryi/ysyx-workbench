@@ -243,6 +243,7 @@ reg [1:0] cur_state, next_state;
 // reg [1:0] M_wlen_buf;
 // reg [31:0] M_wdata_buf;
 
+assign dst = dst_cal;
 always @(posedge clk) begin
     cur_state <= next_state;
     // $display("exu:cur_state:%x",cur_state);
@@ -265,7 +266,7 @@ always @(posedge clk) begin
         R_wen <= R_wen_cal;
         dnpc <= dnpc_cal;
         R_waddr <= rd;
-        dst <= dst_cal;
+        // dst <= dst_cal;
         SR_dst <= SR_dst_cal;
     end
     // $display("exu:M_en:%x",M_ren | M_wen);
