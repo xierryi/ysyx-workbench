@@ -47,6 +47,7 @@ module ysyx_26060173_EXU(
     input lsu2exu_valid,
 
     input [31:0] M_rdata,
+    output reg M_ren_reg,
     output reg [31:0] M_raddr,
     output reg [1:0] M_rlen,
     output reg M_wen_reg,
@@ -246,7 +247,7 @@ always @(posedge clk) begin
     cur_state <= next_state;
     $display("exu:cur_state:%x",cur_state);
     // $display("exu:dst:%x",dst);
-    $display("M_rdata:%x",M_rdata_reg);
+    $display("M_rdata:%x",M_rdata);
     $display("M_raddr:%x",M_raddr);
     $display("M_rlen:%x",M_rlen);
     $display("M_waddr:%x",M_waddr);
