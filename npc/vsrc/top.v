@@ -122,7 +122,7 @@ wire [31:0] src2;
 wire [31:0] imm;
 
 // input of WBU
-wire [4:0] R_waddr_raw;
+wire [4:0] rd;
 wire [31:0] dst;
 wire [31:0] dnpc;
 wire [31:0] SR_dst;
@@ -312,7 +312,7 @@ ysyx_26060173_WBU u5(
 
 ysyx_26060173_LSU u6(
     .clk(clk),
-    .M_ren(M_ren_reg),
+    .M_ren(M_ren),
     .M_rlen(M_rlen),
     .M_raddr(M_raddr),
     .M_rdata(M_rdata),
