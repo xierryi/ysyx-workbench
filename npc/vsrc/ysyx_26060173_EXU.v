@@ -270,7 +270,7 @@ always @(posedge clk) begin
         SR_dst <= SR_dst_cal;
     end
     else if(lsu2exu_valid & exu2lsu_ready) begin
-        rdata_reg <= rdata;
+        M_rdata_reg <= M_rdata;
     end
     // $display("exu:M_en:%x",M_ren | M_wen);
 end
