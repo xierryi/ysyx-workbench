@@ -63,7 +63,7 @@ ysyx_26060173_DelayCreate awready_gen(
 // w
 ysyx_26060173_DelayCreate wready_gen(
     .clk(clk),
-    .delay_cycle('d1),
+    .delay_cycle('d0),
     .out_cycle('d1),
     .start_frame(wvalid),
     .out(wready)
