@@ -63,7 +63,7 @@ reg [2:0] cur_state, next_state;
 
 always @(posedge clk) begin
     cur_state <= next_state;
-    // $display("lsu:cur_state:%x",cur_state);
+    $display("lsu:cur_state:%x",cur_state);
     // $display("cur_state: %x",cur_state);
     // $display("arvalid: %x",arvalid);
     // $display("M_rdata: %x",M_rdata);
