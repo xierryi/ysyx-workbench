@@ -122,8 +122,8 @@ reg [1:0] cur_state, next_state;
 
 always @(posedge clk) begin
     cur_state <= next_state;
-    $display("idu:cur_state:%x",cur_state);
-    $display("idu:inst_buf:%x",inst_buf);
+    // $display("idu:cur_state:%x",cur_state);
+    // $display("idu:inst_buf:%x",inst_buf);
     if(ifu2idu_valid & idu2ifu_ready) inst_buf <= inst;
     else if(idu2exu_valid & exu2idu_ready) inst_buf <= 32'b0;
 end
