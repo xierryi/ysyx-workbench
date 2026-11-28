@@ -425,6 +425,7 @@ always @(posedge clk) begin
     $display("R_wdata:%x",R_wdata);
     $display("R_waddr:%x",R_waddr);
     $display("R_wen:%x",R_wen);
+    $display("R_wen2:%x",R_SR_bus_en);
 
 //     $display("arready:%x",arready);
     // $display("rvalid:%x",rvalid);
