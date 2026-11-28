@@ -31,7 +31,6 @@ module ysyx_26060173_EXU(
     input [2:0] funct3,
     input inst_30,
 
-    input [4:0] rd,
     input [31:0] src1, // reg
     input [31:0] src2, // reg
     input [31:0] imm,
