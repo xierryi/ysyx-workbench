@@ -165,7 +165,7 @@ wire [31:0] M_rdatatoReg;
 reg [31:0] M_rdata_reg;
 
 ysyx_26060173_MuxKeyWithDefault #(2, 3, 32) M_rdataMUX(
-    .key(funct3), .out(M_rdata_regtoReg), .default_out(M_rdata_reg), .lut({
+    .key(funct3), .out(M_rdatatoReg), .default_out(M_rdata_reg), .lut({
         3'b000  , {{24{M_rdata_reg[7]}}, M_rdata_reg[7:0]},
         3'b001  , {{16{M_rdata_reg[15]}}, M_rdata_reg[15:0]}
     })
