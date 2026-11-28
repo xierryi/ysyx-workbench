@@ -46,7 +46,7 @@ ysyx_26060173_MuxKey #(2,1, 32) rdataMUX(
 ysyx_26060173_DelayCreate rvalid_gen(
     .clk(clk),
     .delay_cycle('d3),
-    .out_cycle('d2),
+    .out_cycle('d3),
     .start_frame(arvalid & arready),
     .out(rvalid)
 ); 
