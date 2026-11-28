@@ -3,7 +3,7 @@ module ysyx_26060173_LSU(
     input M_ren,
     input [1:0] M_rlen,
     input [31:0] M_raddr,
-    output [31:0] M_rdata,
+    output reg [31:0] M_rdata,
     input M_wen,
     input [1:0] M_wlen,
     input [31:0] M_waddr,
@@ -41,8 +41,9 @@ module ysyx_26060173_LSU(
 
 // basic signal
 assign araddr = M_raddr;
+wire [31:0] M_rdata_buf;
 ysyx_26060173_MuxKey #(3,2,32) M_rdataMUX(
-    .key(M_rlen), .out(M_rdata), .lut({
+    .key(M_rlen), .out(M_rdata_buf), .lut({
         2'b00,  {24'b0, rdata[7:0]},
         2'b01,  {16'b0, rdata[15:0]},
         2'b11,  rdata
@@ -67,6 +68,9 @@ always @(posedge clk) begin
     // $display("cur_state: %x",cur_state);
     $display("lsu:arvalid: %x",arvalid);
     $display("lsu:arready: %x",arready);
+    if(rvalid & rready) begin
+        M_rdata <= M_rdata_buf;
+    end
     // $display("M_rdata: %x",M_rdata);
     
 end

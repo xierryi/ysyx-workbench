@@ -47,7 +47,6 @@ module ysyx_26060173_EXU(
     input lsu2exu_valid,
 
     input [31:0] M_rdata,
-    output reg M_ren_reg,
     output reg [31:0] M_raddr,
     output reg [1:0] M_rlen,
     output reg M_wen_reg,
@@ -162,12 +161,10 @@ ysyx_26060173_MuxKeyWithDefault #(3,2, 2) M_wlenMUX(
 );
 
 wire [31:0] M_rdatatoReg;
-reg [31:0] M_rdata_reg;
-
 ysyx_26060173_MuxKeyWithDefault #(2, 3, 32) M_rdataMUX(
-    .key(funct3), .out(M_rdatatoReg), .default_out(M_rdata_reg), .lut({
-        3'b000  , {{24{M_rdata_reg[7]}}, M_rdata_reg[7:0]},
-        3'b001  , {{16{M_rdata_reg[15]}}, M_rdata_reg[15:0]}
+    .key(funct3), .out(M_rdatatoReg), .default_out(M_rdata), .lut({
+        3'b000  , {{24{M_rdata[7]}}, M_rdata[7:0]},
+        3'b001  , {{16{M_rdata[15]}}, M_rdata[15:0]}
     })
 ); 
 
@@ -268,9 +265,6 @@ always @(posedge clk) begin
         R_waddr <= rd;
         dst <= dst_cal;
         SR_dst <= SR_dst_cal;
-    end
-    else if(lsu2exu_valid & exu2lsu_ready) begin
-        M_rdata_reg <= M_rdata;
     end
     // $display("exu:M_en:%x",M_ren | M_wen);
 end
