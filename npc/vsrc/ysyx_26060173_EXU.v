@@ -250,7 +250,7 @@ always @(posedge clk) begin
         M_wdata <= M_wdata_cal;
         M_wlen <= M_wlen_cal;
     end
-    else if(cur_state == s_idle) begin
+    else if(idu2exu_valid & exu2idu_ready) begin
         dnpc <= dnpc_cal;
         dst <= dst_cal;
         SR_dst <= SR_dst_cal;
