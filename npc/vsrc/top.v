@@ -270,7 +270,6 @@ ysyx_26060173_EXU u4(
     .SR_rdata(SR_rdata),
     .funct3(funct3),
     .inst_30(inst_30),
-    .rd(rd),
     .src1(src1),
     .src2(src2),
     .imm(imm),
