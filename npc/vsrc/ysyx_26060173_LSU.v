@@ -66,7 +66,7 @@ always @(posedge clk) begin
     // $display("lsu:cur_state:%x",cur_state);
     // $display("cur_state: %x",cur_state);
     // $display("arvalid: %x",arvalid);
-    // $display("arready: %x",arready);
+    $display("M_rdata: %x",M_rdata);
     
 end
 
