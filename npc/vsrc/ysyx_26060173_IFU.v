@@ -51,7 +51,7 @@ always @(posedge clk) begin
     cur_state <= next_state;
     if(rvalid & rvalid) inst_buf <= rdata;
     $display("inst: %x", inst);
-    // $display("ifu:cur_state:%x",cur_state);
+    $display("ifu:cur_state:%x",cur_state);
     // $display("ifu_load:%x",ifu_isload);
     // $display("lsu_arready:%x",lsu_arready);
     // $display("lsu2ifu_ready:%x",lsu2ifu_ready);
