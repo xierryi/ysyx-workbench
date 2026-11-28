@@ -70,7 +70,6 @@ wire [31:0] R_rdata2;
 wire [31:0] M_waddr;
 wire [1:0] M_wlen;
 wire [31:0] M_wdata;
-wire M_ren_reg;
 wire [31:0] M_rdata;
 wire [31:0] M_raddr; 
 wire [1:0] M_rlen;
@@ -282,10 +281,8 @@ ysyx_26060173_EXU u4(
     .exu2lsu_ready(exu2lsu_ready),
     .lsu2exu_valid(lsu2exu_valid),
     .M_rdata(M_rdata),
-    .M_ren_reg(M_ren_reg),
     .M_raddr(M_raddr),
     .M_rlen(M_rlen),
-    .M_wen_reg(M_wen_reg),
     .M_waddr(M_waddr),
     .M_wlen(M_wlen),
     .M_wdata(M_wdata),
@@ -293,8 +290,7 @@ ysyx_26060173_EXU u4(
     .wbu2exu_ready(wbu2exu_ready),
     .dst(dst),
     .dnpc(dnpc),
-    .SR_dst(SR_dst),
-    .R_waddr(R_waddr_raw)
+    .SR_dst(SR_dst)
 );
 
 ysyx_26060173_WBU u5(
