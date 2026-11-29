@@ -87,10 +87,11 @@ ysyx_26060173_MuxKeyWithDefault #(2,1,2) deviceMUX(
     })
 );
 
-wire mem_en, uart_en, clint_en;
+// wire mem_en, uart_en, clint_en;
+wire mem_en, uart_en;
 assign mem_en = (device == mem);
 assign uart_en = (device == uart);
-assign clint_en = (device == clint);
+// assign clint_en = (device == clint);
 
 // channel switch
 assign mem_araddr = araddr;

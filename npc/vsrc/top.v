@@ -485,6 +485,7 @@ ysyx_26060173_MEM mem(
 );
 
 ysyx_26060173_UART uart(
+    .clk(clk),
     .awaddr(uart_awaddr),
     .awvalid(uart_awvalid),
     .awready(uart_awready),
