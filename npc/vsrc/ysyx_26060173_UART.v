@@ -103,6 +103,7 @@ ysyx_26060173_DelayCreate wready_gen(
 //     end
 // end
 always @(posedge clk) begin
+    if(awaddr == 32'ha0000000)
     if(wvalid & wready) begin
         $write("%c",wdata[7:0]);
     end
