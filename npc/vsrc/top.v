@@ -176,6 +176,15 @@ wire [1:0]  uart_wlen;      //  |
 wire        uart_wvalid;    //  W
 wire        uart_wready;    // -+   
 
+// CLINT
+wire [31:0] clint_araddr;
+wire        clint_arvalid;
+wire        clint_arready;
+
+wire [31:0] clint_rdata;
+wire        clint_rvalid;
+wire        clint_rready;
+
 `ifdef ysyx_26060173_SYNTHESIS
 assign imem_addr = pc;
 assign inst      = imem_rdata;
@@ -460,7 +469,15 @@ ysyx_26060173_Xbar Xbar(
     .uart_wdata(uart_wdata),
     .uart_wlen(uart_wlen),
     .uart_wvalid(uart_wvalid),
-    .uart_wready(uart_wready)
+    .uart_wready(uart_wready),
+
+    .clint_araddr(clint_araddr),
+    .clint_arvalid(clint_arvalid),
+    .clint_arready(clint_arready),
+
+    .clint_rdata(clint_rdata),
+    .clint_rvalid(clint_rvalid),
+    .clint_rready(clint_rready)
 );
 
 ysyx_26060173_MEM mem(
@@ -493,6 +510,17 @@ ysyx_26060173_UART uart(
     .wlen(uart_wlen),
     .wvalid(uart_wvalid),
     .wready(uart_wready) 
+);
+
+ysyx_26060173_CLINT clint(
+    .clk(clk),
+    .araddr(clint_araddr),
+    .arvalid(clint_arvalid),
+    .arready(clint_arready),
+
+    .rdata(clint_rdata),
+    .rvalid(clint_rvalid),
+    .rready(clint_rready) 
 );
 
 /* test module */
