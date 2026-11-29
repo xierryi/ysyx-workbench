@@ -79,8 +79,8 @@ parameter fault = 2'b11;
 
 ysyx_26060173_MuxKeyWithDefault #(2,1,2) deviceMUX(
     .key(1'b1), .out(device), .default_out(fault), .lut({
-        (araddr >= 32'h80000000 && araddr < 32'ha0000000), mem,
-        araddr == 32'ha0000000, uart
+        (araddr >= 32'h80000000 && araddr < 32'ha0000000) | (awaddr >= 32'h80000000 && awaddr < 32'ha0000000), mem,
+        awaddr == 32'ha0000000, uart
         // araddr == // T0 DO !!, clint
     })
 );
