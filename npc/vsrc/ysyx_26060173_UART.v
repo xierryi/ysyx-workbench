@@ -105,6 +105,7 @@ ysyx_26060173_DelayCreate wready_gen(
 always @(posedge clk) begin
     if(wvalid & wready) begin
         $write("%c",wdata[7:0]);
+        $write("111");
     end
 end
 
