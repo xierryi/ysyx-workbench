@@ -1,6 +1,4 @@
 module ysyx_26060173_Xbar(
-    input clk,
-
     /* From Arbiter */
     input [31:0] araddr,    // -+
     input arvalid,          // AR   

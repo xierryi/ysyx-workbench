@@ -10,12 +10,14 @@ module ysyx_26060173_UART(
     // output rvalid,         //  R
     // input rready,          // -+     // just signal
 
+/* verilator lint_off UNUSEDSIGNAL */
     input [31:0] awaddr,    // -+
+/* verilator lint_on UNUSEDSIGNAL */
     input awvalid,         // AW
     output awready,          // -+
 
-    input [31:0] wdata,     // -+
 /* verilator lint_off UNUSEDSIGNAL */
+    input [31:0] wdata,     // -+
     input [1:0] wlen,       //  |
 /* verilator lint_on UNUSEDSIGNAL */
     input wvalid,           //  W

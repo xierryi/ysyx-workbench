@@ -412,7 +412,6 @@ ysyx_26060173_Arbiter arbiter(
 );
 
 ysyx_26060173_Xbar Xbar(
-    .clk(clk),
     .araddr(araddr),
     .arvalid(arvalid),
     .arready(arready),
