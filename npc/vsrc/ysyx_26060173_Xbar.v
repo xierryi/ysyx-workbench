@@ -77,11 +77,11 @@ wire [1:0] device;
 parameter mem = 2'b00;
 parameter uart = 2'b01;
 // parameter clint = 2'b10;
-// parameter fault = 2'b11;
+parameter fault = 2'b11;
 
 ysyx_26060173_MuxKeyWithDefault #(2,1,2) deviceMUX(
     .key(1'b1), .out(device), .default_out(fault), .lut({
-        (araddr >= CONFIG_MBASE && araddr < CONFIG_MBASE + CONFIG_MSIZE), mem,
+        (araddr >= 32'h80000000 && araddr < 32'ha0000000), mem,
         araddr == 32'ha0000000, uart
         // araddr == // T0 DO !!, clint
     })
