@@ -24,7 +24,7 @@ ysyx_26060173_DelayCreate arready_gen(
 
 // r
 reg [63:0] mtime;
-wire rdata_raw;
+wire [31:0] rdata_raw;
 
 ysyx_26060173_MuxKey #(2,32, 32) mtimeMUX(
     .key(araddr), .out(rdata_raw),.lut({
@@ -33,7 +33,7 @@ ysyx_26060173_MuxKey #(2,32, 32) mtimeMUX(
     }) 
 );
 
-assign rdata = rdata_raw & (rvalid & rready);
+assign rdata = rdata_raw & {32{(rvalid & rready)}};
 
 ysyx_26060173_DelayCreate rvalid_gen(
     .clk(clk),

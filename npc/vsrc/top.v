@@ -514,6 +514,7 @@ ysyx_26060173_UART uart(
 
 ysyx_26060173_CLINT clint(
     .clk(clk),
+    .rst(rst_pc),
     .araddr(clint_araddr),
     .arvalid(clint_arvalid),
     .arready(clint_arready),
