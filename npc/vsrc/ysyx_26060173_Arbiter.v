@@ -36,7 +36,7 @@ module ysyx_26060173_Arbiter(
     // output lsu_bready,          // -+
 
 
-    /* To MEM */
+    /* To Xbar */
     output [31:0] araddr,    // -+
     output arvalid,          // AR   
     input arready,         // -+

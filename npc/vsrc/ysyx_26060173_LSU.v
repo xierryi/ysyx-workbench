@@ -20,7 +20,7 @@ module ysyx_26060173_LSU(
     input arready,          // -+
 
     input [31:0] rdata,     // -+
-    // output rresp,        //  |
+    // input rresp,        //  |
     input rvalid,           //  R
     output rready,           // -+ 
 

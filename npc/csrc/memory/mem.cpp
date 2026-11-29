@@ -153,12 +153,12 @@ extern "C" void vaddr_write(int waddr, int wdata, int len) {
 
   // printf("C:waddr:%x\n",waddr);
   /* SERIAL PART */
-  if(waddr == SERIAL_ADDR) 
-  { 
-    putchar(wdata); // will buffer in stdout!  
-    fflush(stdout); // send out ch in buffer
-    return;
-  }
+  // if(waddr == SERIAL_ADDR) 
+  // { 
+  //   putchar(wdata); // will buffer in stdout!  
+  //   fflush(stdout); // send out ch in buffer
+  //   return;
+  // }
 
   // unsigned wmask_buf = wmask;
   // unsigned char wmask_byte[4];
