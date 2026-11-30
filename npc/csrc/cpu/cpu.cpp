@@ -63,7 +63,7 @@ void cpu_init(){
   top->reset = 0;
   step();
 
-  top->reset = 1
+  top->reset = 1;
   step();
 
   top->clock = 1;
