@@ -15,7 +15,7 @@
 
 
 VerilatedContext* contextp = new VerilatedContext;
-Vtop* top = new Vtop{contextp};
+Vysyx_26060173* top = new Vysyx_26060173{contextp};
 // static Vtop* top; 
 
 #ifdef CONFIG_WAVEFORM
