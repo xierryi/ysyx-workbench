@@ -48,6 +48,7 @@ reg [1:0] cur_state, next_state;
 
 always @(posedge clock) begin
     cur_state <= next_state;
+    $display("ifu:state: %x",cur_state);
     if(rvalid & rvalid) inst <= rdata;
 end
 
