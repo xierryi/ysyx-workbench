@@ -108,7 +108,7 @@ assign lsu_awready = awready & choose_lsu_w;
 
 // w
 assign wdata = lsu_wdata & {32{choose_lsu_w}};
-assign wstrb = lsu_wstrb & {2{choose_lsu_w}};
+assign wstrb = lsu_wstrb & {4{choose_lsu_w}};
 assign wvalid = lsu_wvalid & choose_lsu_w;
 assign lsu_wready = wready & choose_lsu_w;
 endmodule
