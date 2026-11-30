@@ -21,7 +21,7 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
 
 /* verilator lint_off MULTIDRIVEN */
   reg [DATA_WIDTH-1:0] rf [2**ADDR_WIDTH-1:0];
-  always @(posedge clock or posedge reset) begin
+  always @(posedge clock) begin
   // always @(posedge clock) begin
     if(reset) begin
       rf[3'd0] <= 32'h1800;   // mstatus
@@ -43,7 +43,7 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
   assign rdata = rf[addr_enc]; // rdata1 = R[raddr1]
 
   /* counter */ 
-  always @(posedge clock or posedge reset) begin
+  always @(posedge clock) begin
     if(reset) begin rf[3'd4] <= 0; rf[3'd5] <= 0; end 
     else
     begin

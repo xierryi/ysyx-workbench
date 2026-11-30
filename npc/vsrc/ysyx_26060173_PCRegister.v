@@ -8,7 +8,7 @@ module ysyx_26060173_PCRegister #(DATA_WIDTH = 32)(
 );
 
 
-    always @(posedge clock or posedge reset) begin
+    always @(posedge clock) begin
         if(reset) pc <= d_init;
         else if(wen) begin 
             pc <= d_pcreg;
