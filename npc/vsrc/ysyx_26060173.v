@@ -3,8 +3,6 @@ module ysyx_26060173(
     input reset,
     /* verilator lint_off UNUSEDSIGNAL */
     input io_interrupt,
-    // input wen_pc,
-    input [31:0] d_init_pc,
 // ========== AXI4 Master 总线 ==========
     // Write Address Channel
     input         io_master_awready,
@@ -215,6 +213,7 @@ wire [31:0] clint_rdata;
 wire        clint_rvalid;
 wire        clint_rready;
 
+wire [31:0] d_init_pc;
 assign d_init_pc = 32'h80000000;
 ysyx_26060173_RegisterFile #(
     4,
