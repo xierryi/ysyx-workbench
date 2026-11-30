@@ -5,7 +5,7 @@ module ysyx_26060173_LSU(
     input [31:0] M_raddr,
     output reg [31:0] M_rdata,
     input M_wen,
-    input [1:0] M_wlen,
+    input [3:0] M_wstrb,
     input [31:0] M_waddr,
     input [31:0] M_wdata,
 
@@ -29,7 +29,7 @@ module ysyx_26060173_LSU(
     input awready,          // -+
 
     output [31:0] wdata,     // -+
-    output [1:0] wlen,   //  |
+    output [3:0] wstrb,      //  |
     output wvalid,           //  W
     input wready            // -+
 
@@ -51,7 +51,7 @@ ysyx_26060173_MuxKey #(3,2,32) M_rdataMUX(
 );
 assign awaddr = M_waddr;
 assign wdata = M_wdata;
-assign wlen = M_wlen;
+assign wstrb = M_wstrb;
 
 // bus status transfer
 parameter s_idle        = 3'b000;

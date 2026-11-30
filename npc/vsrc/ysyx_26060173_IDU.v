@@ -121,6 +121,7 @@ reg [1:0] cur_state, next_state;
 always @(posedge clock) begin
     cur_state <= next_state;
     // $display("idu:cur_state:%x",cur_state);
+    // $display("ebreak:%x",ebreak);
 end
 
 ysyx_26060173_MuxKey #(2,2, 2) ST_next_state(

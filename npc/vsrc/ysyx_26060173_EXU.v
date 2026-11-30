@@ -49,7 +49,7 @@ module ysyx_26060173_EXU(
     output [31:0] M_raddr,
     output [1:0] M_rlen,
     output [31:0] M_waddr,
-    output [1:0] M_wlen,
+    output [3:0] M_wstrb,
     output [31:0] M_wdata,
 
 
@@ -141,11 +141,11 @@ ysyx_26060173_MuxKeyWithDefault #(3,2, 2) M_rlenMUX(
 
 assign M_wdata = src2;
 
-ysyx_26060173_MuxKeyWithDefault #(3,2, 2) M_wlenMUX(
-    .key(funct3[1:0]), .out(M_wlen), .default_out(2'b0), .lut({
-        2'b00   , M_LEN_1,
-        2'b01   , M_LEN_2,
-        2'b10   , M_LEN_4
+ysyx_26060173_MuxKeyWithDefault #(3,2, 4) M_wstrbMUX(
+    .key(funct3[1:0]), .out(M_wstrb), .default_out(4'b0), .lut({
+        2'b00   , 4'b0001,
+        2'b01   , 4'b0011,
+        2'b10   , 4'b1111
     })
 );
 
@@ -278,7 +278,7 @@ ysyx_26060173_MuxKey #(4,2, 1) exu2idu_readyMUX(
 `ifdef ysyx_26060173_SIMULATION
 import "DPI-C" function void npc_trap (input int pc, input int halt_ret);
 always @(posedge clock) begin
-    if(ebreak == 1'b1) begin
+    if(ebreak == 1'b1 && idu2exu_valid && exu2idu_ready) begin
         // npc trap supported by DPI-C
         npc_trap(pc, src1);
     end
