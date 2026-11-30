@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include "verilated.h"
 #include "verilated_fst_c.h"
-#include "Vysyx_26060173.h"
+#include "VysyxSoCFull.h"
 #include "svdpi.h"
-#include "Vysyx_26060173__Dpi.h"
+#include "VysyxSoCFull__Dpi.h"
 #include "cpu.h"
 #include "../memory/mem.h"
 
@@ -15,7 +15,7 @@
 
 
 VerilatedContext* contextp = new VerilatedContext;
-Vysyx_26060173* top = new Vysyx_26060173{contextp};
+VysyxSoCFull* top = new VysyxSoCFull{contextp};
 // static Vtop* top; 
 
 #ifdef CONFIG_WAVEFORM
