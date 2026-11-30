@@ -6,46 +6,84 @@ module ysyx_26060173(
     /* verilator lint_on UNUSEDSIGNAL */
     // input wen_pc,
     input [31:0] d_init_pc
-// // ========== AXI4 Master 总线 ==========
-//     // Write Address Channel
-//     input         io_master_awready,
-//     output        io_master_awvalid,
-//     output [31:0] io_master_awaddr,
-//     output [3:0]  io_master_awid,
-//     output [7:0]  io_master_awlen,
-//     output [2:0]  io_master_awsize,
-//     output [1:0]  io_master_awburst,
+// ========== AXI4 Master 总线 ==========
+    // Write Address Channel
+    input         io_master_awready,
+    output        io_master_awvalid,
+    output [31:0] io_master_awaddr,
+    output [3:0]  io_master_awid,
+    output [7:0]  io_master_awlen,
+    output [2:0]  io_master_awsize,
+    output [1:0]  io_master_awburst,
 
-//     // Write Data Channel
-//     input         io_master_wready,
-//     output        io_master_wvalid,
-//     output [31:0] io_master_wdata,
-//     output [3:0]  io_master_wstrb,
-//     output        io_master_wlast,
+    // Write Data Channel
+    input         io_master_wready,
+    output        io_master_wvalid,
+    output [31:0] io_master_wdata,
+    output [3:0]  io_master_wstrb,
+    output        io_master_wlast,
 
-//     // Write Response Channel
-//     output        io_master_bready,
-//     input         io_master_bvalid,
-//     input  [1:0]  io_master_bresp,
-//     input  [3:0]  io_master_bid,
+    // Write Response Channel
+    output        io_master_bready,
+    input         io_master_bvalid,
+    input  [1:0]  io_master_bresp,
+    input  [3:0]  io_master_bid,
 
-//     // Read Address Channel
-//     input         io_master_arready,
-//     output        io_master_arvalid,
-//     output [31:0] io_master_araddr,
-//     output [3:0]  io_master_arid,
-//     output [7:0]  io_master_arlen,
-//     output [2:0]  io_master_arsize,
-//     output [1:0]  io_master_arburst,
+    // Read Address Channel
+    input         io_master_arready,
+    output        io_master_arvalid,
+    output [31:0] io_master_araddr,
+    output [3:0]  io_master_arid,
+    output [7:0]  io_master_arlen,
+    output [2:0]  io_master_arsize,
+    output [1:0]  io_master_arburst,
 
-//     // Read Data Channel
-//     output        io_master_rready,
-//     input         io_master_rvalid,
-//     input  [1:0]  io_master_rresp,
-//     input  [31:0] io_master_rdata,
-//     input         io_master_rlast,
-//     input  [3:0]  io_master_rid
+    // Read Data Channel
+    output        io_master_rready,
+    input         io_master_rvalid,
+    input  [1:0]  io_master_rresp,
+    input  [31:0] io_master_rdata,
+    input         io_master_rlast,
+    input  [3:0]  io_master_rid,
+// ========== AXI4 Slave 总线 ==========
+    // Write Address Channel
+    output        io_slave_awready,
+    input         io_slave_awvalid,
+    input  [31:0] io_slave_awaddr,
+    input  [3:0]  io_slave_awid,
+    input  [7:0]  io_slave_awlen,
+    input  [2:0]  io_slave_awsize,
+    input  [1:0]  io_slave_awburst,
 
+    // Write Data Channel
+    output        io_slave_wready,
+    input         io_slave_wvalid,
+    input  [31:0] io_slave_wdata,
+    input  [3:0]  io_slave_wstrb,
+    input         io_slave_wlast,
+
+    // Write Response Channel
+    input         io_slave_bready,
+    output        io_slave_bvalid,
+    output [1:0]  io_slave_bresp,
+    output [3:0]  io_slave_bid,
+
+    // Read Address Channel
+    output        io_slave_arready,
+    input         io_slave_arvalid,
+    input  [31:0] io_slave_araddr,
+    input  [3:0]  io_slave_arid,
+    input  [7:0]  io_slave_arlen,
+    input  [2:0]  io_slave_arsize,
+    input  [1:0]  io_slave_arburst,
+
+    // Read Data Channel
+    input         io_slave_rready,
+    output        io_slave_rvalid,
+    output [1:0]  io_slave_rresp,
+    output [31:0] io_slave_rdata,
+    output        io_slave_rlast,
+    output [3:0]  io_slave_rid
     `ifdef ysyx_26060173_SYNTHESIS
     ,
     // ---- 指令存储器接口（综合时对外）----
