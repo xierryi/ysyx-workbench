@@ -278,7 +278,7 @@ ysyx_26060173_MuxKey #(4,2, 1) exu2idu_readyMUX(
 `ifdef ysyx_26060173_SIMULATION
 import "DPI-C" function void npc_trap (input int pc, input int halt_ret);
 always @(posedge clock) begin
-    if(ebreak == 1'b1) begin
+    if(ebreak == 1'b1 && idu2exu_valid && exu2idu_ready) begin
         // npc trap supported by DPI-C
         npc_trap(pc, src1);
     end
