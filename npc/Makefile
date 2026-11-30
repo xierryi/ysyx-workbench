@@ -99,7 +99,7 @@ sim:
 
 	@echo	
 	@echo "--RUN----------------------"
-	obj_dir/Vysyx_26060173 $(IMG).bin $(IMG).elf $(NEMU_DIFF) 
+	obj_dir/VysyxSoCFull $(IMG).bin $(IMG).elf $(NEMU_DIFF) 
 
 run_sta:
 	@echo
