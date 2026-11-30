@@ -27,7 +27,7 @@ module ysyx_26060173_Arbiter(
     output lsu_awready,          // -+
 
     input [31:0] lsu_wdata,     // -+
-    input [1:0] lsu_wlen,       //  |
+    input [3:0] lsu_wstrb,       //  |
     input lsu_wvalid,           //  W
     output lsu_wready,           // -+   // just signal
 
@@ -51,7 +51,7 @@ module ysyx_26060173_Arbiter(
     input awready,          // -+
 
     output [31:0] wdata,     // -+
-    output [1:0] wlen,       //  |
+    output [3:0] wstrb,       //  |
     output wvalid,           //  W
     input wready           // -+   // just signal
 
@@ -108,7 +108,7 @@ assign lsu_awready = awready & choose_lsu_w;
 
 // w
 assign wdata = lsu_wdata & {32{choose_lsu_w}};
-assign wlen = lsu_wlen & {2{choose_lsu_w}};
+assign wstrb = lsu_wstrb & {2{choose_lsu_w}};
 assign wvalid = lsu_wvalid & choose_lsu_w;
 assign lsu_wready = wready & choose_lsu_w;
 endmodule

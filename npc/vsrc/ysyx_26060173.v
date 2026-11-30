@@ -125,7 +125,7 @@ wire [31:0] R_rdata2;
 
 // LSU interfaces
 wire [31:0] M_waddr;
-wire [1:0] M_wlen;
+wire [3:0] M_wstrb;
 wire [31:0] M_wdata;
 wire [31:0] M_rdata;
 wire [31:0] M_raddr; 
@@ -141,7 +141,7 @@ wire [31:0] lsu_awaddr;
 wire lsu_awvalid;
 wire lsu_awready;
 wire [31:0] lsu_wdata;
-wire [1:0] lsu_wlen;
+wire [3:0] lsu_wstrb;
 wire lsu_wvalid;
 wire lsu_wready;
 
@@ -316,7 +316,7 @@ ysyx_26060173_EXU u4(
     .M_raddr(M_raddr),
     .M_rlen(M_rlen),
     .M_waddr(M_waddr),
-    .M_wlen(M_wlen),
+    .M_wstrb(M_wstrb),
     .M_wdata(M_wdata),
     .exu2wbu_valid(exu2wbu_valid),
     .wbu2exu_ready(wbu2exu_ready),
@@ -349,7 +349,7 @@ ysyx_26060173_LSU u6(
     .M_raddr(M_raddr),
     .M_rdata(M_rdata),
     .M_wen(M_wen),
-    .M_wlen(M_wlen),
+    .M_wstrb(M_wstrb),
     .M_waddr(M_waddr),
     .M_wdata(M_wdata),
     .exu2lsu_valid(exu2lsu_valid),
@@ -366,7 +366,7 @@ ysyx_26060173_LSU u6(
     .awvalid(lsu_awvalid),
     .awready(lsu_awready),
     .wdata(lsu_wdata),
-    .wlen(lsu_wlen),
+    .wstrb(lsu_wstrb),
     .wvalid(lsu_wvalid),
     .wready(lsu_wready)
 );
@@ -394,7 +394,7 @@ ysyx_26060173_Arbiter arbiter(
     .lsu_awready(lsu_awready),
 
     .lsu_wdata(lsu_wdata),
-    .lsu_wlen(lsu_wlen),
+    .lsu_wstrb(lsu_wstrb),
     .lsu_wvalid(lsu_wvalid),
     .lsu_wready(lsu_wready),
 
@@ -411,7 +411,7 @@ ysyx_26060173_Arbiter arbiter(
     .awready(io_master_awready),
 
     .wdata(io_master_wdata),
-    .wlen(io_master_wlen),
+    .wstrb(io_master_wstrb),
     .wvalid(io_master_wvalid),
     .wready(io_master_wready) 
 );
