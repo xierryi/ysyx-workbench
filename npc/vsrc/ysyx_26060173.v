@@ -560,38 +560,6 @@ ysyx_26060173_Xbar Xbar(
     .clint_rready(clint_rready)
 );
 
-ysyx_26060173_MEM mem(
-    .clock(clock),
-    .araddr(mem_araddr),
-    .arvalid(mem_arvalid),
-    .arready(mem_arready),
-
-    .rdata(mem_rdata),
-    .rvalid(mem_rvalid),
-    .rready(mem_rready),
-
-    .awaddr(mem_awaddr),
-    .awvalid(mem_awvalid),
-    .awready(mem_awready),
-
-    .wdata(mem_wdata),
-    .wlen(mem_wlen),
-    .wvalid(mem_wvalid),
-    .wready(mem_wready) 
-);
-
-ysyx_26060173_UART uart(
-    .clock(clock),
-    .awaddr(uart_awaddr),
-    .awvalid(uart_awvalid),
-    .awready(uart_awready),
-
-    .wdata(uart_wdata),
-    .wlen(uart_wlen),
-    .wvalid(uart_wvalid),
-    .wready(uart_wready) 
-);
-
 ysyx_26060173_CLINT clint(
     .clock(clock),
     .reset(reset),

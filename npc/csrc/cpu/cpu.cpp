@@ -27,6 +27,7 @@ CPU_state cpu;
 
 void system_init(int argc, char **argv) {
   contextp->commandArgs(argc, argv);
+  Verilated::commandArgs(argc, argv);
 
 #ifdef CONFIG_WAVEFORM
 	contextp->traceEverOn(true);
