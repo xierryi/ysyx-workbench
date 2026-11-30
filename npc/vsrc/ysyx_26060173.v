@@ -3,7 +3,6 @@ module ysyx_26060173(
     input reset,
     /* verilator lint_off UNUSEDSIGNAL */
     input io_interrupt,
-    /* verilator lint_on UNUSEDSIGNAL */
     // input wen_pc,
     input [31:0] d_init_pc,
 // ========== AXI4 Master 总线 ==========
@@ -84,28 +83,8 @@ module ysyx_26060173(
     output [31:0] io_slave_rdata,
     output        io_slave_rlast,
     output [3:0]  io_slave_rid
-    `ifdef ysyx_26060173_SYNTHESIS
-    ,
-    // ---- 指令存储器接口（综合时对外）----
-    output [31:0] imem_addr,
-    input  [31:0] imem_rdata,
-    // only for reg as M
-    // input inst_wen, 
-    // input [7:0] inst_waddr,
-    // input [31:0] inst_wdata,
 
-    // ---- 数据存储器接口（综合时对外）----
-    output        dmem_ren,
-    output        dmem_wen,
-    // output [31:0] dmem_raddr,
-    output [7:0] dmem_raddr,
-    output [1:0]  dmem_rlen,
-    // output [31:0] dmem_waddr,
-    output [7:0] dmem_waddr,
-    output [1:0]  dmem_wlen,
-    output [31:0] dmem_wdata,
-    // input  [31:0] dmem_rdata
-    `endif
+    /* verilator lint_on UNUSEDSIGNAL */
 );
 
 // handshake
@@ -227,35 +206,6 @@ wire [1:0] wlen;
 wire wvalid;
 wire wready;
 
-// MEM
-wire [31:0] mem_araddr;    // -+
-wire        mem_arvalid;   // AR   
-wire        mem_arready;   // -+
-
-wire [31:0] mem_rdata;     // -+
-// wire       mem_rresp;    //  |
-wire        mem_rvalid;    //  R
-wire        mem_rready;    // -+  
-
-wire [31:0] mem_awaddr;    // -+
-wire        mem_awvalid;   // AW
-wire        mem_awready;   // -+
-
-wire [31:0] mem_wdata;     // -+
-wire [1:0]  mem_wlen;      //  |
-wire        mem_wvalid;    //  W
-wire        mem_wready;    // -+   
- 
-// UART
-wire [31:0] uart_awaddr;    // -+
-wire        uart_awvalid;   // AW
-wire        uart_awready;   // -+
-
-wire [31:0] uart_wdata;     // -+
-wire [1:0]  uart_wlen;      //  |
-wire        uart_wvalid;    //  W
-wire        uart_wready;    // -+   
-
 // CLINT
 wire [31:0] clint_araddr;
 wire        clint_arvalid;
@@ -265,22 +215,7 @@ wire [31:0] clint_rdata;
 wire        clint_rvalid;
 wire        clint_rready;
 
-`ifdef ysyx_26060173_SYNTHESIS
-assign imem_addr = pc;
-assign inst      = imem_rdata;
-
-// 访存：把 LSU 的请求引出，把返回数据接回
-assign dmem_ren   = M_ren;
-assign dmem_wen   = M_wen;
-assign dmem_raddr = M_raddr;
-assign dmem_rlen  = M_rlen;
-assign dmem_waddr = M_waddr;
-assign dmem_wlen  = M_wlen;
-assign dmem_wdata = M_wdata;
-// assign M_rdata    = dmem_rdata;
-
-`endif
-
+assign d_init_pc = 32'h80000000;
 ysyx_26060173_RegisterFile #(
     4,
     32

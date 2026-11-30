@@ -17,6 +17,8 @@ extern "C" {
 #endif
     int vaddr_ifetch(int raddr, int len); 
     void vaddr_write(int waddr, int wdata, int len); 
+    void flash_read(int32_t addr, int32_t *data);
+    void mrom_read(int32_t addr, int32_t *data);
 #ifdef __cplusplus
 }
 #endif

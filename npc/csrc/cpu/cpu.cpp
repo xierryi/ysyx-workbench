@@ -61,7 +61,6 @@ void step() {
 void cpu_init(){
   top->clock = 0;
   top->reset = 0;
-  top->d_init_pc = CONFIG_MBASE;
   step();
 
   top->reset = 1;
