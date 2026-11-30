@@ -3,46 +3,46 @@ module ysyx_26060173(
     input reset,
     input io_interrupt,
     // input wen_pc,
-    input [31:0] d_init_pc,
-// ========== AXI4 Master 总线 ==========
-    // Write Address Channel
-    input         io_master_awready,
-    output        io_master_awvalid,
-    output [31:0] io_master_awaddr,
-    output [3:0]  io_master_awid,
-    output [7:0]  io_master_awlen,
-    output [2:0]  io_master_awsize,
-    output [1:0]  io_master_awburst,
+    input [31:0] d_init_pc
+// // ========== AXI4 Master 总线 ==========
+//     // Write Address Channel
+//     input         io_master_awready,
+//     output        io_master_awvalid,
+//     output [31:0] io_master_awaddr,
+//     output [3:0]  io_master_awid,
+//     output [7:0]  io_master_awlen,
+//     output [2:0]  io_master_awsize,
+//     output [1:0]  io_master_awburst,
 
-    // Write Data Channel
-    input         io_master_wready,
-    output        io_master_wvalid,
-    output [31:0] io_master_wdata,
-    output [3:0]  io_master_wstrb,
-    output        io_master_wlast,
+//     // Write Data Channel
+//     input         io_master_wready,
+//     output        io_master_wvalid,
+//     output [31:0] io_master_wdata,
+//     output [3:0]  io_master_wstrb,
+//     output        io_master_wlast,
 
-    // Write Response Channel
-    output        io_master_bready,
-    input         io_master_bvalid,
-    input  [1:0]  io_master_bresp,
-    input  [3:0]  io_master_bid,
+//     // Write Response Channel
+//     output        io_master_bready,
+//     input         io_master_bvalid,
+//     input  [1:0]  io_master_bresp,
+//     input  [3:0]  io_master_bid,
 
-    // Read Address Channel
-    input         io_master_arready,
-    output        io_master_arvalid,
-    output [31:0] io_master_araddr,
-    output [3:0]  io_master_arid,
-    output [7:0]  io_master_arlen,
-    output [2:0]  io_master_arsize,
-    output [1:0]  io_master_arburst,
+//     // Read Address Channel
+//     input         io_master_arready,
+//     output        io_master_arvalid,
+//     output [31:0] io_master_araddr,
+//     output [3:0]  io_master_arid,
+//     output [7:0]  io_master_arlen,
+//     output [2:0]  io_master_arsize,
+//     output [1:0]  io_master_arburst,
 
-    // Read Data Channel
-    output        io_master_rready,
-    input         io_master_rvalid,
-    input  [1:0]  io_master_rresp,
-    input  [31:0] io_master_rdata,
-    input         io_master_rlast,
-    input  [3:0]  io_master_rid
+//     // Read Data Channel
+//     output        io_master_rready,
+//     input         io_master_rvalid,
+//     input  [1:0]  io_master_rresp,
+//     input  [31:0] io_master_rdata,
+//     input         io_master_rlast,
+//     input  [3:0]  io_master_rid
 
     `ifdef ysyx_26060173_SYNTHESIS
     ,
