@@ -60,11 +60,10 @@ void step() {
 
 void cpu_init(){
   top->clock = 0;
-  top->reset = 0;
+  top->reset = 1;
   step();
 
-  top->reset = 1;
-  // top->clock = 1;
+  top->clock = 1;
   step();
 
   top->reset = 0;
