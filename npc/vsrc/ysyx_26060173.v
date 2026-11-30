@@ -1,7 +1,9 @@
 module ysyx_26060173(
     input clock,
     input reset,
+    /* verilator lint_off UNUSEDSIGNAL */
     input io_interrupt,
+    /* verilator lint_on UNUSEDSIGNAL */
     // input wen_pc,
     input [31:0] d_init_pc
 // // ========== AXI4 Master 总线 ==========
