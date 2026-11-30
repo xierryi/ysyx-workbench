@@ -1,4 +1,4 @@
-module top(
+module ysyx_26060173(
     input clk,
     input rst_pc,
     // input wen_pc,
