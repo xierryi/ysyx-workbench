@@ -1,7 +1,7 @@
 #ifndef __CPU_H__
 #define __CPU_H__
 
-#include "Vtop.h"
+#include "VysyxSoCFull.h"
 
 #define MAX_INST_TO_PRINT 10
 

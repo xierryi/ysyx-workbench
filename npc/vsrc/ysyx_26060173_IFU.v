@@ -1,6 +1,6 @@
 module ysyx_26060173_IFU(
-    input clk,
-    input rst,
+    input clock,
+    input reset,
     input [31:0] d_init,
     input [31:0] d_pcreg,
     input R_SR_bus_en,
@@ -27,8 +27,8 @@ module ysyx_26060173_IFU(
 );
 
 ysyx_26060173_PCRegister #(32) u0(
-    .clk(clk),
-    .rst(rst),
+    .clock(clock),
+    .reset(reset),
     .wen(R_SR_bus_en),
     .d_init(d_init),
     .d_pcreg(d_pcreg),
@@ -46,7 +46,7 @@ parameter s_wait        = 2'b10;
 
 reg [1:0] cur_state, next_state;
 
-always @(posedge clk) begin
+always @(posedge clock) begin
     cur_state <= next_state;
     if(rvalid & rvalid) inst <= rdata;
 end
@@ -89,7 +89,7 @@ ysyx_26060173_MuxKey #(4,2, 1) ifu2wbu_readyMUX(
 
 // delay signal
 ysyx_26060173_DelayCreate rready_gen(
-    .clk(clk),
+    .clock(clock),
     .delay_cycle('d1),
     .out_cycle('d1),
     .start_frame(rvalid),

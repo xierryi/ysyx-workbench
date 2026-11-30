@@ -12,7 +12,7 @@
 
 #define MAX_LEN 10
 
-extern Vtop *top;
+extern VysyxSoCFull *top;
 
 static int is_batch_mode = false;
 

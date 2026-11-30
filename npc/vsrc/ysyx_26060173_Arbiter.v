@@ -1,5 +1,5 @@
 module ysyx_26060173_Arbiter(
-    input clk,
+    input clock,
 
     /* From IFU */
     input [31:0] ifu_araddr,    // -+
@@ -68,7 +68,7 @@ parameter s_busy_lsu_w  = 2'b11;
 
 reg [1:0] cur_state, next_state;
 
-always @(posedge clk) begin
+always @(posedge clock) begin
     cur_state <= next_state;
     // $display("arbiter:cur_state:%x",cur_state);
 end

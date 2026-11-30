@@ -1,5 +1,5 @@
 module ysyx_26060173_LSU(
-    input clk,
+    input clock,
     input M_ren,
     input [1:0] M_rlen,
     input [31:0] M_raddr,
@@ -62,7 +62,7 @@ parameter s_wait_exu    = 3'b100;
 
 reg [2:0] cur_state, next_state;
 
-always @(posedge clk) begin
+always @(posedge clock) begin
     cur_state <= next_state;
     // $display("lsu:cur_state:%x",cur_state);
     if(rvalid & rready) begin
@@ -122,7 +122,7 @@ ysyx_26060173_MuxKey #(5,3, 1) awvalidMUX(
 
 // create delay
 ysyx_26060173_DelayCreate rready_gen(
-    .clk(clk),
+    .clock(clock),
     .delay_cycle('d1),
     .out_cycle('d1),
     .start_frame(rvalid),
@@ -130,7 +130,7 @@ ysyx_26060173_DelayCreate rready_gen(
 );
 
 ysyx_26060173_DelayCreate wvalid_gen(
-    .clk(clk),
+    .clock(clock),
     .delay_cycle('d3),
     .out_cycle('d2),
     .start_frame(awvalid & awready),

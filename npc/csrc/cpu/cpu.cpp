@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include "verilated.h"
 #include "verilated_fst_c.h"
-#include "Vtop.h"
+#include "VysyxSoCFull.h"
 #include "svdpi.h"
-#include "Vtop__Dpi.h"
+#include "VysyxSoCFull__Dpi.h"
 #include "cpu.h"
 #include "../memory/mem.h"
 
@@ -15,7 +15,7 @@
 
 
 VerilatedContext* contextp = new VerilatedContext;
-Vtop* top = new Vtop{contextp};
+VysyxSoCFull* top = new VysyxSoCFull{contextp};
 // static Vtop* top; 
 
 #ifdef CONFIG_WAVEFORM
@@ -27,6 +27,7 @@ CPU_state cpu;
 
 void system_init(int argc, char **argv) {
   contextp->commandArgs(argc, argv);
+  Verilated::commandArgs(argc, argv);
 
 #ifdef CONFIG_WAVEFORM
 	contextp->traceEverOn(true);
@@ -58,22 +59,21 @@ void step() {
 }
 
 void cpu_init(){
-  top->clk = 0;
-  top->rst_pc = 0;
-  top->d_init_pc = CONFIG_MBASE;
+  top->clock = 0;
+  top->reset = 0;
   step();
 
-  top->rst_pc = 1;
+  top->reset = 1;
   step();
 
-  top->rst_pc = 0;
+  top->reset = 0;
   step();
 }
 
 void exec_once() {
-  top->clk = 1;
+  top->clock = 1;
   step();
-  top->clk = 0;
+  top->clock = 0;
   step();
 }
 

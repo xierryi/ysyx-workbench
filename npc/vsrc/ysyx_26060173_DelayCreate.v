@@ -1,5 +1,5 @@
 module ysyx_26060173_DelayCreate (
-    input clk,
+    input clock,
     input start_frame, 
     input [31:0] delay_cycle,
     input [31:0] out_cycle, // greater than 0
@@ -15,11 +15,11 @@ reg state;
 
 reg start_last;
 
-always @(posedge clk) begin
+always @(posedge clock) begin
     start_last <= start_frame;
 end
 
-always @(posedge clk) begin
+always @(posedge clock) begin
     if(state == IDLE) begin 
         if(start_frame & !start_last) begin // rise edge
             if(delay_cycle == 0) begin
