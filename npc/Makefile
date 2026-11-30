@@ -91,7 +91,7 @@ run_sta:
 	@echo "--RUN--STA----------------"
 	$(MAKE) -C $(YOSYS_STA_DIR) sta \
 		RTL_FILES="$(VSRC)" \
-		DESIGN=top \
+		DESIGN=$(TOPNAME) \
 		O="$(PROJ_PATH)/result" \
 		YOSYS_INC_DIRS="$(VERILATOR_INC_DIRS)" \
 		YOSYS_DEFINES="-D$(SYNTHESIS_DEFINE)"
