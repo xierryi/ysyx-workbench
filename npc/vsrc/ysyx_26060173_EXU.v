@@ -1,6 +1,6 @@
 
 module ysyx_26060173_EXU(
-    input clk,
+    input clock,
     
     // opcode encoded and operand from IDU
     // handshake IDU<->EXU
@@ -217,7 +217,7 @@ parameter s_wait_wbu    = 2'b11;
 
 reg [1:0] cur_state, next_state;
 
-always @(posedge clk) begin
+always @(posedge clock) begin
     cur_state <= next_state;
     // $display("exu:cur_state:%x",cur_state);
     // $display("exu:M_en:%x",M_ren | M_wen);
@@ -267,7 +267,7 @@ ysyx_26060173_MuxKey #(4,2, 1) exu2idu_readyMUX(
         s_wait_wbu,   1'b0
     }) 
 );
-// always @(posedge clk) begin 
+// always @(posedge clock) begin 
 //     $display("ALUIn1: %x",ALUIn1);
 //     $display("ALUIn2: %x",ALUIn2);
 //     $display("ALUResult: %x",ALUResult);
@@ -277,7 +277,7 @@ ysyx_26060173_MuxKey #(4,2, 1) exu2idu_readyMUX(
 /* ebreak match and execute module */
 `ifdef ysyx_26060173_SIMULATION
 import "DPI-C" function void npc_trap (input int pc, input int halt_ret);
-always @(posedge clk) begin
+always @(posedge clock) begin
     if(ebreak == 1'b1) begin
         // npc trap supported by DPI-C
         npc_trap(pc, src1);

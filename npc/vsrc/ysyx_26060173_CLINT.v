@@ -1,6 +1,6 @@
 module ysyx_26060173_CLINT(
-    input rst,
-    input clk,
+    input reset,
+    input clock,
 
     input [31:0] araddr,    // -+
     input arvalid,          // AR   //ifu2lsu_rvalid
@@ -15,7 +15,7 @@ module ysyx_26060173_CLINT(
 /* Delay Module */
 // ar
 ysyx_26060173_DelayCreate arready_gen(
-    .clk(clk),
+    .clock(clock),
     .delay_cycle('d2),
     .out_cycle('d1),
     .start_frame(arvalid),
@@ -36,7 +36,7 @@ ysyx_26060173_MuxKey #(2,32, 32) mtimeMUX(
 assign rdata = rdata_raw & {32{(rvalid & rready)}};
 
 ysyx_26060173_DelayCreate rvalid_gen(
-    .clk(clk),
+    .clock(clock),
     .delay_cycle('d3),
     .out_cycle('d3),
     .start_frame(arvalid & arready),
@@ -44,8 +44,8 @@ ysyx_26060173_DelayCreate rvalid_gen(
 ); 
 
 /* counter */ 
-  always @(posedge clk or posedge rst) begin
-    if(rst) begin mtime <= 0; end 
+  always @(posedge clock or posedge reset) begin
+    if(reset) begin mtime <= 0; end 
     else
     begin
         mtime <= mtime + 64'b1;

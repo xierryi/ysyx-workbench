@@ -1,5 +1,5 @@
 module ysyx_26060173_MEM(
-    input clk,
+    input clock,
 
     input [31:0] araddr,    // -+
     input arvalid,          // AR   //ifu2lsu_rvalid
@@ -26,7 +26,7 @@ module ysyx_26060173_MEM(
 /* Delay Module */
 // ar
 ysyx_26060173_DelayCreate arready_gen(
-    .clk(clk),
+    .clock(clock),
     .delay_cycle('d2),
     .out_cycle('d1),
     .start_frame(arvalid),
@@ -44,7 +44,7 @@ ysyx_26060173_MuxKey #(2,1, 32) rdataMUX(
 );
 
 ysyx_26060173_DelayCreate rvalid_gen(
-    .clk(clk),
+    .clock(clock),
     .delay_cycle('d3),
     .out_cycle('d3),
     .start_frame(arvalid & arready),
@@ -53,7 +53,7 @@ ysyx_26060173_DelayCreate rvalid_gen(
 
 // aw
 ysyx_26060173_DelayCreate awready_gen(
-    .clk(clk),
+    .clock(clock),
     .delay_cycle('d2),
     .out_cycle('d1),
     .start_frame(awvalid),
@@ -62,7 +62,7 @@ ysyx_26060173_DelayCreate awready_gen(
 
 // w
 ysyx_26060173_DelayCreate wready_gen(
-    .clk(clk),
+    .clock(clock),
     .delay_cycle('d0),
     .out_cycle('d1),
     .start_frame(wvalid),
@@ -89,7 +89,7 @@ import "DPI-C" function int vaddr_read(input int raddr, input int len);
 import "DPI-C" function void vaddr_write(
   input int waddr, input int wdata, input int len);
 
-always @(posedge clk) begin
+always @(posedge clock) begin
     if(wvalid & wready) begin
         vaddr_write(awaddr, wdata, wlen_num);
     end

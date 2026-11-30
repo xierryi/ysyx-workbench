@@ -1,8 +1,8 @@
 module ysyx_26060173_SystemReg #(ADDR_WIDTH = 1, DATA_WIDTH = 1) (
-  input clk,
+  input clock,
 
   /* verilator lint_off UNUSEDSIGNAL */
-  input rst,
+  input reset,
   /* verilator lint_on UNUSEDSIGNAL */
   input [DATA_WIDTH-1:0] wdata,
   input [11:0] addr,
@@ -21,9 +21,9 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
 
 /* verilator lint_off MULTIDRIVEN */
   reg [DATA_WIDTH-1:0] rf [2**ADDR_WIDTH-1:0];
-  always @(posedge clk or posedge rst) begin
-  // always @(posedge clk) begin
-    if(rst) begin
+  always @(posedge clock or posedge reset) begin
+  // always @(posedge clock) begin
+    if(reset) begin
       rf[3'd0] <= 32'h1800;   // mstatus
       rf[3'd6] <= 32'h79737978;   // mvendorid
       rf[3'd7] <= 32'h18DA58D;    // marchid
@@ -43,8 +43,8 @@ ysyx_26060173_SREncode #(ADDR_WIDTH) u0 (
   assign rdata = rf[addr_enc]; // rdata1 = R[raddr1]
 
   /* counter */ 
-  always @(posedge clk or posedge rst) begin
-    if(rst) begin rf[3'd4] <= 0; rf[3'd5] <= 0; end 
+  always @(posedge clock or posedge reset) begin
+    if(reset) begin rf[3'd4] <= 0; rf[3'd5] <= 0; end 
     else
     begin
       {rf[3'd5], rf[3'd4]} <= {rf[3'd5], rf[3'd4]} + 64'd1;

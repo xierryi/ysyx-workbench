@@ -1,5 +1,5 @@
 module ysyx_26060173_UART(
-    input clk,
+    input clock,
 
     // input [31:0] araddr,    // -+
     // input arvalid,          // AR   //ifu2lsu_rvalid
@@ -30,7 +30,7 @@ module ysyx_26060173_UART(
 /* Delay Module */
 // ar
 // ysyx_26060173_DelayCreate arready_gen(
-//     .clk(clk),
+//     .clock(clock),
 //     .delay_cycle('d2),
 //     .out_cycle('d1),
 //     .start_frame(arvalid),
@@ -48,7 +48,7 @@ module ysyx_26060173_UART(
 // );
 
 // ysyx_26060173_DelayCreate rvalid_gen(
-//     .clk(clk),
+//     .clock(clock),
 //     .delay_cycle('d3),
 //     .out_cycle('d3),
 //     .start_frame(arvalid & arready),
@@ -57,7 +57,7 @@ module ysyx_26060173_UART(
 
 // aw
 ysyx_26060173_DelayCreate awready_gen(
-    .clk(clk),
+    .clock(clock),
     .delay_cycle('d2),
     .out_cycle('d1),
     .start_frame(awvalid),
@@ -66,7 +66,7 @@ ysyx_26060173_DelayCreate awready_gen(
 
 // w
 ysyx_26060173_DelayCreate wready_gen(
-    .clk(clk),
+    .clock(clock),
     .delay_cycle('d0),
     .out_cycle('d1),
     .start_frame(wvalid),
@@ -93,7 +93,7 @@ ysyx_26060173_DelayCreate wready_gen(
 // import "DPI-C" function void vaddr_write(
 //   input int waddr, input int wdata, input int len);
 
-// always @(posedge clk) begin
+// always @(posedge clock) begin
 //     if(wvalid & wready) begin
 //         vaddr_write(awaddr, wdata, wlen_num);
 //     end
@@ -102,7 +102,7 @@ ysyx_26060173_DelayCreate wready_gen(
 //         rdata_raw <= vaddr_read(araddr, 32'd4);
 //     end
 // end
-always @(posedge clk) begin
+always @(posedge clock) begin
     if(awaddr == 32'ha0000000)
     if(wvalid & wready) begin
         $write("%c",wdata[7:0]);

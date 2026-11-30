@@ -1,8 +1,48 @@
 module ysyx_26060173(
-    input clk,
-    input rst_pc,
+    input clock,
+    input reset,
+    input io_interrupt,
     // input wen_pc,
-    input [31:0] d_init_pc
+    input [31:0] d_init_pc,
+// ========== AXI4 Master 总线 ==========
+    // Write Address Channel
+    input         io_master_awready,
+    output        io_master_awvalid,
+    output [31:0] io_master_awaddr,
+    output [3:0]  io_master_awid,
+    output [7:0]  io_master_awlen,
+    output [2:0]  io_master_awsize,
+    output [1:0]  io_master_awburst,
+
+    // Write Data Channel
+    input         io_master_wready,
+    output        io_master_wvalid,
+    output [31:0] io_master_wdata,
+    output [3:0]  io_master_wstrb,
+    output        io_master_wlast,
+
+    // Write Response Channel
+    output        io_master_bready,
+    input         io_master_bvalid,
+    input  [1:0]  io_master_bresp,
+    input  [3:0]  io_master_bid,
+
+    // Read Address Channel
+    input         io_master_arready,
+    output        io_master_arvalid,
+    output [31:0] io_master_araddr,
+    output [3:0]  io_master_arid,
+    output [7:0]  io_master_arlen,
+    output [2:0]  io_master_arsize,
+    output [1:0]  io_master_arburst,
+
+    // Read Data Channel
+    output        io_master_rready,
+    input         io_master_rvalid,
+    input  [1:0]  io_master_rresp,
+    input  [31:0] io_master_rdata,
+    input         io_master_rlast,
+    input  [3:0]  io_master_rid
 
     `ifdef ysyx_26060173_SYNTHESIS
     ,
@@ -205,7 +245,7 @@ ysyx_26060173_RegisterFile #(
     4,
     32
 ) u0(
-    .clk(clk),
+    .clock(clock),
     .wdata(R_wdata),
     .waddr(R_waddr),
     .wen(R_wen & R_SR_bus_en),
@@ -219,8 +259,8 @@ ysyx_26060173_SystemReg #(
     3,
     32
 ) u1(
-    .clk(clk),
-    .rst(rst_pc),
+    .clock(clock),
+    .reset(reset),
     .pc(pc),
     .addr(SR_addr),
     .rdata(SR_rdata),
@@ -230,8 +270,8 @@ ysyx_26060173_SystemReg #(
 );
 
 ysyx_26060173_IFU u2(
-    .clk(clk), 
-    .rst(rst_pc),
+    .clock(clock), 
+    .reset(reset),
     // .pc_wen_out(wen_pc), 
     .d_init(d_init_pc),
     .d_pcreg(d_pcreg), 
@@ -251,7 +291,7 @@ ysyx_26060173_IFU u2(
 );
 
 ysyx_26060173_IDU u3(
-    .clk(clk),
+    .clock(clock),
     .inst(inst),
     .ifu2idu_valid(ifu2idu_valid),
     .idu2ifu_ready(idu2ifu_ready),
@@ -286,7 +326,7 @@ ysyx_26060173_IDU u3(
 );
 
 ysyx_26060173_EXU u4(
-    .clk(clk),
+    .clock(clock),
     .idu2exu_valid(idu2exu_valid),
     .exu2idu_ready(exu2idu_ready),
     .R_wen_main(R_wen_main),
@@ -330,7 +370,7 @@ ysyx_26060173_EXU u4(
 );
 
 ysyx_26060173_WBU u5(
-    .clk(clk),
+    .clock(clock),
     .exu2wbu_valid(exu2wbu_valid),
     .wbu2exu_ready(wbu2exu_ready),
     .R_SR_bus_en(R_SR_bus_en),
@@ -347,7 +387,7 @@ ysyx_26060173_WBU u5(
 );
 
 ysyx_26060173_LSU u6(
-    .clk(clk),
+    .clock(clock),
     .M_ren(M_ren),
     .M_rlen(M_rlen),
     .M_raddr(M_raddr),
@@ -376,7 +416,7 @@ ysyx_26060173_LSU u6(
 );
 
 ysyx_26060173_Arbiter arbiter(
-    .clk(clk),
+    .clock(clock),
     .ifu_araddr(ifu_araddr),
     .ifu_arvalid(ifu_arvalid),
     .ifu_arready(ifu_arready),
@@ -481,7 +521,7 @@ ysyx_26060173_Xbar Xbar(
 );
 
 ysyx_26060173_MEM mem(
-    .clk(clk),
+    .clock(clock),
     .araddr(mem_araddr),
     .arvalid(mem_arvalid),
     .arready(mem_arready),
@@ -501,7 +541,7 @@ ysyx_26060173_MEM mem(
 );
 
 ysyx_26060173_UART uart(
-    .clk(clk),
+    .clock(clock),
     .awaddr(uart_awaddr),
     .awvalid(uart_awvalid),
     .awready(uart_awready),
@@ -513,8 +553,8 @@ ysyx_26060173_UART uart(
 );
 
 ysyx_26060173_CLINT clint(
-    .clk(clk),
-    .rst(rst_pc),
+    .clock(clock),
+    .reset(reset),
     .araddr(clint_araddr),
     .arvalid(clint_arvalid),
     .arready(clint_arready),
@@ -525,7 +565,7 @@ ysyx_26060173_CLINT clint(
 );
 
 /* test module */
-// always @(posedge clk) begin
+// always @(posedge clock) begin
 //     $display("PC: %x", pc);
 //     $display("ifu2idu_valid:%x",ifu2idu_valid);
 //     $display("idu2ifu_ready:%x",idu2ifu_ready);

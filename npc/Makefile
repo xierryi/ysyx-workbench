@@ -40,7 +40,7 @@ $(foreach v,$(filter CONFIG_%,$(.VARIABLES)),\
 VERILATOR_FLAGS += $(CONFIG_DEFINES_to_vsrc)
 
 # Input files for Verilator
-VSRC_DIR := $(abspath ./vsrc)
+VSRC_DIR := $(abspath ./vsrc) $(YSYXSOC_HOME)/perip
 VSRC := $(shell find $(VSRC_DIR) -name "*.v")
 CSRC := $(shell find $(abspath ./csrc) -name "*.cpp")
 

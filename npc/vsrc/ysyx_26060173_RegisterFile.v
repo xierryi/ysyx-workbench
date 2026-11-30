@@ -1,5 +1,5 @@
 module ysyx_26060173_RegisterFile #(ADDR_WIDTH = 1, DATA_WIDTH = 1) (
-  input clk,
+  input clock,
   input [DATA_WIDTH-1:0] wdata,
   input [ADDR_WIDTH-1:0] waddr,
   input wen,
@@ -9,7 +9,7 @@ module ysyx_26060173_RegisterFile #(ADDR_WIDTH = 1, DATA_WIDTH = 1) (
   output reg [DATA_WIDTH-1:0] rdata2
 );
   reg [DATA_WIDTH-1:0] rf [2**ADDR_WIDTH-1:0];
-  always @(posedge clk) begin
+  always @(posedge clock) begin
     if (wen) 
       begin
         if(waddr != 0) rf[waddr] <= wdata;
