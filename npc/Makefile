@@ -40,8 +40,9 @@ $(foreach v,$(filter CONFIG_%,$(.VARIABLES)),\
 VERILATOR_FLAGS += $(CONFIG_DEFINES_to_vsrc)
 
 # Input files for Verilator
-VSRC_DIR := $(abspath ./vsrc) $(YSYXSOC_HOME)/perip
-VSRC := $(shell find $(VSRC_DIR) -name "*.v")
+VSRC_DIR := $(abspath ./vsrc) 
+VSRC_PERIP_DIR := $(YSYXSOC_HOME)/perip
+VSRC := $(shell find $(VSRC_DIR) $(VSRC_PERIP_DIR) -name "*.v")
 CSRC := $(shell find $(abspath ./csrc) -name "*.cpp")
 
 -include $(NPC_HOME)/csrc/monitor/utils/filelist.mk
@@ -50,7 +51,7 @@ VERILATOR_INPUT := $(VSRC) $(CSRC)
 
 VERILATOR_FLAGS += -I$(NPC_HOME)/csrc/tools/capstone/repo/include
 
-VERILATOR_INC_DIRS = ./vsrc/include
+VERILATOR_INC_DIRS = $(VSRC_DIR)/include $(VSRC_PERIP_DIR)/uart16550/rtl $(VSRC_PERIP_DIR)/spi/rtl 
 
 VERILATOR_FLAGS += -I$(VERILATOR_INC_DIRS)
 
