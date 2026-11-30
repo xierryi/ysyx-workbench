@@ -186,32 +186,14 @@ wire [31:0] SR_dst;
 // output of WBU 
 wire [31:0] d_pcreg;
 
-// Xbar
-wire [31:0] araddr;
-wire arvalid;
-wire arready;
-
-wire [31:0] rdata;
-wire rvalid;
-wire rready;
-
-wire [31:0] awaddr;
-wire awvalid;
-wire awready;
-
-wire [31:0] wdata;
-wire [1:0] wlen;
-wire wvalid;
-wire wready;
-
 // CLINT
-wire [31:0] clint_araddr;
-wire        clint_arvalid;
-wire        clint_arready;
+// wire [31:0] clint_araddr;
+// wire        clint_arvalid;
+// wire        clint_arready;
 
-wire [31:0] clint_rdata;
-wire        clint_rvalid;
-wire        clint_rready;
+// wire [31:0] clint_rdata;
+// wire        clint_rvalid;
+// wire        clint_rready;
 
 wire [31:0] d_init_pc;
 assign d_init_pc = 32'h20000000;
@@ -416,94 +398,22 @@ ysyx_26060173_Arbiter arbiter(
     .lsu_wvalid(lsu_wvalid),
     .lsu_wready(lsu_wready),
 
-    .araddr(araddr),
-    .arvalid(arvalid),
-    .arready(arready),
+    .araddr(io_master_araddr),
+    .arvalid(io_master_arvalid),
+    .arready(io_master_arready),
 
-    .rdata(rdata),
-    .rvalid(rvalid),
-    .rready(rready),
+    .rdata(io_master_rdata),
+    .rvalid(io_master_rvalid),
+    .rready(io_master_rready),
 
-    .awaddr(awaddr),
-    .awvalid(awvalid),
-    .awready(awready),
+    .awaddr(io_master_awaddr),
+    .awvalid(io_master_awvalid),
+    .awready(io_master_awready),
 
-    .wdata(wdata),
-    .wlen(wlen),
-    .wvalid(wvalid),
-    .wready(wready)
-);
-
-ysyx_26060173_Xbar Xbar(
-    .araddr(araddr),
-    .arvalid(arvalid),
-    .arready(arready),
-
-    .rdata(rdata),
-    // .rresp(rresp),
-    .rvalid(rvalid),
-    .rready(rready),
-
-    .awaddr(awaddr),
-    .awvalid(awvalid),
-    .awready(awready),
-
-    .wdata(wdata),
-    .wlen(wlen),
-    .wvalid(wvalid),
-    .wready(wready),
-
-    // .bresp(bresp),
-    // .bvalid(bvalid),
-    // .bready(bready),
-
-    /* To MEM */
-    .mem_araddr(),
-    .mem_arvalid(),
-    .mem_arready(),
-
-    .mem_rdata(),
-    // .mem_rresp(mem_rresp),
-    .mem_rvalid(),
-    .mem_rready(),
-
-    .mem_awaddr(),
-    .mem_awvalid(),
-    .mem_awready(),
-
-    .mem_wdata(),
-    .mem_wlen(),
-    .mem_wvalid(),
-    .mem_wready(),
-    /* To UART */
-    .uart_awaddr(),
-    .uart_awvalid(),
-    .uart_awready(),
-
-    .uart_wdata(),
-    .uart_wlen(),
-    .uart_wvalid(),
-    .uart_wready(),
-
-    .clint_araddr(clint_araddr),
-    .clint_arvalid(clint_arvalid),
-    .clint_arready(clint_arready),
-
-    .clint_rdata(clint_rdata),
-    .clint_rvalid(clint_rvalid),
-    .clint_rready(clint_rready)
-);
-
-ysyx_26060173_CLINT clint(
-    .clock(clock),
-    .reset(reset),
-    .araddr(clint_araddr),
-    .arvalid(clint_arvalid),
-    .arready(clint_arready),
-
-    .rdata(clint_rdata),
-    .rvalid(clint_rvalid),
-    .rready(clint_rready) 
+    .wdata(io_master_wdata),
+    .wlen(io_master_wlen),
+    .wvalid(io_master_wvalid),
+    .wready(io_master_wready) 
 );
 
 /* test module */
