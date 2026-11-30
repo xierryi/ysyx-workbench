@@ -50,7 +50,7 @@ VSRC := $(shell find $(VSRC_DIR) -name "*.v")
 CSRC := $(shell find $(abspath ./csrc) -name "*.cpp")
 PERIP_DIR := $(YSYXSOC_HOME)/perip
 PERIP_VSRC := $(shell find $(PERIP_DIR) -name "*.v")
-SOCFULL_VSRC := $(YSYXSOC_HOME)/build/ysyxSOCFULL.v
+SOCFULL_VSRC := $(YSYXSOC_HOME)/build/ysyxSoCFull.v
 
 -include $(NPC_HOME)/csrc/monitor/utils/filelist.mk
 
