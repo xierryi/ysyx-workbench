@@ -58,22 +58,22 @@ void step() {
 }
 
 void cpu_init(){
-  top->clk = 0;
-  top->rst_pc = 0;
+  top->clock = 0;
+  top->reset = 0;
   top->d_init_pc = CONFIG_MBASE;
   step();
 
-  top->rst_pc = 1;
+  top->reset = 1;
   step();
 
-  top->rst_pc = 0;
+  top->reset = 0;
   step();
 }
 
 void exec_once() {
-  top->clk = 1;
+  top->clock = 1;
   step();
-  top->clk = 0;
+  top->clock = 0;
   step();
 }
 
