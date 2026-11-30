@@ -123,7 +123,7 @@ ysyx_26060173_MuxKey #(5,3, 1) awvalidMUX(
 // create delay
 ysyx_26060173_DelayCreate rready_gen(
     .clock(clock),
-    .delay_cycle('d1),
+    .delay_cycle('d0),
     .out_cycle('d1),
     .start_frame(rvalid),
     .out(rready)
