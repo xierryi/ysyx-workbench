@@ -50,8 +50,8 @@ PERIP_VSRC := $(shell find $(PERIP_DIR) -name "*.v")
 
 VERILATOR_INPUT := $(VSRC) $(CSRC) $(PERIP_VSRC)
 
-VERILATOR_INC_DIRS += $(NPC_HOME)/csrc/tools/capstone/repo/include
-VERILATOR_INC_DIRS += $(VSRC_DIR)/include
+# VERILATOR_INC_DIRS += $(NPC_HOME)/csrc/tools/capstone/repo/include
+VERILATOR_INC_DIRS = $(VSRC_DIR)/include
 # VERILATOR_INC_DIRS += $(PERIP_DIR)/uart16550/rtl
 # VERILATOR_INC_DIRS += $(PERIP_DIR)/spi/rtl
 
