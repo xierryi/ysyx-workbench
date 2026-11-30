@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include "verilated.h"
 #include "verilated_fst_c.h"
-#include "Vtop.h"
+#include "Vysyx_26060173.h"
 #include "svdpi.h"
-#include "Vtop__Dpi.h"
+#include "Vysyx_26060173__Dpi.h"
 #include "cpu.h"
 #include "../memory/mem.h"
 
