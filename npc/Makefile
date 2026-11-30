@@ -51,7 +51,7 @@ VERILATOR_INPUT := $(VSRC) $(CSRC)
 
 VERILATOR_FLAGS += -I$(NPC_HOME)/csrc/tools/capstone/repo/include
 
-VERILATOR_INC_DIRS := $(VSRC_DIR)/include $(VSRC_PERIP_DIR)/uart16550/rtl $(VSRC_PERIP_DIR)/spi/rtl 
+VERILATOR_INC_DIRS := $(VSRC_DIR)/include 
 
 VERILATOR_FLAGS += -I$(VERILATOR_INC_DIRS)
 
