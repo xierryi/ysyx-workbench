@@ -429,10 +429,10 @@ ysyx_26060173_Arbiter arbiter(
 );
 
 /* test module */
-always @(posedge clock) begin
-    $display("PC: %x", pc);
-    // $display("inst: %x", inst);
-    $display("   ");
-end
+// always @(posedge clock) begin
+//     $display("PC: %x", pc);
+//     // $display("inst: %x", inst);
+//     $display("   ");
+// end
 
 endmodule
