@@ -47,7 +47,8 @@ parameter s_wait        = 2'b10;
 reg [1:0] cur_state, next_state;
 
 always @(posedge clock) begin
-    cur_state <= next_state;
+    if(reset) cur_state <= s_busy_1;
+    else cur_state <= next_state;
     $display("ifu:state: %x",cur_state);
     $display("reset:%x",reset);
     // $display("rvalid: %x",rvalid);

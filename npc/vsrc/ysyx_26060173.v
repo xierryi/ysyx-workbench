@@ -250,6 +250,7 @@ ysyx_26060173_IFU u2(
 
 ysyx_26060173_IDU u3(
     .clock(clock),
+    .reset(reset),
     .inst(inst),
     .ifu2idu_valid(ifu2idu_valid),
     .idu2ifu_ready(idu2ifu_ready),
@@ -285,6 +286,7 @@ ysyx_26060173_IDU u3(
 
 ysyx_26060173_EXU u4(
     .clock(clock),
+    .reset(reset),
     .idu2exu_valid(idu2exu_valid),
     .exu2idu_ready(exu2idu_ready),
     .R_wen_main(R_wen_main),
@@ -330,6 +332,7 @@ ysyx_26060173_EXU u4(
 
 ysyx_26060173_WBU u5(
     .clock(clock),
+    .reset(reset),
     .exu2wbu_valid(exu2wbu_valid),
     .wbu2exu_ready(wbu2exu_ready),
     .R_SR_bus_en(R_SR_bus_en),
@@ -347,6 +350,7 @@ ysyx_26060173_WBU u5(
 
 ysyx_26060173_LSU u6(
     .clock(clock),
+    .reset(reset),
     .M_ren(M_ren),
     .M_rlen(M_rlen),
     .M_raddr(M_raddr),
@@ -378,6 +382,7 @@ ysyx_26060173_LSU u6(
 
 ysyx_26060173_Arbiter arbiter(
     .clock(clock),
+    .reset(reset),
     .ifu_araddr(ifu_araddr),
     .ifu_arvalid(ifu_arvalid),
     .ifu_arready(ifu_arready),

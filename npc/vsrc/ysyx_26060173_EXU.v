@@ -1,6 +1,7 @@
 
 module ysyx_26060173_EXU(
     input clock,
+    input reset,
     
     // opcode encoded and operand from IDU
     // handshake IDU<->EXU
@@ -227,7 +228,8 @@ parameter s_wait_wbu    = 2'b11;
 reg [1:0] cur_state, next_state;
 
 always @(posedge clock) begin
-    cur_state <= next_state;
+    if(reset) cur_state <= s_idle;
+    else cur_state <= next_state;
     $display("exu:cur_state:%x",cur_state);
     // $display("exu:M_en:%x",M_ren | M_wen);
 end

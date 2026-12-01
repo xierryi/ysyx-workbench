@@ -1,5 +1,6 @@
 module ysyx_26060173_WBU(
     input clock,
+    input reset,
     // handshake EXU<->WBU
     input exu2wbu_valid,
     output wbu2exu_ready,
@@ -44,7 +45,8 @@ parameter s_wait        = 2'b10;
 reg [1:0] cur_state, next_state;
 
 always @(posedge clock) begin
-    cur_state <= next_state;
+    if(reset) cur_state <= s_idle;
+    else cur_state <= next_state;
     $display("wbu:cur_state:%x",cur_state);
 end
 

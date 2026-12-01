@@ -1,6 +1,7 @@
 `include "ysyx_26060173_defines.v"
 module ysyx_26060173_IDU(
     input clock,
+    input reset,
     // handshake: IFU<->IDU
     input [31:0] inst,
     input ifu2idu_valid,
@@ -119,7 +120,8 @@ parameter s_wait        = 2'b10;
 reg [1:0] cur_state, next_state;
 
 always @(posedge clock) begin
-    cur_state <= next_state;
+    if(reset) cur_state <= s_idle;
+    else cur_state <= next_state;
     $display("idu:cur_state:%x",cur_state);
     // $display("ebreak:%x",ebreak);
 end
