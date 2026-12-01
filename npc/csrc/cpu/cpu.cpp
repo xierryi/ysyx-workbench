@@ -73,10 +73,10 @@ void cpu_init(){
 
 void exec_once() {
   top->reset = 0; step();
-  printf("reset:%d\n",top->reset);
+  // printf("reset:%d\n",top->reset);
   top->clock = 1; step();
   top->clock = 0; step();
-  printf("reset:%d\n",top->reset);
+  // printf("reset:%d\n",top->reset);
 }
 
 bool g_print_step = false;
