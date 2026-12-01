@@ -66,7 +66,7 @@ reg [2:0] cur_state, next_state;
 
 always @(posedge clock) begin
     cur_state <= next_state;
-    // $display("lsu:cur_state:%x",cur_state);
+    $display("lsu:cur_state:%x",cur_state);
     if(rvalid & rready) begin
         M_rdata <= M_rdata_buf;
     end
