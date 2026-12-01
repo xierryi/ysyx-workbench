@@ -45,7 +45,7 @@ ysyx_26060173_DelayCreate rvalid_gen(
 
 /* counter */ 
   always @(posedge clock or posedge reset) begin
-    if(reset) begin mtime <= 0; end 
+    if(~reset) begin mtime <= 0; end 
     else
     begin
         mtime <= mtime + 64'b1;
