@@ -27,7 +27,7 @@ SECTIONS {
 
   /* _sram_start , _sram_size, _stack_size are defined in LDFLAGS */
   . = _sram_start;
-  _stack_top = ALIGN(0x1000);
+  _stack_top = .;
   . = _stack_top + _stack_size;
   _stack_pointer = .;
   end = .;
