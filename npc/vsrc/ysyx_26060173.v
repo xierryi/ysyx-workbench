@@ -417,8 +417,9 @@ ysyx_26060173_Arbiter arbiter(
 );
 
 /* test module */
-// always @(posedge clock) begin
-//     $display("PC: %x", pc);
+always @(posedge clock) begin
+    $display("PC: %x", pc);
+    $display("wdata: %x",io_master_wdata);
 //     $display("inst: %x", inst);
 //     $display("rdata: %x",io_master_rdata);
 //     $display("ifu2idu_valid:%x",ifu2idu_valid);
@@ -477,7 +478,7 @@ ysyx_26060173_Arbiter arbiter(
 //     $display("SR_rdata: %x", SR_rdata);
 //     $display("SR_wdata: %x", SR_wdata);
 
-//     $display("   ");
-// end
+    $display("   ");
+end
 
 endmodule
