@@ -53,7 +53,7 @@ static uint8_t pmem[CONFIG_MSIZE];
 
 int load_img(int argc, char** argv) {
   // img_file = argv[1];
-  img_file = ;
+  img_file = "1";
   if(img_file == NULL) {
     printf("Error loading img 1.\n");
     return 4096;
