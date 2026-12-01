@@ -9,7 +9,7 @@ module ysyx_26060173_PCRegister #(DATA_WIDTH = 32)(
 
 
     always @(posedge clock) begin
-        if(~reset) pc <= d_init;
+        if(reset) pc <= d_init;
         else if(wen) begin 
             pc <= d_pcreg;
 
@@ -20,7 +20,7 @@ module ysyx_26060173_PCRegister #(DATA_WIDTH = 32)(
 `ifdef CONFIG_TRACE
 import "DPI-C" function void cpu_get_pc(input int pc);
 always @(posedge clock or posedge reset) begin
-    if(~reset) cpu_get_pc(d_init);
+    if(reset) cpu_get_pc(d_init);
     else if(wen) begin
         cpu_get_pc(pc);
     end

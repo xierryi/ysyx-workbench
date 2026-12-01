@@ -66,7 +66,7 @@ parameter s_wait_exu    = 3'b100;
 reg [2:0] cur_state, next_state;
 
 always @(posedge clock) begin
-    if(~reset) cur_state <= s_idle;
+    if(reset) cur_state <= s_idle;
     else begin cur_state <= next_state;
         // $display("lsu:cur_state:%x",cur_state);
         if(rvalid & rready) begin

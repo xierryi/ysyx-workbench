@@ -59,19 +59,20 @@ void step() {
 }
 
 void cpu_init(){
-  top->reset = 1; step();
-  top->clock = 0; step();
-  top->clock = 1; step();
   top->reset = 0; step();
   top->clock = 0; step();
   top->clock = 1; step();
   top->reset = 1; step();
   top->clock = 0; step();
   top->clock = 1; step();
+  top->reset = 0; step();
+  top->clock = 0; step();
+  top->clock = 1; step();
   top->clock = 0; step();
 }
 
 void exec_once() {
+  top->reset = 0; step();
   printf("reset:%d\n",top->reset);
   top->clock = 1; step();
   top->clock = 0; step();
