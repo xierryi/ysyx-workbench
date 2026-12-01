@@ -420,6 +420,8 @@ ysyx_26060173_Arbiter arbiter(
 always @(posedge clock) begin
     $display("PC: %x", pc);
     $display("wdata: %x",io_master_wdata);
+    $display("wvalid: %x",io_master_wvalid);
+    $display("wready: %x",io_master_wready);
 //     $display("inst: %x", inst);
 //     $display("rdata: %x",io_master_rdata);
 //     $display("ifu2idu_valid:%x",ifu2idu_valid);
