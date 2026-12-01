@@ -7,6 +7,7 @@ module ysyx_26060173_LSU(
     input M_wen,
     input [3:0] M_wstrb,
     input [31:0] M_waddr,
+    input [2:0] M_awsize,
     input [31:0] M_wdata,
 
     // handshake EXU<->LSU
@@ -25,6 +26,7 @@ module ysyx_26060173_LSU(
     output rready,           // -+ 
 
     output [31:0] awaddr,    // -+
+    output [2:0] awsize,    //  |
     output awvalid,         // AW
     input awready,          // -+
 

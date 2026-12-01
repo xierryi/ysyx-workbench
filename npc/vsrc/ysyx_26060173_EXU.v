@@ -49,6 +49,7 @@ module ysyx_26060173_EXU(
     output [31:0] M_raddr,
     output [1:0] M_rlen,
     output [31:0] M_waddr,
+    output [2:0] M_awsize,
     output [3:0] M_wstrb,
     output [31:0] M_wdata,
 
@@ -140,6 +141,14 @@ ysyx_26060173_MuxKeyWithDefault #(3,2, 2) M_rlenMUX(
 );
 
 assign M_wdata = src2;
+
+ysyx_26060173_MuxKeyWithDefault #(3,2, 3) M_awsizeMUX(
+    .key(funct3[1:0]), .out(M_awsize), .default_out(3'b010), .lut({
+        2'b00   , 3'b000,
+        2'b01   , 3'b001,
+        2'b10   , 3'b010
+    })
+);
 
 ysyx_26060173_MuxKeyWithDefault #(3,2, 4) M_wstrbMUX(
     .key(funct3[1:0]), .out(M_wstrb), .default_out(4'b0), .lut({

@@ -23,6 +23,7 @@ module ysyx_26060173_Arbiter(
     input lsu_rready,          // -+     // just signal
 
     input [31:0] lsu_awaddr,    // -+
+    input [2:0] lsu_awsize,     // |
     input lsu_awvalid,         // AW
     output lsu_awready,          // -+
 
@@ -47,6 +48,7 @@ module ysyx_26060173_Arbiter(
     output rready,          // -+     // just signal
 
     output [31:0] awaddr,    // -+
+    output [2:0] awsize,    // |
     output awvalid,         // AW
     input awready,          // -+
 
@@ -103,6 +105,7 @@ assign rready = ifu_rready & choose_ifu | lsu_rready & choose_lsu_r;
 
 // aw
 assign awaddr = lsu_awaddr & {32{choose_lsu_w}};
+assign awsize = lsu_awsize & {3{choose_lsu_w}};
 assign awvalid = lsu_awvalid & choose_lsu_w;
 assign lsu_awready = awready & choose_lsu_w;
 
