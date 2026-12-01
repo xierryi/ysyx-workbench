@@ -1,5 +1,6 @@
 module ysyx_26060173_LSU(
     input clock,
+    input reset,
     input M_ren,
     input [1:0] M_rlen,
     input [31:0] M_raddr,
@@ -7,6 +8,7 @@ module ysyx_26060173_LSU(
     input M_wen,
     input [3:0] M_wstrb,
     input [31:0] M_waddr,
+    input [2:0] M_awsize,
     input [31:0] M_wdata,
 
     // handshake EXU<->LSU
@@ -25,6 +27,7 @@ module ysyx_26060173_LSU(
     output rready,           // -+ 
 
     output [31:0] awaddr,    // -+
+    output [2:0] awsize,    //  |
     output awvalid,         // AW
     input awready,          // -+
 
@@ -63,10 +66,12 @@ parameter s_wait_exu    = 3'b100;
 reg [2:0] cur_state, next_state;
 
 always @(posedge clock) begin
-    cur_state <= next_state;
-    // $display("lsu:cur_state:%x",cur_state);
-    if(rvalid & rready) begin
-        M_rdata <= M_rdata_buf;
+    if(reset) cur_state <= s_idle;
+    else begin cur_state <= next_state;
+        // $display("lsu:cur_state:%x",cur_state);
+        if(rvalid & rready) begin
+            M_rdata <= M_rdata_buf;
+        end
     end
 end
 

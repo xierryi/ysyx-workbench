@@ -52,7 +52,8 @@ static uint8_t pmem[CONFIG_MSIZE];
 // };
 
 int load_img(int argc, char** argv) {
-  img_file = argv[1];
+  // img_file = argv[1];
+  img_file = "/home/xierry/ysyx-workbench/npc/bin/char-test.bin";
   if(img_file == NULL) {
     printf("Error loading img 1.\n");
     return 4096;
@@ -182,4 +183,4 @@ extern "C" void vaddr_write(int waddr, int wdata, int len) {
 
 extern "C" void flash_read(int32_t addr, int32_t *data) { assert(0); }
 // extern "C" void mrom_read(int32_t addr, int32_t *data) { assert(0); }
-extern "C" void mrom_read(int32_t addr, int32_t *data) { *data = 0x100073; }
+extern "C" void mrom_read(int32_t addr, int32_t *data) { *data = pmem_read(addr, 4); }

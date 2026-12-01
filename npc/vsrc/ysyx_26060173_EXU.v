@@ -1,6 +1,7 @@
 
 module ysyx_26060173_EXU(
     input clock,
+    input reset,
     
     // opcode encoded and operand from IDU
     // handshake IDU<->EXU
@@ -49,6 +50,7 @@ module ysyx_26060173_EXU(
     output [31:0] M_raddr,
     output [1:0] M_rlen,
     output [31:0] M_waddr,
+    output [2:0] M_awsize,
     output [3:0] M_wstrb,
     output [31:0] M_wdata,
 
@@ -141,6 +143,14 @@ ysyx_26060173_MuxKeyWithDefault #(3,2, 2) M_rlenMUX(
 
 assign M_wdata = src2;
 
+ysyx_26060173_MuxKeyWithDefault #(3,2, 3) M_awsizeMUX(
+    .key(funct3[1:0]), .out(M_awsize), .default_out(3'b010), .lut({
+        2'b00   , 3'b000,
+        2'b01   , 3'b001,
+        2'b10   , 3'b010
+    })
+);
+
 ysyx_26060173_MuxKeyWithDefault #(3,2, 4) M_wstrbMUX(
     .key(funct3[1:0]), .out(M_wstrb), .default_out(4'b0), .lut({
         2'b00   , 4'b0001,
@@ -218,7 +228,8 @@ parameter s_wait_wbu    = 2'b11;
 reg [1:0] cur_state, next_state;
 
 always @(posedge clock) begin
-    cur_state <= next_state;
+    if(reset) cur_state <= s_idle;
+    else cur_state <= next_state;
     // $display("exu:cur_state:%x",cur_state);
     // $display("exu:M_en:%x",M_ren | M_wen);
 end

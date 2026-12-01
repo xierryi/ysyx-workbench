@@ -125,6 +125,7 @@ wire [31:0] R_rdata2;
 
 // LSU interfaces
 wire [31:0] M_waddr;
+wire [2:0] M_awsize;
 wire [3:0] M_wstrb;
 wire [31:0] M_wdata;
 wire [31:0] M_rdata;
@@ -138,6 +139,7 @@ wire [31:0] lsu_rdata;
 wire lsu_rvalid;
 wire lsu_rready;
 wire [31:0] lsu_awaddr;
+wire [2:0] lsu_awsize;
 wire lsu_awvalid;
 wire lsu_awready;
 wire [31:0] lsu_wdata;
@@ -248,6 +250,7 @@ ysyx_26060173_IFU u2(
 
 ysyx_26060173_IDU u3(
     .clock(clock),
+    .reset(reset),
     .inst(inst),
     .ifu2idu_valid(ifu2idu_valid),
     .idu2ifu_ready(idu2ifu_ready),
@@ -283,6 +286,7 @@ ysyx_26060173_IDU u3(
 
 ysyx_26060173_EXU u4(
     .clock(clock),
+    .reset(reset),
     .idu2exu_valid(idu2exu_valid),
     .exu2idu_ready(exu2idu_ready),
     .R_wen_main(R_wen_main),
@@ -316,6 +320,7 @@ ysyx_26060173_EXU u4(
     .M_raddr(M_raddr),
     .M_rlen(M_rlen),
     .M_waddr(M_waddr),
+    .M_awsize(M_awsize),
     .M_wstrb(M_wstrb),
     .M_wdata(M_wdata),
     .exu2wbu_valid(exu2wbu_valid),
@@ -327,6 +332,7 @@ ysyx_26060173_EXU u4(
 
 ysyx_26060173_WBU u5(
     .clock(clock),
+    .reset(reset),
     .exu2wbu_valid(exu2wbu_valid),
     .wbu2exu_ready(wbu2exu_ready),
     .R_SR_bus_en(R_SR_bus_en),
@@ -344,6 +350,7 @@ ysyx_26060173_WBU u5(
 
 ysyx_26060173_LSU u6(
     .clock(clock),
+    .reset(reset),
     .M_ren(M_ren),
     .M_rlen(M_rlen),
     .M_raddr(M_raddr),
@@ -351,6 +358,7 @@ ysyx_26060173_LSU u6(
     .M_wen(M_wen),
     .M_wstrb(M_wstrb),
     .M_waddr(M_waddr),
+    .M_awsize(M_awsize),
     .M_wdata(M_wdata),
     .exu2lsu_valid(exu2lsu_valid),
     .lsu2exu_ready(lsu2exu_ready),
@@ -363,6 +371,7 @@ ysyx_26060173_LSU u6(
     .rvalid(lsu_rvalid),
     .rready(lsu_rready),
     .awaddr(lsu_awaddr),
+    .awsize(lsu_awsize),
     .awvalid(lsu_awvalid),
     .awready(lsu_awready),
     .wdata(lsu_wdata),
@@ -373,6 +382,7 @@ ysyx_26060173_LSU u6(
 
 ysyx_26060173_Arbiter arbiter(
     .clock(clock),
+    .reset(reset),
     .ifu_araddr(ifu_araddr),
     .ifu_arvalid(ifu_arvalid),
     .ifu_arready(ifu_arready),
@@ -390,6 +400,7 @@ ysyx_26060173_Arbiter arbiter(
     .lsu_rready(lsu_rready),
 
     .lsu_awaddr(lsu_awaddr),
+    .lsu_awsize(lsu_awsize),
     .lsu_awvalid(lsu_awvalid),
     .lsu_awready(lsu_awready),
 
@@ -407,6 +418,7 @@ ysyx_26060173_Arbiter arbiter(
     .rready(io_master_rready),
 
     .awaddr(io_master_awaddr),
+    .awsize(io_master_awsize),
     .awvalid(io_master_awvalid),
     .awready(io_master_awready),
 
@@ -419,63 +431,7 @@ ysyx_26060173_Arbiter arbiter(
 /* test module */
 // always @(posedge clock) begin
 //     $display("PC: %x", pc);
-//     $display("rdata: %x",io_master_rdata);
-//     $display("ifu2idu_valid:%x",ifu2idu_valid);
-//     $display("idu2ifu_ready:%x",idu2ifu_ready);
-//     $display("---");
-//     $display("idu2exu_valid:%x",idu2exu_valid);
-//     $display("exu2idu_ready:%x",exu2idu_ready);
-//     $display("---");
-//     $display("exu2lsu_valid:%x",exu2lsu_valid);
-//     $display("lsu2exu_ready:%x",lsu2exu_ready);
-//     $display("---");
-//     $display("lsu2exu_valid:%x",lsu2exu_valid);
-//     $display("exu2lsu_ready:%x",exu2lsu_ready);
-//     $display("---");
-//     $display("exu2wbu_valid:%x",exu2wbu_valid);
-//     $display("wbu2exu_ready:%x",wbu2exu_ready);
-//     $display("---");
-//     $display("wbu2ifu_valid:%x",wbu2ifu_valid);
-//     $display("ifu2wbu_ready:%x",ifu2wbu_ready);
-    // $display("R_wdata:%x",R_wdata);
-    // $display("R_waddr:%x",R_waddr);
-    // $display("R_wen:%x",R_wen);
-    // $display("R_wen2:%x",R_SR_bus_en);
-
-//     $display("arready:%x",arready);
-    // $display("rvalid:%x",rvalid);
-    // $display("rready:%x",rready);
-    // $display("inst: %x", inst);
-    // $display("rdata1: %x", rdata1);
-    // $display("rdata2: %x", rdata2);
-    // $display("raddr1: %x", raddr1);
-    // $display("raddr2: %x", raddr2);
-    // $display("imm: %x", imm);
-    // $display("src1: %x", src1);
-    // $display("src2: %x", src2);
-    // $display("waddr: %x", waddr);
-    // $display("wdata: %x", wdata);
-    // $display("M_rdata: %x", M_rdata);
-    // $display("M_raddr: %x", M_raddr);
-    // $display("rlen: %x", M_rlen);
-    // $display("M_ren: %x", M_ren);
-    // $display("ifu_valid: %x", ifu_valid);
-    // $display("arvalid: %x", arvalid);
-    // $display("rvalid:%x", rvalid);
-    // $display("lsu2ifu_ready: %x", lsu2ifu_ready);
-    // $display("R_wen: %x", R_wen);
-
-    // $display("dnpc: %x", dnpc);
-    // $display("M_waddr: %x", M_waddr);
-    // $display("M_wen: %x", M_wen);
-    // $display("M_wdata: %x", M_wdata);
-    // $display("op_encoded: %d", op_encoded);
-    // $display("ebreak: %x", ebreak);
-//     $display("SR_addr: %x", SR_addr);
-//     $display("SR_en: %x", SR_csr_wen);
-//     $display("SR_rdata: %x", SR_rdata);
-//     $display("SR_wdata: %x", SR_wdata);
-
+//     $display("inst: %x", inst);
 //     $display("   ");
 // end
 
