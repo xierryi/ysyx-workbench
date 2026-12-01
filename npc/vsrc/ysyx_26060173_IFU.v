@@ -50,6 +50,7 @@ always @(posedge clock) begin
     cur_state <= next_state;
     $display("ifu:state: %x",cur_state);
     // $display("rvalid: %x",rvalid);
+    $display("rdata:%x",rdata);
     if(rvalid & rvalid) inst <= rdata;
 end
 
