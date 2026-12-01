@@ -424,70 +424,9 @@ ysyx_26060173_Arbiter arbiter(
 );
 
 /* test module */
-always @(posedge clock) begin
-    $display("PC: %x", pc);
-    $display("wdata: %x",io_master_wdata);
-    $display("wvalid: %x",io_master_wvalid);
-    $display("wready: %x",io_master_wready);
-//     $display("inst: %x", inst);
-//     $display("rdata: %x",io_master_rdata);
-//     $display("ifu2idu_valid:%x",ifu2idu_valid);
-//     $display("idu2ifu_ready:%x",idu2ifu_ready);
-//     $display("---");
-//     $display("idu2exu_valid:%x",idu2exu_valid);
-//     $display("exu2idu_ready:%x",exu2idu_ready);
-//     $display("---");
-//     $display("exu2lsu_valid:%x",exu2lsu_valid);
-//     $display("lsu2exu_ready:%x",lsu2exu_ready);
-//     $display("---");
-//     $display("lsu2exu_valid:%x",lsu2exu_valid);
-//     $display("exu2lsu_ready:%x",exu2lsu_ready);
-//     $display("---");
-//     $display("exu2wbu_valid:%x",exu2wbu_valid);
-//     $display("wbu2exu_ready:%x",wbu2exu_ready);
-//     $display("---");
-//     $display("wbu2ifu_valid:%x",wbu2ifu_valid);
-//     $display("ifu2wbu_ready:%x",ifu2wbu_ready);
-    // $display("R_wdata:%x",R_wdata);
-    // $display("R_waddr:%x",R_waddr);
-    // $display("R_wen:%x",R_wen);
-    // $display("R_wen2:%x",R_SR_bus_en);
-
-//     $display("arready:%x",arready);
-    // $display("rvalid:%x",rvalid);
-    // $display("rready:%x",rready);
-    // $display("inst: %x", inst);
-    // $display("rdata1: %x", rdata1);
-    // $display("rdata2: %x", rdata2);
-    // $display("raddr1: %x", raddr1);
-    // $display("raddr2: %x", raddr2);
-    // $display("imm: %x", imm);
-    // $display("src1: %x", src1);
-    // $display("src2: %x", src2);
-    // $display("waddr: %x", waddr);
-    // $display("wdata: %x", wdata);
-    // $display("M_rdata: %x", M_rdata);
-    // $display("M_raddr: %x", M_raddr);
-    // $display("rlen: %x", M_rlen);
-    // $display("M_ren: %x", M_ren);
-    // $display("ifu_valid: %x", ifu_valid);
-    // $display("arvalid: %x", arvalid);
-    // $display("rvalid:%x", rvalid);
-    // $display("lsu2ifu_ready: %x", lsu2ifu_ready);
-    // $display("R_wen: %x", R_wen);
-
-    // $display("dnpc: %x", dnpc);
-    // $display("M_waddr: %x", M_waddr);
-    // $display("M_wen: %x", M_wen);
-    // $display("M_wdata: %x", M_wdata);
-    // $display("op_encoded: %d", op_encoded);
-    // $display("ebreak: %x", ebreak);
-//     $display("SR_addr: %x", SR_addr);
-//     $display("SR_en: %x", SR_csr_wen);
-//     $display("SR_rdata: %x", SR_rdata);
-//     $display("SR_wdata: %x", SR_wdata);
-
-    $display("   ");
-end
+// always @(posedge clock) begin
+//     $display("PC: %x", pc);
+//     $display("   ");
+// end
 
 endmodule
