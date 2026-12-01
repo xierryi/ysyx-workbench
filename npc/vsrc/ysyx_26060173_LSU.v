@@ -69,6 +69,7 @@ always @(posedge clock) begin
     if(reset) cur_state <= s_idle;
     else begin cur_state <= next_state;
         $display("lsu:cur_state:%x",cur_state);
+        $display("lsu:awvalid:%x",awvalid);
         if(rvalid & rready) begin
             M_rdata <= M_rdata_buf;
         end
