@@ -71,7 +71,7 @@ always @(posedge clock) begin
         $display("lsu:cur_state:%x",cur_state);
         $display("lsu:awvalid:%x",awvalid);
         $display("lsu:awaddr:%x",awaddr);
-        $display("lsu:awdata:%x",awdata);
+        $display("lsu:wdata:%x",wdata);
         $display("lsu:awready:%x",awready);
         if(rvalid & rready) begin
             M_rdata <= M_rdata_buf;
