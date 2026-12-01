@@ -43,7 +43,6 @@ int main(int argc, char** argv) {
   #endif
 
   /* state initialize */
-  printf("123321------------------\n");
   cpu_init();
 
   /* differential test init */
