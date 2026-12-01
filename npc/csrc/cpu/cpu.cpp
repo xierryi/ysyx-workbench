@@ -76,6 +76,7 @@ void exec_once() {
   printf("reset:%d\n",top->reset);
   top->clock = 1; step();
   top->clock = 0; step();
+  printf("reset:%d\n",top->reset);
 }
 
 bool g_print_step = false;
