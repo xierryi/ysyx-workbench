@@ -74,7 +74,7 @@ reg [1:0] cur_state, next_state;
 always @(posedge clock) begin
     if(reset) cur_state <= 0;
     else cur_state <= next_state;
-    $display("arbiter:cur_state:%x",cur_state);
+    // $display("arbiter:cur_state:%x",cur_state);
 end
 
 // simple schedule
