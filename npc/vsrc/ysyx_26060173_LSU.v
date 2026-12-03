@@ -75,6 +75,8 @@ always @(posedge clock) begin
         $display("lsu:wdata:%x",wdata);
         $display("lsu:awready:%x",awready);
         $display("lsu:wvalid:%x",wvalid);
+        $display("lsu:bready:%x",bready);
+        $display("lsu:bvalid:%x",bvalid);
         if(rvalid & rready) begin
             M_rdata <= M_rdata_buf;
         end
