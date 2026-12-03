@@ -447,6 +447,7 @@ always @(posedge clock) begin
     $display("awvalid: %x", io_master_awvalid);
     $display("wvalid: %x", io_master_wvalid);
     $display("awaddr: %x", io_master_awaddr);
+    $display("awaddr: %x", io_master_bvalid);
     $display("   ");
 end
 
