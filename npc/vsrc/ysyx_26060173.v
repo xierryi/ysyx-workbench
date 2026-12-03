@@ -439,14 +439,10 @@ ysyx_26060173_Arbiter arbiter(
 );
 
 /* test module */
-always @(posedge clock) begin
-    $display("PC: %x", pc);
-    $display("inst: %x", inst);
-    $display("ifu_rdata: %x", ifu_rdata);
-    $display("lsu_rdata: %x", lsu_rdata);
-    $display("rdata: %x", io_master_rdata);
-    // $display("bvalid: %x", io_master_bvalid);
-    $display("   ");
-end
+// always @(posedge clock) begin
+//     $display("PC: %x", pc);
+//     $display("inst: %x", inst);
+//     $display("   ");
+// end
 
 endmodule
