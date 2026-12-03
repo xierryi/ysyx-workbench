@@ -432,6 +432,7 @@ ysyx_26060173_Arbiter arbiter(
 always @(posedge clock) begin
     $display("PC: %x", pc);
     $display("inst: %x", inst);
+    $display("bvalid: %x", bvalid);
     $display("   ");
 end
 
