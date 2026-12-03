@@ -434,6 +434,8 @@ always @(posedge clock) begin
     $display("inst: %x", inst);
     // $display("bvalid: %x", io_master_bvalid);
     $display("awready: %x", io_master_awready);
+    $display("awvalid: %x", io_master_awvalid);
+    $display("wvalid: %x", io_master_wvalid);
     $display("   ");
 end
 
