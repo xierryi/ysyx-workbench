@@ -432,7 +432,8 @@ ysyx_26060173_Arbiter arbiter(
 always @(posedge clock) begin
     $display("PC: %x", pc);
     $display("inst: %x", inst);
-    $display("bvalid: %x", io_master_bvalid);
+    // $display("bvalid: %x", io_master_bvalid);
+    $display("awready: %x", io_master_awready);
     $display("   ");
 end
 
