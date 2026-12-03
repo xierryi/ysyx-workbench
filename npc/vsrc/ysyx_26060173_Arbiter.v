@@ -83,7 +83,7 @@ ysyx_26060173_MuxKey #(4,2, 2) ST_next_state(
         s_idle      , ifu_arvalid ? s_busy_ifu : (lsu_arvalid ? s_busy_lsu_r : (lsu_awvalid ? s_busy_lsu_w : s_idle)), 
         s_busy_ifu  , (ifu_rvalid & ifu_rready) ? s_idle : s_busy_ifu,
         s_busy_lsu_r, (lsu_rvalid & lsu_rready) ? s_idle : s_busy_lsu_r,
-        s_busy_lsu_w, (lsu_wvalid & lsu_wready) ? s_idle : s_busy_lsu_w
+        s_busy_lsu_w, (lsu_bvalid& lsu_bready) ? s_idle : s_busy_lsu_w
     }) 
 );
 
