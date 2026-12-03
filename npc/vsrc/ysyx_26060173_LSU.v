@@ -113,7 +113,7 @@ ysyx_26060173_MuxKey #(6,3, 1) arvalidMUX(
     .key(cur_state), .out(arvalid),.lut({
         s_idle      , 1'b0,
         s_busy      , M_ren,
-        s_wait_r    , M_ren,
+        s_wait_r    , 1'b0,
         s_wait_w    , 1'b0,
         s_wait_b    , 1'b0,
         s_wait_exu  , 1'b0
