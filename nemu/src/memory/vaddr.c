@@ -19,16 +19,19 @@
 extern int mtrace_isnifetch;
 
 word_t vaddr_ifetch(vaddr_t addr, int len) {
-  mtrace_isnifetch = 0;
-  return paddr_read(addr, len);
+  // mtrace_isnifetch = 0;
+  return mrom_read(addr, len);
+  // return paddr_read(addr, len);
 }
 
 word_t vaddr_read(vaddr_t addr, int len) {
-  mtrace_isnifetch = 1;
-  return paddr_read(addr, len);
+  // mtrace_isnifetch = 1;
+  return sram_read(addr, len);
+  // return paddr_read(addr, len);
 }
 
 void vaddr_write(vaddr_t addr, int len, word_t data) {
-  mtrace_isnifetch = 1;
-  paddr_write(addr, len, data);
+  // mtrace_isnifetch = 1;
+  sram_write(addr, len, data);
+  // paddr_write(addr, len, data);
 }

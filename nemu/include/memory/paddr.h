@@ -31,7 +31,17 @@ static inline bool in_pmem(paddr_t addr) {
   return addr - CONFIG_MBASE < CONFIG_MSIZE;
 }
 
+static inline bool in_mrom(paddr_t addr) {
+  return addr - CONFIG_MROMBASE < CONFIG_MROMSIZE;
+}
+
+static inline bool in_sram(paddr_t addr) {
+  return addr - CONFIG_SRAMBASE < CONFIG_SRAMSIZE;
+}
 word_t paddr_read(paddr_t addr, int len);
+word_t mrom_read(paddr_t addr, int len);
+word_t sram_read(paddr_t addr, int len);
 void paddr_write(paddr_t addr, int len, word_t data);
+void sram_write(paddr_t addr, int len, word_t data);
 
 #endif
