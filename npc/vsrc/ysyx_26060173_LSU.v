@@ -130,6 +130,15 @@ ysyx_26060173_MuxKey #(5,3, 1) awvalidMUX(
     }) 
 );
 
+ysyx_26060173_MuxKey #(5,3, 1) wvalidMUX(
+    .key(cur_state), .out(wvalid),.lut({
+        s_idle      , 1'b0,
+        s_busy      , M_wen,
+        s_wait_r    , 1'b0,
+        s_wait_w    , M_wen,
+        s_wait_exu  , 1'b0
+    }) 
+);
 // create delay
 ysyx_26060173_DelayCreate rready_gen(
     .clock(clock),
@@ -138,13 +147,5 @@ ysyx_26060173_DelayCreate rready_gen(
     .start_frame(rvalid),
     .out(rready)
 );
-
-ysyx_26060173_DelayCreate wvalid_gen(
-    .clock(clock),
-    .delay_cycle('d3),
-    .out_cycle('d2),
-    .start_frame(awvalid & awready),
-    .out(wvalid)
-); 
 
 endmodule
