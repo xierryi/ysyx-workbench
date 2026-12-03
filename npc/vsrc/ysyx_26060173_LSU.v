@@ -125,7 +125,7 @@ ysyx_26060173_MuxKey #(5,3, 1) awvalidMUX(
         s_idle      , 1'b0,
         s_busy      , M_wen,
         s_wait_r    , 1'b0,
-        s_wait_w    , M_wen,
+        s_wait_w    , 1'b0,
         s_wait_exu  , 1'b0
     }) 
 );
