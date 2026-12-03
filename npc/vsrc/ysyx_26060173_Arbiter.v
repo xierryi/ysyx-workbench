@@ -34,8 +34,8 @@ module ysyx_26060173_Arbiter(
     output lsu_wready,           // -+   // just signal
 
     // input lsu_bresp,            // -+
-    // input lsu_bvalid,           //  B
-    // output lsu_bready,          // -+
+    output lsu_bvalid,           //  B
+    input lsu_bready,          // -+
 
 
     /* To Xbar */
@@ -56,11 +56,11 @@ module ysyx_26060173_Arbiter(
     output [31:0] wdata,     // -+
     output [3:0] wstrb,       //  |
     output wvalid,           //  W
-    input wready           // -+   // just signal
+    input wready,           // -+   // just signal
 
     // output bresp,            // -+
-    // output bvalid,           //  B
-    // input bready,          // -+
+    input bvalid,           //  B
+    output bready          // -+
 );
 
 // bus status transfer
@@ -116,4 +116,9 @@ assign wdata = lsu_wdata & {32{choose_lsu_w}};
 assign wstrb = lsu_wstrb & {4{choose_lsu_w}};
 assign wvalid = lsu_wvalid & choose_lsu_w;
 assign lsu_wready = wready & choose_lsu_w;
+
+// b
+assign lsu_bvalid = bvalid & choose_lsu_w;
+assign bready = lsu_bready & choose_lsu_w;
+
 endmodule

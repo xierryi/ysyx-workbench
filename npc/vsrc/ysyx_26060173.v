@@ -146,6 +146,8 @@ wire [31:0] lsu_wdata;
 wire [3:0] lsu_wstrb;
 wire lsu_wvalid;
 wire lsu_wready;
+wire lsu_bvalid;
+wire lsu_bready;
 
 // Control Signal
 wire [1:0] Branch;
@@ -377,7 +379,9 @@ ysyx_26060173_LSU u6(
     .wdata(lsu_wdata),
     .wstrb(lsu_wstrb),
     .wvalid(lsu_wvalid),
-    .wready(lsu_wready)
+    .wready(lsu_wready),
+    .bvalid(lsu_bvalid),
+    .bready(lsu_bready),
 );
 
 ysyx_26060173_Arbiter arbiter(
@@ -409,6 +413,9 @@ ysyx_26060173_Arbiter arbiter(
     .lsu_wvalid(lsu_wvalid),
     .lsu_wready(lsu_wready),
 
+    .lsu_bvalid(lsu_bvalid),
+    .lsu_bready(lsu_bready),
+
     .araddr(io_master_araddr),
     .arvalid(io_master_arvalid),
     .arready(io_master_arready),
@@ -425,7 +432,10 @@ ysyx_26060173_Arbiter arbiter(
     .wdata(io_master_wdata),
     .wstrb(io_master_wstrb),
     .wvalid(io_master_wvalid),
-    .wready(io_master_wready) 
+    .wready(io_master_wready), 
+
+    .bvalid(io_master_bvalid),
+    .bready(io_master_bready)
 );
 
 /* test module */
