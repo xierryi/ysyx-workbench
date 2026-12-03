@@ -439,18 +439,11 @@ ysyx_26060173_Arbiter arbiter(
 );
 
 /* test module */
-always @(posedge clock) begin
-    $display("PC: %x", pc);
-    $display("inst: %x", inst);
-    // $display("bvalid: %x", io_master_bvalid);
-    $display("awready: %x", io_master_awready);
-    $display("awvalid: %x", io_master_awvalid);
-    $display("wvalid: %x", io_master_wvalid);
-    $display("awaddr: %x", io_master_awaddr);
-    $display("bvalid: %x", io_master_bvalid);
-    $display("lsu_bvalid: %x", lsu_bvalid);
-    $display("bready: %x", io_master_bready);
-    $display("   ");
-end
+// always @(posedge clock) begin
+//     $display("PC: %x", pc);
+//     $display("inst: %x", inst);
+//     // $display("bvalid: %x", io_master_bvalid);
+//     $display("   ");
+// end
 
 endmodule
