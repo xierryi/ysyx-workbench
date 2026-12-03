@@ -381,7 +381,7 @@ ysyx_26060173_LSU u6(
     .wvalid(lsu_wvalid),
     .wready(lsu_wready),
     .bvalid(lsu_bvalid),
-    .bready(lsu_bready),
+    .bready(lsu_bready)
 );
 
 ysyx_26060173_Arbiter arbiter(
