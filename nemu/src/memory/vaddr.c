@@ -19,9 +19,9 @@
 extern int mtrace_isnifetch;
 
 word_t vaddr_ifetch(vaddr_t addr, int len) {
-  // mtrace_isnifetch = 0;
-  return mrom_read(addr, len);
-  // return paddr_read(addr, len);
+  mtrace_isnifetch = 0;
+  // return mrom_read(addr, len);
+  return paddr_read(addr, len);
 }
 
 word_t vaddr_read(vaddr_t addr, int len) {
