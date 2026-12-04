@@ -84,9 +84,12 @@ static void mtrace_log(paddr_t addr, word_t data, int len, int mode){
 void init_mem() {
 #if   defined(CONFIG_PMEM_MALLOC)
   pmem = malloc(CONFIG_MSIZE);
+  mrom = malloc(CONFIG_MROMSIZE);
   assert(pmem);
+  assert(mrom);
 #endif
   IFDEF(CONFIG_MEM_RANDOM, memset(pmem, rand(), CONFIG_MSIZE));
+  IFDEF(CONFIG_MEM_RANDOM, memset(mrom, rand(), CONFIG_MROMSIZE));
   Log("physical memory area [" FMT_PADDR ", " FMT_PADDR "]", PMEM_LEFT, PMEM_RIGHT);
 }
 
