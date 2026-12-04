@@ -124,6 +124,7 @@ word_t mrom_read(paddr_t addr, int len) {
 word_t sram_read(paddr_t addr, int len) {
   if (likely(in_sram(addr))) {
     word_t data;
+  printf("111\n");
     data = host_read(guest_to_host_sram(addr), len);
     
     return data;

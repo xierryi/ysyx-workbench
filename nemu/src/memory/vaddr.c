@@ -26,8 +26,6 @@ word_t vaddr_ifetch(vaddr_t addr, int len) {
 
 word_t vaddr_read(vaddr_t addr, int len) {
   // mtrace_isnifetch = 1;
-
-  printf("111\n");
   return sram_read(addr, len);
   // return paddr_read(addr, len);
 }
