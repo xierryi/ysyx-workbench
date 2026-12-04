@@ -117,6 +117,8 @@ void paddr_write(paddr_t addr, int len, word_t data) {
 
 word_t mrom_read(paddr_t addr, int len) {
   if (likely(in_mrom(addr))) {
+
+  printf("1111111111111\n");
     word_t data;
     data = host_read(guest_to_host_mrom(addr), len);
     return data;
