@@ -116,8 +116,6 @@ word_t mrom_read(paddr_t addr, int len) {
   if (likely(in_mrom(addr))) {
     word_t data;
     data = host_read(guest_to_host_mrom(addr), len);
-    printf("data:%08x\n",data);
-    printf("addr:%08x\n",addr);
     return data;
   }
   return 0;
