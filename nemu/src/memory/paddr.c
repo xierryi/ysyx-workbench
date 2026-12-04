@@ -36,7 +36,7 @@ enum {
 extern bool g_print_step;
 
 uint8_t* guest_to_host(paddr_t paddr) { return pmem + paddr - CONFIG_MBASE; }
-uint8_t* guest_to_host_mrom(paddr_t paddr) { return mrom + paddr - CONFIG_MROMBASE; }
+uint8_t* guest_to_host_mrom(paddr_t paddr) { printf("111\n");return mrom + paddr - CONFIG_MROMBASE; }
 uint8_t* guest_to_host_sram(paddr_t paddr) { return sram + paddr - CONFIG_SRAMBASE; }
 paddr_t host_to_guest(uint8_t *haddr) { return haddr - pmem + CONFIG_MBASE; }
 
@@ -118,8 +118,8 @@ void paddr_write(paddr_t addr, int len, word_t data) {
 word_t mrom_read(paddr_t addr, int len) {
   if (likely(in_mrom(addr))) {
 
-  printf("1111111111111\n");
     word_t data;
+  printf("1111111111111\n");
     data = host_read(guest_to_host_mrom(addr), len);
     return data;
   }
