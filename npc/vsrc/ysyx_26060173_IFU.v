@@ -50,10 +50,6 @@ always @(posedge clock) begin
     if(reset) cur_state <= s_busy_1;
     else cur_state <= next_state;
     // $display("ifu:state: %x",cur_state);
-    // $display("reset:%x",reset);
-    // $display("rvalid: %x",rvalid);
-    // $display("ifu:rdata:%x",rdata);
-    // $display("ifu:inst:%x",inst);
     if(rvalid & rvalid) inst <= rdata;
 end
 

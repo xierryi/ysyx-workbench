@@ -116,7 +116,7 @@ static void checkregs(CPU_state *ref, int pc) {
   }
 }
 
-extern "C" void difftest_step(int pc, int npc, char clk, char wen) { 
+extern "C" void difftest_step(int pc, int npc, char reset, char clk, char wen) { 
   static bool is_valid = false; // status val
   static bool count_state = false;
   static int call_count = 0;
@@ -142,7 +142,10 @@ extern "C" void difftest_step(int pc, int npc, char clk, char wen) {
     default: is_valid = false; call_count ++;break;
   }
 
-  if(is_valid) {
+  if(reset & is_clk_posedge & (pc != 0)) {
+    ref_difftest_regcpy(&cpu, DIFFTEST_TO_REF);
+  }
+  else if(is_valid) {
   is_valid = false;
   CPU_state ref_r;
 

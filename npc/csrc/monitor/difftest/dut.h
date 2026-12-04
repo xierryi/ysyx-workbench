@@ -7,7 +7,7 @@ void init_difftest(char *ref_so_file, long img_size, int port);
 extern "C" {
 #endif
 
-void difftest_step(int pc, int npc); 
+void difftest_step(int pc, int npc, char reset, char clk, char wen); 
 
 #ifdef __cplusplus
 }
