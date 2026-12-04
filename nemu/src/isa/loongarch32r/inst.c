@@ -69,6 +69,9 @@ static int decode_exec(Decode *s) {
 }
 
 int isa_exec_once(Decode *s) {
+  
+  printf("111111111\n");
+  printf("111111111\n");
   s->isa.inst = inst_fetch(&s->snpc, 4);
   return decode_exec(s);
 }
