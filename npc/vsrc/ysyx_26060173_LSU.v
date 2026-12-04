@@ -34,11 +34,11 @@ module ysyx_26060173_LSU(
     output [31:0] wdata,     // -+
     output [3:0] wstrb,      //  |
     output wvalid,           //  W
-    input wready            // -+
+    input wready,            // -+
 
     // input bresp,            // -+
-    // input bvalid,           //  B
-    // output bready,          // -+
+    input bvalid,           //  B
+    output bready          // -+
 
 );
 
@@ -61,7 +61,8 @@ parameter s_idle        = 3'b000;
 parameter s_busy        = 3'b001;
 parameter s_wait_r      = 3'b010;
 parameter s_wait_w      = 3'b011;
-parameter s_wait_exu    = 3'b100;
+parameter s_wait_b      = 3'b100;
+parameter s_wait_exu    = 3'b101;
 
 reg [2:0] cur_state, next_state;
 
@@ -75,52 +76,57 @@ always @(posedge clock) begin
     end
 end
 
-ysyx_26060173_MuxKey #(5,3, 3) ST_next_state(
+ysyx_26060173_MuxKey #(6,3, 3) ST_next_state(
     .key(cur_state), .out(next_state),.lut({
         s_idle      , (exu2lsu_valid & lsu2exu_ready) ? s_busy : s_idle,
         s_busy      , (arvalid & arready) ? s_wait_r : ((awvalid & awready) ? s_wait_w : s_busy),
         s_wait_r    , (rvalid & rready) ? s_wait_exu : s_wait_r,
-        s_wait_w    , (wvalid & wready) ? s_wait_exu : s_wait_w,
+        s_wait_w    , (wvalid & wready) ? s_wait_b : s_wait_w,
+        s_wait_b    , (bvalid & bready) ? s_wait_exu : s_wait_b,
         s_wait_exu  , (lsu2exu_valid & exu2lsu_ready) ? s_idle : s_wait_exu
     }) 
 );
 
-ysyx_26060173_MuxKey #(5,3, 1) lsu2exu_validMUX(
+ysyx_26060173_MuxKey #(6,3, 1) lsu2exu_validMUX(
     .key(cur_state), .out(lsu2exu_valid),.lut({
         s_idle      , 1'b0,
         s_busy      , 1'b0,
         s_wait_r    , 1'b0,
         s_wait_w    , 1'b0,
+        s_wait_b    , 1'b0,
         s_wait_exu  , 1'b1
     }) 
 );
 
-ysyx_26060173_MuxKey #(5,3, 1) lsu2exu_readyMUX(
+ysyx_26060173_MuxKey #(6,3, 1) lsu2exu_readyMUX(
     .key(cur_state), .out(lsu2exu_ready),.lut({
         s_idle      , 1'b1,
         s_busy      , 1'b0,
         s_wait_r    , 1'b0,
         s_wait_w    , 1'b0,
+        s_wait_b    , 1'b0,
         s_wait_exu  , 1'b0
     }) 
 );
 
-ysyx_26060173_MuxKey #(5,3, 1) arvalidMUX(
+ysyx_26060173_MuxKey #(6,3, 1) arvalidMUX(
     .key(cur_state), .out(arvalid),.lut({
         s_idle      , 1'b0,
         s_busy      , M_ren,
-        s_wait_r    , M_ren,
+        s_wait_r    , 1'b0,
         s_wait_w    , 1'b0,
+        s_wait_b    , 1'b0,
         s_wait_exu  , 1'b0
     }) 
 );
 
-ysyx_26060173_MuxKey #(5,3, 1) awvalidMUX(
+ysyx_26060173_MuxKey #(6,3, 1) awvalidMUX(
     .key(cur_state), .out(awvalid),.lut({
         s_idle      , 1'b0,
         s_busy      , M_wen,
         s_wait_r    , 1'b0,
-        s_wait_w    , 1'b0,
+        s_wait_w    , M_wen,
+        s_wait_b    , 1'b0,
         s_wait_exu  , 1'b0
     }) 
 );
@@ -141,5 +147,13 @@ ysyx_26060173_DelayCreate wvalid_gen(
     .start_frame(awvalid & awready),
     .out(wvalid)
 ); 
+
+ysyx_26060173_DelayCreate bready_gen(
+    .clock(clock),
+    .delay_cycle('d1),
+    .out_cycle('d1),
+    .start_frame(bvalid),
+    .out(bready)
+);
 
 endmodule
