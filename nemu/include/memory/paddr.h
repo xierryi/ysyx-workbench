@@ -28,10 +28,12 @@ uint8_t* guest_to_host(paddr_t paddr);
 paddr_t host_to_guest(uint8_t *haddr);
 
 static inline bool in_pmem(paddr_t addr) {
+printf("%08x\n", CONFIG_MROMBASE);
   return addr - CONFIG_MBASE < CONFIG_MSIZE;
 }
 
 static inline bool in_mrom(paddr_t addr) {
+  printf("1111111111111\n");
   return addr - CONFIG_MROMBASE < CONFIG_MROMSIZE;
 }
 
