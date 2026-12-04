@@ -20,13 +20,11 @@
 
 #if   defined(CONFIG_PMEM_MALLOC)
 static uint8_t *pmem = NULL;
-static uint8_t *mrom = NULL;
-static uint8_t *sram = NULL;
 #else // CONFIG_PMEM_GARRAY
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
+#endif
 static uint8_t mrom[CONFIG_MROMSIZE] PG_ALIGN = {};
 static uint8_t sram[CONFIG_SRAMSIZE] PG_ALIGN = {};
-#endif
 
 int mtrace_isnifetch;
 enum {
@@ -84,12 +82,9 @@ static void mtrace_log(paddr_t addr, word_t data, int len, int mode){
 void init_mem() {
 #if   defined(CONFIG_PMEM_MALLOC)
   pmem = malloc(CONFIG_MSIZE);
-  mrom = malloc(CONFIG_MROMSIZE);
   assert(pmem);
-  assert(mrom);
 #endif
   IFDEF(CONFIG_MEM_RANDOM, memset(pmem, rand(), CONFIG_MSIZE));
-  IFDEF(CONFIG_MEM_RANDOM, memset(mrom, rand(), CONFIG_MROMSIZE));
   Log("physical memory area [" FMT_PADDR ", " FMT_PADDR "]", PMEM_LEFT, PMEM_RIGHT);
 }
 
