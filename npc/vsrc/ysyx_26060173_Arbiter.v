@@ -8,7 +8,7 @@ module ysyx_26060173_Arbiter(
     output ifu_arready,         // -+
 
     output [31:0] ifu_rdata,   // -+
-    // output ifu_rresp,        //  |
+    output [1:0] ifu_rresp,        //  |
     output ifu_rvalid,         //  R
     input ifu_rready,          // -+     // just signal
 
@@ -19,7 +19,7 @@ module ysyx_26060173_Arbiter(
     output lsu_arready,         // -+
 
     output [31:0] lsu_rdata,   // -+
-    // output lsu_rresp,        //  |
+    output [1:0] lsu_rresp,   //  |
     output lsu_rvalid,         //  R
     input lsu_rready,          // -+     // just signal
 
@@ -33,7 +33,7 @@ module ysyx_26060173_Arbiter(
     input lsu_wvalid,           //  W
     output lsu_wready,           // -+   // just signal
 
-    // input lsu_bresp,            // -+
+    output [1:0] lsu_bresp,            // -+
     output lsu_bvalid,           //  B
     input lsu_bready,          // -+
 
@@ -44,7 +44,7 @@ module ysyx_26060173_Arbiter(
     input arready,         // -+
 
     input [31:0] rdata,   // -+
-    // input rresp,        //  |
+    input [1:0] rresp,   //  |
     input rvalid,         //  R
     output rready,          // -+     // just signal
 
@@ -58,7 +58,7 @@ module ysyx_26060173_Arbiter(
     output wvalid,           //  W
     input wready,           // -+   // just signal
 
-    // output bresp,            // -+
+    input [1:0] bresp,      // -+
     input bvalid,           //  B
     output bready          // -+
 );
@@ -103,6 +103,8 @@ assign ifu_rdata = rdata & {32{choose_ifu}};
 assign lsu_rdata = rdata & {32{choose_lsu_r}};
 assign ifu_rvalid = rvalid & choose_ifu;
 assign lsu_rvalid = rvalid & choose_lsu_r;
+assign ifu_rresp = rresp & {2{choose_ifu}};
+assign lsu_rresp = rresp & {2{choose_lsu_r}};
 assign rready = ifu_rready & choose_ifu | lsu_rready & choose_lsu_r;
 
 // aw
@@ -119,5 +121,6 @@ assign lsu_wready = wready & choose_lsu_w;
 
 // b
 assign lsu_bvalid = bvalid & choose_lsu_w;
+assign lsu_bresp = bresp & {2{choose_lsu_w}};
 assign bready = lsu_bready & choose_lsu_w;
 endmodule

@@ -111,6 +111,7 @@ wire [31:0] ifu_araddr;
 wire ifu_arvalid;
 wire ifu_arready;
 wire [31:0] ifu_rdata;
+wire [1:0] ifu_rresp;
 wire ifu_rvalid;
 wire ifu_rready;
 
@@ -136,6 +137,7 @@ wire [31:0] lsu_araddr;
 wire lsu_arvalid;
 wire lsu_arready;
 wire [31:0] lsu_rdata;
+wire [1:0] lsu_rresp;
 wire lsu_rvalid;
 wire lsu_rready;
 wire [31:0] lsu_awaddr;
@@ -146,6 +148,7 @@ wire [31:0] lsu_wdata;
 wire [3:0] lsu_wstrb;
 wire lsu_wvalid;
 wire lsu_wready;
+wire [1:0] lsu_bresp;
 wire lsu_bvalid;
 wire lsu_bready;
 
@@ -242,6 +245,7 @@ ysyx_26060173_IFU u2(
     .arvalid(ifu_arvalid),
     .arready(ifu_arready),
     .rdata(ifu_rdata),
+    .rresp(ifu_rresp),
     .rvalid(ifu_rvalid),
     .rready(ifu_rready),
     .pc(pc),
@@ -370,6 +374,7 @@ ysyx_26060173_LSU u6(
     .arvalid(lsu_arvalid),
     .arready(lsu_arready),
     .rdata(lsu_rdata),
+    .rresp(lsu_rresp),
     .rvalid(lsu_rvalid),
     .rready(lsu_rready),
     .awaddr(lsu_awaddr),
@@ -380,6 +385,7 @@ ysyx_26060173_LSU u6(
     .wstrb(lsu_wstrb),
     .wvalid(lsu_wvalid),
     .wready(lsu_wready),
+    .bresp(lsu_bresp),
     .bvalid(lsu_bvalid),
     .bready(lsu_bready)
 );
@@ -392,6 +398,7 @@ ysyx_26060173_Arbiter arbiter(
     .ifu_arready(ifu_arready),
 
     .ifu_rdata(ifu_rdata),
+    .ifu_rresp(ifu_rresp),
     .ifu_rvalid(ifu_rvalid),
     .ifu_rready(ifu_rready),
 
@@ -400,6 +407,7 @@ ysyx_26060173_Arbiter arbiter(
     .lsu_arready(lsu_arready),
 
     .lsu_rdata(lsu_rdata),
+    .lsu_rresp(lsu_rresp),
     .lsu_rvalid(lsu_rvalid),
     .lsu_rready(lsu_rready),
 
@@ -408,6 +416,7 @@ ysyx_26060173_Arbiter arbiter(
     .lsu_awvalid(lsu_awvalid),
     .lsu_awready(lsu_awready),
 
+    .lsu_bresp(lsu_bresp),
     .lsu_bvalid(lsu_bvalid),
     .lsu_bready(lsu_bready),
 
@@ -421,6 +430,7 @@ ysyx_26060173_Arbiter arbiter(
     .arready(io_master_arready),
 
     .rdata(io_master_rdata),
+    .rresp(io_master_rresp),
     .rvalid(io_master_rvalid),
     .rready(io_master_rready),
 
@@ -434,6 +444,7 @@ ysyx_26060173_Arbiter arbiter(
     .wvalid(io_master_wvalid),
     .wready(io_master_wready),
 
+    .bresp(io_master_bresp),
     .bvalid(io_master_bvalid),
     .bready(io_master_bready)
 );

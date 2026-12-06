@@ -22,7 +22,7 @@ module ysyx_26060173_LSU(
     input arready,          // -+
 
     input [31:0] rdata,     // -+
-    // input rresp,        //  |
+    input [1:0] rresp,       // |
     input rvalid,           //  R
     output rready,           // -+ 
 
@@ -36,7 +36,7 @@ module ysyx_26060173_LSU(
     output wvalid,           //  W
     input wready,            // -+
 
-    // input bresp,            // -+
+    input [1:0] bresp,       // -+
     input bvalid,           //  B
     output bready          // -+
 
@@ -69,6 +69,12 @@ reg [2:0] cur_state, next_state;
 always @(posedge clock) begin
     if(reset) cur_state <= s_idle;
     else begin cur_state <= next_state;
+        if(rresp != 2'b00) begin
+            $error("Assertion failed: lsu_rresp: %x\n", rresp);	// home/xierry/ysyx-workbench/ysyxSoC/src/device/MROM.scala:71:11
+        end
+        if(bresp != 2'b00) begin
+            $error("Assertion failed: lsu_bresp: %x\n", bresp);	// home/xierry/ysyx-workbench/ysyxSoC/src/device/MROM.scala:71:11
+        end
         // $display("lsu:cur_state:%x",cur_state);
         if(rvalid & rready) begin
             M_rdata <= M_rdata_buf;
