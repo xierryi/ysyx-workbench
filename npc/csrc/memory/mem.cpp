@@ -53,7 +53,6 @@ static uint8_t pmem[CONFIG_MSIZE];
 
 int load_img(int argc, char** argv) {
   img_file = argv[1];
-  // img_file = "/home/xierry/ysyx-workbench/npc/bin/char-test.bin";
   if(img_file == NULL) {
     printf("Error loading img 1.\n");
     return 4096;
@@ -80,6 +79,10 @@ uint8_t *guest_to_host(uint32_t paddr) {
   return pmem + paddr - CONFIG_MBASE;
 } 
 
+uint8_t *guest_to_host_sram(uint32_t paddr) {
+  return pmem + paddr - 0x0f000000;
+} 
+
 static inline uint32_t host_read(void *addr, int len) {
   switch (len)
   {
@@ -101,6 +104,10 @@ static inline void host_write(void *addr, int len, uint32_t data) {
 }
 
 static uint32_t pmem_read(uint32_t addr, int len) {
+  if(addr >= 0x0f000000 && addr < 0x0f002000) {
+    uint32_t ret = host_read(guest_to_host_sram(addr), len);
+    return ret;
+  }
   uint32_t ret = host_read(guest_to_host(addr), len);
   return ret;
 }

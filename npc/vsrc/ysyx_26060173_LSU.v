@@ -43,16 +43,16 @@ module ysyx_26060173_LSU(
 );
 
 // basic signal
-assign araddr = M_raddr;
-wire [31:0] M_rdata_buf;
-ysyx_26060173_MuxKey #(3,2,32) M_rdataMUX(
-    .key(M_rlen), .out(M_rdata_buf), .lut({
-        2'b00,  {24'b0, rdata[7:0]},
-        2'b01,  {16'b0, rdata[15:0]},
-        2'b11,  rdata
-    })
-);
-assign awaddr = M_waddr;
+assign araddr = M_raddr & ~(32'h3);
+// wire [31:0] M_rdata_buf;
+// ysyx_26060173_MuxKey #(3,2,32) M_rdataMUX(
+//     .key(M_rlen), .out(M_rdata_buf), .lut({
+//         2'b00,  {24'b0, rdata[7:0]},
+//         2'b01,  {16'b0, rdata[15:0]},
+//         2'b11,  rdata
+//     })
+// );
+assign awaddr = M_waddr & ~(32'h3);
 assign wdata = M_wdata;
 assign wstrb = M_wstrb;
 
@@ -76,8 +76,13 @@ always @(posedge clock) begin
             $error("Assertion failed: lsu_bresp: %x\n", bresp);	// home/xierry/ysyx-workbench/ysyxSoC/src/device/MROM.scala:71:11
         end
         // $display("lsu:cur_state:%x",cur_state);
+        // $display("lsu: wdata: %x",wdata);
+        // $display("lsu: wstrb: %x",wstrb);
+        // $display("lsu: awaddr: %x",awaddr);
+        // $display("lsu: rdata: %x",rdata);
+        // $display("lsu: araddr: %x",araddr);
         if(rvalid & rready) begin
-            M_rdata <= M_rdata_buf;
+            M_rdata <= rdata;
         end
     end
 end

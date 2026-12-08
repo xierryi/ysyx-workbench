@@ -141,7 +141,33 @@ ysyx_26060173_MuxKeyWithDefault #(3,2, 2) M_rlenMUX(
     })
 );
 
-assign M_wdata = src2;
+// compactible easy misalign
+wire [31:0] M_wdata_sb, M_wdata_sh, M_wdata_sw;
+ysyx_26060173_MuxKey #(4,2, 32) M_wdata_sbMUX(
+    .key(M_waddr[1:0]), .out(M_wdata_sb), .lut({
+        2'b00   , src2          ,  
+        2'b01   , (src2 << 8)   ,
+        2'b10   , (src2 << 16)  ,
+        2'b11   , (src2 << 24)  
+    })
+);
+
+ysyx_26060173_MuxKey #(2,1, 32) M_wdata_shMUX(
+    .key(M_waddr[1]), .out(M_wdata_sh), .lut({
+        1'b0    , src2          ,
+        1'b1    , (src2 << 16)  
+    })
+);
+
+assign M_wdata_sw = src2;
+
+ysyx_26060173_MuxKey #(3,2, 32) M_wdataMUX(
+    .key(funct3[1:0]), .out(M_wdata), .lut({
+        2'b00   , M_wdata_sb    ,
+        2'b01   , M_wdata_sh    ,
+        2'b10   , M_wdata_sw
+    })
+);
 
 ysyx_26060173_MuxKeyWithDefault #(3,2, 3) M_awsizeMUX(
     .key(funct3[1:0]), .out(M_awsize), .default_out(3'b010), .lut({
@@ -153,19 +179,47 @@ ysyx_26060173_MuxKeyWithDefault #(3,2, 3) M_awsizeMUX(
 
 ysyx_26060173_MuxKeyWithDefault #(3,2, 4) M_wstrbMUX(
     .key(funct3[1:0]), .out(M_wstrb), .default_out(4'b0), .lut({
-        2'b00   , 4'b0001,
-        2'b01   , 4'b0011,
+        2'b00   , (4'b0001 << M_waddr[1:0]), // mislign only sb
+        2'b01   , (4'b0011 << (M_waddr[1:0] & 2'b11)),
         2'b10   , 4'b1111
     })
 );
 
 wire [31:0] M_rdatatoReg;
-ysyx_26060173_MuxKeyWithDefault #(2, 3, 32) M_rdataMUX(
-    .key(funct3), .out(M_rdatatoReg), .default_out(M_rdata), .lut({
-        3'b000  , {{24{M_rdata[7]}}, M_rdata[7:0]},
-        3'b001  , {{16{M_rdata[15]}}, M_rdata[15:0]}
+// ysyx_26060173_MuxKey #(5, 3, 32) M_rdataMUX(
+//     .key(funct3), .out(M_rdatatoReg), .lut({
+//         3'b000  , {{24{M_rdata[7]}}, M_rdata[7:0]},
+//         3'b001  , {{16{M_rdata[15]}}, M_rdata[15:0]},
+//         3'b010  , M_rdata,
+//         3'b100  , {{24'b0, M_rdata[7:0]}},
+//         3'b101  , {{16'b0, M_rdata[15:0]}}
+//     })
+// ); 
+wire [31:0] M_rdata_lb, M_rdata_lh;
+
+ysyx_26060173_MuxKey #(4, 2, 32) M_rdata_lbMUX(
+    .key(M_raddr[1:0]), .out(M_rdata_lb), .lut({
+        2'b00   , {funct3[2] ? 24'b0 : {24{M_rdata[7]}}, M_rdata[7:0]},
+        2'b01   , {funct3[2] ? 24'b0 : {24{M_rdata[15]}}, M_rdata[15:8]},
+        2'b10   , {funct3[2] ? 24'b0 : {24{M_rdata[23]}}, M_rdata[23:16]},
+        2'b11   , {funct3[2] ? 24'b0 : {24{M_rdata[31]}}, M_rdata[31:24]}
     })
 ); 
+
+ysyx_26060173_MuxKey #(2, 1, 32) M_rdata_lhMUX(
+    .key(M_raddr[1]), .out(M_rdata_lh), .lut({
+        1'b0    , {funct3[2] ? 16'b0 : {16{M_rdata[15]}}, M_rdata[15:0]},
+        1'b1    , {funct3[2] ? 16'b0 : {16{M_rdata[31]}}, M_rdata[31:16]}
+    })
+); 
+
+ysyx_26060173_MuxKey #(3, 2, 32) M_rdataMUX(
+    .key(funct3[1:0]), .out(M_rdatatoReg), .lut({
+        2'b00  , M_rdata_lb,
+        2'b01  , M_rdata_lh,
+        2'b10  , M_rdata
+    })
+);
 
 /* RegIn Part */
 assign R_wen = R_wen_main | csr;
@@ -231,7 +285,9 @@ always @(posedge clock) begin
     if(reset) cur_state <= s_idle;
     else cur_state <= next_state;
     // $display("exu:cur_state:%x",cur_state);
-    // $display("exu:M_en:%x",M_ren | M_wen);
+    // $display("exu:M_rdata:%x",M_rdata);
+    // $display("exu:M_raddr:%x",M_raddr);
+    // $display("exu:M_rdatatoreg:%x",M_rdatatoReg);
 end
 
 ysyx_26060173_MuxKey #(4,2, 2) ST_next_state(
