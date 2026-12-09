@@ -157,7 +157,7 @@ ysyx_26060173_MuxKey #(2,2, 1) idu2ifu_readyMUX(
 `ifdef CONFIG_FTRACE
 import "DPI-C" function void ftrace_get_addr(input int inst_addr, input int func_addr, input byte rs1, input byte rd, input int imm);
 always @(*) begin
-    if(Branch == 2'b10 && ifu_valid) begin
+    if(Branch == 2'b10 && ifu2idu_valid && idu2ifu_ready) begin
        ftrace_get_addr(pc, dnpc, {3'b0, rs1}, {3'b0, rd}, imm);
     end
 end

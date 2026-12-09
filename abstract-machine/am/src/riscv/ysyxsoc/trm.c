@@ -7,15 +7,16 @@
 #define RESET "\033[0m"
 
 extern char _heap_start;
-int main(const char *args);
+extern char _heap_end;
+extern char _data_load_start [];
+extern char _data_size [];
+extern char _data_start [];
 
-extern char _pmem_start;
-#define PMEM_SIZE (128 * 1024 * 1024)
-#define PMEM_END  ((uintptr_t)&_pmem_start + PMEM_SIZE)
+int main(const char *args);
 
 #define SERIAL_PORT 0x10000000U
 
-Area heap = RANGE(&_heap_start, PMEM_END);
+Area heap = RANGE(&_heap_start, &_heap_end);
 static const char mainargs[MAINARGS_MAX_LEN] = TOSTRING(MAINARGS_PLACEHOLDER); // defined in CFLAGS
 
 void putch(char ch) {
@@ -27,6 +28,13 @@ void halt(int code) {
   asm volatile ("mv a0, %0; ebreak" : :"r"(code));
 
   while (1);
+}
+
+void bootloader() {
+  if (_data_start != _data_load_start)
+  {
+    memcpy(_data_start, _data_load_start, (size_t) _data_size);
+  }
 }
 
 void _trm_init() {
@@ -42,6 +50,7 @@ void _trm_init() {
   // printf("%c%c%c%c_",u.id[3], u.id[2], u.id[1], u.id[0]);
   // printf("%d" RESET "\n",archid);
 
+  bootloader();
   int ret = main(mainargs);
 
   // display cycle num

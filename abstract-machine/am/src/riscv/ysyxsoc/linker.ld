@@ -1,21 +1,29 @@
 ENTRY(_start)
-PHDRS { text PT_LOAD; data PT_LOAD; }
+
+MEMORY {
+  mrom : ORIGIN = 0x20000000, LENGTH = 0x1000
+  sram : ORIGIN = 0x0f000000, LENGTH = 0x2000
+}
 
 SECTIONS {
-  /* _mrom_start and _entry_offset are defined in LDFLAGS */
-  . = _mrom_start + _entry_offset;
+  . = ORIGIN(mrom);
   .text : {
     *(entry)
     *(.text*)
-  } : text
+  } > mrom AT> mrom
   etext = .;
   _etext = .;
   .rodata : {
+    *(.srodata*)
     *(.rodata*)
-  }
+  } > mrom
   .data : {
+    *(.sdata*)
     *(.data*)
-  } : data
+  } > sram AT> mrom
+  _data_load_start = LOADADDR(.data);
+  _data_size = SIZEOF(.data);
+  _data_start = ADDR(.data);
   edata = .;
   _data = .;
   .bss : {
@@ -23,16 +31,14 @@ SECTIONS {
     *(.bss*)
     *(.sbss*)
     *(.scommon)
-  }
-
-  /* _sram_start , _sram_size, _stack_size are defined in LDFLAGS */
-  . = _sram_start;
-  _stack_top = ALIGN(0x1000);
-  . = _stack_top + _stack_size;
-  _stack_pointer = .;
-  end = .;
-  _end = .;
-  _heap_start = ALIGN(0x1000);
-  _heap_size = _sram_start + _sram_size - _heap_start;
-  ASSERT(_stack_top + _stack_size <= _sram_start + _sram_size, "stack overflow SRAM")
+    _bss_end = .;
+  } > sram
+  _stack_pointer = ORIGIN(sram) + LENGTH(sram);
+  end = _stack_pointer;
+  _end = end;
+  _stack_top = _stack_pointer - _stack_size;
+  
+  _heap_end = _stack_top;
+  _heap_start = _heap_end - _heap_size;
+  ASSERT(_heap_start >= _bss_end , "heap overlaps bss")
 }

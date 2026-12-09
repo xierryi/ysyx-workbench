@@ -454,10 +454,10 @@ ysyx_26060173_Arbiter arbiter(
 //     $display("   ");
 //     $display("PC: %x", pc);
 //     $display("inst: %x", inst);
-//     $display("io_master_rdata: %x", io_master_rdata);
-//     $display("io_master_araddr: %x", io_master_araddr);
-//     $display("io_master_wdata: %x", io_master_wdata);
-//     $display("io_master_awaddr: %x", io_master_awaddr);
+    // $display("io_master_rdata: %x", io_master_rdata);
+    // $display("io_master_araddr: %x", io_master_araddr);
+    // $display("io_master_wdata: %x", io_master_wdata);
+    // $display("io_master_awaddr: %x", io_master_awaddr);
 // end
 
 endmodule

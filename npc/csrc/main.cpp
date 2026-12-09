@@ -14,9 +14,6 @@ int main(int argc, char** argv) {
   /* init the verilator config */
   system_init(argc, argv);
 
-  /* argv[1] is $(img).bin file */
-  printf("file_img:%s\n",argv[1]);
-
   /* load $(img).bin */
   long img_size = load_img(argc, argv);
 
@@ -35,7 +32,7 @@ int main(int argc, char** argv) {
   init_regex();
 
   /* open the batch mode of sdb */
-  // sdb_set_batch_mode(); 
+  sdb_set_batch_mode(); 
 
   /* init the disasm for itrace */
   #ifdef CONFIG_ITRACE

@@ -12,44 +12,6 @@ extern bool g_print_step;
 
 char *img_file = NULL;
 static uint8_t pmem[CONFIG_MSIZE];
-// uint8_t pmem[6555300] = {
-//     // 0x04402083: lw x1, 0x44(x0)
-//     0x83, 0x20, 0x40, 0x04,
-//     // 0x04404103: lbu x2, 0x44(x0)
-//     0x03, 0x41, 0x40, 0x04,
-//     // 0x04504183: lbu x3, 0x45(x0)
-//     0x83, 0x41, 0x50, 0x04,
-//     // 0x04604203: lbu x4, 0x46(x0)
-//     0x03, 0x42, 0x60, 0x04,
-//     // 0x04704283: lbu x5, 0x47(x0)
-//     0x83, 0x42, 0x70, 0x04,
-//     // 0x00008013: addi x0, x0, 0  (实际是 addi x0, x1, 0 的编码)
-//     0x13, 0x80, 0x00, 0x00,
-//     // 0x00010013: addi x0, x2, 0
-//     0x13, 0x00, 0x01, 0x00,
-//     // 0x00018013: addi x0, x3, 0
-//     0x13, 0x80, 0x01, 0x00,
-//     // 0x00020013: addi x0, x4, 0
-//     0x13, 0x00, 0x02, 0x00,
-//     // 0x00028013: addi x0, x5, 0
-//     0x13, 0x80, 0x02, 0x00,
-//     // 0x00002023: sw x0, 0(x0)
-//     0x23, 0x20, 0x00, 0x00,
-//     // 0x00102023: sw x1, 0(x0)
-//     0x23, 0x20, 0x10, 0x00,
-//     // 0x00200223: sb x2, 4(x0)
-//     0x23, 0x02, 0x20, 0x00,
-//     // 0x003002a3: sb x3, 5(x0)
-//     0xa3, 0x02, 0x30, 0x00,
-//     // 0x00400323: sb x4, 6(x0)
-//     0x23, 0x03, 0x40, 0x00,
-//     // 0x005003a3: sb x5, 7(x0)
-//     0xa3, 0x03, 0x50, 0x00,
-//     // 0x00100073: ebreak
-//     0x73, 0x00, 0x10, 0x00,
-//     // 0x12345678: 数据（小端序存储）
-//     0x78, 0x56, 0x34, 0x12,
-// };
 
 int load_img(int argc, char** argv) {
   img_file = argv[1];
@@ -69,7 +31,7 @@ int load_img(int argc, char** argv) {
   else printf("Error loading img.\n");
 
   fseek(fp, 0, SEEK_SET);
-  int ret = fread(pmem, size, 4, fp);
+  int ret = fread(pmem, 1, size, fp);
 
   fclose(fp);
   return size;
@@ -190,4 +152,10 @@ extern "C" void vaddr_write(int waddr, int wdata, int len) {
 
 extern "C" void flash_read(int32_t addr, int32_t *data) { assert(0); }
 // extern "C" void mrom_read(int32_t addr, int32_t *data) { assert(0); }
-extern "C" void mrom_read(int32_t addr, int32_t *data) { *data = pmem_read(addr, 4); }
+extern "C" void mrom_read(int32_t addr, int32_t *data) { 
+  *data = pmem_read(addr, 4); 
+ #ifdef CONFIG_ITRACE
+  if(g_print_step && addr >= 0x20000000 && addr < 0x200001b8)
+  itrace_output(*data, addr);
+  #endif
+}

@@ -5,9 +5,9 @@ AM_SRCS := riscv/ysyxsoc/start.S \
 
 CFLAGS    += -fdata-sections -ffunction-sections
 LDSCRIPTS += $(AM_HOME)/am/src/riscv/ysyxsoc/linker.ld
-LDFLAGS   += --defsym=_mrom_start=0x20000000 --defsym=_entry_offset=0x0
-LDFLAGS   += --defsym=_sram_start=0x0f000000 --defsym=_sram_size=0x2000
-LDFLAGS   += --defsym=_stack_size=0x1000
+LDFLAGS   += --defsym=_stack_size=0x400
+LDFLAGS   += --defsym=_heap_size=0x400
+LDFLAGS   += --print-memory-usage
 LDFLAGS   += --gc-sections -e _start
 
 MAINARGS_MAX_LEN = 64
