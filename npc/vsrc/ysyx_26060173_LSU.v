@@ -1,6 +1,7 @@
 module ysyx_26060173_LSU(
     input clock,
     input reset,
+    input is_uart,
     input M_ren,
     input [1:0] M_rlen,
     input [31:0] M_raddr,
@@ -43,7 +44,13 @@ module ysyx_26060173_LSU(
 );
 
 // basic signal
-assign araddr = M_raddr & ~(32'h3);
+
+ysyx_26060173_MuxKey #(2,1, 32) araddrMUX(
+    .key(is_uart), .out(araddr), .lut({
+        1'b0    , M_raddr & ~32'h3,
+        1'b1    , M_raddr
+    })
+);
 // wire [31:0] M_rdata_buf;
 // ysyx_26060173_MuxKey #(3,2,32) M_rdataMUX(
 //     .key(M_rlen), .out(M_rdata_buf), .lut({
@@ -52,7 +59,7 @@ assign araddr = M_raddr & ~(32'h3);
 //         2'b11,  rdata
 //     })
 // );
-assign awaddr = M_waddr & ~(32'h3);
+assign awaddr = M_waddr;
 assign wdata = M_wdata;
 assign wstrb = M_wstrb;
 
@@ -136,12 +143,22 @@ ysyx_26060173_MuxKey #(6,3, 1) awvalidMUX(
         s_idle      , 1'b0,
         s_busy      , M_wen,
         s_wait_r    , 1'b0,
-        s_wait_w    , M_wen,
+        s_wait_w    , 1'b0,
         s_wait_b    , 1'b0,
         s_wait_exu  , 1'b0
     }) 
 );
 
+ysyx_26060173_MuxKey #(6,3, 1) wvalidMUX(
+    .key(cur_state), .out(wvalid),.lut({
+        s_idle      , 1'b0,
+        s_busy      , 1'b0,
+        s_wait_r    , 1'b0,
+        s_wait_w    , M_wen,
+        s_wait_b    , 1'b0,
+        s_wait_exu  , 1'b0
+    }) 
+);
 // create delay
 ysyx_26060173_DelayCreate rready_gen(
     .clock(clock),
@@ -150,14 +167,6 @@ ysyx_26060173_DelayCreate rready_gen(
     .start_frame(rvalid),
     .out(rready)
 );
-
-ysyx_26060173_DelayCreate wvalid_gen(
-    .clock(clock),
-    .delay_cycle('d3),
-    .out_cycle('d2),
-    .start_frame(awvalid & awready),
-    .out(wvalid)
-); 
 
 ysyx_26060173_DelayCreate bready_gen(
     .clock(clock),

@@ -46,6 +46,8 @@ module ysyx_26060173_EXU(
     output exu2lsu_ready,
     input lsu2exu_valid,
 
+    output is_uart,
+
     input [31:0] M_rdata,
     output [31:0] M_raddr,
     output [1:0] M_rlen,
@@ -185,6 +187,8 @@ ysyx_26060173_MuxKeyWithDefault #(3,2, 4) M_wstrbMUX(
     })
 );
 
+assign is_uart = (M_raddr >= 32'h10000000) & (M_raddr <= 32'h10000008);
+
 wire [31:0] M_rdatatoReg;
 // ysyx_26060173_MuxKey #(5, 3, 32) M_rdataMUX(
 //     .key(funct3), .out(M_rdatatoReg), .lut({
@@ -195,17 +199,28 @@ wire [31:0] M_rdatatoReg;
 //         3'b101  , {{16'b0, M_rdata[15:0]}}
 //     })
 // ); 
-wire [31:0] M_rdata_lb, M_rdata_lh;
+wire [31:0] M_rdata_lb, M_rdata_lb_main, M_rdata_lb_uart;
+wire [31:0] M_rdata_lb_noshift;
 
-ysyx_26060173_MuxKey #(4, 2, 32) M_rdata_lbMUX(
-    .key(M_raddr[1:0]), .out(M_rdata_lb), .lut({
-        2'b00   , {funct3[2] ? 24'b0 : {24{M_rdata[7]}}, M_rdata[7:0]},
+assign M_rdata_lb_noshift = {funct3[2] ? 24'b0 : {24{M_rdata[7]}}, M_rdata[7:0]};
+
+ysyx_26060173_MuxKey #(4, 2, 32) M_rdata_lb_mainMUX(
+    .key(M_raddr[1:0]), .out(M_rdata_lb_main), .lut({
+        2'b00   , M_rdata_lb_noshift,
         2'b01   , {funct3[2] ? 24'b0 : {24{M_rdata[15]}}, M_rdata[15:8]},
         2'b10   , {funct3[2] ? 24'b0 : {24{M_rdata[23]}}, M_rdata[23:16]},
         2'b11   , {funct3[2] ? 24'b0 : {24{M_rdata[31]}}, M_rdata[31:24]}
     })
 ); 
 
+ysyx_26060173_MuxKey #(2, 1, 32) M_rdata_lbMUX(
+    .key(is_uart), .out(M_rdata_lb), .lut({
+        1'b0    , M_rdata_lb_main,
+        1'b1    , M_rdata_lb_noshift
+    })
+); 
+
+wire [31:0] M_rdata_lh;
 ysyx_26060173_MuxKey #(2, 1, 32) M_rdata_lhMUX(
     .key(M_raddr[1]), .out(M_rdata_lh), .lut({
         1'b0    , {funct3[2] ? 16'b0 : {16{M_rdata[15]}}, M_rdata[15:0]},
