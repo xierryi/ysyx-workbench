@@ -20,20 +20,17 @@ Area heap = RANGE(&_heap_start, &_heap_end);
 static const char mainargs[MAINARGS_MAX_LEN] = TOSTRING(MAINARGS_PLACEHOLDER); // defined in CFLAGS
 
 void UART16550_init(int clock_speed, int baud_rate) {
-  *(volatile uint8_t* )(UART16550_PORT + 3) = 0x83;
+  *(volatile uint8_t* )(UART16550_PORT + 3) = 0x83;   // Set Line Control Reg
   uint64_t DL_val = clock_speed / (16 * baud_rate);
 
-  // *(volatile uint8_t* )(UART16550_PORT + 1) = (DL_val >> 8) & 0xff;
-  *(volatile uint8_t* )(UART16550_PORT + 0) = DL_val & 0xff;
-  *(volatile uint8_t* )(UART16550_PORT + 1) = 0x0;
-  *(volatile uint8_t* )(UART16550_PORT + 0) = 0x1;
+  *(volatile uint8_t* )(UART16550_PORT + 1) = (DL_val >> 8) & 0xff;
+  *(volatile uint8_t* )(UART16550_PORT + 0) = DL_val & 0xff;  // Set Divisor Latches 
 
-  *(volatile uint8_t* )(UART16550_PORT + 3) = 0x03;
+  *(volatile uint8_t* )(UART16550_PORT + 3) = 0x03;   //  restore default val
 }
 
 void putch(char ch) {
-
-  while((*(volatile uint8_t*)(UART16550_PORT + 5) & 0x20) == 0);
+  while((*(volatile uint8_t*)(UART16550_PORT + 5) & 0x20) == 0);  // Poll 5th bit of Line Status Reg
   volatile char *serial_port = (char *)UART16550_PORT;
   *serial_port = ch;
 }
@@ -64,7 +61,7 @@ void _trm_init() {
   // printf("%c%c%c%c_",u.id[3], u.id[2], u.id[1], u.id[0]);
   // printf("%d" RESET "\n",archid);
 
-  UART16550_init(1,1);
+  UART16550_init(50000000,115200);
   bootloader();
   int ret = main(mainargs);
 
