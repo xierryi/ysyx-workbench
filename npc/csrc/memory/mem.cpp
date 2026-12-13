@@ -45,6 +45,10 @@ uint8_t *guest_to_host_sram(uint32_t paddr) {
   return pmem + paddr - 0x0f000000;
 } 
 
+uint8_t *guest_to_host_flash(uint32_t paddr) {
+  return pmem + paddr;
+} 
+
 static inline uint32_t host_read(void *addr, int len) {
   switch (len)
   {
@@ -70,7 +74,7 @@ static uint32_t pmem_read(uint32_t addr, int len) {
     uint32_t ret = host_read(guest_to_host_sram(addr), len);
     return ret;
   }
-  uint32_t ret = host_read(guest_to_host(addr), len);
+  uint32_t ret = host_read(guest_to_host_flash(addr), len);
   return ret;
 }
 
@@ -150,12 +154,9 @@ extern "C" void vaddr_write(int waddr, int wdata, int len) {
   }
 }
 
-extern "C" void flash_read(int32_t addr, int32_t *data) { assert(0); }
-// extern "C" void mrom_read(int32_t addr, int32_t *data) { assert(0); }
+extern "C" void flash_read(int32_t addr, int32_t *data) { 
+  *data = pmem_read(addr, 4);
+}
 extern "C" void mrom_read(int32_t addr, int32_t *data) { 
-  *data = pmem_read(addr, 4); 
- #ifdef CONFIG_ITRACE
-  if(g_print_step && addr >= 0x20000000 && addr <= 0x20000114)
-  itrace_output(*data, addr);
-  #endif
+  assert(0);
 }

@@ -1,7 +1,7 @@
 ENTRY(_start)
 
 MEMORY {
-  mrom : ORIGIN = 0x20000000, LENGTH = 0x1000
+  mrom : ORIGIN = 0x30000000, LENGTH = 0x10000000
   sram : ORIGIN = 0x0f000000, LENGTH = 0x2000
 }
 
