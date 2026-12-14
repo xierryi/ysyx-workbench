@@ -204,7 +204,7 @@ wire [31:0] d_pcreg;
 // wire        clint_rready;
 
 wire [31:0] d_init_pc;
-assign d_init_pc = 32'h30000000;
+assign d_init_pc = 32'h20000000;
 ysyx_26060173_RegisterFile #(
     4,
     32

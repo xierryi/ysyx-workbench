@@ -74,7 +74,8 @@ static uint32_t pmem_read(uint32_t addr, int len) {
     uint32_t ret = host_read(guest_to_host_sram(addr), len);
     return ret;
   }
-  uint32_t ret = host_read(guest_to_host_flash(addr), len);
+  // uint32_t ret = host_read(guest_to_host_flash(addr), len);
+  uint32_t ret = host_read(guest_to_host(addr), len);
   return ret;
 }
 
@@ -156,7 +157,14 @@ extern "C" void vaddr_write(int waddr, int wdata, int len) {
 
 extern "C" void flash_read(int32_t addr, int32_t *data) { 
   *data = pmem_read(addr, 4);
+  if(addr <= 0x124) {
+    itrace_output(*data, addr + CONFIG_MBASE);
+  }
 }
 extern "C" void mrom_read(int32_t addr, int32_t *data) { 
-  assert(0);
+  *data = pmem_read(addr, 4);
+  if(addr <= 0x20000124) {
+    itrace_output(*data, addr);
+  }
+  // assert(0);
 }
