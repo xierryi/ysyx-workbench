@@ -12,6 +12,10 @@ extern bool g_print_step;
 
 char *img_file = NULL;
 static uint8_t pmem[CONFIG_MSIZE];
+static uint8_t flash[] = {
+  0x78, 0x56, 0x34, 0x12, 
+  0x21, 0x43, 0x65, 0x87, 
+};
 
 int load_img(int argc, char** argv) {
   img_file = argv[1];
@@ -46,7 +50,7 @@ uint8_t *guest_to_host_sram(uint32_t paddr) {
 } 
 
 uint8_t *guest_to_host_flash(uint32_t paddr) {
-  return pmem + paddr;
+  return flash + paddr;
 } 
 
 static inline uint32_t host_read(void *addr, int len) {
@@ -156,10 +160,12 @@ extern "C" void vaddr_write(int waddr, int wdata, int len) {
 }
 
 extern "C" void flash_read(int32_t addr, int32_t *data) { 
-  *data = pmem_read(addr, 4);
-  if(addr <= 0x124) {
-    itrace_output(*data, addr + CONFIG_MBASE);
-  }
+  // assert(0);
+  *data = host_read(guest_to_host_flash(addr), 4);
+  // *data = pmem_read(addr, 4);
+  // if(addr <= 0x124) {
+  //   itrace_output(*data, addr + CONFIG_MBASE);
+  // }
 }
 extern "C" void mrom_read(int32_t addr, int32_t *data) { 
   *data = pmem_read(addr, 4);

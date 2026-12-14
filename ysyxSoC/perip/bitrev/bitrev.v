@@ -17,9 +17,6 @@ module bitrev (
 
 
   always @(posedge sck or posedge reset) begin
-    $display("ss: %x", ss);
-    $display("mosi: %X", mosi);
-    $display("miso: %X", miso);
     if(reset) begin cnt <= 4'b0; mode <= RX_MODE; out_reg <= 1'b1; end
     else begin
       if(mode == RX_MODE)
