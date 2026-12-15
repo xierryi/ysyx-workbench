@@ -13,8 +13,12 @@ extern bool g_print_step;
 char *img_file = NULL;
 static uint8_t pmem[CONFIG_MSIZE];
 static uint8_t flash[] = {
-  0x78, 0x56, 0x34, 0x12, 
-  0x21, 0x43, 0x65, 0x87, 
+    0x10, 0x00, 0x07, 0xb7,
+    0x04, 0x10, 0x07, 0x13,
+    0x00, 0xe7, 0x80, 0x23,
+    0x00, 0xa0, 0x07, 0x13,
+    0x00, 0xe7, 0x80, 0x23,
+    0x00, 0x00, 0x80, 0x67 
 };
 
 int load_img(int argc, char** argv) {
@@ -169,8 +173,10 @@ extern "C" void flash_read(int32_t addr, int32_t *data) {
 }
 extern "C" void mrom_read(int32_t addr, int32_t *data) { 
   *data = pmem_read(addr, 4);
-  if(addr <= 0x20000124) {
+  #ifdef CONFIG_ITRACE
+  if(addr <= 0x20000170) {
     itrace_output(*data, addr);
   }
+  #endif
   // assert(0);
 }
