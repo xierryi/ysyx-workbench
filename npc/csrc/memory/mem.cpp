@@ -174,7 +174,7 @@ extern "C" void flash_read(int32_t addr, int32_t *data) {
 extern "C" void mrom_read(int32_t addr, int32_t *data) { 
   *data = pmem_read(addr, 4);
   #ifdef CONFIG_ITRACE
-  if(addr <= 0x20000170) {
+  if(addr <= 0x200000ec) {
     itrace_output(*data, addr);
   }
   #endif
