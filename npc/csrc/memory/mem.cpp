@@ -183,3 +183,28 @@ extern "C" void mrom_read(int32_t addr, int32_t *data) {
   #endif
   // assert(0);
 }
+
+static uint8_t psram[4 * 1024 * 1024]; 
+
+extern "C" void psram_read(int32_t addr, int32_t *data) { 
+  uint32_t raw_data;
+  raw_data = *(uint32_t *)(psram + addr);
+  *data = __builtin_bswap32(raw_data);
+  // #ifdef CONFIG_ITRACE
+  // if(addr <= 0x200000ec) {
+  //   itrace_output(*data, addr);
+  // }
+  // #endif
+}
+
+extern "C" void psram_write(int32_t addr, int32_t data) { 
+  uint32_t swap_data;
+  swap_data =  __builtin_bswap32(data);
+  *(uint32_t *)(psram + addr) = swap_data;
+  printf("%08x: %08x\n", addr, swap_data);
+  // #ifdef CONFIG_ITRACE
+  // if(addr <= 0x200000ec) {
+  //   itrace_output(*data, addr);
+  // }
+  // #endif
+}

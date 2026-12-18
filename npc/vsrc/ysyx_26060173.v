@@ -453,9 +453,9 @@ ysyx_26060173_Arbiter arbiter(
 );
 
 /* test module */
-// always @(posedge clock) begin
+always @(posedge clock) begin
     // $display("   ");
-    // $display("PC: %x", pc);
+    $display("PC: %x", pc);
     // $display("reset: %x", reset);
 
     // $display("inst: %x", inst);
@@ -469,6 +469,6 @@ ysyx_26060173_Arbiter arbiter(
     // $display("io_master_bvalid: %x", io_master_bvalid);
     // $display("io_master_wdata: %x", io_master_wdata);
     // $display("io_master_awaddr: %x", io_master_awaddr);
-// end
+end
 
 endmodule
