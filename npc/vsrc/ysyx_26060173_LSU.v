@@ -82,7 +82,6 @@ always @(posedge clock) begin
         if(bresp != 2'b00) begin
             $error("Assertion failed: lsu_bresp: %x\n", bresp);	// home/xierry/ysyx-workbench/ysyxSoC/src/device/MROM.scala:71:11
         end
-        // $display("lsu:cur_state:%x",cur_state);
         // $display("lsu: wdata: %x",wdata);
         // $display("lsu: wstrb: %x",wstrb);
         // $display("lsu: awaddr: %x",awaddr);

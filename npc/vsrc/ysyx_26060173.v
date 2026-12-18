@@ -204,7 +204,7 @@ wire [31:0] d_pcreg;
 // wire        clint_rready;
 
 wire [31:0] d_init_pc;
-assign d_init_pc = 32'h20000000;
+assign d_init_pc = 32'h30000000;
 ysyx_26060173_RegisterFile #(
     4,
     32
@@ -454,13 +454,21 @@ ysyx_26060173_Arbiter arbiter(
 
 /* test module */
 // always @(posedge clock) begin
-//     $display("   ");
-//     $display("PC: %x", pc);
-//     $display("inst: %x", inst);
-//     $display("io_master_rdata: %x", io_master_rdata);
-//     $display("io_master_araddr: %x", io_master_araddr);
-//     // $display("io_master_wdata: %x", io_master_wdata);
-//     // $display("io_master_awaddr: %x", io_master_awaddr);
+    // $display("   ");
+    // $display("PC: %x", pc);
+    // $display("reset: %x", reset);
+
+    // $display("inst: %x", inst);
+    // $display("io_master_rdata: %x", io_master_rdata);
+    // $display("io_master_araddr: %x", io_master_araddr);
+    // $display("io_master_arvalid: %x", io_master_arvalid);
+    // $display("io_master_rvalid: %x", io_master_rvalid);
+    // $display("io_master_rready: %x", io_master_rready);
+    // $display("io_master_awvalid: %x", io_master_awvalid);
+    // $display("io_master_wvalid: %x", io_master_wvalid);
+    // $display("io_master_bvalid: %x", io_master_bvalid);
+    // $display("io_master_wdata: %x", io_master_wdata);
+    // $display("io_master_awaddr: %x", io_master_awaddr);
 // end
 
 endmodule

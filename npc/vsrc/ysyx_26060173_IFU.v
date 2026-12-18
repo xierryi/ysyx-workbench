@@ -47,12 +47,12 @@ parameter s_wait        = 2'b10;
 reg [1:0] cur_state, next_state;
 
 always @(posedge clock) begin
+    // $display("state: %x", cur_state);
     if(reset) cur_state <= s_busy_1;
     else cur_state <= next_state;
     if(rresp != 2'b00) begin
         $error("Assertion failed: ifu_rresp: %x\n", rresp);	// home/xierry/ysyx-workbench/ysyxSoC/src/device/MROM.scala:71:11
     end
-    // $display("ifu:state: %x",cur_state);
     if(rvalid & rvalid) inst <= rdata;
 end
 

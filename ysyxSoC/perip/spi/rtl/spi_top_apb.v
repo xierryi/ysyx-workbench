@@ -97,8 +97,27 @@ parameter s_ss_restore    = 3'b111;
 
 wire xip_read_done = ~in_prdata_from_master[8];
 
+// // To fix the bug that rready & rvalid can activate in_psel
+// reg [1:0] in_psel_count_2;
+
+// always @(posedge clock) begin
+//   if(reset) in_psel_count_2 <= 2'b00;
+//   else if(in_psel & !in_penable) begin
+//     in_psel_count_2[1] <= 1'b1; 
+//     in_psel_count_2[0] <= ~in_psel_count_2[0]; 
+//   end
+//   else begin
+//     in_psel_count_2[1] <= 1'b0; 
+//     in_psel_count_2[0] <= in_psel_count_2[0]; 
+//   end
+// end
+
 // state transfer
 always @(posedge clock) begin
+  // $display("in_psel: %x", in_psel);
+  // $display("reset: %x", reset);
+  // $display("xip_state: %x", xip_state);
+
   if(reset) xip_state <= s_idle; 
   else begin 
     if(xip_state == s_idle) begin   // s_idle
@@ -131,7 +150,7 @@ always @(*) begin
     end
     s_divider_set: begin
       in_paddr_xip = spi_base + 32'h14;
-      in_pwdata_xip = 32'h2; 
+      in_pwdata_xip = 32'h0; 
       in_pstrb_xip = 4'hf;
       in_pwrite_xip = 1'b1;
       in_prdata_xip = 32'h0;
