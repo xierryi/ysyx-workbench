@@ -19,7 +19,7 @@ extern "C" {
     void vaddr_write(int waddr, int wdata, int len); 
     void flash_read(int32_t addr, int32_t *data);
     void mrom_read(int32_t addr, int32_t *data);
-    void psram_write(int32_t addr, int32_t data);
+    void psram_write(int32_t addr, char data);
     void psram_read(int32_t addr, int32_t *data);
 #ifdef __cplusplus
 }

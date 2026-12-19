@@ -197,11 +197,11 @@ extern "C" void psram_read(int32_t addr, int32_t *data) {
   // #endif
 }
 
-extern "C" void psram_write(int32_t addr, int32_t data) { 
-  uint32_t swap_data;
-  swap_data =  __builtin_bswap32(data);
-  *(uint32_t *)(psram + addr) = swap_data;
-  printf("%08x: %08x\n", addr, swap_data);
+extern "C" void psram_write(int32_t addr, char data) { 
+  // uint32_t swap_data;
+  // swap_data =  __builtin_bswap32(data);
+  *(uint8_t *)(psram + addr) = data;
+  // printf("%08x: %08x\n", addr, data);
   // #ifdef CONFIG_ITRACE
   // if(addr <= 0x200000ec) {
   //   itrace_output(*data, addr);

@@ -9,41 +9,35 @@ module psram(
   assign dio = dio_oe ? dio_out : 4'bz;   // 三态驱动
 
   wire reset = ce_n;
-  parameter [7:0] QIR_CMD = 8'hEB;
-  parameter [7:0] QIW_CMD = 8'h38;
+  parameter [7:0] QPI_CMD   = 8'h35;
+  parameter [7:0] QIR_CMD   = 8'hEB;
+  parameter [7:0] QIW_CMD   = 8'h38;
 
+  reg qpi_mode;
   typedef enum [2:0] {cmd_t, addr_t, data_t, wait_t, err_t} state_t;
   reg [2:0] state;
   reg [3:0] counter;
   reg [7:0] cmd;
   reg [23:0] addr;
   reg [31:0] rdata;
-  reg [31:0] wdata;
+  reg [7:0] wdata;
 
-  wire cmd_valid = (cmd == QIR_CMD) | (cmd == QIW_CMD);
-  wire qir_mode = (cmd == QIR_CMD);
-  wire qiw_mode = (cmd == QIW_CMD);
+  wire cmd_valid  = (cmd == QIR_CMD) | (cmd == QIW_CMD);
+  wire qpi_enable = (cmd == QPI_CMD);
+  wire qir_mode   = (cmd == QIR_CMD);
+  wire qiw_mode   = (cmd == QIW_CMD);
 
   always @(posedge sck or posedge reset) begin
-    $display("-----------");
-    $display("state: %08x", state);
-    $display("counter: %08x", counter);
-    $display("dio[0]: %08x", dio[0]);
-    $display("dio[1]: %08x", dio[1]);
-    $display("dio[2]: %08x", dio[2]);
-    $display("dio[3]: %08x", dio[3]);
-    $display("addr: %08x", addr);
-    $display("rdata: %08x", rdata);
-    $display("wdata: %08x", wdata);
-    $display("qiw: %08x", qiw_mode);
     if(reset) state <= cmd_t;
     else begin
       case(state)
-        cmd_t:  state <=  (counter   == 4'd7) ? addr_t : state;
-        addr_t: state <=  (cmd_valid != 1'b1) ? err_t  : 
-                          (counter   != 4'd5) ? state  :
-                          (qir_mode  == 1'b1) ? wait_t : data_t;
-        wait_t: state <=  (counter   == 4'd5) ? data_t : state;
+        cmd_t:  state <=  (qpi_mode   == 1'b1) ? ((counter == 4'd1) ? addr_t : state) :
+                          (counter    == 4'd7) ? addr_t : state;
+        addr_t: state <=  (qpi_enable == 1'b1) ? cmd_t  :
+                          (cmd_valid  != 1'b1) ? err_t  : 
+                          (counter    != 4'd5) ? state  :
+                          (qir_mode   == 1'b1) ? wait_t : data_t;
+        wait_t: state <=  (counter    == 4'd5) ? data_t : state;
         data_t: state <= state;
         err_t:  begin $error("Not the valid cmd!!"); state <= cmd_t; end
         default:state <= cmd_t;
@@ -51,11 +45,16 @@ module psram(
     end
   end
 
+  always @(posedge sck) begin
+    qpi_mode <= (qpi_enable) ? 1'b1 : qpi_mode; 
+  end
+
   always @(posedge sck or posedge reset) begin
     if(reset) counter <= 4'b0;
     else begin
       case(state)
-        cmd_t:  counter <=  (counter < 4'd7) ? counter + 'd1 : 'd0;
+        cmd_t:  counter <=  (qpi_mode == 1'b1) ? ((counter < 4'd1) ? counter + 'd1 : 'd0) :
+                            (counter < 4'd7) ? counter + 'd1 : 'd0;
         addr_t: counter <=  (counter < 4'd5) ? counter + 'd1 : 'd0; 
         wait_t: counter <=  (counter < 4'd5) ? counter + 'd1 : 'd0;
         data_t: counter <=  (counter < 4'd7) ? counter + 'd1 : 'd0;
@@ -67,7 +66,8 @@ module psram(
     if(reset) cmd <= 8'd0;
     else begin
       case(state)
-        cmd_t: cmd <= {cmd[6:0], dio[0]}; 
+        cmd_t: cmd <= (qpi_mode) ? {cmd[3:0], dio[3],dio[2],dio[1],dio[0]}
+                        : {cmd[6:0], dio[0]};
         default: cmd <= cmd;
       endcase
     end
@@ -83,7 +83,7 @@ module psram(
     end
   end
 
-  always @(posedge sck or posedge reset) begin
+  always @(posedge sck or posedge reset) begin  // delay 7 ns
     if(reset) dio_out <= 4'b0;
     else if(state == data_t && qir_mode)
       dio_out <= rdata[31 - counter*4 -: 4];
@@ -103,26 +103,28 @@ module psram(
   end
 
   always @(posedge sck or posedge reset) begin
-    if(reset) wdata <= 32'b0;
+    if(reset) wdata <= 8'b0;
     else begin 
       case(state)
-        data_t: wdata  <= (qiw_mode  == 1'b1) ? {wdata[27: 0], dio[3], dio[2], dio[1], dio[0]} : 32'b0;
-        default: wdata <= 32'b0;
+        data_t: wdata  <= (qiw_mode  == 1'b1) ? {wdata[3: 0], dio[3], dio[2], dio[1], dio[0]} : 8'b0;
+        default: wdata <= 8'b0;
       endcase
     end
   end
 
 import "DPI-C" function void psram_read(input int addr, output int data);
-import "DPI-C" function void psram_write(input int addr, input int data);
+import "DPI-C" function void psram_write(input int addr, input byte data);
 
-wire [31:0] wdata_full = {wdata[27:0], dio[3], dio[2], dio[1], dio[0]};
-
+wire [7:0] wdata_byte = {wdata[3: 0], dio[3], dio[2], dio[1], dio[0]};
   always @(posedge sck) begin
     if(state == wait_t && counter == 4'h0) begin
       if(qir_mode) psram_read({8'b0, addr}, rdata);
     end
-    else if(state == data_t) begin 
-      if(qiw_mode) psram_write({8'b0, addr}, wdata_full);
+    else if(state == data_t && qiw_mode) begin 
+      if(counter == 4'h1) psram_write({8'b0, addr}, wdata_byte);
+      else if(counter == 4'h3) psram_write({8'b0, addr | 24'd1}, wdata_byte);
+      else if(counter == 4'h5) psram_write({8'b0, addr | 24'd2}, wdata_byte);
+      else if(counter == 4'h7) psram_write({8'b0, addr | 24'd3}, wdata_byte);
     end
   end
 
