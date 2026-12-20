@@ -13,7 +13,6 @@ module psram(
   parameter [7:0] QIR_CMD   = 8'hEB;
   parameter [7:0] QIW_CMD   = 8'h38;
 
-  reg qpi_mode;
   typedef enum [2:0] {cmd_t, addr_t, data_t, wait_t, err_t} state_t;
   reg [2:0] state;
   reg [3:0] counter;
@@ -23,7 +22,6 @@ module psram(
   reg [7:0] wdata;
 
   wire cmd_valid  = (cmd == QIR_CMD) | (cmd == QIW_CMD);
-  wire qpi_enable = (cmd == QPI_CMD);
   wire qir_mode   = (cmd == QIR_CMD);
   wire qiw_mode   = (cmd == QIW_CMD);
 
@@ -33,20 +31,22 @@ module psram(
       case(state)
         cmd_t:  state <=  (qpi_mode   == 1'b1) ? ((counter == 4'd1) ? addr_t : state) :
                           (counter    == 4'd7) ? addr_t : state;
-        addr_t: state <=  (qpi_enable == 1'b1) ? cmd_t  :
-                          (cmd_valid  != 1'b1) ? err_t  : 
+        addr_t: state <=  (cmd_valid  != 1'b1) ? err_t  : 
                           (counter    != 4'd5) ? state  :
                           (qir_mode   == 1'b1) ? wait_t : data_t;
         wait_t: state <=  (counter    == 4'd5) ? data_t : state;
         data_t: state <= state;
-        err_t:  begin $error("Not the valid cmd!!"); state <= cmd_t; end
+        err_t:  state <= cmd_t; 
         default:state <= cmd_t;
       endcase
     end
   end
 
-  always @(posedge sck) begin
-    qpi_mode <= (qpi_enable) ? 1'b1 : qpi_mode; 
+  reg qpi_mode;
+
+  always @(posedge sck or posedge reset) begin
+    if(cmd == QPI_CMD) qpi_mode <= 1'b1;
+    else qpi_mode <= qpi_mode;
   end
 
   always @(posedge sck or posedge reset) begin
@@ -85,7 +85,7 @@ module psram(
 
   always @(posedge sck or posedge reset) begin  // delay 7 ns
     if(reset) dio_out <= 4'b0;
-    else if(state == data_t && qir_mode)
+    else if(state == data_t)
       dio_out <= rdata[31 - counter*4 -: 4];
     else dio_out <= 4'b0;
   end

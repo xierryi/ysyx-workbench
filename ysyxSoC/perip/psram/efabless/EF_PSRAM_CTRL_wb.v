@@ -92,6 +92,31 @@ module EF_PSRAM_CTRL_wb (
         endcase
     end
 
+    parameter [7:0] QPI_CMD   = 8'h35;
+
+    reg       qpi_mode;
+    always @ (posedge clk_i or posedge rst_i)
+        if(rst_i)
+            qpi_mode <= 1'b1;
+        else if(counter == 4'd7) qpi_mode <= 1'b0;
+        else qpi_mode <= qpi_mode;
+
+    reg  [3:0] counter;
+    always @ (posedge clk_i or posedge rst_i)
+        if(rst_i) counter <= 4'b0;
+        else if(qpi_mode) counter <= counter + 4'd1;
+        else counter <= 4'b0;
+
+    reg       qpi_cen;
+    always @ (posedge clk_i or posedge rst_i)
+        if(rst_i)
+            qpi_cen <= 1'b1;
+        else
+            qpi_cen <= qpi_mode ? 1'b0 : 1'b1; 
+
+    wire [3:0] qpi_dout;
+    assign qpi_dout = (qpi_mode) ? {3'b0, QPI_CMD[7 - counter]} : 4'b0;
+
     wire [2:0]  size =  (sel_i == 4'b0001) ? 1 :
                         (sel_i == 4'b0010) ? 1 :
                         (sel_i == 4'b0100) ? 1 :
@@ -161,12 +186,12 @@ module EF_PSRAM_CTRL_wb (
         .douten(mw_doe)
     );
 
-    assign sck  = wb_we ? mw_sck  : mr_sck;
-    assign ce_n = wb_we ? mw_ce_n : mr_ce_n;
-    assign dout = wb_we ? mw_dout : mr_dout;
-    assign douten  = wb_we ? {4{mw_doe}}  : {4{mr_doe}};
+    assign sck  = (qpi_mode) ? clk_i     : (wb_we ? mw_sck  : mr_sck);
+    assign ce_n = (qpi_mode) ? qpi_cen   : (wb_we ? mw_ce_n : mr_ce_n);
+    assign dout = (qpi_mode) ? qpi_dout  : (wb_we ? mw_dout : mr_dout);
+    assign douten  = (qpi_mode) ? 4'b0001 : (wb_we ? {4{mw_doe}}  : {4{mr_doe}});
 
     assign mw_din = din;
     assign mr_din = din;
-    assign ack_o = wb_we ? mw_done :mr_done ;
+    assign ack_o = (qpi_mode) ? (counter == 4'd7): (wb_we ? mw_done :mr_done );
 endmodule
