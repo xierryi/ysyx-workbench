@@ -1,29 +1,39 @@
 ENTRY(_start)
 
 MEMORY {
-  mrom : ORIGIN = 0x30000000, LENGTH = 0x10000000
-  sram : ORIGIN = 0x80000000, LENGTH = 0x400000
+  flash : ORIGIN = 0x30000000, LENGTH = 0x10000000
+  sram  : ORIGIN = 0x0f000000, LENGTH = 0x2000
+  psram : ORIGIN = 0x80000000, LENGTH = 0x400000
 }
 
 SECTIONS {
-  . = ORIGIN(mrom);
+  . = ORIGIN(flash);
+  .text_vma : {
+    *mem-test_8.o(.text .text.*)
+  } > sram AT> flash
   .text : {
     *(entry)
     *(.text*)
-  } > mrom AT> mrom
+  } > flash AT> flash
   etext = .;
   _etext = .;
   .rodata : {
     *(.srodata*)
     *(.rodata*)
-  } > mrom
+  } > sram AT> flash
   .data : {
     *(.sdata*)
     *(.data*)
-  } > sram AT> mrom
+  } > psram AT> flash
   _data_load_start = LOADADDR(.data);
   _data_size = SIZEOF(.data);
   _data_start = ADDR(.data);
+  _text_load_start = LOADADDR(.text_vma);
+  _text_size = SIZEOF(.text_vma);
+  _text_start = ADDR(.text_vma);
+  _rodata_load_start = LOADADDR(.rodata);
+  _rodata_size = SIZEOF(.rodata);
+  _rodata_start = ADDR(.rodata);
   edata = .;
   _data = .;
   .bss : {
@@ -32,8 +42,8 @@ SECTIONS {
     *(.sbss*)
     *(.scommon)
     _bss_end = .;
-  } > sram
-  _stack_pointer = ORIGIN(sram) + LENGTH(sram);
+  } > psram
+  _stack_pointer = ORIGIN(psram) + LENGTH(psram);
   end = _stack_pointer;
   _end = end;
   _stack_top = _stack_pointer - _stack_size;

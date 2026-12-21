@@ -11,6 +11,12 @@ extern char _heap_end;
 extern char _data_load_start [];
 extern char _data_size [];
 extern char _data_start [];
+extern char _text_load_start [];
+extern char _text_size [];
+extern char _text_start [];
+extern char _rodata_load_start [];
+extern char _rodata_size [];
+extern char _rodata_start [];
 
 int main(const char *args);
 
@@ -45,6 +51,14 @@ void bootloader() {
   if (_data_start != _data_load_start)
   {
     memcpy(_data_start, _data_load_start, (size_t) _data_size);
+  }
+  if (_text_start != _text_load_start)
+  {
+    memcpy(_text_start, _text_load_start, (size_t) _text_size);
+  }
+  if (_rodata_start != _rodata_load_start)
+  {
+    memcpy(_rodata_start, _rodata_load_start, (size_t) _rodata_size);
   }
 }
 

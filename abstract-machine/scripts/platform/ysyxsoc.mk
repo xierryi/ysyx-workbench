@@ -8,8 +8,8 @@ AM_SRCS := riscv/ysyxsoc/start.S \
 
 CFLAGS    += -fdata-sections -ffunction-sections
 LDSCRIPTS += $(AM_HOME)/am/src/riscv/ysyxsoc/linker.ld
-LDFLAGS   += --defsym=_stack_size=0x400
-LDFLAGS   += --defsym=_heap_size=0x400
+LDFLAGS   += --defsym=_stack_size=0x4000
+LDFLAGS   += --defsym=_heap_size=0x4000
 LDFLAGS   += --print-memory-usage
 LDFLAGS   += --gc-sections -e _start
 
