@@ -3,14 +3,18 @@ AM_SRCS := riscv/ysyxsoc/start.S \
            riscv/ysyxsoc/ioe.c \
            riscv/ysyxsoc/timer.c \
            riscv/ysyxsoc/input.c \
+           riscv/ysyxsoc/cte.c \
+           riscv/ysyxsoc/trap.S \
            platform/dummy/vme.c \
            platform/dummy/mpe.c
 
 CFLAGS    += -fdata-sections -ffunction-sections
 LDSCRIPTS += $(AM_HOME)/am/src/riscv/ysyxsoc/linker.ld
-LDFLAGS   += --defsym=_stack_size=0x4000
-LDFLAGS   += --defsym=_heap_size=0x4000
+LDFLAGS   += --defsym=_stack_size=0x2000
+LDFLAGS   += --defsym=_heap_size=0x2000
 LDFLAGS   += --print-memory-usage
+# LDFLAGS   += --print-map > link.map 2>&1
+LDFLAGS	  += --orphan-handling=warn
 LDFLAGS   += --gc-sections -e _start
 
 MAINARGS_MAX_LEN = 64

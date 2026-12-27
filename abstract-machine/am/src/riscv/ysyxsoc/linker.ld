@@ -1,26 +1,27 @@
 ENTRY(_start)
 
 MEMORY {
-  flash : ORIGIN = 0x30000000, LENGTH = 0x10000000
-  sram  : ORIGIN = 0x0f000000, LENGTH = 0x2000
-  psram : ORIGIN = 0x80000000, LENGTH = 0x400000
+  flash (rx)  : ORIGIN = 0x30000000, LENGTH = 0x01000000
+  sram        : ORIGIN = 0x0f000000, LENGTH = 0x2000
+  psram (rxw) : ORIGIN = 0x80000000, LENGTH = 0x400000
 }
 
 SECTIONS {
   . = ORIGIN(flash);
-  .text_vma : {
-    *mem-test_8.o(.text .text.*)
-  } > sram AT> flash
   .text : {
     *(entry)
-    *(.text*)
+    *am-riscv32e-ysyxsoc.a:*(.text*)
+    *klib-riscv32e-ysyxsoc.a:*(.text*)
   } > flash AT> flash
+  .text_vma : {
+    *(.text*)
+  } > psram AT> flash
   etext = .;
   _etext = .;
   .rodata : {
     *(.srodata*)
     *(.rodata*)
-  } > sram AT> flash
+  } > psram AT> flash
   .data : {
     *(.sdata*)
     *(.data*)
@@ -43,12 +44,22 @@ SECTIONS {
     *(.scommon)
     _bss_end = .;
   } > psram
-  _stack_pointer = ORIGIN(psram) + LENGTH(psram);
+  _heap_start = .;
+  _heap_end = _heap_start + _heap_size;
+
+  _stack_pointer = ORIGIN(sram) + LENGTH(sram);
   end = _stack_pointer;
   _end = end;
   _stack_top = _stack_pointer - _stack_size;
-  
-  _heap_end = _stack_top;
-  _heap_start = _heap_end - _heap_size;
-  ASSERT(_heap_start >= _bss_end , "heap overlaps bss")
+
+  /DISCARD/ : {
+    *(.note.*)
+    *(.comment)
+    *(.eh_frame*)
+    *(.riscv.attributes*)
+    *(.rela*)
+    *(.rel*)
+    *(.debug*)
 }
+}
+

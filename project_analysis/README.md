@@ -13,6 +13,11 @@
 | `docs/03_toolchain_and_debug_code.md` | “工具代码”详解：Makefile/Kconfig/AM 构建、Verilator+DPI、SDB/expr、itrace/mtrace/ftrace/disasm、difftest、NEMU 内部、ysyxSoC/SPI Flash/UART、工具代码问题与自动化建议 |
 | `docs/04_jd_resume_interview_prep.md` | **面试重点**：JD 转录与画像、简历口径校准与改写、30 秒/3 分钟介绍、JD 五职责映射、50 个核心问答、5 个 STAR 故事、高风险问题答法、7 天清单 |
 | `docs/05_enflame_targeted_notes.md` | **燧原科技定向补充**：公司/岗位判断、数字电路/CDC/验证/PPA/自动化/AI 侧重点、补齐清单与面试话术模板 |
+| `docs/06_interview_20q_answers.md` | **20 题定向回答**：结合本项目回答架构/数据控制通路/异步 FIFO/阻塞非阻塞/latch/时序/亚稳态/CDC/工具/综合/功耗/复位/FSM/手撕代码/燧原方向/反问（含可复现代码） |
+| `docs/07_interview_postmortem_and_npu_prep.md` | **熵旋/NPU 一面复盘**：失败原因拆解、JD 技能差距、FPGA 量化指标模板、材料→数字 IC 动机话术、NPU 架构回答、DMA/Pipeline/MAC demo 补齐计划、反问升级 |
+| `docs/08_2day_enflame_prep.md` | **燧原面试前 2 天冲刺计划**：优先级、项目三件套/架构图/量化卡片、JD 五职责话术、上次失分点补救、手撕与基础清单、反问与不要做清单 |
+| `docs/09_interview_master_guide.md` | **面试主文档（顶层→细节）**：按面试官追问路线整合公司/动机/自我介绍/架构/数据控制通路/五级流水线副本（ysyx-workbench_ailab）/验证调试工具链/PPA 与关键路径/基础题/手撕代码/高风险口径/反问，并补充 NPU 衔接与上次复盘失分点补齐 |
+| `docs/10_pipeline_walkthrough_from_code.md` | **从零看懂五级流水线**：心智模型、五级职责、三类 hazard、逐行号对照 `ysyx_26060173.v`、单指令/load-use/分支/ecall 时序示例、8 道自测题与 30 秒面试话术 |
 | `tools/scan_project.py` | 只读扫描工具：生成 RTL 模块可达性/死代码、测试产物清单、配置快照等报告到 `reports/`（`python3 -I tools/scan_project.py`） |
 | `tools/check_scope.py` | 只读校验工具：对比 `git status` 与基线，确认未改动 `project_analysis/` 之外的路径（`python3 -I tools/check_scope.py`） |
 | `reports/` | 上述脚本自动生成的报告（`inventory.json`、`project_inventory.md`、`rtl_modules.md`、`test_inventory.md`） |
