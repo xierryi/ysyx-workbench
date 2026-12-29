@@ -8,6 +8,9 @@
 
 extern char _heap_start;
 extern char _heap_end;
+extern char _ssbl_load_start [];
+extern char _ssbl_size [];
+extern char _ssbl_start [];
 extern char _data_load_start [];
 extern char _data_size [];
 extern char _data_start [];
@@ -47,37 +50,32 @@ void halt(int code) {
   while (1);
 }
 
+extern void _ssbl_entry(void);
+
 void bootloader() {
-  if (_data_start != _data_load_start)
+  if (_ssbl_start != _ssbl_load_start)
   {
-    memcpy(_data_start, _data_load_start, (size_t) _data_size);
+    memcpy(_ssbl_start, _ssbl_load_start, (size_t) _ssbl_size);
   }
-  if (_text_start != _text_load_start)
-  {
-    memcpy(_text_start, _text_load_start, (size_t) _text_size);
-  }
-  if (_rodata_start != _rodata_load_start)
-  {
-    memcpy(_rodata_start, _rodata_load_start, (size_t) _rodata_size);
-  }
+  _ssbl_entry();
 }
 
 void _trm_init() {
-  UART16550_init(50000000,115200);
 
+  UART16550_init(50000000,115200);
   bootloader();
 
   // display ID
-  union {
-    uint32_t vendorid;
-    uint8_t id[4];
-  } u;
-  uint32_t archid;
-  asm volatile ("csrr %0, mvendorid" : "=r"(u.vendorid));
-  asm volatile ("csrr %0, marchid" : "=r"(archid));
-  printf(BOLD BLUE "My ID is:");
-  printf("%c%c%c%c_",u.id[3], u.id[2], u.id[1], u.id[0]);
-  printf("%d" RESET "\n",archid);
+  // union {
+  //   uint32_t vendorid;
+  //   uint8_t id[4];
+  // } u;
+  // uint32_t archid;
+  // asm volatile ("csrr %0, mvendorid" : "=r"(u.vendorid));
+  // asm volatile ("csrr %0, marchid" : "=r"(archid));
+  // printf(BOLD BLUE "My ID is:");
+  // printf("%c%c%c%c_",u.id[3], u.id[2], u.id[1], u.id[0]);
+  // printf("%d" RESET "\n",archid);
 
   int ret = main(mainargs);
 

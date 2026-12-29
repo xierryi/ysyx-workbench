@@ -13,6 +13,9 @@ SECTIONS {
     *am-riscv32e-ysyxsoc.a:*(.text*)
     *klib-riscv32e-ysyxsoc.a:*(.text*)
   } > flash AT> flash
+  .ssbl : {
+    *(.ssbl*)
+  } > psram AT> flash
   .text_vma : {
     *(.text*)
   } > psram AT> flash
@@ -26,6 +29,10 @@ SECTIONS {
     *(.sdata*)
     *(.data*)
   } > psram AT> flash
+
+  _ssbl_load_start = LOADADDR(.ssbl);
+  _ssbl_size = SIZEOF(.ssbl);
+  _ssbl_start = ADDR(.ssbl);
   _data_load_start = LOADADDR(.data);
   _data_size = SIZEOF(.data);
   _data_start = ADDR(.data);
