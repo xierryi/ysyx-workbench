@@ -3,9 +3,10 @@
 #include <assert.h>
 #include <elf.h>
 #include "ftrace.h"
+#include <stdlib.h>
 // FEAT ME with ELF64 
 
-elf_func func_list[64];
+elf_func func_list[1800];
 int func_count = 0;
 
 void load_elf(char * elf_file) {
@@ -19,8 +20,8 @@ void load_elf(char * elf_file) {
   }
   /* def ELF file header */
   uint8_t header[EI_NIDENT + sizeof(Elf64_Ehdr)] = {0};
-  int ret = fread(header, sizeof(header), 1, fp);
-  assert(ret == 1);
+  int ret = fread(header, 1, sizeof(header), fp);
+  assert(ret == sizeof(header));
 
   /* identify Magic number */
   bool magic_ident = header[0] == 0x7f && 
@@ -42,16 +43,20 @@ void load_elf(char * elf_file) {
     // e_shnum, e_shstrndx);
 
     /* parse section header table */
-    assert(e_shentsize * e_shnum < 1024);
-    uint8_t section_header_tbl[1024];
     int symtbl_offset = 0;
     int symtbl_size = 0;
     int strtbl_offset = 0;
     int strtbl_size = 0;
     int stridx = -1;  // depends on sh_link of symtab in section header
     fseek(fp, e_shoff, SEEK_SET);
-    int ret = fread(section_header_tbl, e_shentsize * e_shnum, 1, fp);
-    assert(ret == 1);
+    size_t sh_size = (size_t)e_shentsize * e_shnum;
+    uint8_t *section_header_tbl = (uint8_t *)malloc(sh_size);
+    if (!section_header_tbl) {
+      fprintf(stderr, "malloc section_header_tbl failed: %zu\n", sh_size);
+      exit(1);
+    }
+    int ret = fread(section_header_tbl, 1, sh_size, fp);
+    assert(ret == sh_size);
 
     Elf32_Shdr *shdr = NULL;
     for (int i = 0; i < e_shnum; i++)
@@ -76,14 +81,18 @@ void load_elf(char * elf_file) {
         // printf("strtbl_size:0x%x\n", strtbl_size);
       }
     }
+    free(section_header_tbl);
     
     /* parse symbol table */
-    assert(symtbl_size < 20000);
-    uint8_t sym_tbl[20000];
+    uint8_t *sym_tbl = (uint8_t *)malloc(symtbl_size);
+    if (!sym_tbl) {
+      fprintf(stderr, "malloc sym_tbl failed: %zu\n", sh_size);
+      exit(1);
+    }
     assert(symtbl_offset != 0);
     fseek(fp, symtbl_offset, SEEK_SET);
-    ret = fread(sym_tbl, symtbl_size, 1, fp);
-    assert(ret == 1);
+    ret = fread(sym_tbl, 1, symtbl_size, fp);
+    assert(ret == symtbl_size);
 
     Elf32_Sym *symtbl = NULL;
     int symtbl_unitsize = sizeof(Elf32_Sym);
@@ -99,17 +108,21 @@ void load_elf(char * elf_file) {
         // printf("start_addr:0x%x\n", func_list[func_count].start_addr);
         // printf("end_addr:0x%x\n", func_list[func_count].end_addr);
         func_count ++; 
-        assert(func_count < 64);
+        assert(func_count < 1800);
       }
     }
+    free(sym_tbl);
 
     /* get func name */
-    assert(strtbl_size < 20000);
-    uint8_t str_seq[20000];
+    uint8_t *str_seq = (uint8_t *)malloc(strtbl_size);
+    if (!str_seq) {
+      fprintf(stderr, "malloc str_seq failed: %zu\n", sh_size);
+      exit(1);
+    }
     assert(strtbl_offset != 0);
     fseek(fp, strtbl_offset, SEEK_SET);
-    ret = fread(str_seq, strtbl_size, 1, fp);
-    assert(ret == 1);
+    ret = fread(str_seq, 1, strtbl_size, fp);
+    assert(ret == strtbl_size);
     
     int name_offset = 0;
     for (int i = 0; i < func_count; i++)
@@ -118,6 +131,7 @@ void load_elf(char * elf_file) {
       strcpy((char *)func_list[i].name_str, (const char*)(str_seq + name_offset));
     //   printf("%d:\t%s\n",i, func_list[i].name_str);
     }
+    free(str_seq);
   }
   // else { }
   fclose(fp);

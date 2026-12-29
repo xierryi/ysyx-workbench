@@ -22,6 +22,7 @@ VERILATOR_FLAGS += -j 0
 VERILATOR_FLAGS += --top-module $(TOPNAME)
 # Support readline
 VERILATOR_FLAGS += --LDFLAGS "-lreadline -fsanitize=address" # may trap fst
+VERILATOR_FLAGS += --CFLAGS "-lreadline -fsanitize=address" # may trap fst
 # Simulation time unit and time precision set
 VERILATOR_FLAGS += --timescale "1ns/1ns"
 # Ignore delay like "#10"

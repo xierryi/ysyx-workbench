@@ -11,7 +11,7 @@ AM_SRCS := riscv/ysyxsoc/start.S \
 CFLAGS    += -fdata-sections -ffunction-sections
 LDSCRIPTS += $(AM_HOME)/am/src/riscv/ysyxsoc/linker.ld
 LDFLAGS   += --defsym=_stack_size=0x2000
-LDFLAGS   += --defsym=_heap_size=0x2000
+LDFLAGS   += --defsym=_heap_size=0x80000
 LDFLAGS   += --print-memory-usage
 # LDFLAGS   += --print-map > link.map 2>&1
 LDFLAGS	  += --orphan-handling=warn

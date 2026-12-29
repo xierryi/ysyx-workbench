@@ -5,7 +5,7 @@ typedef struct{
   uint32_t name_idx;
   uint32_t start_addr;
   uint32_t end_addr;
-  char name_str[20];
+  char name_str[75];
 } elf_func;
 
 void load_elf(char *elf_file);
