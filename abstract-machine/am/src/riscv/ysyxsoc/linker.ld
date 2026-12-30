@@ -10,24 +10,29 @@ SECTIONS {
   . = ORIGIN(flash);
   .text : {
     *(entry)
-    *am-riscv32e-ysyxsoc.a:*(.text*)
-    *klib-riscv32e-ysyxsoc.a:*(.text*)
+    *am-riscv32e-ysyxsoc.a:trm.o(.text*)
+    *klib-riscv32e-ysyxsoc.a:string.o(.text.memcpy)
+    . = ALIGN(4);
   } > flash AT> flash
   .ssbl : ALIGN(4) {
     *(.ssbl*)
+    . = ALIGN(4);
   } > psram AT> flash
   .text_vma : ALIGN(4) {
     *(.text*)
+    . = ALIGN(4);
   } > psram AT> flash
   etext = .;
   _etext = .;
   .rodata : ALIGN(4) {
     *(.srodata*)
     *(.rodata*)
+    . = ALIGN(4);
   } > psram AT> flash
   .data : ALIGN(4) {
     *(.sdata*)
     *(.data*)
+    . = ALIGN(4);
   } > psram AT> flash
 
   _ssbl_load_start = LOADADDR(.ssbl);
@@ -44,14 +49,15 @@ SECTIONS {
   _rodata_start = ADDR(.rodata);
   edata = .;
   _data = .;
-  .bss : {
+  .bss : ALIGN(4) {
 	_bss_start = .;
     *(.bss*)
     *(.sbss*)
     *(.scommon)
     _bss_end = .;
+    . = ALIGN(4);
   } > psram
-  _heap_start = .;
+  _heap_start = ALIGN(4);
   _heap_end = _heap_start + _heap_size;
 
   _stack_pointer = ORIGIN(sram) + LENGTH(sram);
