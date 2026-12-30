@@ -13,19 +13,19 @@ SECTIONS {
     *am-riscv32e-ysyxsoc.a:*(.text*)
     *klib-riscv32e-ysyxsoc.a:*(.text*)
   } > flash AT> flash
-  .ssbl : {
+  .ssbl : ALIGN(4) {
     *(.ssbl*)
   } > psram AT> flash
-  .text_vma : {
+  .text_vma : ALIGN(4) {
     *(.text*)
   } > psram AT> flash
   etext = .;
   _etext = .;
-  .rodata : {
+  .rodata : ALIGN(4) {
     *(.srodata*)
     *(.rodata*)
   } > psram AT> flash
-  .data : {
+  .data : ALIGN(4) {
     *(.sdata*)
     *(.data*)
   } > psram AT> flash

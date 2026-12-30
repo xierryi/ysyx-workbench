@@ -66,16 +66,16 @@ void _trm_init() {
   bootloader();
 
   // display ID
-  // union {
-  //   uint32_t vendorid;
-  //   uint8_t id[4];
-  // } u;
-  // uint32_t archid;
-  // asm volatile ("csrr %0, mvendorid" : "=r"(u.vendorid));
-  // asm volatile ("csrr %0, marchid" : "=r"(archid));
-  // printf(BOLD BLUE "My ID is:");
-  // printf("%c%c%c%c_",u.id[3], u.id[2], u.id[1], u.id[0]);
-  // printf("%d" RESET "\n",archid);
+  union {
+    uint32_t vendorid;
+    uint8_t id[4];
+  } u;
+  uint32_t archid;
+  asm volatile ("csrr %0, mvendorid" : "=r"(u.vendorid));
+  asm volatile ("csrr %0, marchid" : "=r"(archid));
+  printf(BOLD BLUE "My ID is:");
+  printf("%c%c%c%c_",u.id[3], u.id[2], u.id[1], u.id[0]);
+  printf("%d" RESET "\n",archid);
 
   int ret = main(mainargs);
 
