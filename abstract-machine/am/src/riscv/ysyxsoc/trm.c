@@ -11,15 +11,6 @@ extern char _heap_end;
 extern char _ssbl_load_start [];
 extern char _ssbl_size [];
 extern char _ssbl_start [];
-extern char _data_load_start [];
-extern char _data_size [];
-extern char _data_start [];
-extern char _text_load_start [];
-extern char _text_size [];
-extern char _text_start [];
-extern char _rodata_load_start [];
-extern char _rodata_size [];
-extern char _rodata_start [];
 
 int main(const char *args);
 
